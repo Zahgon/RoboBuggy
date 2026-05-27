@@ -28,10 +28,10 @@ import java.util.regex.Pattern;
  * @since 4.0
  */
 public class Description implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
-    private static final Pattern METHOD_AND_CLASS_NAME_PATTERN = Pattern
-            .compile("([\\s\\S]*)\\((.*)\\)");
+    private static final Pattern METHOD_AND_CLASS_NAME_PATTERN = Pattern.compile("([\\s\\S]*)\\((.*)\\)");
 
     /**
      * Create a <code>Description</code> named <code>name</code>.
@@ -42,7 +42,7 @@ public class Description implements Serializable {
      * @return a <code>Description</code> named <code>name</code>
      */
     public static Description createSuiteDescription(String name, Annotation... annotations) {
-        return new Description(null, name, annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +55,7 @@ public class Description implements Serializable {
      * @return a <code>Description</code> named <code>name</code>
      */
     public static Description createSuiteDescription(String name, Serializable uniqueId, Annotation... annotations) {
-        return new Description(null, name, uniqueId, annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +70,7 @@ public class Description implements Serializable {
      * @return a <code>Description</code> named <code>name</code>
      */
     public static Description createTestDescription(String className, String name, Annotation... annotations) {
-        return new Description(null, formatDisplayName(name, className), annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +83,7 @@ public class Description implements Serializable {
      * @return a <code>Description</code> named <code>name</code>
      */
     public static Description createTestDescription(Class<?> clazz, String name, Annotation... annotations) {
-        return new Description(clazz, formatDisplayName(name, clazz.getName()), annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +96,7 @@ public class Description implements Serializable {
      * @return a <code>Description</code> named <code>name</code>
      */
     public static Description createTestDescription(Class<?> clazz, String name) {
-        return new Description(clazz, formatDisplayName(name, clazz.getName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +107,7 @@ public class Description implements Serializable {
      * @return a <code>Description</code> named <code>name</code>
      */
     public static Description createTestDescription(String className, String name, Serializable uniqueId) {
-        return new Description(null, formatDisplayName(name, className), uniqueId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String formatDisplayName(String name, String className) {
@@ -121,7 +121,7 @@ public class Description implements Serializable {
      * @return a <code>Description</code> of <code>testClass</code>
      */
     public static Description createSuiteDescription(Class<?> testClass) {
-        return new Description(testClass, testClass.getName(), testClass.getAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,10 +142,15 @@ public class Description implements Serializable {
      * See https://github.com/junit-team/junit/issues/976
      */
     private final Collection<Description> fChildren = new ConcurrentLinkedQueue<Description>();
+
     private final String fDisplayName;
+
     private final Serializable fUniqueId;
+
     private final Annotation[] fAnnotations;
-    private volatile /* write-once */ Class<?> fTestClass;
+
+    private volatile Class<?> /* write-once */
+    fTestClass;
 
     private Description(Class<?> clazz, String displayName, Annotation... annotations) {
         this(clazz, displayName, displayName, annotations);
@@ -153,12 +158,10 @@ public class Description implements Serializable {
 
     private Description(Class<?> testClass, String displayName, Serializable uniqueId, Annotation... annotations) {
         if ((displayName == null) || (displayName.length() == 0)) {
-            throw new IllegalArgumentException(
-                    "The display name must not be empty.");
+            throw new IllegalArgumentException("The display name must not be empty.");
         }
         if ((uniqueId == null)) {
-            throw new IllegalArgumentException(
-                    "The unique id must not be null.");
+            throw new IllegalArgumentException("The unique id must not be null.");
         }
         this.fTestClass = testClass;
         this.fDisplayName = displayName;
@@ -170,7 +173,7 @@ public class Description implements Serializable {
      * @return a user-understandable label
      */
     public String getDisplayName() {
-        return fDisplayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +182,7 @@ public class Description implements Serializable {
      * @param description the soon-to-be child.
      */
     public void addChild(Description description) {
-        fChildren.add(description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,61 +190,50 @@ public class Description implements Serializable {
      * Returns an empty list if there are no children.
      */
     public ArrayList<Description> getChildren() {
-        return new ArrayList<Description>(fChildren);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return <code>true</code> if the receiver is a suite
      */
     public boolean isSuite() {
-        return !isTest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return <code>true</code> if the receiver is an atomic test
      */
     public boolean isTest() {
-        return fChildren.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the total number of atomic tests in the receiver
      */
     public int testCount() {
-        if (isTest()) {
-            return 1;
-        }
-        int result = 0;
-        for (Description child : fChildren) {
-            result += child.testCount();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return fUniqueId.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof Description)) {
-            return false;
-        }
-        Description d = (Description) obj;
-        return fUniqueId.equals(d.fUniqueId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getDisplayName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return true if this is a description of a Runner that runs no tests
      */
     public boolean isEmpty() {
-        return equals(EMPTY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,7 +241,7 @@ public class Description implements Serializable {
      *         children will be added back)
      */
     public Description childlessCopy() {
-        return new Description(fTestClass, fDisplayName, fAnnotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,19 +249,14 @@ public class Description implements Serializable {
      *         or null if none exists
      */
     public <T extends Annotation> T getAnnotation(Class<T> annotationType) {
-        for (Annotation each : fAnnotations) {
-            if (each.annotationType().equals(annotationType)) {
-                return annotationType.cast(each);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return all of the annotations attached to this description node
      */
     public Collection<Annotation> getAnnotations() {
-        return Arrays.asList(fAnnotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,19 +264,7 @@ public class Description implements Serializable {
      *         the class of the test instance.
      */
     public Class<?> getTestClass() {
-        if (fTestClass != null) {
-            return fTestClass;
-        }
-        String name = getClassName();
-        if (name == null) {
-            return null;
-        }
-        try {
-            fTestClass = Class.forName(name, false, getClass().getClassLoader());
-            return fTestClass;
-        } catch (ClassNotFoundException e) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,7 +272,7 @@ public class Description implements Serializable {
      *         the name of the class of the test instance
      */
     public String getClassName() {
-        return fTestClass != null ? fTestClass.getName() : methodAndClassNamePatternGroupOrDefault(2, toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,11 +280,10 @@ public class Description implements Serializable {
      *         the name of the method (or null if not)
      */
     public String getMethodName() {
-        return methodAndClassNamePatternGroupOrDefault(1, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private String methodAndClassNamePatternGroupOrDefault(int group,
-            String defaultString) {
+    private String methodAndClassNamePatternGroupOrDefault(int group, String defaultString) {
         Matcher matcher = METHOD_AND_CLASS_NAME_PATTERN.matcher(toString());
         return matcher.matches() ? matcher.group(group) : defaultString;
     }

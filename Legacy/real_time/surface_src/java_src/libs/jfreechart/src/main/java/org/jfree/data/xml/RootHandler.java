@@ -37,11 +37,9 @@
  * 23-Jan-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xml;
 
 import java.util.Stack;
-
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
@@ -50,7 +48,9 @@ import org.xml.sax.helpers.DefaultHandler;
  */
 public class RootHandler extends DefaultHandler implements DatasetTags {
 
-    /** The sub-handlers. */
+    /**
+     * The sub-handlers.
+     */
     private Stack subHandlers;
 
     /**
@@ -66,7 +66,7 @@ public class RootHandler extends DefaultHandler implements DatasetTags {
      * @return The sub-handler stack.
      */
     public Stack getSubHandlers() {
-        return this.subHandlers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,12 +79,8 @@ public class RootHandler extends DefaultHandler implements DatasetTags {
      * @throws SAXException for errors.
      */
     @Override
-    public void characters(char[] ch, int start, int length)
-        throws SAXException {
-        DefaultHandler handler = getCurrentHandler();
-        if (handler != this) {
-            handler.characters(ch, start, length);
-        }
+    public void characters(char[] ch, int start, int length) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,16 +89,7 @@ public class RootHandler extends DefaultHandler implements DatasetTags {
      * @return The handler.
      */
     public DefaultHandler getCurrentHandler() {
-        DefaultHandler result = this;
-        if (this.subHandlers != null) {
-            if (this.subHandlers.size() > 0) {
-                Object top = this.subHandlers.peek();
-                if (top != null) {
-                    result = (DefaultHandler) top;
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +98,7 @@ public class RootHandler extends DefaultHandler implements DatasetTags {
      * @param subhandler  the sub-handler.
      */
     public void pushSubHandler(DefaultHandler subhandler) {
-        this.subHandlers.push(subhandler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +107,6 @@ public class RootHandler extends DefaultHandler implements DatasetTags {
      * @return The sub-handler.
      */
     public DefaultHandler popSubHandler() {
-        return (DefaultHandler) this.subHandlers.pop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -5,8 +5,7 @@ import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
-public class ThrowableMessageMatcher<T extends Throwable> extends
-        TypeSafeMatcher<T> {
+public class ThrowableMessageMatcher<T extends Throwable> extends TypeSafeMatcher<T> {
 
     private final Matcher<String> matcher;
 
@@ -15,23 +14,21 @@ public class ThrowableMessageMatcher<T extends Throwable> extends
     }
 
     public void describeTo(Description description) {
-        description.appendText("exception with message ");
-        description.appendDescriptionOf(matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean matchesSafely(T item) {
-        return matcher.matches(item.getMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void describeMismatchSafely(T item, Description description) {
-        description.appendText("message ");
-        matcher.describeMismatch(item.getMessage(), description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Factory
     public static <T extends Throwable> Matcher<T> hasMessage(final Matcher<String> matcher) {
-        return new ThrowableMessageMatcher<T>(matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

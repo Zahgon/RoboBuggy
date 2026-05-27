@@ -43,13 +43,11 @@
  * 24-May-2007 : Updated API docs (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.event.MouseEvent;
 import java.io.Serializable;
 import java.util.EventObject;
-
 import org.jfree.chart.entity.ChartEntity;
 
 /**
@@ -59,16 +57,24 @@ import org.jfree.chart.entity.ChartEntity;
  */
 public class ChartMouseEvent extends EventObject implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -682393837314562149L;
 
-    /** The chart that the mouse event relates to. */
+    /**
+     * The chart that the mouse event relates to.
+     */
     private JFreeChart chart;
 
-    /** The Java mouse event that triggered this event. */
+    /**
+     * The Java mouse event that triggered this event.
+     */
     private MouseEvent trigger;
 
-    /** The chart entity (if any). */
+    /**
+     * The chart entity (if any).
+     */
     private ChartEntity entity;
 
     /**
@@ -80,8 +86,7 @@ public class ChartMouseEvent extends EventObject implements Serializable {
      * @param entity  the chart entity (if any) under the mouse point
      *                (<code>null</code> permitted).
      */
-    public ChartMouseEvent(JFreeChart chart, MouseEvent trigger,
-                           ChartEntity entity) {
+    public ChartMouseEvent(JFreeChart chart, MouseEvent trigger, ChartEntity entity) {
         super(chart);
         this.chart = chart;
         this.trigger = trigger;
@@ -94,7 +99,7 @@ public class ChartMouseEvent extends EventObject implements Serializable {
      * @return The chart (never <code>null</code>).
      */
     public JFreeChart getChart() {
-        return this.chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +108,7 @@ public class ChartMouseEvent extends EventObject implements Serializable {
      * @return The event (never <code>null</code>).
      */
     public MouseEvent getTrigger() {
-        return this.trigger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +117,6 @@ public class ChartMouseEvent extends EventObject implements Serializable {
      * @return The chart entity (possibly <code>null</code>).
      */
     public ChartEntity getEntity() {
-        return this.entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

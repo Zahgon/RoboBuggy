@@ -37,7 +37,6 @@
  * 20-Oct-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -50,13 +49,19 @@ import java.io.Serializable;
  */
 public class YInterval implements Serializable {
 
-    /** The y-value. */
+    /**
+     * The y-value.
+     */
     private double y;
 
-    /** The lower bound of the y-interval. */
+    /**
+     * The lower bound of the y-interval.
+     */
     private double yLow;
 
-    /** The upper bound of the y-interval. */
+    /**
+     * The upper bound of the y-interval.
+     */
     private double yHigh;
 
     /**
@@ -78,7 +83,7 @@ public class YInterval implements Serializable {
      * @return The y-value.
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +92,7 @@ public class YInterval implements Serializable {
      * @return The lower bound of the y-interval.
      */
     public double getYLow() {
-        return this.yLow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +101,7 @@ public class YInterval implements Serializable {
      * @return The upper bound of the y-interval.
      */
     public double getYHigh() {
-        return this.yHigh;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,23 +113,6 @@ public class YInterval implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof YInterval)) {
-            return false;
-        }
-        YInterval that = (YInterval) obj;
-        if (this.y != that.y) {
-            return false;
-        }
-        if (this.yLow != that.yLow) {
-            return false;
-        }
-        if (this.yHigh != that.yHigh) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

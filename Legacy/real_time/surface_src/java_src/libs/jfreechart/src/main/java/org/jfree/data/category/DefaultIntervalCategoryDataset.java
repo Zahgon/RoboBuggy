@@ -44,7 +44,6 @@
  *               Jess Thrysoee (DG);
  *
  */
-
 package org.jfree.data.category;
 
 import java.util.ArrayList;
@@ -52,7 +51,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
-
 import org.jfree.chart.util.ResourceBundleWrapper;
 import org.jfree.data.DataUtilities;
 import org.jfree.data.UnknownKeyException;
@@ -65,19 +63,26 @@ import org.jfree.data.general.AbstractSeriesDataset;
  * The standard constructor accepts data in a two dimensional array where the
  * first dimension is the series, and the second dimension is the category.
  */
-public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
-        implements IntervalCategoryDataset {
+public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset implements IntervalCategoryDataset {
 
-    /** The series keys. */
+    /**
+     * The series keys.
+     */
     private Comparable[] seriesKeys;
 
-    /** The category keys. */
+    /**
+     * The category keys.
+     */
     private Comparable[] categoryKeys;
 
-    /** Storage for the start value data. */
+    /**
+     * Storage for the start value data.
+     */
     private Number[][] startData;
 
-    /** Storage for the end value data. */
+    /**
+     * Storage for the end value data.
+     */
     private Number[][] endData;
 
     /**
@@ -90,8 +95,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      *                permitted).
      */
     public DefaultIntervalCategoryDataset(double[][] starts, double[][] ends) {
-        this(DataUtilities.createNumberArray2D(starts),
-                DataUtilities.createNumberArray2D(ends));
+        this(DataUtilities.createNumberArray2D(starts), DataUtilities.createNumberArray2D(ends));
     }
 
     /**
@@ -121,12 +125,8 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @param starts  the start values data, indexed as data[series][category].
      * @param ends  the end values data, indexed as data[series][category].
      */
-    public DefaultIntervalCategoryDataset(String[] seriesNames,
-                                          Number[][] starts,
-                                          Number[][] ends) {
-
+    public DefaultIntervalCategoryDataset(String[] seriesNames, Number[][] starts, Number[][] ends) {
         this(seriesNames, null, starts, ends);
-
     }
 
     /**
@@ -141,77 +141,48 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @param starts  the start values data, indexed as data[series][category].
      * @param ends  the end values data, indexed as data[series][category].
      */
-    public DefaultIntervalCategoryDataset(Comparable[] seriesKeys,
-                                          Comparable[] categoryKeys,
-                                          Number[][] starts,
-                                          Number[][] ends) {
-
+    public DefaultIntervalCategoryDataset(Comparable[] seriesKeys, Comparable[] categoryKeys, Number[][] starts, Number[][] ends) {
         this.startData = starts;
         this.endData = ends;
-
         if (starts != null && ends != null) {
-
             String baseName = "org.jfree.data.resources.DataPackageResources";
-            ResourceBundle resources = ResourceBundleWrapper.getBundle(
-                    baseName);
-
+            ResourceBundle resources = ResourceBundleWrapper.getBundle(baseName);
             int seriesCount = starts.length;
             if (seriesCount != ends.length) {
-                String errMsg = "DefaultIntervalCategoryDataset: the number "
-                    + "of series in the start value dataset does "
-                    + "not match the number of series in the end "
-                    + "value dataset.";
+                String errMsg = "DefaultIntervalCategoryDataset: the number " + "of series in the start value dataset does " + "not match the number of series in the end " + "value dataset.";
                 throw new IllegalArgumentException(errMsg);
             }
             if (seriesCount > 0) {
-
                 // set up the series names...
                 if (seriesKeys != null) {
-
                     if (seriesKeys.length != seriesCount) {
-                        throw new IllegalArgumentException(
-                                "The number of series keys does not "
-                                + "match the number of series in the data.");
+                        throw new IllegalArgumentException("The number of series keys does not " + "match the number of series in the data.");
                     }
-
                     this.seriesKeys = seriesKeys;
-                }
-                else {
-                    String prefix = resources.getString(
-                            "series.default-prefix") + " ";
+                } else {
+                    String prefix = resources.getString("series.default-prefix") + " ";
                     this.seriesKeys = generateKeys(seriesCount, prefix);
                 }
-
                 // set up the category names...
                 int categoryCount = starts[0].length;
                 if (categoryCount != ends[0].length) {
-                    String errMsg = "DefaultIntervalCategoryDataset: the "
-                                + "number of categories in the start value "
-                                + "dataset does not match the number of "
-                                + "categories in the end value dataset.";
+                    String errMsg = "DefaultIntervalCategoryDataset: the " + "number of categories in the start value " + "dataset does not match the number of " + "categories in the end value dataset.";
                     throw new IllegalArgumentException(errMsg);
                 }
                 if (categoryKeys != null) {
                     if (categoryKeys.length != categoryCount) {
-                        throw new IllegalArgumentException(
-                                "The number of category keys does not match "
-                                + "the number of categories in the data.");
+                        throw new IllegalArgumentException("The number of category keys does not match " + "the number of categories in the data.");
                     }
                     this.categoryKeys = categoryKeys;
-                }
-                else {
-                    String prefix = resources.getString(
-                            "categories.default-prefix") + " ";
+                } else {
+                    String prefix = resources.getString("categories.default-prefix") + " ";
                     this.categoryKeys = generateKeys(categoryCount, prefix);
                 }
-
-            }
-            else {
+            } else {
                 this.seriesKeys = new Comparable[0];
                 this.categoryKeys = new Comparable[0];
             }
         }
-
     }
 
     /**
@@ -224,11 +195,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public int getSeriesCount() {
-        int result = 0;
-        if (this.startData != null) {
-            result = this.startData.length;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,14 +209,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @see #getSeriesKey(int)
      */
     public int getSeriesIndex(Comparable seriesKey) {
-        int result = -1;
-        for (int i = 0; i < this.seriesKeys.length; i++) {
-            if (seriesKey.equals(this.seriesKeys[i])) {
-                result = i;
-                break;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,10 +223,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        if ((series >= getSeriesCount()) || (series < 0)) {
-            throw new IllegalArgumentException("No such series : " + series);
-        }
-        return this.seriesKeys[series];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,15 +236,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @see #setCategoryKeys(Comparable[])
      */
     public void setSeriesKeys(Comparable[] seriesKeys) {
-        if (seriesKeys == null) {
-            throw new IllegalArgumentException("Null 'seriesKeys' argument.");
-        }
-        if (seriesKeys.length != getSeriesCount()) {
-            throw new IllegalArgumentException(
-                    "The number of series keys does not match the data.");
-        }
-        this.seriesKeys = seriesKeys;
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -298,13 +247,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @see #getColumnCount()
      */
     public int getCategoryCount() {
-        int result = 0;
-        if (this.startData != null) {
-            if (getSeriesCount() > 0) {
-                result = this.startData[0].length;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,15 +260,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public List<Comparable> getColumnKeys() {
-        // the CategoryDataset interface expects a list of categories, but
-        // we've stored them in an array...
-        if (this.categoryKeys == null) {
-            return new ArrayList<Comparable>();
-        }
-        else {
-            return Collections.unmodifiableList(Arrays.asList(
-                    this.categoryKeys));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,22 +273,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @see #setSeriesKeys(Comparable[])
      */
     public void setCategoryKeys(Comparable[] categoryKeys) {
-        if (categoryKeys == null) {
-            throw new IllegalArgumentException("Null 'categoryKeys' argument.");
-        }
-        if (categoryKeys.length != getCategoryCount()) {
-            throw new IllegalArgumentException(
-                    "The number of categories does not match the data.");
-        }
-        for (Comparable categoryKey : categoryKeys) {
-            if (categoryKey == null) {
-                throw new IllegalArgumentException(
-                        "DefaultIntervalCategoryDataset.setCategoryKeys(): "
-                                + "null category not permitted.");
-            }
-        }
-        this.categoryKeys = categoryKeys;
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,15 +291,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Number getValue(Comparable series, Comparable category) {
-        int seriesIndex = getSeriesIndex(series);
-        if (seriesIndex < 0) {
-            throw new UnknownKeyException("Unknown 'series' key.");
-        }
-        int itemIndex = getColumnIndex(category);
-        if (itemIndex < 0) {
-            throw new UnknownKeyException("Unknown 'category' key.");
-        }
-        return getValue(seriesIndex, itemIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,7 +309,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Number getValue(int series, int category) {
-        return getEndValue(series, category);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,15 +325,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Number getStartValue(Comparable series, Comparable category) {
-        int seriesIndex = getSeriesIndex(series);
-        if (seriesIndex < 0) {
-            throw new UnknownKeyException("Unknown 'series' key.");
-        }
-        int itemIndex = getColumnIndex(category);
-        if (itemIndex < 0) {
-            throw new UnknownKeyException("Unknown 'category' key.");
-        }
-        return getStartValue(seriesIndex, itemIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,23 +341,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Number getStartValue(int series, int category) {
-
-        // check arguments...
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.getValue(): "
-                + "series index out of range.");
-        }
-
-        if ((category < 0) || (category >= getCategoryCount())) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.getValue(): "
-                + "category index out of range.");
-        }
-
-        // fetch the value...
-        return this.startData[series][category];
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -468,15 +356,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Number getEndValue(Comparable series, Comparable category) {
-        int seriesIndex = getSeriesIndex(series);
-        if (seriesIndex < 0) {
-            throw new UnknownKeyException("Unknown 'series' key.");
-        }
-        int itemIndex = getColumnIndex(category);
-        if (itemIndex < 0) {
-            throw new UnknownKeyException("Unknown 'category' key.");
-        }
-        return getEndValue(seriesIndex, itemIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -491,19 +371,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Number getEndValue(int series, int category) {
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.getValue(): "
-                + "series index out of range.");
-        }
-
-        if ((category < 0) || (category >= getCategoryCount())) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.getValue(): "
-                + "category index out of range.");
-        }
-
-        return this.endData[series][category];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -517,26 +385,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @see #setEndValue(int, Comparable, Number)
      */
     public void setStartValue(int series, Comparable category, Number value) {
-
-        // does the series exist?
-        if ((series < 0) || (series > getSeriesCount() - 1)) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.setValue: "
-                + "series outside valid range.");
-        }
-
-        // is the category valid?
-        int categoryIndex = getCategoryIndex(category);
-        if (categoryIndex < 0) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.setValue: "
-                + "unrecognised category.");
-        }
-
-        // update the data...
-        this.startData[series][categoryIndex] = value;
-        fireDatasetChanged();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -550,26 +399,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @see #setStartValue(int, Comparable, Number)
      */
     public void setEndValue(int series, Comparable category, Number value) {
-
-        // does the series exist?
-        if ((series < 0) || (series > getSeriesCount() - 1)) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.setValue: "
-                + "series outside valid range.");
-        }
-
-        // is the category valid?
-        int categoryIndex = getCategoryIndex(category);
-        if (categoryIndex < 0) {
-            throw new IllegalArgumentException(
-                "DefaultIntervalCategoryDataset.setValue: "
-                + "unrecognised category.");
-        }
-
-        // update the data...
-        this.endData[series][categoryIndex] = value;
-        fireDatasetChanged();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -582,14 +412,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      * @see #getColumnIndex(Comparable)
      */
     public int getCategoryIndex(Comparable category) {
-        int result = -1;
-        for (int i = 0; i < this.categoryKeys.length; i++) {
-            if (category.equals(this.categoryKeys[i])) {
-                result = i;
-                break;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -622,7 +445,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Comparable getColumnKey(int column) {
-        return this.categoryKeys[column];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -636,10 +459,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public int getColumnIndex(Comparable columnKey) {
-        if (columnKey == null) {
-            throw new IllegalArgumentException("Null 'columnKey' argument.");
-        }
-        return getCategoryIndex(columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -653,7 +473,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public int getRowIndex(Comparable rowKey) {
-        return getSeriesIndex(rowKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,14 +486,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public List<Comparable> getRowKeys() {
-        // the CategoryDataset interface expects a list of series, but
-        // we've stored them in an array...
-        if (this.seriesKeys == null) {
-            return new java.util.ArrayList<Comparable>();
-        }
-        else {
-            return Collections.unmodifiableList(Arrays.asList(this.seriesKeys));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -687,11 +500,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Comparable getRowKey(int row) {
-        if ((row >= getRowCount()) || (row < 0)) {
-            throw new IllegalArgumentException(
-                    "The 'row' argument is out of bounds.");
-        }
-        return this.seriesKeys[row];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -705,7 +514,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public int getColumnCount() {
-        return this.categoryKeys.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -718,7 +527,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public int getRowCount() {
-        return this.seriesKeys.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -730,28 +539,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultIntervalCategoryDataset)) {
-            return false;
-        }
-        DefaultIntervalCategoryDataset that
-                = (DefaultIntervalCategoryDataset) obj;
-        if (!Arrays.equals(this.seriesKeys, that.seriesKeys)) {
-            return false;
-        }
-        if (!Arrays.equals(this.categoryKeys, that.categoryKeys)) {
-            return false;
-        }
-        if (!equal(this.startData, that.startData)) {
-            return false;
-        }
-        if (!equal(this.endData, that.endData)) {
-            return false;
-        }
-        // seem to be the same...
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -764,13 +552,7 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultIntervalCategoryDataset clone
-                = (DefaultIntervalCategoryDataset) super.clone();
-        clone.categoryKeys = this.categoryKeys.clone();
-        clone.seriesKeys = this.seriesKeys.clone();
-        clone.startData = clone(this.startData);
-        clone.endData = clone(this.endData);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -819,5 +601,4 @@ public class DefaultIntervalCategoryDataset extends AbstractSeriesDataset
         }
         return result;
     }
-
 }

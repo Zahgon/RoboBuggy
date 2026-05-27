@@ -18,36 +18,25 @@ public class DeadreckoningPlanner extends PathPlannerNode {
      */
     public DeadreckoningPlanner(NodeChannel channel) {
         super(channel);
-
     }
 
     @Override
     protected void updatePositionEstimate(GPSPoseMessage m) {
-        // do nothing here, this is just a simple sweep
-        // we don't need to know the position
-        if (m.getLatitude() < 45.0) {
-            //go straight
-            currentCommandedSteeringAngle = 0.0;
-
-        } else {
-            //turn right
-            currentCommandedSteeringAngle = 10;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected double getCommandedSteeringAngle() {
-        return currentCommandedSteeringAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean getDeployBrakeValue() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return "Sweep Test";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -43,7 +43,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
@@ -51,7 +50,6 @@ import java.awt.Color;
 import java.awt.Paint;
 import java.awt.Stroke;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.GradientPaintTransformer;
 import org.jfree.chart.ui.LengthAdjustmentType;
 import org.jfree.chart.util.ObjectUtils;
@@ -62,16 +60,24 @@ import org.jfree.chart.event.MarkerChangeEvent;
  */
 public class IntervalMarker extends Marker implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -1762344775267627916L;
 
-    /** The start value. */
+    /**
+     * The start value.
+     */
     private double startValue;
 
-    /** The end value. */
+    /**
+     * The end value.
+     */
     private double endValue;
 
-    /** The gradient paint transformer (optional). */
+    /**
+     * The gradient paint transformer (optional).
+     */
     private GradientPaintTransformer gradientPaintTransformer;
 
     /**
@@ -81,8 +87,7 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      * @param end  the end of the interval.
      */
     public IntervalMarker(double start, double end) {
-        this(start, end, Color.GRAY, new BasicStroke(0.5f), Color.GRAY,
-                new BasicStroke(0.5f), 0.8f);
+        this(start, end, Color.GRAY, new BasicStroke(0.5f), Color.GRAY, new BasicStroke(0.5f), 0.8f);
     }
 
     /**
@@ -110,17 +115,12 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      * @param outlineStroke  the outline stroke.
      * @param alpha  the alpha transparency.
      */
-    public IntervalMarker(double start, double end,
-                          Paint paint, Stroke stroke,
-                          Paint outlinePaint, Stroke outlineStroke,
-                          float alpha) {
-
+    public IntervalMarker(double start, double end, Paint paint, Stroke stroke, Paint outlinePaint, Stroke outlineStroke, float alpha) {
         super(paint, stroke, outlinePaint, outlineStroke, alpha);
         this.startValue = start;
         this.endValue = end;
         this.gradientPaintTransformer = null;
         setLabelOffsetType(LengthAdjustmentType.CONTRACT);
-
     }
 
     /**
@@ -129,7 +129,7 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      * @return The start value.
      */
     public double getStartValue() {
-        return this.startValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,8 +141,7 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void setStartValue(double value) {
-        this.startValue = value;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +150,7 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      * @return The end value.
      */
     public double getEndValue() {
-        return this.endValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,8 +162,7 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void setEndValue(double value) {
-        this.endValue = value;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +171,7 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      * @return The gradient paint transformer (possibly <code>null</code>).
      */
     public GradientPaintTransformer getGradientPaintTransformer() {
-        return this.gradientPaintTransformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,10 +180,8 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      *
      * @param transformer  the transformer (<code>null</code> permitted).
      */
-    public void setGradientPaintTransformer(
-            GradientPaintTransformer transformer) {
-        this.gradientPaintTransformer = transformer;
-        notifyListeners(new MarkerChangeEvent(this));
+    public void setGradientPaintTransformer(GradientPaintTransformer transformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,27 +193,7 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof IntervalMarker)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        IntervalMarker that = (IntervalMarker) obj;
-        if (this.startValue != that.startValue) {
-            return false;
-        }
-        if (this.endValue != that.endValue) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.gradientPaintTransformer,
-                that.gradientPaintTransformer)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +206,6 @@ public class IntervalMarker extends Marker implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

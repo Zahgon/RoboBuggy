@@ -39,29 +39,28 @@
  * 03-May-2006 : Added equals() method to fix bug 1481087 (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.text.NumberFormat;
-
 import org.jfree.data.category.CategoryDataset;
 
 /**
  * A standard tool tip generator that can be used with a
  * {@link org.jfree.chart.renderer.category.CategoryItemRenderer}.
  */
-public class StandardCategoryToolTipGenerator
-        extends AbstractCategoryItemLabelGenerator
-        implements CategoryToolTipGenerator, Serializable {
+public class StandardCategoryToolTipGenerator extends AbstractCategoryItemLabelGenerator implements CategoryToolTipGenerator, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6768806592218710764L;
 
-    /** The default format string. */
-    public static final String DEFAULT_TOOL_TIP_FORMAT_STRING
-            = "({0}, {1}) = {2}";
+    /**
+     * The default format string.
+     */
+    public static final String DEFAULT_TOOL_TIP_FORMAT_STRING = "({0}, {1}) = {2}";
 
     /**
      * Creates a new generator with a default number formatter.
@@ -77,8 +76,7 @@ public class StandardCategoryToolTipGenerator
      *                     permitted).
      * @param formatter  the number formatter (<code>null</code> not permitted).
      */
-    public StandardCategoryToolTipGenerator(String labelFormat,
-                                            NumberFormat formatter) {
+    public StandardCategoryToolTipGenerator(String labelFormat, NumberFormat formatter) {
         super(labelFormat, formatter);
     }
 
@@ -89,8 +87,7 @@ public class StandardCategoryToolTipGenerator
      *                     permitted).
      * @param formatter  the date formatter (<code>null</code> not permitted).
      */
-    public StandardCategoryToolTipGenerator(String labelFormat,
-                                            DateFormat formatter) {
+    public StandardCategoryToolTipGenerator(String labelFormat, DateFormat formatter) {
         super(labelFormat, formatter);
     }
 
@@ -106,9 +103,8 @@ public class StandardCategoryToolTipGenerator
      * @return The tooltip text (possibly <code>null</code>).
      */
     @Override
-    public String generateToolTip(CategoryDataset dataset,
-                                  int row, int column) {
-        return generateLabelString(dataset, row, column);
+    public String generateToolTip(CategoryDataset dataset, int row, int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,13 +116,6 @@ public class StandardCategoryToolTipGenerator
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardCategoryToolTipGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

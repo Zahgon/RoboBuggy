@@ -47,11 +47,9 @@
  * 11-Jan-2005 : Removed deprecated code in preparation for 1.0.0 release (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
-
 import org.jfree.data.extension.DatasetCursor;
 import org.jfree.data.extension.impl.XYCursor;
 import org.jfree.data.general.Dataset;
@@ -63,16 +61,24 @@ import org.jfree.data.xy.XYDataset;
  */
 public class XYItemEntity extends DataItemEntity {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -3870862224880283771L;
 
-    /** The dataset. */
+    /**
+     * The dataset.
+     */
     private transient XYDataset dataset;
 
-    /** The series. */
+    /**
+     * The series.
+     */
     private int series;
 
-    /** The item. */
+    /**
+     * The item.
+     */
     private int item;
 
     /**
@@ -85,8 +91,7 @@ public class XYItemEntity extends DataItemEntity {
      * @param toolTipText  the tool tip text.
      * @param urlText  the URL text for HTML image maps.
      */
-    public XYItemEntity(Shape area, XYDataset dataset, int series, int item,
-                        String toolTipText, String urlText) {
+    public XYItemEntity(Shape area, XYDataset dataset, int series, int item, String toolTipText, String urlText) {
         super(area, toolTipText, urlText);
         this.dataset = dataset;
         this.series = series;
@@ -99,14 +104,14 @@ public class XYItemEntity extends DataItemEntity {
      * @return The dataset.
      */
     public XYDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * @see DataItemEntity#getGeneralDataset() 
+     * @see DataItemEntity#getGeneralDataset()
      */
     public Dataset getGeneralDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +120,7 @@ public class XYItemEntity extends DataItemEntity {
      * @param dataset  the dataset.
      */
     public void setDataset(XYDataset dataset) {
-        this.dataset = dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +129,7 @@ public class XYItemEntity extends DataItemEntity {
      * @return The series index.
      */
     public int getSeriesIndex() {
-        return this.series;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +138,7 @@ public class XYItemEntity extends DataItemEntity {
      * @param series the series index (zero-based).
      */
     public void setSeriesIndex(int series) {
-        this.series = series;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +147,7 @@ public class XYItemEntity extends DataItemEntity {
      * @return The item index.
      */
     public int getItem() {
-        return this.item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +156,7 @@ public class XYItemEntity extends DataItemEntity {
      * @param item the item index (zero-based).
      */
     public void setItem(int item) {
-        this.item = item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,20 +168,7 @@ public class XYItemEntity extends DataItemEntity {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof XYItemEntity && super.equals(obj)) {
-            XYItemEntity ie = (XYItemEntity) obj;
-            if (this.series != ie.series) {
-                return false;
-            }
-            if (this.item != ie.item) {
-                return false;
-            }
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,13 +179,11 @@ public class XYItemEntity extends DataItemEntity {
      */
     @Override
     public String toString() {
-        return "XYItemEntity: series = " + getSeriesIndex() + ", item = "
-            + getItem() + ", dataset = " + getDataset();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DatasetCursor getItemCursor() {
-        return new XYCursor(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

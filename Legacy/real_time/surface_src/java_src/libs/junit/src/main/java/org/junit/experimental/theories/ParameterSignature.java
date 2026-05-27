@@ -11,12 +11,11 @@ import java.util.List;
 import java.util.Map;
 
 public class ParameterSignature {
-    
+
     private static final Map<Class<?>, Class<?>> CONVERTABLE_TYPES_MAP = buildConvertableTypesMap();
-    
+
     private static Map<Class<?>, Class<?>> buildConvertableTypesMap() {
         Map<Class<?>, Class<?>> map = new HashMap<Class<?>, Class<?>>();
-
         putSymmetrically(map, boolean.class, Boolean.class);
         putSymmetrically(map, byte.class, Byte.class);
         putSymmetrically(map, short.class, Short.class);
@@ -25,31 +24,26 @@ public class ParameterSignature {
         putSymmetrically(map, long.class, Long.class);
         putSymmetrically(map, float.class, Float.class);
         putSymmetrically(map, double.class, Double.class);
-
         return Collections.unmodifiableMap(map);
     }
-    
+
     private static <T> void putSymmetrically(Map<T, T> map, T a, T b) {
         map.put(a, b);
         map.put(b, a);
     }
-    
+
     public static ArrayList<ParameterSignature> signatures(Method method) {
-        return signatures(method.getParameterTypes(), method
-                .getParameterAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<ParameterSignature> signatures(Constructor<?> constructor) {
-        return signatures(constructor.getParameterTypes(), constructor
-                .getParameterAnnotations());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static ArrayList<ParameterSignature> signatures(
-            Class<?>[] parameterTypes, Annotation[][] parameterAnnotations) {
+    private static ArrayList<ParameterSignature> signatures(Class<?>[] parameterTypes, Annotation[][] parameterAnnotations) {
         ArrayList<ParameterSignature> sigs = new ArrayList<ParameterSignature>();
         for (int i = 0; i < parameterTypes.length; i++) {
-            sigs.add(new ParameterSignature(parameterTypes[i],
-                    parameterAnnotations[i]));
+            sigs.add(new ParameterSignature(parameterTypes[i], parameterAnnotations[i]));
         }
         return sigs;
     }
@@ -64,18 +58,15 @@ public class ParameterSignature {
     }
 
     public boolean canAcceptValue(Object candidate) {
-        return (candidate == null) ? !type.isPrimitive() : canAcceptType(candidate.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean canAcceptType(Class<?> candidate) {
-        return type.isAssignableFrom(candidate) ||
-                isAssignableViaTypeConversion(type, candidate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean canPotentiallyAcceptType(Class<?> candidate) {
-        return candidate.isAssignableFrom(type) ||
-                isAssignableViaTypeConversion(candidate, type) ||
-                canAcceptType(candidate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isAssignableViaTypeConversion(Class<?> targetType, Class<?> candidate) {
@@ -88,24 +79,22 @@ public class ParameterSignature {
     }
 
     public Class<?> getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Annotation> getAnnotations() {
-        return Arrays.asList(annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasAnnotation(Class<? extends Annotation> type) {
-        return getAnnotation(type) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T extends Annotation> T findDeepAnnotation(Class<T> annotationType) {
-        Annotation[] annotations2 = annotations;
-        return findDeepAnnotation(annotations2, annotationType, 3);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private <T extends Annotation> T findDeepAnnotation(
-            Annotation[] annotations, Class<T> annotationType, int depth) {
+    private <T extends Annotation> T findDeepAnnotation(Annotation[] annotations, Class<T> annotationType, int depth) {
         if (depth == 0) {
             return null;
         }
@@ -113,22 +102,15 @@ public class ParameterSignature {
             if (annotationType.isInstance(each)) {
                 return annotationType.cast(each);
             }
-            Annotation candidate = findDeepAnnotation(each.annotationType()
-                    .getAnnotations(), annotationType, depth - 1);
+            Annotation candidate = findDeepAnnotation(each.annotationType().getAnnotations(), annotationType, depth - 1);
             if (candidate != null) {
                 return annotationType.cast(candidate);
             }
         }
-
         return null;
     }
 
     public <T extends Annotation> T getAnnotation(Class<T> annotationType) {
-        for (Annotation each : getAnnotations()) {
-            if (annotationType.isInstance(each)) {
-                return annotationType.cast(each);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

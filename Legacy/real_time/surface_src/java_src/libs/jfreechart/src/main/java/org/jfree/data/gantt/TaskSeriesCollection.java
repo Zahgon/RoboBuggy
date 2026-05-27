@@ -48,12 +48,10 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.gantt;
 
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.general.AbstractSeriesDataset;
@@ -64,11 +62,11 @@ import org.jfree.data.time.TimePeriod;
  * A collection of {@link TaskSeries} objects.  This class provides one
  * implementation of the {@link GanttCategoryDataset} interface.
  */
-public class TaskSeriesCollection extends AbstractSeriesDataset
-        implements GanttCategoryDataset, Cloneable, PublicCloneable,
-                   Serializable {
+public class TaskSeriesCollection extends AbstractSeriesDataset implements GanttCategoryDataset, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -2065799050738449903L;
 
     /**
@@ -77,7 +75,9 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     private List<Comparable> keys;
 
-    /** Storage for the series. */
+    /**
+     * Storage for the series.
+     */
     private List<TaskSeries> data;
 
     /**
@@ -98,15 +98,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @since 1.0.1
      */
     public TaskSeries getSeries(Comparable key) {
-        if (key == null) {
-            throw new NullPointerException("Null 'key' argument.");
-        }
-        TaskSeries result = null;
-        int index = getRowIndex(key);
-        if (index >= 0) {
-            result = getSeries(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,10 +111,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @since 1.0.1
      */
     public TaskSeries getSeries(int series) {
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException("Series index out of bounds");
-        }
-        return this.data.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +121,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public int getSeriesCount() {
-        return getRowCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,8 +133,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        TaskSeries ts = this.data.get(series);
-        return ts.getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +143,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public int getRowCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,8 +152,8 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @return The row keys.
      */
     @Override
-    public List getRowKeys() {        //FIXME MMC this should be typed
-        return this.data;
+    public List getRowKeys() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,7 +163,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public int getColumnCount() {
-        return this.keys.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,7 +173,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public List<Comparable> getColumnKeys() {
-        return this.keys;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,7 +185,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Comparable getColumnKey(int index) {
-        return this.keys.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,10 +197,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public int getColumnIndex(Comparable columnKey) {
-        if (columnKey == null) {
-            throw new IllegalArgumentException("Null 'columnKey' argument.");
-        }
-        return this.keys.indexOf(columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,16 +209,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public int getRowIndex(Comparable rowKey) {
-        int result = -1;
-        int count = this.data.size();
-        for (int i = 0; i < count; i++) {
-            TaskSeries s = this.data.get(i);
-            if (s.getKey().equals(rowKey)) {
-                result = i;
-                break;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,8 +221,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Comparable getRowKey(int index) {
-        TaskSeries series = this.data.get(index);
-        return series.getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,21 +232,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @param series  the series (<code>null</code> not permitted).
      */
     public void add(TaskSeries series) {
-        if (series == null) {
-            throw new IllegalArgumentException("Null 'series' argument.");
-        }
-        this.data.add(series);
-        series.addChangeListener(this);
-
-        // look for any keys that we don't already know about...
-        for (Task task : series.getTasks()) {
-            String key = task.getDescription();
-            int index = this.keys.indexOf(key);
-            if (index < 0) {
-                this.keys.add(key);
-            }
-        }
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,14 +243,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @param series  the series.
      */
     public void remove(TaskSeries series) {
-        if (series == null) {
-            throw new IllegalArgumentException("Null 'series' argument.");
-        }
-        if (this.data.contains(series)) {
-            series.removeChangeListener(this);
-            this.data.remove(series);
-            fireDatasetChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,17 +254,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @param series  the series (zero based index).
      */
     public void remove(int series) {
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException(
-                "TaskSeriesCollection.remove(): index outside valid range.");
-        }
-
-        // fetch the series, remove the change listener, then remove the series.
-        TaskSeries ts = this.data.get(series);
-        ts.removeChangeListener(this);
-        this.data.remove(series);
-        fireDatasetChanged();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,17 +263,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * to all registered listeners.
      */
     public void removeAll() {
-
-        // deregister the collection as a change listener to each series in
-        // the collection.
-        for (TaskSeries series : this.data) {
-            series.removeChangeListener(this);
-        }
-
-        // remove all the series from the collection and notify listeners.
-        this.data.clear();
-        fireDatasetChanged();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,7 +276,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getValue(Comparable rowKey, Comparable columnKey) {
-        return getStartValue(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,7 +289,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getValue(int row, int column) {
-        return getStartValue(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,17 +303,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getStartValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        int row = getRowIndex(rowKey);
-        TaskSeries series = this.data.get(row);
-        Task task = series.get(columnKey.toString());
-        if (task != null) {
-            TimePeriod duration = task.getDuration();
-            if (duration != null) {
-                result = duration.getStart().getTime();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -392,9 +316,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getStartValue(int row, int column) {
-        Comparable rowKey = getRowKey(row);
-        Comparable columnKey = getColumnKey(column);
-        return getStartValue(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,17 +330,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getEndValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        int row = getRowIndex(rowKey);
-        TaskSeries series = this.data.get(row);
-        Task task = series.get(columnKey.toString());
-        if (task != null) {
-            TimePeriod duration = task.getDuration();
-            if (duration != null) {
-                result = duration.getEnd().getTime();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,9 +343,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getEndValue(int row, int column) {
-        Comparable rowKey = getRowKey(row);
-        Comparable columnKey = getColumnKey(column);
-        return getEndValue(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -446,9 +356,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getPercentComplete(int row, int column) {
-        Comparable rowKey = getRowKey(row);
-        Comparable columnKey = getColumnKey(column);
-        return getPercentComplete(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -461,14 +369,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getPercentComplete(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        int row = getRowIndex(rowKey);
-        TaskSeries series = this.data.get(row);
-        Task task = series.get(columnKey.toString());
-        if (task != null) {
-            result = task.getPercentComplete();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -481,9 +382,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public int getSubIntervalCount(int row, int column) {
-        Comparable rowKey = getRowKey(row);
-        Comparable columnKey = getColumnKey(column);
-        return getSubIntervalCount(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -496,14 +395,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public int getSubIntervalCount(Comparable rowKey, Comparable columnKey) {
-        int result = 0;
-        int row = getRowIndex(rowKey);
-        TaskSeries series = this.data.get(row);
-        Task task = series.get(columnKey.toString());
-        if (task != null) {
-            result = task.getSubtaskCount();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -517,9 +409,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getStartValue(int row, int column, int subinterval) {
-        Comparable rowKey = getRowKey(row);
-        Comparable columnKey = getColumnKey(column);
-        return getStartValue(rowKey, columnKey, subinterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -532,20 +422,8 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @return The start value (possibly <code>null</code>).
      */
     @Override
-    public Number getStartValue(Comparable rowKey, Comparable columnKey,
-                                int subinterval) {
-        Number result = null;
-        int row = getRowIndex(rowKey);
-        TaskSeries series = this.data.get(row);
-        Task task = series.get(columnKey.toString());
-        if (task != null) {
-            Task sub = task.getSubtask(subinterval);
-            if (sub != null) {
-                TimePeriod duration = sub.getDuration();
-                result = duration.getStart().getTime();
-            }
-        }
-        return result;
+    public Number getStartValue(Comparable rowKey, Comparable columnKey, int subinterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -559,9 +437,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getEndValue(int row, int column, int subinterval) {
-        Comparable rowKey = getRowKey(row);
-        Comparable columnKey = getColumnKey(column);
-        return getEndValue(rowKey, columnKey, subinterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,20 +450,8 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @return The end value (possibly <code>null</code>).
      */
     @Override
-    public Number getEndValue(Comparable rowKey, Comparable columnKey,
-                              int subinterval) {
-        Number result = null;
-        int row = getRowIndex(rowKey);
-        TaskSeries series = this.data.get(row);
-        Task task = series.get(columnKey.toString());
-        if (task != null) {
-            Task sub = task.getSubtask(subinterval);
-            if (sub != null) {
-                TimePeriod duration = sub.getDuration();
-                result = duration.getEnd().getTime();
-            }
-        }
-        return result;
+    public Number getEndValue(Comparable rowKey, Comparable columnKey, int subinterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -601,9 +465,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Number getPercentComplete(int row, int column, int subinterval) {
-        Comparable rowKey = getRowKey(row);
-        Comparable columnKey = getColumnKey(column);
-        return getPercentComplete(rowKey, columnKey, subinterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -616,19 +478,8 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      * @return The percent complete value (possibly <code>null</code>).
      */
     @Override
-    public Number getPercentComplete(Comparable rowKey, Comparable columnKey,
-                                     int subinterval) {
-        Number result = null;
-        int row = getRowIndex(rowKey);
-        TaskSeries series = this.data.get(row);
-        Task task = series.get(columnKey.toString());
-        if (task != null) {
-            Task sub = task.getSubtask(subinterval);
-            if (sub != null) {
-                result = sub.getPercentComplete();
-            }
-        }
-        return result;
+    public Number getPercentComplete(Comparable rowKey, Comparable columnKey, int subinterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -638,15 +489,13 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public void seriesChanged(SeriesChangeEvent event) {
-        refreshKeys();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Refreshes the keys.
      */
     private void refreshKeys() {
-
         this.keys.clear();
         for (int i = 0; i < getSeriesCount(); i++) {
             TaskSeries series = this.data.get(i);
@@ -659,7 +508,6 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
                 }
             }
         }
-
     }
 
     /**
@@ -671,17 +519,7 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TaskSeriesCollection)) {
-            return false;
-        }
-        TaskSeriesCollection that = (TaskSeriesCollection) obj;
-        if (!ObjectUtils.equal(this.data, that.data)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -694,10 +532,6 @@ public class TaskSeriesCollection extends AbstractSeriesDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        TaskSeriesCollection clone = (TaskSeriesCollection) super.clone();
-        clone.data = ObjectUtils.deepClone(this.data);
-        clone.keys = new java.util.ArrayList<Comparable>(this.keys);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

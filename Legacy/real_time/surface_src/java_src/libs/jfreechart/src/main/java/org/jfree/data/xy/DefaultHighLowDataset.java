@@ -46,12 +46,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.util.Arrays;
 import java.util.Date;
-
 import org.jfree.chart.util.PublicCloneable;
 
 /**
@@ -59,28 +57,41 @@ import org.jfree.chart.util.PublicCloneable;
  * the {@link DefaultOHLCDataset} class, which provides another implementation
  * that is very similar.
  */
-public class DefaultHighLowDataset extends AbstractXYDataset
-        implements OHLCDataset, PublicCloneable {
+public class DefaultHighLowDataset extends AbstractXYDataset implements OHLCDataset, PublicCloneable {
 
-    /** The series key. */
+    /**
+     * The series key.
+     */
     private Comparable seriesKey;
 
-    /** Storage for the dates. */
+    /**
+     * Storage for the dates.
+     */
     private Date[] date;
 
-    /** Storage for the high values. */
+    /**
+     * Storage for the high values.
+     */
     private Number[] high;
 
-    /** Storage for the low values. */
+    /**
+     * Storage for the low values.
+     */
     private Number[] low;
 
-    /** Storage for the open values. */
+    /**
+     * Storage for the open values.
+     */
     private Number[] open;
 
-    /** Storage for the close values. */
+    /**
+     * Storage for the close values.
+     */
     private Number[] close;
 
-    /** Storage for the volume values. */
+    /**
+     * Storage for the volume values.
+     */
     private Number[] volume;
 
     /**
@@ -98,10 +109,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      * @param close  the close values (<code>null</code> not permitted).
      * @param volume  the volume values (<code>null</code> not permitted).
      */
-    public DefaultHighLowDataset(Comparable seriesKey, Date[] date,
-            double[] high, double[] low, double[] open, double[] close,
-            double[] volume) {
-
+    public DefaultHighLowDataset(Comparable seriesKey, Date[] date, double[] high, double[] low, double[] open, double[] close, double[] volume) {
         if (seriesKey == null) {
             throw new IllegalArgumentException("Null 'series' argument.");
         }
@@ -115,7 +123,6 @@ public class DefaultHighLowDataset extends AbstractXYDataset
         this.open = createNumberArray(open);
         this.close = createNumberArray(close);
         this.volume = createNumberArray(volume);
-
     }
 
     /**
@@ -128,7 +135,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        return this.seriesKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +154,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return this.date[item].getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +170,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      * @see #getX(int, int)
      */
     public Date getXDate(int series, int item) {
-        return this.date[item];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +188,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return getClose(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +203,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Number getHigh(int series, int item) {
-        return this.high[item];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,12 +219,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public double getHighValue(int series, int item) {
-        double result = Double.NaN;
-        Number high = getHigh(series, item);
-        if (high != null) {
-            result = high.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +234,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Number getLow(int series, int item) {
-        return this.low[item];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,12 +250,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public double getLowValue(int series, int item) {
-        double result = Double.NaN;
-        Number low = getLow(series, item);
-        if (low != null) {
-            result = low.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,7 +265,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Number getOpen(int series, int item) {
-        return this.open[item];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,12 +281,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public double getOpenValue(int series, int item) {
-        double result = Double.NaN;
-        Number open = getOpen(series, item);
-        if (open != null) {
-            result = open.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,7 +296,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Number getClose(int series, int item) {
-        return this.close[item];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,12 +312,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public double getCloseValue(int series, int item) {
-        double result = Double.NaN;
-        Number close = getClose(series, item);
-        if (close != null) {
-            result = close.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,7 +327,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public Number getVolume(int series, int item) {
-        return this.volume[item];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,12 +343,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public double getVolumeValue(int series, int item) {
-        double result = Double.NaN;
-        Number volume = getVolume(series, item);
-        if (volume != null) {
-            result = volume.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,7 +355,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,7 +367,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return this.date.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,35 +379,7 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultHighLowDataset)) {
-            return false;
-        }
-        DefaultHighLowDataset that = (DefaultHighLowDataset) obj;
-        if (!this.seriesKey.equals(that.seriesKey)) {
-            return false;
-        }
-        if (!Arrays.equals(this.date, that.date)) {
-            return false;
-        }
-        if (!Arrays.equals(this.open, that.open)) {
-            return false;
-        }
-        if (!Arrays.equals(this.high, that.high)) {
-            return false;
-        }
-        if (!Arrays.equals(this.low, that.low)) {
-            return false;
-        }
-        if (!Arrays.equals(this.close, that.close)) {
-            return false;
-        }
-        if (!Arrays.equals(this.volume, that.volume)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,11 +391,6 @@ public class DefaultHighLowDataset extends AbstractXYDataset
      * @return The data as an array of Number objects.
      */
     public static Number[] createNumberArray(double[] data) {
-        Number[] result = new Number[data.length];
-        for (int i = 0; i < data.length; i++) {
-            result[i] = data[i];
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

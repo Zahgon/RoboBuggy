@@ -41,7 +41,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.editor;
 
 import java.awt.BorderLayout;
@@ -51,7 +50,6 @@ import java.awt.Paint;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -60,7 +58,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.ui.FontChooserPanel;
 import org.jfree.chart.ui.FontDisplayField;
@@ -75,34 +72,50 @@ import org.jfree.chart.util.ResourceBundleWrapper;
  */
 class DefaultTitleEditor extends JPanel implements ActionListener {
 
-    /** Whether or not to display the title on the chart. */
+    /**
+     * Whether or not to display the title on the chart.
+     */
     private boolean showTitle;
 
-    /** The checkbox to indicate whether or not to display the title. */
+    /**
+     * The checkbox to indicate whether or not to display the title.
+     */
     private JCheckBox showTitleCheckBox;
 
-    /** A field for displaying/editing the title text. */
+    /**
+     * A field for displaying/editing the title text.
+     */
     private JTextField titleField;
 
-    /** The font used to draw the title. */
+    /**
+     * The font used to draw the title.
+     */
     private Font titleFont;
 
-    /** A field for displaying a description of the title font. */
+    /**
+     * A field for displaying a description of the title font.
+     */
     private JTextField fontfield;
 
-    /** The button to use to select a new title font. */
+    /**
+     * The button to use to select a new title font.
+     */
     private JButton selectFontButton;
 
-    /** The paint (color) used to draw the title. */
+    /**
+     * The paint (color) used to draw the title.
+     */
     private PaintSample titlePaint;
 
-    /** The button to use to select a new paint (color) to draw the title. */
+    /**
+     * The button to use to select a new paint (color) to draw the title.
+     */
     private JButton selectPaintButton;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.editor.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.editor.LocalizationBundle");
 
     /**
      * Standard constructor: builds a panel for displaying/editing the
@@ -111,27 +124,16 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
      * @param title  the title, which should be changed.
      */
     public DefaultTitleEditor(Title title) {
-
-        TextTitle t = (title != null ? (TextTitle) title
-                : new TextTitle(localizationResources.getString("Title")));
+        TextTitle t = (title != null ? (TextTitle) title : new TextTitle(localizationResources.getString("Title")));
         this.showTitle = (title != null);
         this.titleFont = t.getFont();
         this.titleField = new JTextField(t.getText());
         this.titlePaint = new PaintSample(t.getPaint());
-
         setLayout(new BorderLayout());
-
         JPanel general = new JPanel(new BorderLayout());
-        general.setBorder(
-            BorderFactory.createTitledBorder(
-                BorderFactory.createEtchedBorder(),
-                localizationResources.getString("General")
-            )
-        );
-
+        general.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), localizationResources.getString("General")));
         JPanel interior = new JPanel(new LCBLayout(4));
         interior.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
-
         interior.add(new JLabel(localizationResources.getString("Show_Title")));
         this.showTitleCheckBox = new JCheckBox();
         this.showTitleCheckBox.setSelected(this.showTitle);
@@ -139,37 +141,26 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
         this.showTitleCheckBox.addActionListener(this);
         interior.add(new JPanel());
         interior.add(this.showTitleCheckBox);
-
         JLabel titleLabel = new JLabel(localizationResources.getString("Text"));
         interior.add(titleLabel);
         interior.add(this.titleField);
         interior.add(new JPanel());
-
         JLabel fontLabel = new JLabel(localizationResources.getString("Font"));
         this.fontfield = new FontDisplayField(this.titleFont);
-        this.selectFontButton = new JButton(
-            localizationResources.getString("Select...")
-        );
+        this.selectFontButton = new JButton(localizationResources.getString("Select..."));
         this.selectFontButton.setActionCommand("SelectFont");
         this.selectFontButton.addActionListener(this);
         interior.add(fontLabel);
         interior.add(this.fontfield);
         interior.add(this.selectFontButton);
-
-        JLabel colorLabel = new JLabel(
-            localizationResources.getString("Color")
-        );
-        this.selectPaintButton = new JButton(
-            localizationResources.getString("Select...")
-        );
+        JLabel colorLabel = new JLabel(localizationResources.getString("Color"));
+        this.selectPaintButton = new JButton(localizationResources.getString("Select..."));
         this.selectPaintButton.setActionCommand("SelectPaint");
         this.selectPaintButton.addActionListener(this);
         interior.add(colorLabel);
         interior.add(this.titlePaint);
         interior.add(this.selectPaintButton);
-
         this.enableOrDisableControls();
-
         general.add(interior);
         add(general, BorderLayout.NORTH);
     }
@@ -180,7 +171,7 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
      * @return The title text entered in the panel.
      */
     public String getTitleText() {
-        return this.titleField.getText();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +180,7 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
      * @return The font selected in the panel.
      */
     public Font getTitleFont() {
-        return this.titleFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +189,7 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
      * @return The paint selected in the panel.
      */
     public Paint getTitlePaint() {
-        return this.titlePaint.getPaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,38 +200,14 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
      */
     @Override
     public void actionPerformed(ActionEvent event) {
-
-        String command = event.getActionCommand();
-
-        if (command.equals("SelectFont")) {
-            attemptFontSelection();
-        }
-        else if (command.equals("SelectPaint")) {
-            attemptPaintSelection();
-        }
-        else if (command.equals("ShowTitle")) {
-            attemptModifyShowTitle();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Presents a font selection dialog to the user.
      */
     public void attemptFontSelection() {
-
-        FontChooserPanel panel = new FontChooserPanel(this.titleFont);
-        int result =
-            JOptionPane.showConfirmDialog(
-                this, panel, localizationResources.getString("Font_Selection"),
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE
-            );
-
-        if (result == JOptionPane.OK_OPTION) {
-            this.titleFont = panel.getSelectedFont();
-            this.fontfield.setText(
-                this.titleFont.getFontName() + " " + this.titleFont.getSize()
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,14 +217,7 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
      * Paint chooser).
      */
     public void attemptPaintSelection() {
-        Paint p = this.titlePaint.getPaint();
-        Color defaultColor = (p instanceof Color ? (Color) p : Color.BLUE);
-        Color c = JColorChooser.showDialog(
-            this, localizationResources.getString("Title_Color"), defaultColor
-        );
-        if (c != null) {
-            this.titlePaint.setPaint(c);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,19 +247,6 @@ class DefaultTitleEditor extends JPanel implements ActionListener {
      * @param chart  the chart whose title is to be modified.
      */
     public void setTitleProperties(JFreeChart chart) {
-        if (this.showTitle) {
-            TextTitle title = chart.getTitle();
-            if (title == null) {
-                title = new TextTitle();
-                chart.setTitle(title);
-            }
-            title.setText(getTitleText());
-            title.setFont(getTitleFont());
-            title.setPaint(getTitlePaint());
-        }
-        else {
-            chart.setTitle((TextTitle) null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

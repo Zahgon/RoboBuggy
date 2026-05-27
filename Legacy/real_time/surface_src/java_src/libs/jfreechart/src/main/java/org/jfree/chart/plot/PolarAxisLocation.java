@@ -37,7 +37,6 @@
  * 25-Nov-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 /**
@@ -47,31 +46,42 @@ package org.jfree.chart.plot;
  */
 public enum PolarAxisLocation {
 
-    /** Axis left of north. */
+    /**
+     * Axis left of north.
+     */
     NORTH_LEFT("PolarAxisLocation.NORTH_LEFT"),
-
-    /** Axis right of north. */
+    /**
+     * Axis right of north.
+     */
     NORTH_RIGHT("PolarAxisLocation.NORTH_RIGHT"),
-
-    /** Axis left of south. */
+    /**
+     * Axis left of south.
+     */
     SOUTH_LEFT("PolarAxisLocation.SOUTH_LEFT"),
-
-    /** Axis right of south. */
+    /**
+     * Axis right of south.
+     */
     SOUTH_RIGHT("PolarAxisLocation.SOUTH_RIGHT"),
-
-    /** Axis above east. */
+    /**
+     * Axis above east.
+     */
     EAST_ABOVE("PolarAxisLocation.EAST_ABOVE"),
-
-    /** Axis below east. */
+    /**
+     * Axis below east.
+     */
     EAST_BELOW("PolarAxisLocation.EAST_BELOW"),
-
-    /** Axis above west. */
+    /**
+     * Axis above west.
+     */
     WEST_ABOVE("PolarAxisLocation.WEST_ABOVE"),
-
-    /** Axis below west. */
+    /**
+     * Axis below west.
+     */
     WEST_BELOW("PolarAxisLocation.WEST_BELOW");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -90,7 +100,6 @@ public enum PolarAxisLocation {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

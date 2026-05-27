@@ -66,7 +66,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.Graphics2D;
@@ -79,7 +78,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.PaintUtils;
@@ -108,16 +106,21 @@ import org.jfree.data.xy.XYDataset;
  * <img src="../../../../../images/HighLowRendererSample.png"
  * alt="HighLowRendererSample.png">
  */
-public class HighLowRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
+public class HighLowRenderer extends AbstractXYItemRenderer implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -8135673815876552516L;
 
-    /** A flag that controls whether the open ticks are drawn. */
+    /**
+     * A flag that controls whether the open ticks are drawn.
+     */
     private boolean drawOpenTicks;
 
-    /** A flag that controls whether the close ticks are drawn. */
+    /**
+     * A flag that controls whether the close ticks are drawn.
+     */
     private boolean drawCloseTicks;
 
     /**
@@ -158,7 +161,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #setDrawOpenTicks(boolean)
      */
     public boolean getDrawOpenTicks() {
-        return this.drawOpenTicks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,8 +173,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #getDrawOpenTicks()
      */
     public void setDrawOpenTicks(boolean draw) {
-        this.drawOpenTicks = draw;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,7 +185,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #setDrawCloseTicks(boolean)
      */
     public boolean getDrawCloseTicks() {
-        return this.drawCloseTicks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -195,8 +197,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #getDrawCloseTicks()
      */
     public void setDrawCloseTicks(boolean draw) {
-        this.drawCloseTicks = draw;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +209,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #setOpenTickPaint(Paint)
      */
     public Paint getOpenTickPaint() {
-        return this.openTickPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,8 +223,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #getOpenTickPaint()
      */
     public void setOpenTickPaint(Paint paint) {
-        this.openTickPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,7 +235,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #setCloseTickPaint(Paint)
      */
     public Paint getCloseTickPaint() {
-        return this.closeTickPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,8 +249,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #getCloseTickPaint()
      */
     public void setCloseTickPaint(Paint paint) {
-        this.closeTickPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,7 +262,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #setTickLength(double)
      */
     public double getTickLength() {
-        return this.tickLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,8 +276,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @see #getTickLength()
      */
     public void setTickLength(double length) {
-        this.tickLength = length;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,12 +290,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        if (dataset != null) {
-            return DatasetUtilities.findRangeBounds(dataset, true);
-        }
-        else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,132 +312,8 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state, 
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot,
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        double x = dataset.getXValue(series, item);
-        if (!domainAxis.getRange().contains(x)) {
-            return;    // the x value is not within the axis range
-        }
-        double xx = domainAxis.valueToJava2D(x, dataArea,
-                plot.getDomainAxisEdge());
-
-        // setup for collecting optional entity info...
-        Shape entityArea = null;
-        EntityCollection entities = null;
-        if (info != null) {
-            entities = info.getOwner().getEntityCollection();
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge location = plot.getRangeAxisEdge();
-
-        Paint itemPaint = getItemPaint(series, item);
-        Stroke itemStroke = getItemStroke(series, item);
-        g2.setPaint(itemPaint);
-        g2.setStroke(itemStroke);
-
-        if (dataset instanceof OHLCDataset) {
-            OHLCDataset hld = (OHLCDataset) dataset;
-
-            double yHigh = hld.getHighValue(series, item);
-            double yLow = hld.getLowValue(series, item);
-            if (!Double.isNaN(yHigh) && !Double.isNaN(yLow)) {
-                double yyHigh = rangeAxis.valueToJava2D(yHigh, dataArea,
-                        location);
-                double yyLow = rangeAxis.valueToJava2D(yLow, dataArea,
-                        location);
-                if (orientation == PlotOrientation.HORIZONTAL) {
-                    g2.draw(new Line2D.Double(yyLow, xx, yyHigh, xx));
-                    entityArea = new Rectangle2D.Double(Math.min(yyLow, yyHigh),
-                            xx - 1.0, Math.abs(yyHigh - yyLow), 2.0);
-                }
-                else if (orientation == PlotOrientation.VERTICAL) {
-                    g2.draw(new Line2D.Double(xx, yyLow, xx, yyHigh));
-                    entityArea = new Rectangle2D.Double(xx - 1.0,
-                            Math.min(yyLow, yyHigh), 2.0,
-                            Math.abs(yyHigh - yyLow));
-                }
-            }
-
-            double delta = getTickLength();
-            if (domainAxis.isInverted()) {
-                delta = -delta;
-            }
-            if (getDrawOpenTicks()) {
-                double yOpen = hld.getOpenValue(series, item);
-                if (!Double.isNaN(yOpen)) {
-                    double yyOpen = rangeAxis.valueToJava2D(yOpen, dataArea,
-                            location);
-                    if (this.openTickPaint != null) {
-                        g2.setPaint(this.openTickPaint);
-                    }
-                    else {
-                        g2.setPaint(itemPaint);
-                    }
-                    if (orientation == PlotOrientation.HORIZONTAL) {
-                        g2.draw(new Line2D.Double(yyOpen, xx + delta, yyOpen,
-                                xx));
-                    }
-                    else if (orientation == PlotOrientation.VERTICAL) {
-                        g2.draw(new Line2D.Double(xx - delta, yyOpen, xx,
-                                yyOpen));
-                    }
-                }
-            }
-
-            if (getDrawCloseTicks()) {
-                double yClose = hld.getCloseValue(series, item);
-                if (!Double.isNaN(yClose)) {
-                    double yyClose = rangeAxis.valueToJava2D(
-                        yClose, dataArea, location);
-                    if (this.closeTickPaint != null) {
-                        g2.setPaint(this.closeTickPaint);
-                    }
-                    else {
-                        g2.setPaint(itemPaint);
-                    }
-                    if (orientation == PlotOrientation.HORIZONTAL) {
-                        g2.draw(new Line2D.Double(yyClose, xx, yyClose,
-                                xx - delta));
-                    }
-                    else if (orientation == PlotOrientation.VERTICAL) {
-                        g2.draw(new Line2D.Double(xx, yyClose, xx + delta,
-                                yyClose));
-                    }
-                }
-            }
-
-        }
-        else {
-            // not a HighLowDataset, so just draw a line connecting this point
-            // with the previous point...
-            if (item > 0) {
-                double x0 = dataset.getXValue(series, item - 1);
-                double y0 = dataset.getYValue(series, item - 1);
-                double y = dataset.getYValue(series, item);
-                if (Double.isNaN(x0) || Double.isNaN(y0) || Double.isNaN(y)) {
-                    return;
-                }
-                double xx0 = domainAxis.valueToJava2D(x0, dataArea,
-                        plot.getDomainAxisEdge());
-                double yy0 = rangeAxis.valueToJava2D(y0, dataArea, location);
-                double yy = rangeAxis.valueToJava2D(y, dataArea, location);
-                if (orientation == PlotOrientation.HORIZONTAL) {
-                    g2.draw(new Line2D.Double(yy0, xx0, yy, xx));
-                }
-                else if (orientation == PlotOrientation.VERTICAL) {
-                    g2.draw(new Line2D.Double(xx0, yy0, xx, yy));
-                }
-            }
-        }
-
-        if (entities != null) {
-            addEntity(entities, entityArea, dataset, series, item, 0.0, 0.0);
-        }
-
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -456,7 +325,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -468,32 +337,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof HighLowRenderer)) {
-            return false;
-        }
-        HighLowRenderer that = (HighLowRenderer) obj;
-        if (this.drawOpenTicks != that.drawOpenTicks) {
-            return false;
-        }
-        if (this.drawCloseTicks != that.drawCloseTicks) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.openTickPaint, that.openTickPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.closeTickPaint, that.closeTickPaint)) {
-            return false;
-        }
-        if (this.tickLength != that.tickLength) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -504,8 +348,7 @@ public class HighLowRenderer extends AbstractXYItemRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.openTickPaint = SerialUtils.readPaint(stream);
         this.closeTickPaint = SerialUtils.readPaint(stream);
@@ -523,5 +366,4 @@ public class HighLowRenderer extends AbstractXYItemRenderer
         SerialUtils.writePaint(this.openTickPaint, stream);
         SerialUtils.writePaint(this.closeTickPaint, stream);
     }
-
 }

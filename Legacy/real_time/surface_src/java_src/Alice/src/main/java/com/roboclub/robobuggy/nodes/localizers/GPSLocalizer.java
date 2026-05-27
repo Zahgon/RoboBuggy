@@ -10,7 +10,6 @@ import com.roboclub.robobuggy.ros.MessageListener;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import java.util.Date;
 
 /**
@@ -25,6 +24,7 @@ import java.util.Date;
 public final class GPSLocalizer extends BuggyDecoratorNode {
 
     private Publisher posePub;
+
     private LocTuple lastReading;
 
     /**
@@ -44,25 +44,7 @@ public final class GPSLocalizer extends BuggyDecoratorNode {
      */
     @Override
     protected boolean startDecoratorNode() {
-        //Initialize subscriber to GPS measurements
-        new Subscriber("gpsLoc", NodeChannel.GPS.getMsgPath(), new MessageListener() {
-            @Override
-            public void actionPerformed(String topicName, Message m) {
-                GpsMeasurement gpsM = (GpsMeasurement) m;
-                LocTuple reading = new LocTuple(gpsM.getLatitude(), gpsM.getLongitude());
-                if (lastReading != null) {
-                    LocTuple diff = LocTuple.subtract(lastReading, reading);
-                    posePub.publish(new GPSPoseMessage(new Date(), reading.getLatitude(),
-                            reading.getLongitude(), diff.getHeadingAngle()));
-                }
-                lastReading = reading;
-
-                //Feed the watchdog
-                setNodeState(NodeState.ON);
-            }
-
-        });
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,8 +52,6 @@ public final class GPSLocalizer extends BuggyDecoratorNode {
      */
     @Override
     protected boolean shutdownDecoratorNode() {
-        //Always return true as this node always shuts down successfully
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -3,7 +3,6 @@ package org.junit.experimental.categories;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import org.junit.experimental.categories.Categories.CategoryFilter;
 import org.junit.runner.manipulation.Filter;
 
@@ -24,6 +23,7 @@ import org.junit.runner.manipulation.Filter;
  * </code>
  */
 public final class ExcludeCategories extends CategoryFilterFactory {
+
     /**
      * Creates a {@link Filter} which is only passed by tests that are
      * not categorized with any of the specified categories.
@@ -32,10 +32,11 @@ public final class ExcludeCategories extends CategoryFilterFactory {
      */
     @Override
     protected Filter createFilter(List<Class<?>> categories) {
-        return new ExcludesAny(categories);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class ExcludesAny extends CategoryFilter {
+
         public ExcludesAny(List<Class<?>> categories) {
             this(new HashSet<Class<?>>(categories));
         }
@@ -46,7 +47,7 @@ public final class ExcludeCategories extends CategoryFilterFactory {
 
         @Override
         public String describe() {
-            return "excludes " + super.describe();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

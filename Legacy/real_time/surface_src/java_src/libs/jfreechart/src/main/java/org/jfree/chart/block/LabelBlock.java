@@ -48,7 +48,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import java.awt.Color;
@@ -61,7 +60,6 @@ import java.awt.geom.Rectangle2D;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
 import org.jfree.chart.ui.RectangleAnchor;
 import org.jfree.chart.ui.Size2D;
 import org.jfree.chart.util.ObjectUtils;
@@ -77,10 +75,11 @@ import org.jfree.chart.util.SerialUtils;
 /**
  * A block containing a label.
  */
-public class LabelBlock extends AbstractBlock
-        implements Block, PublicCloneable {
+public class LabelBlock extends AbstractBlock implements Block, PublicCloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 249626098864178017L;
 
     /**
@@ -89,22 +88,34 @@ public class LabelBlock extends AbstractBlock
      */
     private String text;
 
-    /** The label. */
+    /**
+     * The label.
+     */
     private TextBlock label;
 
-    /** The font. */
+    /**
+     * The font.
+     */
     private Font font;
 
-    /** The tool tip text (can be <code>null</code>). */
+    /**
+     * The tool tip text (can be <code>null</code>).
+     */
     private String toolTipText;
 
-    /** The URL text (can be <code>null</code>). */
+    /**
+     * The URL text (can be <code>null</code>).
+     */
     private String urlText;
 
-    /** The default color. */
+    /**
+     * The default color.
+     */
     public static final Paint DEFAULT_PAINT = Color.BLACK;
 
-    /** The paint. */
+    /**
+     * The paint.
+     */
     private transient Paint paint;
 
     /**
@@ -166,7 +177,7 @@ public class LabelBlock extends AbstractBlock
      * @see #setFont(Font)
      */
     public Font getFont() {
-        return this.font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,11 +188,7 @@ public class LabelBlock extends AbstractBlock
      * @see #getFont()
      */
     public void setFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.font = font;
-        this.label = TextUtilities.createTextBlock(this.text, font, this.paint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +199,7 @@ public class LabelBlock extends AbstractBlock
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,12 +210,7 @@ public class LabelBlock extends AbstractBlock
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.paint = paint;
-        this.label = TextUtilities.createTextBlock(this.text, this.font,
-                this.paint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,7 +221,7 @@ public class LabelBlock extends AbstractBlock
      * @see #setToolTipText(String)
      */
     public String getToolTipText() {
-        return this.toolTipText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +232,7 @@ public class LabelBlock extends AbstractBlock
      * @see #getToolTipText()
      */
     public void setToolTipText(String text) {
-        this.toolTipText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,7 +243,7 @@ public class LabelBlock extends AbstractBlock
      * @see #setURLText(String)
      */
     public String getURLText() {
-        return this.urlText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,7 +254,7 @@ public class LabelBlock extends AbstractBlock
      * @see #getURLText()
      */
     public void setURLText(String text) {
-        this.urlText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,7 +265,7 @@ public class LabelBlock extends AbstractBlock
      * @since 1.0.13
      */
     public TextBlockAnchor getContentAlignmentPoint() {
-        return this.contentAlignmentPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -275,10 +277,7 @@ public class LabelBlock extends AbstractBlock
      * @since 1.0.13
      */
     public void setContentAlignmentPoint(TextBlockAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.contentAlignmentPoint = anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -289,7 +288,7 @@ public class LabelBlock extends AbstractBlock
      * @since 1.0.13
      */
     public RectangleAnchor getTextAnchor() {
-        return this.textAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,7 +299,7 @@ public class LabelBlock extends AbstractBlock
      * @since 1.0.13
      */
     public void setTextAnchor(RectangleAnchor anchor) {
-        this.textAnchor = anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,10 +313,7 @@ public class LabelBlock extends AbstractBlock
      */
     @Override
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        g2.setFont(this.font);
-        Size2D s = this.label.calculateDimensions(g2);
-        return new Size2D(calculateTotalWidth(s.getWidth()),
-                calculateTotalHeight(s.getHeight()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +324,7 @@ public class LabelBlock extends AbstractBlock
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        draw(g2, area, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,38 +338,7 @@ public class LabelBlock extends AbstractBlock
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        area = trimMargin(area);
-        drawBorder(g2, area);
-        area = trimBorder(area);
-        area = trimPadding(area);
-
-        // check if we need to collect chart entities from the container
-        EntityBlockParams ebp = null;
-        StandardEntityCollection sec = null;
-        Shape entityArea = null;
-        if (params instanceof EntityBlockParams) {
-            ebp = (EntityBlockParams) params;
-            if (ebp.getGenerateEntities()) {
-                sec = new StandardEntityCollection();
-                entityArea = (Shape) area.clone();
-            }
-        }
-        g2.setPaint(this.paint);
-        g2.setFont(this.font);
-        Point2D pt = RectangleAnchor.coordinates(area, this.textAnchor);
-        this.label.draw(g2, (float) pt.getX(), (float) pt.getY(),
-                this.contentAlignmentPoint);
-        BlockResult result = null;
-        if (ebp != null && sec != null) {
-            if (this.toolTipText != null || this.urlText != null) {
-                ChartEntity entity = new ChartEntity(entityArea,
-                        this.toolTipText, this.urlText);
-                sec.add(entity);
-                result = new BlockResult();
-                result.setEntityCollection(sec);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,32 +351,7 @@ public class LabelBlock extends AbstractBlock
      */
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof LabelBlock)) {
-            return false;
-        }
-        LabelBlock that = (LabelBlock) obj;
-        if (!this.text.equals(that.text)) {
-            return false;
-        }
-        if (!this.font.equals(that.font)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.toolTipText, that.toolTipText)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlText, that.urlText)) {
-            return false;
-        }
-        if (!this.contentAlignmentPoint.equals(that.contentAlignmentPoint)) {
-            return false;
-        }
-        if (!this.textAnchor.equals(that.textAnchor)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +363,7 @@ public class LabelBlock extends AbstractBlock
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -446,10 +386,8 @@ public class LabelBlock extends AbstractBlock
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
     }
-
 }

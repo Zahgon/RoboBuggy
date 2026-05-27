@@ -45,7 +45,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 import java.lang.reflect.InvocationTargetException;
@@ -74,15 +73,7 @@ public final class ObjectUtils {
      * @return <code>true</code> or <code>false</code>.
      */
     public static boolean equal(final Object o1, final Object o2) {
-        if (o1 == o2) {
-            return true;
-        }
-        if (o1 != null) {
-            return o1.equals(o2);
-        }
-        else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,11 +85,7 @@ public final class ObjectUtils {
      *         <code>null</code>).
      */
     public static int hashCode(final Object object) {
-        int result = 0;
-        if (object != null) {
-            result = object.hashCode();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,33 +98,7 @@ public final class ObjectUtils {
      * @throws CloneNotSupportedException if the object cannot be cloned.
      */
     public static <T> T clone(T object) throws CloneNotSupportedException {
-        if (object == null) {
-            throw new IllegalArgumentException("Null 'object' argument.");
-        }
-        if (object instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) object;
-            return (T) pc.clone();
-        } else {
-            try {
-                Method method = object.getClass().getMethod("clone");
-                if (Modifier.isPublic(method.getModifiers())) {
-                    return (T) method.invoke(object);
-                }
-            }
-            catch (NoSuchMethodException e) {
-                //Log.warn("Object without clone() method is impossible.");
-                throw new CloneNotSupportedException(e.getMessage());
-            }
-            catch (IllegalAccessException e) {
-                //Log.warn("Object.clone(): unable to call method.");
-                throw new CloneNotSupportedException(e.getMessage());
-            }
-            catch (InvocationTargetException e) {
-                //Log.warn("Object without clone() method is impossible.");
-                throw new CloneNotSupportedException(e.getMessage());
-            }
-        }
-        throw new CloneNotSupportedException("Failed to clone.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,25 +113,7 @@ public final class ObjectUtils {
      * @throws CloneNotSupportedException if any of the items in the collection
      *                                    cannot be cloned.
      */
-    public static <T, C extends Collection<T>> C deepClone(final C collection)
-        throws CloneNotSupportedException {
-
-        if (collection == null) {
-            throw new IllegalArgumentException("Null 'collection' argument.");
-        }
-        // all JDK-Collections are cloneable ...
-        // and if the collection is not clonable, then we should throw
-        // a CloneNotSupportedException anyway ...
-        final C result = ObjectUtils.clone(collection);
-        result.clear();
-        for (T item : collection) {
-            if (item == null) {
-                result.add(null);
-            } else {
-                result.add(clone(item));
-            }
-        }
-        return result;
+    public static <T, C extends Collection<T>> C deepClone(final C collection) throws CloneNotSupportedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

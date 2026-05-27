@@ -172,7 +172,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  * 
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -203,7 +202,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.TreeMap;
-
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.PaintMap;
@@ -260,47 +258,69 @@ import org.jfree.data.general.PieDataset;
  */
 public class PiePlot extends Plot implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -795612466005590431L;
 
-    /** The default interior gap. */
+    /**
+     * The default interior gap.
+     */
     public static final double DEFAULT_INTERIOR_GAP = 0.08;
 
-    /** The maximum interior gap (currently 40%). */
+    /**
+     * The maximum interior gap (currently 40%).
+     */
     public static final double MAX_INTERIOR_GAP = 0.40;
 
-    /** The default starting angle for the pie chart. */
+    /**
+     * The default starting angle for the pie chart.
+     */
     public static final double DEFAULT_START_ANGLE = 90.0;
 
-    /** The default section label font. */
-    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif",
-            Font.PLAIN, 10);
+    /**
+     * The default section label font.
+     */
+    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
-    /** The default section label paint. */
+    /**
+     * The default section label paint.
+     */
     public static final Paint DEFAULT_LABEL_PAINT = Color.BLACK;
 
-    /** The default section label background paint. */
-    public static final Paint DEFAULT_LABEL_BACKGROUND_PAINT = new Color(255,
-            255, 192);
+    /**
+     * The default section label background paint.
+     */
+    public static final Paint DEFAULT_LABEL_BACKGROUND_PAINT = new Color(255, 255, 192);
 
-    /** The default section label outline paint. */
+    /**
+     * The default section label outline paint.
+     */
     public static final Paint DEFAULT_LABEL_OUTLINE_PAINT = Color.BLACK;
 
-    /** The default section label outline stroke. */
-    public static final Stroke DEFAULT_LABEL_OUTLINE_STROKE = new BasicStroke(
-            0.5f);
+    /**
+     * The default section label outline stroke.
+     */
+    public static final Stroke DEFAULT_LABEL_OUTLINE_STROKE = new BasicStroke(0.5f);
 
-    /** The default section label shadow paint. */
-    public static final Paint DEFAULT_LABEL_SHADOW_PAINT = new Color(151, 151,
-            151, 128);
+    /**
+     * The default section label shadow paint.
+     */
+    public static final Paint DEFAULT_LABEL_SHADOW_PAINT = new Color(151, 151, 151, 128);
 
-    /** The default minimum arc angle to draw. */
+    /**
+     * The default minimum arc angle to draw.
+     */
     public static final double DEFAULT_MINIMUM_ARC_ANGLE_TO_DRAW = 0.00001;
 
-    /** The dataset for the pie chart. */
+    /**
+     * The dataset for the pie chart.
+     */
     private PieDataset dataset;
 
-    /** The pie index (used by the {@link MultiplePiePlot} class). */
+    /**
+     * The pie index (used by the {@link MultiplePiePlot} class).
+     */
     private int pieIndex;
 
     /**
@@ -309,19 +329,29 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private double interiorGap;
 
-    /** Flag determining whether to draw an ellipse or a perfect circle. */
+    /**
+     * Flag determining whether to draw an ellipse or a perfect circle.
+     */
     private boolean circular;
 
-    /** The starting angle. */
+    /**
+     * The starting angle.
+     */
     private double startAngle;
 
-    /** The direction for the pie segments. */
+    /**
+     * The direction for the pie segments.
+     */
     private Rotation direction;
 
-    /** The section paint map. */
+    /**
+     * The section paint map.
+     */
     private PaintMap sectionPaintMap;
 
-    /** The base section paint (fallback). */
+    /**
+     * The base section paint (fallback).
+     */
     private transient Paint baseSectionPaint;
 
     /**
@@ -338,10 +368,14 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private boolean sectionOutlinesVisible;
 
-    /** The section outline paint map. */
+    /**
+     * The section outline paint map.
+     */
     private PaintMap sectionOutlinePaintMap;
 
-    /** The base section outline paint (fallback). */
+    /**
+     * The base section outline paint (fallback).
+     */
     private transient Paint baseSectionOutlinePaint;
 
     /**
@@ -352,10 +386,14 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private boolean autoPopulateSectionOutlinePaint;
 
-    /** The section outline stroke map. */
+    /**
+     * The section outline stroke map.
+     */
     private StrokeMap sectionOutlineStrokeMap;
 
-    /** The base section outline stroke (fallback). */
+    /**
+     * The base section outline stroke (fallback).
+     */
     private transient Stroke baseSectionOutlineStroke;
 
     /**
@@ -366,25 +404,39 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private boolean autoPopulateSectionOutlineStroke;
 
-    /** The shadow paint. */
+    /**
+     * The shadow paint.
+     */
     private transient Paint shadowPaint = Color.GRAY;
 
-    /** The x-offset for the shadow effect. */
+    /**
+     * The x-offset for the shadow effect.
+     */
     private double shadowXOffset = 4.0f;
 
-    /** The y-offset for the shadow effect. */
+    /**
+     * The y-offset for the shadow effect.
+     */
     private double shadowYOffset = 4.0f;
 
-    /** The percentage amount to explode each pie section. */
+    /**
+     * The percentage amount to explode each pie section.
+     */
     private Map<Comparable<?>, Number> explodePercentages;
 
-    /** The section label generator. */
+    /**
+     * The section label generator.
+     */
     private PieSectionLabelGenerator labelGenerator;
 
-    /** The font used to display the section labels. */
+    /**
+     * The font used to display the section labels.
+     */
     private Font labelFont;
 
-    /** The color used to draw the section labels. */
+    /**
+     * The color used to draw the section labels.
+     */
     private transient Paint labelPaint;
 
     /**
@@ -433,7 +485,9 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private RectangleInsets simpleLabelOffset;
 
-    /** The maximum label width as a percentage of the plot width. */
+    /**
+     * The maximum label width as a percentage of the plot width.
+     */
     private double maximumLabelWidth = 0.14;
 
     /**
@@ -442,7 +496,9 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private double labelGap = 0.025;
 
-    /** A flag that controls whether or not the label links are drawn. */
+    /**
+     * A flag that controls whether or not the label links are drawn.
+     */
     private boolean labelLinksVisible;
 
     /**
@@ -452,13 +508,19 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private PieLabelLinkStyle labelLinkStyle = PieLabelLinkStyle.STANDARD;
 
-    /** The link margin. */
+    /**
+     * The link margin.
+     */
     private double labelLinkMargin = 0.025;
 
-    /** The paint used for the label linking lines. */
+    /**
+     * The paint used for the label linking lines.
+     */
     private transient Paint labelLinkPaint = Color.BLACK;
 
-    /** The stroke used for the label linking lines. */
+    /**
+     * The stroke used for the label linking lines.
+     */
     private transient Stroke labelLinkStroke = new BasicStroke(0.5f);
 
     /**
@@ -468,16 +530,24 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private AbstractPieLabelDistributor labelDistributor;
 
-    /** The tooltip generator. */
+    /**
+     * The tooltip generator.
+     */
     private PieToolTipGenerator toolTipGenerator;
 
-    /** The URL generator. */
+    /**
+     * The URL generator.
+     */
     private PieURLGenerator urlGenerator;
 
-    /** The legend label generator. */
+    /**
+     * The legend label generator.
+     */
     private PieSectionLabelGenerator legendLabelGenerator;
 
-    /** A tool tip generator for the legend. */
+    /**
+     * A tool tip generator for the legend.
+     */
     private PieSectionLabelGenerator legendLabelToolTipGenerator;
 
     /**
@@ -497,7 +567,9 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private boolean ignoreZeroValues;
 
-    /** The legend item shape. */
+    /**
+     * The legend item shape.
+     */
     private transient Shape legendItemShape;
 
     /**
@@ -520,10 +592,10 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     private ShadowGenerator shadowGenerator;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
     /**
      * This debug flag controls whether or not an outline is drawn showing the
@@ -564,28 +636,22 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
             dataset.addChangeListener(this);
         }
         this.pieIndex = 0;
-
         this.interiorGap = DEFAULT_INTERIOR_GAP;
         this.circular = true;
         this.startAngle = DEFAULT_START_ANGLE;
         this.direction = Rotation.CLOCKWISE;
         this.minimumArcAngleToDraw = DEFAULT_MINIMUM_ARC_ANGLE_TO_DRAW;
-
         this.sectionPaintMap = new PaintMap();
         this.baseSectionPaint = Color.GRAY;
         this.autoPopulateSectionPaint = true;
-
         this.sectionOutlinesVisible = true;
         this.sectionOutlinePaintMap = new PaintMap();
         this.baseSectionOutlinePaint = Color.GRAY;
         this.autoPopulateSectionOutlinePaint = false;
-
         this.sectionOutlineStrokeMap = new StrokeMap();
         this.baseSectionOutlineStroke = DEFAULT_OUTLINE_STROKE;
         this.autoPopulateSectionOutlineStroke = false;
-
         this.explodePercentages = new TreeMap<Comparable<?>, Number>();
-
         this.labelGenerator = new StandardPieSectionLabelGenerator();
         this.labelFont = DEFAULT_LABEL_FONT;
         this.labelPaint = DEFAULT_LABEL_PAINT;
@@ -595,22 +661,17 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
         this.labelShadowPaint = DEFAULT_LABEL_SHADOW_PAINT;
         this.labelLinksVisible = true;
         this.labelDistributor = new PieLabelDistributor(0);
-
         this.simpleLabels = false;
-        this.simpleLabelOffset = new RectangleInsets(UnitType.RELATIVE, 0.18,
-                0.18, 0.18, 0.18);
+        this.simpleLabelOffset = new RectangleInsets(UnitType.RELATIVE, 0.18, 0.18, 0.18, 0.18);
         this.labelPadding = new RectangleInsets(2, 2, 2, 2);
-
         this.toolTipGenerator = null;
         this.urlGenerator = null;
         this.legendLabelGenerator = new StandardPieSectionLabelGenerator();
         this.legendLabelToolTipGenerator = null;
         this.legendLabelURLGenerator = null;
         this.legendItemShape = Plot.DEFAULT_LEGEND_ITEM_CIRCLE;
-
         this.ignoreNullValues = false;
         this.ignoreZeroValues = false;
-
         this.shadowGenerator = null;
     }
 
@@ -622,7 +683,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setDataset(PieDataset)
      */
     public PieDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -633,22 +694,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getDataset()
      */
     public void setDataset(PieDataset dataset) {
-        // if there is an existing dataset, remove the plot from the list of
-        // change listeners...
-        PieDataset existing = this.dataset;
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-
-        // set the new dataset, and register the chart as a change listener...
-        this.dataset = dataset;
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self...
-        DatasetChangeEvent event = new DatasetChangeEvent(this, dataset);
-        datasetChanged(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -660,7 +706,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setPieIndex(int)
      */
     public int getPieIndex() {
-        return this.pieIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -672,7 +718,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getPieIndex()
      */
     public void setPieIndex(int index) {
-        this.pieIndex = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -684,7 +730,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setStartAngle(double)
      */
     public double getStartAngle() {
-        return this.startAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -698,8 +744,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getStartAngle()
      */
     public void setStartAngle(double angle) {
-        this.startAngle = angle;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -711,7 +756,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setDirection(Rotation)
      */
     public Rotation getDirection() {
-        return this.direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,10 +768,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getDirection()
      */
     public void setDirection(Rotation direction) {
-        ParamChecks.nullNotPermitted(direction, "direction");
-        this.direction = direction;
-        fireChangeEvent();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -738,7 +780,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setInteriorGap(double)
      */
     public double getInteriorGap() {
-        return this.interiorGap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -752,17 +794,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getInteriorGap()
      */
     public void setInteriorGap(double percent) {
-
-        if ((percent < 0.0) || (percent > MAX_INTERIOR_GAP)) {
-            throw new IllegalArgumentException(
-                "Invalid 'percent' (" + percent + ") argument.");
-        }
-
-        if (this.interiorGap != percent) {
-            this.interiorGap = percent;
-            fireChangeEvent();
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -774,7 +806,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setCircular(boolean)
      */
     public boolean isCircular() {
-        return this.circular;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -786,7 +818,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #isCircular()
      */
     public void setCircular(boolean flag) {
-        setCircular(flag, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -799,10 +831,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #isCircular()
      */
     public void setCircular(boolean circular, boolean notify) {
-        this.circular = circular;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -814,7 +843,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setIgnoreNullValues(boolean)
      */
     public boolean getIgnoreNullValues() {
-        return this.ignoreNullValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -829,8 +858,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setIgnoreZeroValues(boolean)
      */
     public void setIgnoreNullValues(boolean flag) {
-        this.ignoreNullValues = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -842,7 +870,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setIgnoreZeroValues(boolean)
      */
     public boolean getIgnoreZeroValues() {
-        return this.ignoreZeroValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -857,12 +885,10 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setIgnoreNullValues(boolean)
      */
     public void setIgnoreZeroValues(boolean flag) {
-        this.ignoreZeroValues = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// SECTION PAINT ////////////////////////////////////////////////////////
-
     /**
      * Returns the paint for the specified section.  This is equivalent to
      * <code>lookupSectionPaint(section, getAutoPopulateSectionPaint())</code>.
@@ -876,14 +902,14 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #lookupSectionPaint(Comparable, boolean)
      */
     protected Paint lookupSectionPaint(Comparable key) {
-        return lookupSectionPaint(key, getAutoPopulateSectionPaint());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the paint for the specified section.  The lookup involves these
      * steps:
      * <ul>
-     * <li>if {@link #getSectionPaint(java.lang.Comparable) } is 
+     * <li>if {@link #getSectionPaint(java.lang.Comparable) } is
      *     non-{@code null} return it;</li>
      * <li>if {@link #getSectionPaint(java.lang.Comparable)} is {@code null} but
      *         {@code autoPopulate} is {@code true}, attempt to fetch
@@ -901,28 +927,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     protected Paint lookupSectionPaint(Comparable key, boolean autoPopulate) {
-
-        // check if there is a paint defined for the specified key
-        Paint result = this.sectionPaintMap.getPaint(key);
-        if (result != null) {
-            return result;
-        }
-
-        // nothing defined - do we autoPopulate?
-        if (autoPopulate) {
-            DrawingSupplier ds = getDrawingSupplier();
-            if (ds != null) {
-                result = ds.getNextPaint();
-                this.sectionPaintMap.put(key, result);
-            }
-            else {
-                result = this.baseSectionPaint;
-            }
-        }
-        else {
-            result = this.baseSectionPaint;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -940,16 +945,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     protected Comparable getSectionKey(int section) {
-        Comparable key = null;
-        if (this.dataset != null) {
-            if (section >= 0 && section < this.dataset.getItemCount()) {
-                key = this.dataset.getKey(section);
-            }
-        }
-        if (key == null) {
-            key = section;
-        }
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -969,8 +965,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public Paint getSectionPaint(Comparable key) {
-        // null argument check delegated...
-        return this.sectionPaintMap.getPaint(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -988,9 +983,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void setSectionPaint(Comparable key, Paint paint) {
-        // null argument check delegated...
-        this.sectionPaintMap.put(key, paint);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1006,10 +999,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #autoPopulateSectionPaint
      */
     public void clearSectionPaints(boolean notify) {
-        this.sectionPaintMap.clear();
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1021,7 +1011,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setBaseSectionPaint(Paint)
      */
     public Paint getBaseSectionPaint() {
-        return this.baseSectionPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1033,9 +1023,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getBaseSectionPaint()
      */
     public void setBaseSectionPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.baseSectionPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1047,7 +1035,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public boolean getAutoPopulateSectionPaint() {
-        return this.autoPopulateSectionPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1060,12 +1048,10 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setAutoPopulateSectionPaint(boolean auto) {
-        this.autoPopulateSectionPaint = auto;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// SECTION OUTLINE PAINT ////////////////////////////////////////////////
-
     /**
      * Returns the flag that controls whether or not the outline is drawn for
      * each pie section.
@@ -1076,7 +1062,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setSectionOutlinesVisible(boolean)
      */
     public boolean getSectionOutlinesVisible() {
-        return this.sectionOutlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1089,8 +1075,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getSectionOutlinesVisible()
      */
     public void setSectionOutlinesVisible(boolean visible) {
-        this.sectionOutlinesVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1107,18 +1092,17 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #lookupSectionOutlinePaint(Comparable, boolean)
      */
     protected Paint lookupSectionOutlinePaint(Comparable key) {
-        return lookupSectionOutlinePaint(key,
-                getAutoPopulateSectionOutlinePaint());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the outline paint for the specified section.  The lookup
      * involves these steps:
      * <ul>
-     * <li>if {@link #getSectionOutlinePaint(java.lang.Comparable)} is 
+     * <li>if {@link #getSectionOutlinePaint(java.lang.Comparable)} is
      *     non-{@code null} return it;</li>
-     * <li>if {@link #getSectionOutlinePaint(java.lang.Comparable)} is 
-     *     {@code null} but {@code autoPopulate} is {@code true}, attempt to 
+     * <li>if {@link #getSectionOutlinePaint(java.lang.Comparable)} is
+     *     {@code null} but {@code autoPopulate} is {@code true}, attempt to
      *     fetch a new outline paint from the drawing supplier
      *     ({@link #getDrawingSupplier()});</li>
      * <li>if all else fails, return {@link #getBaseSectionOutlinePaint()}.</li>
@@ -1132,28 +1116,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      *
      * @since 1.0.3
      */
-    protected Paint lookupSectionOutlinePaint(Comparable key,
-            boolean autoPopulate) {
-
-        // check if there is a paint defined for the specified key
-        Paint result = this.sectionOutlinePaintMap.getPaint(key);
-        if (result != null) {
-            return result;
-        }
-
-        // nothing defined - do we autoPopulate?
-        if (autoPopulate) {
-            DrawingSupplier ds = getDrawingSupplier();
-            if (ds != null) {
-                result = ds.getNextOutlinePaint();
-                this.sectionOutlinePaintMap.put(key, result);
-            } else {
-                result = this.baseSectionOutlinePaint;
-            }
-        } else {
-            result = this.baseSectionOutlinePaint;
-        }
-        return result;
+    protected Paint lookupSectionOutlinePaint(Comparable key, boolean autoPopulate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1173,8 +1137,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public Paint getSectionOutlinePaint(Comparable key) {
-        // null argument check delegated...
-        return this.sectionOutlinePaintMap.getPaint(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1192,9 +1155,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void setSectionOutlinePaint(Comparable key, Paint paint) {
-        // null argument check delegated...
-        this.sectionOutlinePaintMap.put(key, paint);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1210,10 +1171,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #autoPopulateSectionOutlinePaint
      */
     public void clearSectionOutlinePaints(boolean notify) {
-        this.sectionOutlinePaintMap.clear();
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1225,7 +1183,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setBaseSectionOutlinePaint(Paint)
      */
     public Paint getBaseSectionOutlinePaint() {
-        return this.baseSectionOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1236,9 +1194,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getBaseSectionOutlinePaint()
      */
     public void setBaseSectionOutlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.baseSectionOutlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1251,7 +1207,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public boolean getAutoPopulateSectionOutlinePaint() {
-        return this.autoPopulateSectionOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1264,12 +1220,10 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setAutoPopulateSectionOutlinePaint(boolean auto) {
-        this.autoPopulateSectionOutlinePaint = auto;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// SECTION OUTLINE STROKE ///////////////////////////////////////////////
-
     /**
      * Returns the outline stroke for the specified section.  This is
      * equivalent to <code>lookupSectionOutlineStroke(section,
@@ -1284,8 +1238,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #lookupSectionOutlineStroke(Comparable, boolean)
      */
     protected Stroke lookupSectionOutlineStroke(Comparable key) {
-        return lookupSectionOutlineStroke(key,
-                getAutoPopulateSectionOutlineStroke());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1294,8 +1247,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * <ul>
      * <li>if {@link #getSectionOutlineStroke(java.lang.Comparable)} is
      *     non-{@code null} return it;</li>
-     * <li>if {@link #getSectionOutlineStroke(java.lang.Comparable)} is 
-     *     {@code null} but {@code autoPopulate} is {@code true}, attempt to 
+     * <li>if {@link #getSectionOutlineStroke(java.lang.Comparable)} is
+     *     {@code null} but {@code autoPopulate} is {@code true}, attempt to
      *     fetch a new outline stroke from the drawing supplier
      *     ({@link #getDrawingSupplier()});</li>
      * <li>if all else fails, return {@link #getBaseSectionOutlineStroke()}.</li>
@@ -1309,30 +1262,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      *
      * @since 1.0.3
      */
-    protected Stroke lookupSectionOutlineStroke(Comparable key,
-            boolean autoPopulate) {
-
-        // check if there is a stroke defined for the specified key
-        Stroke result = this.sectionOutlineStrokeMap.getStroke(key);
-        if (result != null) {
-            return result;
-        }
-
-        // nothing defined - do we autoPopulate?
-        if (autoPopulate) {
-            DrawingSupplier ds = getDrawingSupplier();
-            if (ds != null) {
-                result = ds.getNextOutlineStroke();
-                this.sectionOutlineStrokeMap.put(key, result);
-            }
-            else {
-                result = this.baseSectionOutlineStroke;
-            }
-        }
-        else {
-            result = this.baseSectionOutlineStroke;
-        }
-        return result;
+    protected Stroke lookupSectionOutlineStroke(Comparable key, boolean autoPopulate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1352,8 +1283,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public Stroke getSectionOutlineStroke(Comparable key) {
-        // null argument check delegated...
-        return this.sectionOutlineStrokeMap.getStroke(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1371,9 +1301,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void setSectionOutlineStroke(Comparable key, Stroke stroke) {
-        // null argument check delegated...
-        this.sectionOutlineStrokeMap.put(key, stroke);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1389,10 +1317,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #autoPopulateSectionOutlineStroke
      */
     public void clearSectionOutlineStrokes(boolean notify) {
-        this.sectionOutlineStrokeMap.clear();
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1404,7 +1329,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setBaseSectionOutlineStroke(Stroke)
      */
     public Stroke getBaseSectionOutlineStroke() {
-        return this.baseSectionOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1415,9 +1340,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getBaseSectionOutlineStroke()
      */
     public void setBaseSectionOutlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.baseSectionOutlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1430,7 +1353,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public boolean getAutoPopulateSectionOutlineStroke() {
-        return this.autoPopulateSectionOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1443,8 +1366,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setAutoPopulateSectionOutlineStroke(boolean auto) {
-        this.autoPopulateSectionOutlineStroke = auto;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1455,7 +1377,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setShadowPaint(Paint)
      */
     public Paint getShadowPaint() {
-        return this.shadowPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1467,8 +1389,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getShadowPaint()
      */
     public void setShadowPaint(Paint paint) {
-        this.shadowPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1479,7 +1400,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setShadowXOffset(double)
      */
     public double getShadowXOffset() {
-        return this.shadowXOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1491,8 +1412,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getShadowXOffset()
      */
     public void setShadowXOffset(double offset) {
-        this.shadowXOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1503,7 +1423,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setShadowYOffset(double)
      */
     public double getShadowYOffset() {
-        return this.shadowYOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1515,8 +1435,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getShadowYOffset()
      */
     public void setShadowYOffset(double offset) {
-        this.shadowYOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1536,14 +1455,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setExplodePercent(Comparable, double)
      */
     public double getExplodePercent(Comparable key) {
-        double result = 0.0;
-        if (this.explodePercentages != null) {
-            Number percent = this.explodePercentages.get(key);
-            if (percent != null) {
-                result = percent.doubleValue();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1558,12 +1470,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getExplodePercent(Comparable)
      */
     public void setExplodePercent(Comparable key, double percent) {
-        ParamChecks.nullNotPermitted(key, "key");
-        if (this.explodePercentages == null) {
-            this.explodePercentages = new TreeMap<Comparable<?>, Number>();
-        }
-        this.explodePercentages.put(key, percent);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1572,17 +1479,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @return The percent.
      */
     public double getMaximumExplodePercent() {
-        if (this.dataset == null) {
-            return 0.0;
-        }
-        double result = 0.0;
-        for (Comparable key : this.dataset.getKeys()) {
-            Number explode = this.explodePercentages.get(key);
-            if (explode != null) {
-                result = Math.max(result, explode.doubleValue());
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1593,7 +1490,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelGenerator(PieSectionLabelGenerator)
      */
     public PieSectionLabelGenerator getLabelGenerator() {
-        return this.labelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1605,8 +1502,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelGenerator()
      */
     public void setLabelGenerator(PieSectionLabelGenerator generator) {
-        this.labelGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1618,7 +1514,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelGap(double)
      */
     public double getLabelGap() {
-        return this.labelGap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1631,8 +1527,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelGap()
      */
     public void setLabelGap(double gap) {
-        this.labelGap = gap;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1643,7 +1538,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setMaximumLabelWidth(double)
      */
     public double getMaximumLabelWidth() {
-        return this.maximumLabelWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1655,8 +1550,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getMaximumLabelWidth()
      */
     public void setMaximumLabelWidth(double width) {
-        this.maximumLabelWidth = width;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1668,7 +1562,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelLinksVisible(boolean)
      */
     public boolean getLabelLinksVisible() {
-        return this.labelLinksVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1683,8 +1577,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelLinksVisible()
      */
     public void setLabelLinksVisible(boolean visible) {
-        this.labelLinksVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1697,7 +1590,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.10
      */
     public PieLabelLinkStyle getLabelLinkStyle() {
-        return this.labelLinkStyle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1711,9 +1604,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.10
      */
     public void setLabelLinkStyle(PieLabelLinkStyle style) {
-        ParamChecks.nullNotPermitted(style, "style");
-        this.labelLinkStyle = style;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1725,7 +1616,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelLinkMargin(double)
      */
     public double getLabelLinkMargin() {
-        return this.labelLinkMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1737,8 +1628,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelLinkMargin()
      */
     public void setLabelLinkMargin(double margin) {
-        this.labelLinkMargin = margin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1750,7 +1640,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelLinkPaint(Paint)
      */
     public Paint getLabelLinkPaint() {
-        return this.labelLinkPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1763,11 +1653,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelLinkPaint()
      */
     public void setLabelLinkPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.labelLinkPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1778,7 +1664,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelLinkStroke(Stroke)
      */
     public Stroke getLabelLinkStroke() {
-        return this.labelLinkStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1790,9 +1676,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelLinkStroke()
      */
     public void setLabelLinkStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.labelLinkStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1807,7 +1691,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.12
      */
     protected double getLabelLinkDepth() {
-        return 0.1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1818,7 +1702,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelFont(Font)
      */
     public Font getLabelFont() {
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1830,11 +1714,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelFont()
      */
     public void setLabelFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.labelFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1845,7 +1725,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelPaint(Paint)
      */
     public Paint getLabelPaint() {
-        return this.labelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1857,9 +1737,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelPaint()
      */
     public void setLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.labelPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1870,7 +1748,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelBackgroundPaint(Paint)
      */
     public Paint getLabelBackgroundPaint() {
-        return this.labelBackgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1882,8 +1760,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelBackgroundPaint()
      */
     public void setLabelBackgroundPaint(Paint paint) {
-        this.labelBackgroundPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1894,7 +1771,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelOutlinePaint(Paint)
      */
     public Paint getLabelOutlinePaint() {
-        return this.labelOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1906,8 +1783,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelOutlinePaint()
      */
     public void setLabelOutlinePaint(Paint paint) {
-        this.labelOutlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1918,7 +1794,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelOutlineStroke(Stroke)
      */
     public Stroke getLabelOutlineStroke() {
-        return this.labelOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1930,8 +1806,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelOutlineStroke()
      */
     public void setLabelOutlineStroke(Stroke stroke) {
-        this.labelOutlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1942,7 +1817,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelShadowPaint(Paint)
      */
     public Paint getLabelShadowPaint() {
-        return this.labelShadowPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1954,8 +1829,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelShadowPaint()
      */
     public void setLabelShadowPaint(Paint paint) {
-        this.labelShadowPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1968,7 +1842,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelPadding(RectangleInsets)
      */
     public RectangleInsets getLabelPadding() {
-        return this.labelPadding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1982,11 +1856,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelPadding()
      */
     public void setLabelPadding(RectangleInsets padding) {
-        if (padding == null) {
-            throw new IllegalArgumentException("Null 'padding' argument.");
-        }
-        this.labelPadding = padding;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1998,7 +1868,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.7
      */
     public boolean getSimpleLabels() {
-        return this.simpleLabels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2011,8 +1881,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.7
      */
     public void setSimpleLabels(boolean simple) {
-        this.simpleLabels = simple;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2025,7 +1894,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setSimpleLabelOffset(RectangleInsets)
      */
     public RectangleInsets getSimpleLabelOffset() {
-        return this.simpleLabelOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2039,9 +1908,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getSimpleLabelOffset()
      */
     public void setSimpleLabelOffset(RectangleInsets offset) {
-        ParamChecks.nullNotPermitted(offset, "offset");
-        this.simpleLabelOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2053,7 +1920,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public AbstractPieLabelDistributor getLabelDistributor() {
-        return this.labelDistributor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2065,9 +1932,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public void setLabelDistributor(AbstractPieLabelDistributor distributor) {
-        ParamChecks.nullNotPermitted(distributor, "distributor");
-        this.labelDistributor = distributor;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2080,7 +1945,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setToolTipGenerator(PieToolTipGenerator)
      */
     public PieToolTipGenerator getToolTipGenerator() {
-        return this.toolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2093,8 +1958,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getToolTipGenerator()
      */
     public void setToolTipGenerator(PieToolTipGenerator generator) {
-        this.toolTipGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2105,7 +1969,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setURLGenerator(PieURLGenerator)
      */
     public PieURLGenerator getURLGenerator() {
-        return this.urlGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2117,8 +1981,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getURLGenerator()
      */
     public void setURLGenerator(PieURLGenerator generator) {
-        this.urlGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2130,7 +1993,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setMinimumArcAngleToDraw(double)
      */
     public double getMinimumArcAngleToDraw() {
-        return this.minimumArcAngleToDraw;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2152,7 +2015,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getMinimumArcAngleToDraw()
      */
     public void setMinimumArcAngleToDraw(double angle) {
-        this.minimumArcAngleToDraw = angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2163,7 +2026,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLegendItemShape(Shape)
      */
     public Shape getLegendItemShape() {
-        return this.legendItemShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2175,11 +2038,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLegendItemShape()
      */
     public void setLegendItemShape(Shape shape) {
-        if (shape == null) {
-            throw new IllegalArgumentException("Null 'shape' argument.");
-        }
-        this.legendItemShape = shape;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2190,7 +2049,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLegendLabelGenerator(PieSectionLabelGenerator)
      */
     public PieSectionLabelGenerator getLegendLabelGenerator() {
-        return this.legendLabelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2202,9 +2061,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #getLegendLabelGenerator()
      */
     public void setLegendLabelGenerator(PieSectionLabelGenerator generator) {
-        ParamChecks.nullNotPermitted(generator, "generator");
-        this.legendLabelGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2215,7 +2072,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @see #setLegendLabelToolTipGenerator(PieSectionLabelGenerator)
      */
     public PieSectionLabelGenerator getLegendLabelToolTipGenerator() {
-        return this.legendLabelToolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2226,10 +2083,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      *
      * @see #getLegendLabelToolTipGenerator()
      */
-    public void setLegendLabelToolTipGenerator(
-            PieSectionLabelGenerator generator) {
-        this.legendLabelToolTipGenerator = generator;
-        fireChangeEvent();
+    public void setLegendLabelToolTipGenerator(PieSectionLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2242,7 +2097,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.4
      */
     public PieURLGenerator getLegendLabelURLGenerator() {
-        return this.legendLabelURLGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2256,8 +2111,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.4
      */
     public void setLegendLabelURLGenerator(PieURLGenerator generator) {
-        this.legendLabelURLGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2268,7 +2122,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public ShadowGenerator getShadowGenerator() {
-        return this.shadowGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2283,8 +2137,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setShadowGenerator(ShadowGenerator generator) {
-        this.shadowGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2296,7 +2149,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void handleMouseWheelRotation(int rotateClicks) {
-        setStartAngle(this.startAngle + rotateClicks * 4.0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2314,18 +2167,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @return A state object (maintains state information relevant to one
      *         chart drawing).
      */
-    public PiePlotState initialise(Graphics2D g2, Rectangle2D plotArea,
-            PiePlot plot, Integer index, PlotRenderingInfo info) {
-
-        PiePlotState state = new PiePlotState(info);
-        state.setPassesRequired(2);
-        if (this.dataset != null) {
-            state.setTotal(DatasetUtilities.calculatePieDatasetTotal(
-                    plot.getDataset()));
-        }
-        state.setLatestAngle(plot.getStartAngle());
-        return state;
-
+    public PiePlotState initialise(Graphics2D g2, Rectangle2D plotArea, PiePlot plot, Integer index, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2340,62 +2183,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      *              (<code>null</code> permitted).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        // adjust for insets...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        if (info != null) {
-            info.setPlotArea(area);
-            info.setDataArea(area);
-        }
-
-        drawBackground(g2, area);
-        drawOutline(g2, area);
-
-        Shape savedClip = g2.getClip();
-        g2.clip(area);
-
-        Composite originalComposite = g2.getComposite();
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                getForegroundAlpha()));
-
-        if (!DatasetUtilities.isEmptyOrNull(this.dataset)) {
-            Graphics2D savedG2 = g2;
-            boolean suppressShadow = Boolean.TRUE.equals(g2.getRenderingHint(
-                    JFreeChart.KEY_SUPPRESS_SHADOW_GENERATION));
-            BufferedImage dataImage = null;
-            if (this.shadowGenerator != null && !suppressShadow) {
-                dataImage = new BufferedImage((int) area.getWidth(),
-                    (int) area.getHeight(), BufferedImage.TYPE_INT_ARGB);
-                g2 = dataImage.createGraphics();
-                g2.translate(-area.getX(), -area.getY());
-                g2.setRenderingHints(savedG2.getRenderingHints());
-            }
-            drawPie(g2, area, info);
-            if (this.shadowGenerator != null && !suppressShadow) {
-                BufferedImage shadowImage 
-                        = this.shadowGenerator.createDropShadow(dataImage);
-                g2 = savedG2;
-                g2.drawImage(shadowImage, (int) area.getX()
-                        + this.shadowGenerator.calculateOffsetX(),
-                        (int) area.getY()
-                        + this.shadowGenerator.calculateOffsetY(), null);
-                g2.drawImage(dataImage, (int) area.getX(), (int) area.getY(),
-                        null);
-            }
-        }
-        else {
-            drawNoDataMessage(g2, area);
-        }
-
-        g2.setClip(savedClip);
-        g2.setComposite(originalComposite);
-
-        drawOutline(g2, area);
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2405,131 +2194,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @param plotArea  the plot area.
      * @param info  chart rendering info.
      */
-    protected void drawPie(Graphics2D g2, Rectangle2D plotArea,
-                           PlotRenderingInfo info) {
-
-        PiePlotState state = initialise(g2, plotArea, this, null, info);
-
-        // adjust the plot area for interior spacing and labels...
-        double labelReserve = 0.0;
-        if (this.labelGenerator != null && !this.simpleLabels) {
-            labelReserve = this.labelGap + this.maximumLabelWidth;
-        }
-        double gapHorizontal = plotArea.getWidth() * (this.interiorGap
-                + labelReserve) * 2.0;
-        double gapVertical = plotArea.getHeight() * this.interiorGap * 2.0;
-
-
-        if (DEBUG_DRAW_INTERIOR) {
-            double hGap = plotArea.getWidth() * this.interiorGap;
-            double vGap = plotArea.getHeight() * this.interiorGap;
-
-            double igx1 = plotArea.getX() + hGap;
-            double igx2 = plotArea.getMaxX() - hGap;
-            double igy1 = plotArea.getY() + vGap;
-            double igy2 = plotArea.getMaxY() - vGap;
-            g2.setPaint(Color.GRAY);
-            g2.draw(new Rectangle2D.Double(igx1, igy1, igx2 - igx1,
-                    igy2 - igy1));
-        }
-
-        double linkX = plotArea.getX() + gapHorizontal / 2;
-        double linkY = plotArea.getY() + gapVertical / 2;
-        double linkW = plotArea.getWidth() - gapHorizontal;
-        double linkH = plotArea.getHeight() - gapVertical;
-
-        // make the link area a square if the pie chart is to be circular...
-        if (this.circular) {
-            double min = Math.min(linkW, linkH) / 2;
-            linkX = (linkX + linkX + linkW) / 2 - min;
-            linkY = (linkY + linkY + linkH) / 2 - min;
-            linkW = 2 * min;
-            linkH = 2 * min;
-        }
-
-        // the link area defines the dog leg points for the linking lines to
-        // the labels
-        Rectangle2D linkArea = new Rectangle2D.Double(linkX, linkY, linkW,
-                linkH);
-        state.setLinkArea(linkArea);
-
-        if (DEBUG_DRAW_LINK_AREA) {
-            g2.setPaint(Color.BLUE);
-            g2.draw(linkArea);
-            g2.setPaint(Color.YELLOW);
-            g2.draw(new Ellipse2D.Double(linkArea.getX(), linkArea.getY(),
-                    linkArea.getWidth(), linkArea.getHeight()));
-        }
-
-        // the explode area defines the max circle/ellipse for the exploded
-        // pie sections.  it is defined by shrinking the linkArea by the
-        // linkMargin factor.
-        double lm = 0.0;
-        if (!this.simpleLabels) {
-            lm = this.labelLinkMargin;
-        }
-        double hh = linkArea.getWidth() * lm * 2.0;
-        double vv = linkArea.getHeight() * lm * 2.0;
-        Rectangle2D explodeArea = new Rectangle2D.Double(linkX + hh / 2.0,
-                linkY + vv / 2.0, linkW - hh, linkH - vv);
-
-        state.setExplodedPieArea(explodeArea);
-
-        // the pie area defines the circle/ellipse for regular pie sections.
-        // it is defined by shrinking the explodeArea by the explodeMargin
-        // factor.
-        double maximumExplodePercent = getMaximumExplodePercent();
-        double percent = maximumExplodePercent / (1.0 + maximumExplodePercent);
-
-        double h1 = explodeArea.getWidth() * percent;
-        double v1 = explodeArea.getHeight() * percent;
-        Rectangle2D pieArea = new Rectangle2D.Double(explodeArea.getX()
-                + h1 / 2.0, explodeArea.getY() + v1 / 2.0,
-                explodeArea.getWidth() - h1, explodeArea.getHeight() - v1);
-
-        if (DEBUG_DRAW_PIE_AREA) {
-            g2.setPaint(Color.GREEN);
-            g2.draw(pieArea);
-        }
-        state.setPieArea(pieArea);
-        state.setPieCenterX(pieArea.getCenterX());
-        state.setPieCenterY(pieArea.getCenterY());
-        state.setPieWRadius(pieArea.getWidth() / 2.0);
-        state.setPieHRadius(pieArea.getHeight() / 2.0);
-
-        // plot the data (unless the dataset is null)...
-        if ((this.dataset != null) && (this.dataset.getKeys().size() > 0)) {
-
-            List<Comparable> keys = this.dataset.getKeys();
-            double totalValue = DatasetUtilities.calculatePieDatasetTotal(
-                    this.dataset);
-
-            int passesRequired = state.getPassesRequired();
-            for (int pass = 0; pass < passesRequired; pass++) {
-                double runningTotal = 0.0;
-                for (int section = 0; section < keys.size(); section++) {
-                    Number n = this.dataset.getValue(section);
-                    if (n != null) {
-                        double value = n.doubleValue();
-                        if (value > 0.0) {
-                            runningTotal += value;
-                            drawItem(g2, section, explodeArea, state, pass);
-                        }
-                    }
-                }
-            }
-            if (this.simpleLabels) {
-                drawSimpleLabels(g2, keys, totalValue, plotArea, linkArea,
-                        state);
-            }
-            else {
-                drawLabels(g2, keys, totalValue, plotArea, linkArea, state);
-            }
-
-        }
-        else {
-            drawNoDataMessage(g2, plotArea);
-        }
+    protected void drawPie(Graphics2D g2, Rectangle2D plotArea, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2541,88 +2207,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @param state  state information for one chart.
      * @param currentPass  the current pass index.
      */
-    protected void drawItem(Graphics2D g2, int section, Rectangle2D dataArea,
-                            PiePlotState state, int currentPass) {
-
-        Number n = this.dataset.getValue(section);
-        if (n == null) {
-            return;
-        }
-        double value = n.doubleValue();
-        double angle1 = 0.0;
-        double angle2 = 0.0;
-
-        if (this.direction == Rotation.CLOCKWISE) {
-            angle1 = state.getLatestAngle();
-            angle2 = angle1 - value / state.getTotal() * 360.0;
-        }
-        else if (this.direction == Rotation.ANTICLOCKWISE) {
-            angle1 = state.getLatestAngle();
-            angle2 = angle1 + value / state.getTotal() * 360.0;
-        }
-        else {
-            throw new IllegalStateException("Rotation type not recognised.");
-        }
-
-        double angle = (angle2 - angle1);
-        if (Math.abs(angle) > getMinimumArcAngleToDraw()) {
-            double ep = 0.0;
-            double mep = getMaximumExplodePercent();
-            if (mep > 0.0) {
-                ep = getExplodePercent(this.getSectionKey(section)) / mep;
-            }
-            Rectangle2D arcBounds = getArcBounds(state.getPieArea(),
-                    state.getExplodedPieArea(), angle1, angle, ep);
-            Arc2D.Double arc = new Arc2D.Double(arcBounds, angle1, angle,
-                    Arc2D.PIE);
-
-            if (currentPass == 0) {
-                if (this.shadowPaint != null && this.shadowGenerator == null) {
-                    Shape shadowArc = ShapeUtils.createTranslatedShape(
-                            arc, (float) this.shadowXOffset,
-                            (float) this.shadowYOffset);
-                    g2.setPaint(this.shadowPaint);
-                    g2.fill(shadowArc);
-                }
-            }
-            else if (currentPass == 1) {
-                Comparable key = getSectionKey(section);
-                Paint paint = lookupSectionPaint(key, state);
-                g2.setPaint(paint);
-                g2.fill(arc);
-
-                Paint outlinePaint = lookupSectionOutlinePaint(key);
-                Stroke outlineStroke = lookupSectionOutlineStroke(key);
-                if (this.sectionOutlinesVisible) {
-                    g2.setPaint(outlinePaint);
-                    g2.setStroke(outlineStroke);
-                    g2.draw(arc);
-                }
-
-                // update the linking line target for later
-                // add an entity for the pie section
-                if (state.getInfo() != null) {
-                    EntityCollection entities = state.getEntityCollection();
-                    if (entities != null) {
-                        String tip = null;
-                        if (this.toolTipGenerator != null) {
-                            tip = this.toolTipGenerator.generateToolTip(
-                                    this.dataset, key);
-                        }
-                        String url = null;
-                        if (this.urlGenerator != null) {
-                            url = this.urlGenerator.generateURL(this.dataset,
-                                    key, this.pieIndex);
-                        }
-                        PieSectionEntity entity = new PieSectionEntity(
-                                arc, this.dataset, this.pieIndex, section, key,
-                                tip, url);
-                        entities.add(entity);
-                    }
-                }
-            }
-        }
-        state.setLatestAngle(angle2);
+    protected void drawItem(Graphics2D g2, int section, Rectangle2D dataArea, PiePlotState state, int currentPass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2637,85 +2223,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      *
      * @since 1.0.7
      */
-    protected void drawSimpleLabels(Graphics2D g2, List<Comparable> keys,
-            double totalValue, Rectangle2D plotArea, Rectangle2D pieArea,
-            PiePlotState state) {
-
-        Composite originalComposite = g2.getComposite();
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                1.0f));
-
-        Rectangle2D labelsArea = this.simpleLabelOffset.createInsetRectangle(
-                pieArea);
-        double runningTotal = 0.0;
-        for (Comparable key : keys) {
-            boolean include;
-            double v = 0.0;
-            Number n = getDataset().getValue(key);
-            if (n == null) {
-                include = !getIgnoreNullValues();
-            }
-            else {
-                v = n.doubleValue();
-                include = getIgnoreZeroValues() ? v > 0.0 : v >= 0.0;
-            }
-
-            if (include) {
-                runningTotal = runningTotal + v;
-                // work out the mid angle (0 - 90 and 270 - 360) = right,
-                // otherwise left
-                double mid = getStartAngle() + (getDirection().getFactor()
-                        * ((runningTotal - v / 2.0) * 360) / totalValue);
-
-                Arc2D arc = new Arc2D.Double(labelsArea, getStartAngle(),
-                        mid - getStartAngle(), Arc2D.OPEN);
-                int x = (int) arc.getEndPoint().getX();
-                int y = (int) arc.getEndPoint().getY();
-
-                PieSectionLabelGenerator myLabelGenerator = getLabelGenerator();
-                if (myLabelGenerator == null) {
-                    continue;
-                }
-                String label = myLabelGenerator.generateSectionLabel(
-                        this.dataset, key);
-                if (label == null) {
-                    continue;
-                }
-                g2.setFont(this.labelFont);
-                FontMetrics fm = g2.getFontMetrics();
-                Rectangle2D bounds = TextUtilities.getTextBounds(label, g2, fm);
-                Rectangle2D out = this.labelPadding.createOutsetRectangle(
-                        bounds);
-                Shape bg = ShapeUtils.createTranslatedShape(out,
-                        x - bounds.getCenterX(), y - bounds.getCenterY());
-                if (this.labelShadowPaint != null
-                        && this.shadowGenerator == null) {
-                    Shape shadow = ShapeUtils.createTranslatedShape(bg,
-                            this.shadowXOffset, this.shadowYOffset);
-                    g2.setPaint(this.labelShadowPaint);
-                    g2.fill(shadow);
-                }
-                if (this.labelBackgroundPaint != null) {
-                    g2.setPaint(this.labelBackgroundPaint);
-                    g2.fill(bg);
-                }
-                if (this.labelOutlinePaint != null
-                        && this.labelOutlineStroke != null) {
-                    g2.setPaint(this.labelOutlinePaint);
-                    g2.setStroke(this.labelOutlineStroke);
-                    g2.draw(bg);
-                }
-
-                g2.setPaint(this.labelPaint);
-                g2.setFont(this.labelFont);
-                TextUtilities.drawAlignedString(label, g2, x, y,
-                        TextAnchor.CENTER);
-
-            }
-        }
-
-        g2.setComposite(originalComposite);
-
+    protected void drawSimpleLabels(Graphics2D g2, List<Comparable> keys, double totalValue, Rectangle2D plotArea, Rectangle2D pieArea, PiePlotState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2728,65 +2237,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @param linkArea  the link area.
      * @param state  the state.
      */
-    protected void drawLabels(Graphics2D g2, List<Comparable> keys,
-            double totalValue, Rectangle2D plotArea, Rectangle2D linkArea,
-            PiePlotState state) {
-
-        Composite originalComposite = g2.getComposite();
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                1.0f));
-
-        // classify the keys according to which side the label will appear...
-        DefaultKeyedValues leftKeys = new DefaultKeyedValues();
-        DefaultKeyedValues rightKeys = new DefaultKeyedValues();
-
-        double runningTotal = 0.0;
-        for (Comparable key : keys) {
-            boolean include;
-            double v = 0.0;
-            Number n = this.dataset.getValue(key);
-            if (n == null) {
-                include = !this.ignoreNullValues;
-            }
-            else {
-                v = n.doubleValue();
-                include = this.ignoreZeroValues ? v > 0.0 : v >= 0.0;
-            }
-
-            if (include) {
-                runningTotal = runningTotal + v;
-                // work out the mid angle (0 - 90 and 270 - 360) = right,
-                // otherwise left
-                double mid = this.startAngle + (this.direction.getFactor()
-                        * ((runningTotal - v / 2.0) * 360) / totalValue);
-                if (Math.cos(Math.toRadians(mid)) < 0.0) {
-                    leftKeys.addValue(key, new Double(mid));
-                }
-                else {
-                    rightKeys.addValue(key, new Double(mid));
-                }
-            }
-        }
-
-        g2.setFont(getLabelFont());
-
-        // calculate the max label width from the plot dimensions, because
-        // a circular pie can leave a lot more room for labels...
-        double marginX = plotArea.getX() + this.interiorGap
-                * plotArea.getWidth();
-        double gap = plotArea.getWidth() * this.labelGap;
-        double ww = linkArea.getX() - gap - marginX;
-        float labelWidth = (float) this.labelPadding.trimWidth(ww);
-
-        // draw the labels...
-        if (this.labelGenerator != null) {
-            drawLeftLabels(leftKeys, g2, plotArea, linkArea, labelWidth,
-                    state);
-            drawRightLabels(rightKeys, g2, plotArea, linkArea, labelWidth,
-                    state);
-        }
-        g2.setComposite(originalComposite);
-
+    protected void drawLabels(Graphics2D g2, List<Comparable> keys, double totalValue, Rectangle2D plotArea, Rectangle2D linkArea, PiePlotState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2801,52 +2253,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @param maxLabelWidth  the maximum label width.
      * @param state  the state.
      */
-    protected void drawLeftLabels(KeyedValues leftKeys, Graphics2D g2,
-                                  Rectangle2D plotArea, Rectangle2D linkArea,
-                                  float maxLabelWidth, PiePlotState state) {
-
-        this.labelDistributor.clear();
-        double lGap = plotArea.getWidth() * this.labelGap;
-        double verticalLinkRadius = state.getLinkArea().getHeight() / 2.0;
-        for (int i = 0; i < leftKeys.getItemCount(); i++) {
-            String label = this.labelGenerator.generateSectionLabel(
-                    this.dataset, leftKeys.getKey(i));
-            if (label != null) {
-                TextBlock block = TextUtilities.createTextBlock(label,
-                        this.labelFont, this.labelPaint, maxLabelWidth,
-                        new G2TextMeasurer(g2));
-                TextBox labelBox = new TextBox(block);
-                labelBox.setBackgroundPaint(this.labelBackgroundPaint);
-                labelBox.setOutlinePaint(this.labelOutlinePaint);
-                labelBox.setOutlineStroke(this.labelOutlineStroke);
-                if (this.shadowGenerator == null) {
-                    labelBox.setShadowPaint(this.labelShadowPaint);
-                }
-                else {
-                    labelBox.setShadowPaint(null);
-                }
-                labelBox.setInteriorGap(this.labelPadding);
-                double theta = Math.toRadians(
-                        leftKeys.getValue(i).doubleValue());
-                double baseY = state.getPieCenterY() - Math.sin(theta)
-                               * verticalLinkRadius;
-                double hh = labelBox.getHeight(g2);
-
-                this.labelDistributor.addPieLabelRecord(new PieLabelRecord(
-                        leftKeys.getKey(i), theta, baseY, labelBox, hh,
-                        lGap / 2.0 + lGap / 2.0 * -Math.cos(theta), 1.0
-                        - getLabelLinkDepth()
-                        + getExplodePercent(leftKeys.getKey(i))));
-            }
-        }
-        double hh = plotArea.getHeight();
-        double gap = hh * getInteriorGap();
-        this.labelDistributor.distributeLabels(plotArea.getMinY() + gap,
-                hh - 2 * gap);
-        for (int i = 0; i < this.labelDistributor.getItemCount(); i++) {
-            drawLeftLabel(g2, state,
-                    this.labelDistributor.getPieLabelRecord(i));
-        }
+    protected void drawLeftLabels(KeyedValues leftKeys, Graphics2D g2, Rectangle2D plotArea, Rectangle2D linkArea, float maxLabelWidth, PiePlotState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2859,54 +2267,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @param maxLabelWidth  the maximum label width.
      * @param state  the state.
      */
-    protected void drawRightLabels(KeyedValues keys, Graphics2D g2,
-                                   Rectangle2D plotArea, Rectangle2D linkArea,
-                                   float maxLabelWidth, PiePlotState state) {
-
-        // draw the right labels...
-        this.labelDistributor.clear();
-        double lGap = plotArea.getWidth() * this.labelGap;
-        double verticalLinkRadius = state.getLinkArea().getHeight() / 2.0;
-
-        for (int i = 0; i < keys.getItemCount(); i++) {
-            String label = this.labelGenerator.generateSectionLabel(
-                    this.dataset, keys.getKey(i));
-
-            if (label != null) {
-                TextBlock block = TextUtilities.createTextBlock(label,
-                        this.labelFont, this.labelPaint, maxLabelWidth,
-                        new G2TextMeasurer(g2));
-                TextBox labelBox = new TextBox(block);
-                labelBox.setBackgroundPaint(this.labelBackgroundPaint);
-                labelBox.setOutlinePaint(this.labelOutlinePaint);
-                labelBox.setOutlineStroke(this.labelOutlineStroke);
-                if (this.shadowGenerator == null) {
-                    labelBox.setShadowPaint(this.labelShadowPaint);
-                }
-                else {
-                    labelBox.setShadowPaint(null);
-                }
-                labelBox.setInteriorGap(this.labelPadding);
-                double theta = Math.toRadians(keys.getValue(i).doubleValue());
-                double baseY = state.getPieCenterY()
-                              - Math.sin(theta) * verticalLinkRadius;
-                double hh = labelBox.getHeight(g2);
-                this.labelDistributor.addPieLabelRecord(new PieLabelRecord(
-                        keys.getKey(i), theta, baseY, labelBox, hh,
-                        lGap / 2.0 + lGap / 2.0 * Math.cos(theta),
-                        1.0 - getLabelLinkDepth()
-                        + getExplodePercent(keys.getKey(i))));
-            }
-        }
-        double hh = plotArea.getHeight();
-        double gap = 0.00; //hh * getInteriorGap();
-        this.labelDistributor.distributeLabels(plotArea.getMinY() + gap,
-                hh - 2 * gap);
-        for (int i = 0; i < this.labelDistributor.getItemCount(); i++) {
-            drawRightLabel(g2, state,
-                    this.labelDistributor.getPieLabelRecord(i));
-        }
-
+    protected void drawRightLabels(KeyedValues keys, Graphics2D g2, Rectangle2D plotArea, Rectangle2D linkArea, float maxLabelWidth, PiePlotState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean includeForLegend(Comparable key) {
@@ -2924,7 +2286,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
         }
         return result;
     }
-    
+
     /**
      * Returns a collection of legend items for the pie chart.
      *
@@ -2932,45 +2294,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        if (this.dataset == null) {
-            return result;
-        }
-        List<Comparable> keys = this.dataset.getKeys();
-        Shape shape = getLegendItemShape();
-        for (Comparable key : keys) {
-            if (!includeForLegend(key)) {
-                continue;
-            }
-            String label = this.legendLabelGenerator.generateSectionLabel(
-                    this.dataset, key);
-            if (label != null) {
-                String description = label;
-                String toolTipText = null;
-                if (this.legendLabelToolTipGenerator != null) {
-                    toolTipText = this.legendLabelToolTipGenerator
-                            .generateSectionLabel(this.dataset, key);
-                }
-                String urlText = null;
-                if (this.legendLabelURLGenerator != null) {
-                    urlText = this.legendLabelURLGenerator.generateURL(
-                            this.dataset, key, this.pieIndex);
-                }
-                Paint paint = lookupSectionPaint(key);
-                Paint outlinePaint = lookupSectionOutlinePaint(key);
-                Stroke outlineStroke = lookupSectionOutlineStroke(key);
-                LegendItem item = new LegendItem(label, description,
-                        toolTipText, urlText, true, shape, true, paint,
-                        true, outlinePaint, outlineStroke,
-                        false,          // line not visible
-                        new Line2D.Float(), new BasicStroke(), Color.BLACK);
-                item.setDataset(getDataset());
-                item.setSeriesIndex(this.dataset.getIndex(key));
-                item.setSeriesKey(key);
-                result.add(item);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2980,7 +2304,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public String getPlotType() {
-        return localizationResources.getString("Pie_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2997,24 +2321,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      *
      * @return A rectangle that can be used to create a pie section.
      */
-    protected Rectangle2D getArcBounds(Rectangle2D unexploded,
-            Rectangle2D exploded, double angle, double extent, 
-            double explodePercent) {
-
-        if (explodePercent == 0.0) {
-            return unexploded;
-        }
-        Arc2D arc1 = new Arc2D.Double(unexploded, angle, extent / 2,
-                Arc2D.OPEN);
-        Point2D point1 = arc1.getEndPoint();
-        Arc2D.Double arc2 = new Arc2D.Double(exploded, angle, extent / 2,
-                Arc2D.OPEN);
-        Point2D point2 = arc2.getEndPoint();
-        double deltaX = (point1.getX() - point2.getX()) * explodePercent;
-        double deltaY = (point1.getY() - point2.getY()) * explodePercent;
-        return new Rectangle2D.Double(unexploded.getX() - deltaX,
-                unexploded.getY() - deltaY, unexploded.getWidth(),
-                unexploded.getHeight());
+    protected Rectangle2D getArcBounds(Rectangle2D unexploded, Rectangle2D exploded, double angle, double extent, double explodePercent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3024,48 +2332,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @param state  the state.
      * @param record  the label record.
      */
-    protected void drawLeftLabel(Graphics2D g2, PiePlotState state,
-                                 PieLabelRecord record) {
-
-        double anchorX = state.getLinkArea().getMinX();
-        double targetX = anchorX - record.getGap();
-        double targetY = record.getAllocatedY();
-
-        if (this.labelLinksVisible) {
-            double theta = record.getAngle();
-            double linkX = state.getPieCenterX() + Math.cos(theta)
-                    * state.getPieWRadius() * record.getLinkPercent();
-            double linkY = state.getPieCenterY() - Math.sin(theta)
-                    * state.getPieHRadius() * record.getLinkPercent();
-            double elbowX = state.getPieCenterX() + Math.cos(theta)
-                    * state.getLinkArea().getWidth() / 2.0;
-            double elbowY = state.getPieCenterY() - Math.sin(theta)
-                    * state.getLinkArea().getHeight() / 2.0;
-            double anchorY = elbowY;
-            g2.setPaint(this.labelLinkPaint);
-            g2.setStroke(this.labelLinkStroke);
-            PieLabelLinkStyle style = getLabelLinkStyle();
-            if (style.equals(PieLabelLinkStyle.STANDARD)) {
-                g2.draw(new Line2D.Double(linkX, linkY, elbowX, elbowY));
-                g2.draw(new Line2D.Double(anchorX, anchorY, elbowX, elbowY));
-                g2.draw(new Line2D.Double(anchorX, anchorY, targetX, targetY));
-            }
-            else if (style.equals(PieLabelLinkStyle.QUAD_CURVE)) {
-                QuadCurve2D q = new QuadCurve2D.Float();
-                q.setCurve(targetX, targetY, anchorX, anchorY, elbowX, elbowY);
-                g2.draw(q);
-                g2.draw(new Line2D.Double(elbowX, elbowY, linkX, linkY));
-            }
-            else if (style.equals(PieLabelLinkStyle.CUBIC_CURVE)) {
-                CubicCurve2D c = new CubicCurve2D .Float();
-                c.setCurve(targetX, targetY, anchorX, anchorY, elbowX, elbowY,
-                        linkX, linkY);
-                g2.draw(c);
-            }
-        }
-        TextBox tb = record.getLabel();
-        tb.draw(g2, (float) targetX, (float) targetY, RectangleAnchor.RIGHT);
-
+    protected void drawLeftLabel(Graphics2D g2, PiePlotState state, PieLabelRecord record) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3075,49 +2343,8 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @param state  the state.
      * @param record  the label record.
      */
-    protected void drawRightLabel(Graphics2D g2, PiePlotState state,
-                                  PieLabelRecord record) {
-
-        double anchorX = state.getLinkArea().getMaxX();
-        double targetX = anchorX + record.getGap();
-        double targetY = record.getAllocatedY();
-
-        if (this.labelLinksVisible) {
-            double theta = record.getAngle();
-            double linkX = state.getPieCenterX() + Math.cos(theta)
-                    * state.getPieWRadius() * record.getLinkPercent();
-            double linkY = state.getPieCenterY() - Math.sin(theta)
-                    * state.getPieHRadius() * record.getLinkPercent();
-            double elbowX = state.getPieCenterX() + Math.cos(theta)
-                    * state.getLinkArea().getWidth() / 2.0;
-            double elbowY = state.getPieCenterY() - Math.sin(theta)
-                    * state.getLinkArea().getHeight() / 2.0;
-            double anchorY = elbowY;
-            g2.setPaint(this.labelLinkPaint);
-            g2.setStroke(this.labelLinkStroke);
-            PieLabelLinkStyle style = getLabelLinkStyle();
-            if (style.equals(PieLabelLinkStyle.STANDARD)) {
-                g2.draw(new Line2D.Double(linkX, linkY, elbowX, elbowY));
-                g2.draw(new Line2D.Double(anchorX, anchorY, elbowX, elbowY));
-                g2.draw(new Line2D.Double(anchorX, anchorY, targetX, targetY));
-            }
-            else if (style.equals(PieLabelLinkStyle.QUAD_CURVE)) {
-                QuadCurve2D q = new QuadCurve2D.Float();
-                q.setCurve(targetX, targetY, anchorX, anchorY, elbowX, elbowY);
-                g2.draw(q);
-                g2.draw(new Line2D.Double(elbowX, elbowY, linkX, linkY));
-            }
-            else if (style.equals(PieLabelLinkStyle.CUBIC_CURVE)) {
-                CubicCurve2D c = new CubicCurve2D .Float();
-                c.setCurve(targetX, targetY, anchorX, anchorY, elbowX, elbowY,
-                        linkX, linkY);
-                g2.draw(c);
-            }
-        }
-
-        TextBox tb = record.getLabel();
-        tb.draw(g2, (float) targetX, (float) targetY, RectangleAnchor.LEFT);
-
+    protected void drawRightLabel(Graphics2D g2, PiePlotState state, PieLabelRecord record) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3133,46 +2360,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.14
      */
     protected Point2D getArcCenter(PiePlotState state, Comparable key) {
-        Point2D center = new Point2D.Double(state.getPieCenterX(), state
-            .getPieCenterY());
-
-        double ep = getExplodePercent(key);
-        double mep = getMaximumExplodePercent();
-        if (mep > 0.0) {
-            ep = ep / mep;
-        }
-        if (ep != 0) {
-            Rectangle2D pieArea = state.getPieArea();
-            Rectangle2D expPieArea = state.getExplodedPieArea();
-            double angle1, angle2;
-            Number n = this.dataset.getValue(key);
-            double value = n.doubleValue();
-
-            if (this.direction == Rotation.CLOCKWISE) {
-                angle1 = state.getLatestAngle();
-                angle2 = angle1 - value / state.getTotal() * 360.0;
-            } else if (this.direction == Rotation.ANTICLOCKWISE) {
-                angle1 = state.getLatestAngle();
-                angle2 = angle1 + value / state.getTotal() * 360.0;
-            } else {
-                throw new IllegalStateException("Rotation type not recognised.");
-            }
-            double angle = (angle2 - angle1);
-
-            Arc2D arc1 = new Arc2D.Double(pieArea, angle1, angle / 2,
-                    Arc2D.OPEN);
-            Point2D point1 = arc1.getEndPoint();
-            Arc2D.Double arc2 = new Arc2D.Double(expPieArea, angle1, angle / 2,
-                    Arc2D.OPEN);
-            Point2D point2 = arc2.getEndPoint();
-            double deltaX = (point1.getX() - point2.getX()) * ep;
-            double deltaY = (point1.getY() - point2.getY()) * ep;
-
-            center = new Point2D.Double(state.getPieCenterX() - deltaX,
-                     state.getPieCenterY() - deltaY);
-
-        }
-        return center;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3189,19 +2377,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.14
      */
     protected Paint lookupSectionPaint(Comparable key, PiePlotState state) {
-        Paint paint = lookupSectionPaint(key, getAutoPopulateSectionPaint());
-        // for a RadialGradientPaint we adjust the center and radius to match
-        // the current pie segment...
-        if (paint instanceof RadialGradientPaint) {
-            RadialGradientPaint rgp = (RadialGradientPaint) paint;
-                 Point2D center = getArcCenter(state, key);
-            float radius = (float) Math.max(state.getPieHRadius(), 
-                    state.getPieWRadius());
-            float[] fractions = rgp.getFractions();
-            Color[] colors = rgp.getColors();
-            paint = new RadialGradientPaint(center, radius, fractions, colors);
-             }
-        return paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3214,176 +2390,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof PiePlot)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        PiePlot that = (PiePlot) obj;
-        if (this.pieIndex != that.pieIndex) {
-            return false;
-        }
-        if (this.interiorGap != that.interiorGap) {
-            return false;
-        }
-        if (this.circular != that.circular) {
-            return false;
-        }
-        if (this.startAngle != that.startAngle) {
-            return false;
-        }
-        if (this.direction != that.direction) {
-            return false;
-        }
-        if (this.ignoreZeroValues != that.ignoreZeroValues) {
-            return false;
-        }
-        if (this.ignoreNullValues != that.ignoreNullValues) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.sectionPaintMap,
-                that.sectionPaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.baseSectionPaint,
-                that.baseSectionPaint)) {
-            return false;
-        }
-        if (this.sectionOutlinesVisible != that.sectionOutlinesVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.sectionOutlinePaintMap,
-                that.sectionOutlinePaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.baseSectionOutlinePaint,
-                that.baseSectionOutlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.sectionOutlineStrokeMap,
-                that.sectionOutlineStrokeMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.baseSectionOutlineStroke,
-                that.baseSectionOutlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.shadowPaint, that.shadowPaint)) {
-            return false;
-        }
-        if (!(this.shadowXOffset == that.shadowXOffset)) {
-            return false;
-        }
-        if (!(this.shadowYOffset == that.shadowYOffset)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.explodePercentages,
-                that.explodePercentages)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelGenerator,
-                that.labelGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelFont, that.labelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelPaint, that.labelPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelBackgroundPaint,
-                that.labelBackgroundPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelOutlinePaint,
-                that.labelOutlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelOutlineStroke,
-                that.labelOutlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelShadowPaint,
-                that.labelShadowPaint)) {
-            return false;
-        }
-        if (this.simpleLabels != that.simpleLabels) {
-            return false;
-        }
-        if (!this.simpleLabelOffset.equals(that.simpleLabelOffset)) {
-            return false;
-        }
-        if (!this.labelPadding.equals(that.labelPadding)) {
-            return false;
-        }
-        if (!(this.maximumLabelWidth == that.maximumLabelWidth)) {
-            return false;
-        }
-        if (!(this.labelGap == that.labelGap)) {
-            return false;
-        }
-        if (!(this.labelLinkMargin == that.labelLinkMargin)) {
-            return false;
-        }
-        if (this.labelLinksVisible != that.labelLinksVisible) {
-            return false;
-        }
-        if (!this.labelLinkStyle.equals(that.labelLinkStyle)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelLinkPaint, that.labelLinkPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelLinkStroke,
-                that.labelLinkStroke)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.toolTipGenerator,
-                that.toolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlGenerator, that.urlGenerator)) {
-            return false;
-        }
-        if (!(this.minimumArcAngleToDraw == that.minimumArcAngleToDraw)) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.legendItemShape, that.legendItemShape)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendLabelGenerator,
-                that.legendLabelGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendLabelToolTipGenerator,
-                that.legendLabelToolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendLabelURLGenerator,
-                that.legendLabelURLGenerator)) {
-            return false;
-        }
-        if (this.autoPopulateSectionPaint != that.autoPopulateSectionPaint) {
-            return false;
-        }
-        if (this.autoPopulateSectionOutlinePaint
-                != that.autoPopulateSectionOutlinePaint) {
-            return false;
-        }
-        if (this.autoPopulateSectionOutlineStroke
-                != that.autoPopulateSectionOutlineStroke) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.shadowGenerator,
-                that.shadowGenerator)) {
-            return false;
-        }
-        // can't find any difference...
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3396,38 +2403,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        PiePlot clone = (PiePlot) super.clone();
-        clone.sectionPaintMap = (PaintMap) this.sectionPaintMap.clone();
-        clone.sectionOutlinePaintMap 
-                = (PaintMap) this.sectionOutlinePaintMap.clone();
-        clone.sectionOutlineStrokeMap 
-                = (StrokeMap) this.sectionOutlineStrokeMap.clone();
-        clone.explodePercentages 
-                = new TreeMap<Comparable<?>, Number>(this.explodePercentages);
-        if (this.labelGenerator != null) {
-            clone.labelGenerator = ObjectUtils.clone(this.labelGenerator);
-        }
-        if (clone.dataset != null) {
-            clone.dataset.addChangeListener(clone);
-        }
-        if (this.urlGenerator instanceof PublicCloneable) {
-            clone.urlGenerator = ObjectUtils.clone(
-                    this.urlGenerator);
-        }
-        clone.legendItemShape = ShapeUtils.clone(this.legendItemShape);
-        if (this.legendLabelGenerator != null) {
-            clone.legendLabelGenerator = ObjectUtils.clone(
-                    this.legendLabelGenerator);
-        }
-        if (this.legendLabelToolTipGenerator != null) {
-            clone.legendLabelToolTipGenerator = ObjectUtils.clone(
-                    this.legendLabelToolTipGenerator);
-        }
-        if (this.legendLabelURLGenerator instanceof PublicCloneable) {
-            clone.legendLabelURLGenerator = ObjectUtils.clone(
-                    this.legendLabelURLGenerator);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3461,8 +2437,7 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.baseSectionPaint = SerialUtils.readPaint(stream);
         this.baseSectionOutlinePaint = SerialUtils.readPaint(stream);
@@ -3477,5 +2452,4 @@ public class PiePlot extends Plot implements Cloneable, Serializable {
         this.labelLinkStroke = SerialUtils.readStroke(stream);
         this.legendItemShape = SerialUtils.readShape(stream);
     }
-
 }

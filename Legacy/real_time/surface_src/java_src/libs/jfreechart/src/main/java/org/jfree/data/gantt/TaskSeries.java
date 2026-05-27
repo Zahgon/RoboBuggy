@@ -43,12 +43,10 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.gantt;
 
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.general.Series;
 
@@ -60,7 +58,9 @@ import org.jfree.data.general.Series;
  */
 public class TaskSeries extends Series {
 
-    /** Storage for the tasks in the series. */
+    /**
+     * Storage for the tasks in the series.
+     */
     private List<Task> tasks;
 
     /**
@@ -81,11 +81,7 @@ public class TaskSeries extends Series {
      * @param task  the task (<code>null</code> not permitted).
      */
     public void add(Task task) {
-        if (task == null) {
-            throw new IllegalArgumentException("Null 'task' argument.");
-        }
-        this.tasks.add(task);
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,8 +92,7 @@ public class TaskSeries extends Series {
      * @param task  the task.
      */
     public void remove(Task task) {
-        this.tasks.remove(task);
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,8 +101,7 @@ public class TaskSeries extends Series {
      * to all registered listeners.
      */
     public void removeAll() {
-        this.tasks.clear();
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +111,7 @@ public class TaskSeries extends Series {
      */
     @Override
     public int getItemCount() {
-        return this.tasks.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +122,7 @@ public class TaskSeries extends Series {
      * @return The task.
      */
     public Task get(int index) {
-        return this.tasks.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,14 +133,7 @@ public class TaskSeries extends Series {
      * @return The task (possibly <code>null</code>).
      */
     public Task get(String description) {
-        Task result = null;
-        for (Task t : this.tasks) {
-            if (t.getDescription().equals(description)) {
-                result = t;
-                break;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +142,7 @@ public class TaskSeries extends Series {
      * @return The tasks.
      */
     public List<Task> getTasks() {
-        return Collections.unmodifiableList(this.tasks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,20 +154,7 @@ public class TaskSeries extends Series {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TaskSeries)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        TaskSeries that = (TaskSeries) obj;
-        if (!this.tasks.equals(that.tasks)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,9 +167,6 @@ public class TaskSeries extends Series {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        TaskSeries clone = (TaskSeries) super.clone();
-        clone.tasks = ObjectUtils.deepClone(this.tasks);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

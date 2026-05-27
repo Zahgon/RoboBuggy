@@ -42,7 +42,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.BasicStroke;
@@ -60,7 +59,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -71,10 +69,11 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
-        Cloneable, PublicCloneable, Serializable {
+public class ArcDialFrame extends AbstractDialLayer implements DialFrame, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -4089176959553523499L;
 
     /**
@@ -105,10 +104,14 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      */
     private double extent;
 
-    /** The inner radius, relative to the framing rectangle. */
+    /**
+     * The inner radius, relative to the framing rectangle.
+     */
     private double innerRadius;
 
-    /** The outer radius, relative to the framing rectangle. */
+    /**
+     * The outer radius, relative to the framing rectangle.
+     */
     private double outerRadius;
 
     /**
@@ -144,7 +147,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setBackgroundPaint(Paint)
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,11 +159,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getBackgroundPaint()
      */
     public void setBackgroundPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.backgroundPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,7 +170,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setForegroundPaint(Paint)
      */
     public Paint getForegroundPaint() {
-        return this.foregroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,11 +182,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getForegroundPaint()
      */
     public void setForegroundPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.foregroundPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +193,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setStroke(Stroke)
      */
     public Stroke getStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,11 +205,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getStroke()
      */
     public void setStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.stroke = stroke;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +216,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setInnerRadius(double)
      */
     public double getInnerRadius() {
-        return this.innerRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,11 +228,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getInnerRadius()
      */
     public void setInnerRadius(double radius) {
-        if (radius < 0.0) {
-            throw new IllegalArgumentException("Negative 'radius' argument.");
-        }
-        this.innerRadius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,7 +239,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setOuterRadius(double)
      */
     public double getOuterRadius() {
-        return this.outerRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,11 +251,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getOuterRadius()
      */
     public void setOuterRadius(double radius) {
-        if (radius < 0.0) {
-            throw new IllegalArgumentException("Negative 'radius' argument.");
-        }
-        this.outerRadius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +262,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setStartAngle(double)
      */
     public double getStartAngle() {
-        return this.startAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,8 +274,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getStartAngle()
      */
     public void setStartAngle(double angle) {
-        this.startAngle = angle;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,7 +285,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setExtent(double)
      */
     public double getExtent() {
-        return this.extent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,8 +297,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getExtent()
      */
     public void setExtent(double extent) {
-        this.extent = extent;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,23 +310,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public Shape getWindow(Rectangle2D frame) {
-
-        Rectangle2D innerFrame = DialPlot.rectangleByRadius(frame,
-                this.innerRadius, this.innerRadius);
-        Rectangle2D outerFrame = DialPlot.rectangleByRadius(frame,
-                this.outerRadius, this.outerRadius);
-        Arc2D inner = new Arc2D.Double(innerFrame, this.startAngle,
-                this.extent, Arc2D.OPEN);
-        Arc2D outer = new Arc2D.Double(outerFrame, this.startAngle
-                + this.extent, -this.extent, Arc2D.OPEN);
-        GeneralPath p = new GeneralPath();
-        Point2D point1 = inner.getStartPoint();
-        p.moveTo((float) point1.getX(), (float) point1.getY());
-        p.append(inner, true);
-        p.append(outer, true);
-        p.closePath();
-        return p;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,26 +321,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @return The outer window.
      */
     protected Shape getOuterWindow(Rectangle2D frame) {
-        double radiusMargin = 0.02;
-        double angleMargin = 1.5;
-        Rectangle2D innerFrame = DialPlot.rectangleByRadius(frame,
-                this.innerRadius - radiusMargin, this.innerRadius
-                - radiusMargin);
-        Rectangle2D outerFrame = DialPlot.rectangleByRadius(frame,
-                this.outerRadius + radiusMargin, this.outerRadius
-                + radiusMargin);
-        Arc2D inner = new Arc2D.Double(innerFrame, this.startAngle
-                - angleMargin, this.extent + 2 * angleMargin, Arc2D.OPEN);
-        Arc2D outer = new Arc2D.Double(outerFrame, this.startAngle
-                + angleMargin + this.extent, -this.extent - 2 * angleMargin,
-                Arc2D.OPEN);
-        GeneralPath p = new GeneralPath();
-        Point2D point1 = inner.getStartPoint();
-        p.moveTo((float) point1.getX(), (float) point1.getY());
-        p.append(inner, true);
-        p.append(outer, true);
-        p.closePath();
-        return p;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,23 +333,8 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @param view  the dial's view rectangle.
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        Shape window = getWindow(frame);
-        Shape outerWindow = getOuterWindow(frame);
-
-        Area area1 = new Area(outerWindow);
-        Area area2 = new Area(window);
-        area1.subtract(area2);
-        g2.setPaint(Color.LIGHT_GRAY);
-        g2.fill(area1);
-
-        g2.setStroke(this.stroke);
-        g2.setPaint(this.foregroundPaint);
-        g2.draw(window);
-        g2.draw(outerWindow);
-
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,7 +345,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public boolean isClippedToWindow() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -426,35 +357,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ArcDialFrame)) {
-            return false;
-        }
-        ArcDialFrame that = (ArcDialFrame) obj;
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.foregroundPaint, that.foregroundPaint)) {
-            return false;
-        }
-        if (this.startAngle != that.startAngle) {
-            return false;
-        }
-        if (this.extent != that.extent) {
-            return false;
-        }
-        if (this.innerRadius != that.innerRadius) {
-            return false;
-        }
-        if (this.outerRadius != that.outerRadius) {
-            return false;
-        }
-        if (!this.stroke.equals(that.stroke)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,21 +367,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        long temp = Double.doubleToLongBits(this.startAngle);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.extent);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.innerRadius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.outerRadius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.backgroundPaint);
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.foregroundPaint);
-        result = 37 * result + this.stroke.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -491,7 +380,7 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -516,12 +405,10 @@ public class ArcDialFrame extends AbstractDialLayer implements DialFrame,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.backgroundPaint = SerialUtils.readPaint(stream);
         this.foregroundPaint = SerialUtils.readPaint(stream);
         this.stroke = SerialUtils.readStroke(stream);
     }
-
 }

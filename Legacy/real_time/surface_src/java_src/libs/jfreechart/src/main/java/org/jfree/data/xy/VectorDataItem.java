@@ -40,7 +40,6 @@
  * 25-May-2007 : Moved from experimental to the main source tree (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.data.ComparableObjectItem;
@@ -71,8 +70,7 @@ public class VectorDataItem extends ComparableObjectItem {
      * @return The x-value (never <code>null</code>).
      */
     public double getXValue() {
-        XYCoordinate xy = (XYCoordinate) getComparable();
-        return xy.getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,8 +79,7 @@ public class VectorDataItem extends ComparableObjectItem {
      * @return The y-value.
      */
     public double getYValue() {
-        XYCoordinate xy = (XYCoordinate) getComparable();
-        return xy.getY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +88,7 @@ public class VectorDataItem extends ComparableObjectItem {
      * @return The vector (possibly <code>null</code>).
      */
     public Vector getVector() {
-        return (Vector) getObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,13 +97,7 @@ public class VectorDataItem extends ComparableObjectItem {
      * @return The x-component.
      */
     public double getVectorX() {
-        Vector vi = (Vector) getObject();
-        if (vi != null) {
-            return vi.getX();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,13 +106,6 @@ public class VectorDataItem extends ComparableObjectItem {
      * @return The y-component.
      */
     public double getVectorY() {
-        Vector vi = (Vector) getObject();
-        if (vi != null) {
-            return vi.getY();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

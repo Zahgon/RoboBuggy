@@ -44,7 +44,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.BasicStroke;
@@ -63,7 +62,6 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -75,16 +73,21 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class StandardDialScale extends AbstractDialLayer implements DialScale,
-        Cloneable, PublicCloneable, Serializable {
+public class StandardDialScale extends AbstractDialLayer implements DialScale, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 3715644629665918516L;
 
-    /** The minimum data value for the scale. */
+    /**
+     * The minimum data value for the scale.
+     */
     private double lowerBound;
 
-    /** The maximum data value for the scale. */
+    /**
+     * The maximum data value for the scale.
+     */
     private double upperBound;
 
     /**
@@ -93,7 +96,9 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      */
     private double startAngle;
 
-    /** The extent of the scale display. */
+    /**
+     * The extent of the scale display.
+     */
     private double extent;
 
     /**
@@ -201,12 +206,9 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @param minorTickCount  the number of minor ticks between major tick
      *          marks.
      */
-    public StandardDialScale(double lowerBound, double upperBound,
-            double startAngle, double extent, double majorTickIncrement,
-            int minorTickCount) {
+    public StandardDialScale(double lowerBound, double upperBound, double startAngle, double extent, double majorTickIncrement, int minorTickCount) {
         if (majorTickIncrement <= 0.0) {
-            throw new IllegalArgumentException(
-                    "Requires 'majorTickIncrement' > 0.");
+            throw new IllegalArgumentException("Requires 'majorTickIncrement' > 0.");
         }
         this.startAngle = startAngle;
         this.extent = extent;
@@ -239,7 +241,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @since 1.0.8
      */
     public double getLowerBound() {
-        return this.lowerBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,8 +255,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @since 1.0.8
      */
     public void setLowerBound(double lower) {
-        this.lowerBound = lower;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +268,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @since 1.0.8
      */
     public double getUpperBound() {
-        return this.upperBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,8 +282,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @since 1.0.8
      */
     public void setUpperBound(double upper) {
-        this.upperBound = upper;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,7 +294,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setStartAngle(double)
      */
     public double getStartAngle() {
-        return this.startAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,8 +306,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getStartAngle()
      */
     public void setStartAngle(double angle) {
-        this.startAngle = angle;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,7 +317,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setExtent(double)
      */
     public double getExtent() {
-        return this.extent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,8 +329,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getExtent()
      */
     public void setExtent(double extent) {
-        this.extent = extent;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -343,7 +341,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setTickRadius(double)
      */
     public double getTickRadius() {
-        return this.tickRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,12 +353,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getTickRadius()
      */
     public void setTickRadius(double radius) {
-        if (radius <= 0.0) {
-            throw new IllegalArgumentException(
-                    "The 'radius' must be positive.");
-        }
-        this.tickRadius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,7 +364,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setMajorTickIncrement(double)
      */
     public double getMajorTickIncrement() {
-        return this.majorTickIncrement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,12 +376,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getMajorTickIncrement()
      */
     public void setMajorTickIncrement(double increment) {
-        if (increment <= 0.0) {
-            throw new IllegalArgumentException(
-                    "The 'increment' must be positive.");
-        }
-        this.majorTickIncrement = increment;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,7 +389,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setMajorTickLength(double)
      */
     public double getMajorTickLength() {
-        return this.majorTickLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,11 +401,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getMajorTickLength()
      */
     public void setMajorTickLength(double length) {
-        if (length < 0.0) {
-            throw new IllegalArgumentException("Negative 'length' argument.");
-        }
-        this.majorTickLength = length;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -428,7 +412,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setMajorTickPaint(Paint)
      */
     public Paint getMajorTickPaint() {
-        return this.majorTickPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -440,11 +424,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getMajorTickPaint()
      */
     public void setMajorTickPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.majorTickPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -455,7 +435,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setMajorTickStroke(Stroke)
      */
     public Stroke getMajorTickStroke() {
-        return this.majorTickStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -467,11 +447,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getMajorTickStroke()
      */
     public void setMajorTickStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.majorTickStroke = stroke;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -482,7 +458,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setMinorTickCount(int)
      */
     public int getMinorTickCount() {
-        return this.minorTickCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,12 +470,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getMinorTickCount()
      */
     public void setMinorTickCount(int count) {
-        if (count < 0) {
-            throw new IllegalArgumentException(
-                    "The 'count' cannot be negative.");
-        }
-        this.minorTickCount = count;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,7 +483,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setMinorTickLength(double)
      */
     public double getMinorTickLength() {
-        return this.minorTickLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -524,11 +495,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getMinorTickLength()
      */
     public void setMinorTickLength(double length) {
-        if (length < 0.0) {
-            throw new IllegalArgumentException("Negative 'length' argument.");
-        }
-        this.minorTickLength = length;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -539,7 +506,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setMinorTickPaint(Paint)
      */
     public Paint getMinorTickPaint() {
-        return this.minorTickPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -551,11 +518,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getMinorTickPaint()
      */
     public void setMinorTickPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.minorTickPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -568,7 +531,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @since 1.0.8
      */
     public Stroke getMinorTickStroke() {
-        return this.minorTickStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -582,11 +545,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @since 1.0.8
      */
     public void setMinorTickStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.minorTickStroke = stroke;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -597,7 +556,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setTickLabelOffset(double)
      */
     public double getTickLabelOffset() {
-        return this.tickLabelOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -609,8 +568,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getTickLabelOffset()
      */
     public void setTickLabelOffset(double offset) {
-        this.tickLabelOffset = offset;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -621,7 +579,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setTickLabelFont(Font)
      */
     public Font getTickLabelFont() {
-        return this.tickLabelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -633,11 +591,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getTickLabelFont()
      */
     public void setTickLabelFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.tickLabelFont = font;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -648,7 +602,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setTickLabelPaint(Paint)
      */
     public Paint getTickLabelPaint() {
-        return this.tickLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -658,11 +612,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @param paint  the paint (<code>null</code> not permitted).
      */
     public void setTickLabelPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.tickLabelPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -674,7 +624,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setTickLabelsVisible(boolean)
      */
     public boolean getTickLabelsVisible() {
-        return this.tickLabelsVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -687,8 +637,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getTickLabelsVisible()
      */
     public void setTickLabelsVisible(boolean visible) {
-        this.tickLabelsVisible = visible;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -700,7 +649,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setTickLabelFormatter(NumberFormat)
      */
     public NumberFormat getTickLabelFormatter() {
-        return this.tickLabelFormatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -713,11 +662,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getTickLabelFormatter()
      */
     public void setTickLabelFormatter(NumberFormat formatter) {
-        if (formatter == null) {
-            throw new IllegalArgumentException("Null 'formatter' argument.");
-        }
-        this.tickLabelFormatter = formatter;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -729,7 +674,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #setFirstTickLabelVisible(boolean)
      */
     public boolean getFirstTickLabelVisible() {
-        return this.firstTickLabelVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -742,8 +687,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @see #getFirstTickLabelVisible()
      */
     public void setFirstTickLabelVisible(boolean visible) {
-        this.firstTickLabelVisible = visible;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -754,7 +698,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      */
     @Override
     public boolean isClippedToWindow() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -768,81 +712,8 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      *     permitted).
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        Rectangle2D arcRect = DialPlot.rectangleByRadius(frame,
-                this.tickRadius, this.tickRadius);
-        Rectangle2D arcRectMajor = DialPlot.rectangleByRadius(frame,
-                this.tickRadius - this.majorTickLength,
-                this.tickRadius - this.majorTickLength);
-        Rectangle2D arcRectMinor = arcRect;
-        if (this.minorTickCount > 0 && this.minorTickLength > 0.0) {
-            arcRectMinor = DialPlot.rectangleByRadius(frame,
-                    this.tickRadius - this.minorTickLength,
-                    this.tickRadius - this.minorTickLength);
-        }
-        Rectangle2D arcRectForLabels = DialPlot.rectangleByRadius(frame,
-                this.tickRadius - this.tickLabelOffset,
-                this.tickRadius - this.tickLabelOffset);
-
-        boolean firstLabel = true;
-
-        Arc2D arc = new Arc2D.Double();
-        Line2D workingLine = new Line2D.Double();
-        for (double v = this.lowerBound; v <= this.upperBound;
-                v += this.majorTickIncrement) {
-            arc.setArc(arcRect, this.startAngle, valueToAngle(v)
-                    - this.startAngle, Arc2D.OPEN);
-            Point2D pt0 = arc.getEndPoint();
-            arc.setArc(arcRectMajor, this.startAngle, valueToAngle(v)
-                    - this.startAngle, Arc2D.OPEN);
-            Point2D pt1 = arc.getEndPoint();
-            g2.setPaint(this.majorTickPaint);
-            g2.setStroke(this.majorTickStroke);
-            workingLine.setLine(pt0, pt1);
-            g2.draw(workingLine);
-            arc.setArc(arcRectForLabels, this.startAngle, valueToAngle(v)
-                    - this.startAngle, Arc2D.OPEN);
-            Point2D pt2 = arc.getEndPoint();
-
-            if (this.tickLabelsVisible) {
-                if (!firstLabel || this.firstTickLabelVisible) {
-                    g2.setFont(this.tickLabelFont);
-                    g2.setPaint(this.tickLabelPaint);
-                    TextUtilities.drawAlignedString(
-                            this.tickLabelFormatter.format(v), g2,
-                            (float) pt2.getX(), (float) pt2.getY(),
-                            TextAnchor.CENTER);
-                }
-            }
-            firstLabel = false;
-
-            // now do the minor tick marks
-            if (this.minorTickCount > 0 && this.minorTickLength > 0.0) {
-                double minorTickIncrement = this.majorTickIncrement
-                        / (this.minorTickCount + 1);
-                for (int i = 0; i < this.minorTickCount; i++) {
-                    double vv = v + ((i + 1) * minorTickIncrement);
-                    if (vv >= this.upperBound) {
-                        break;
-                    }
-                    double angle = valueToAngle(vv);
-
-                    arc.setArc(arcRect, this.startAngle, angle
-                            - this.startAngle, Arc2D.OPEN);
-                    pt0 = arc.getEndPoint();
-                    arc.setArc(arcRectMinor, this.startAngle, angle
-                            - this.startAngle, Arc2D.OPEN);
-                    Point2D pt3 = arc.getEndPoint();
-                    g2.setStroke(this.minorTickStroke);
-                    g2.setPaint(this.minorTickPaint);
-                    workingLine.setLine(pt0, pt3);
-                    g2.draw(workingLine);
-                }
-            }
-
-        }
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -857,9 +728,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      */
     @Override
     public double valueToAngle(double value) {
-        double range = this.upperBound - this.lowerBound;
-        double unit = this.extent / range;
-        return this.startAngle + unit * (value - this.lowerBound);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -873,9 +742,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      */
     @Override
     public double angleToValue(double angle) {
-        double range = this.upperBound - this.lowerBound;
-        double unit = range / this.extent;
-        return (angle - this.startAngle) * unit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -888,65 +755,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardDialScale)) {
-            return false;
-        }
-        StandardDialScale that = (StandardDialScale) obj;
-        if (this.lowerBound != that.lowerBound) {
-            return false;
-        }
-        if (this.upperBound != that.upperBound) {
-            return false;
-        }
-        if (this.startAngle != that.startAngle) {
-            return false;
-        }
-        if (this.extent != that.extent) {
-            return false;
-        }
-        if (this.tickRadius != that.tickRadius) {
-            return false;
-        }
-        if (this.majorTickIncrement != that.majorTickIncrement) {
-            return false;
-        }
-        if (this.majorTickLength != that.majorTickLength) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.majorTickPaint, that.majorTickPaint)) {
-            return false;
-        }
-        if (!this.majorTickStroke.equals(that.majorTickStroke)) {
-            return false;
-        }
-        if (this.minorTickCount != that.minorTickCount) {
-            return false;
-        }
-        if (this.minorTickLength != that.minorTickLength) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.minorTickPaint, that.minorTickPaint)) {
-            return false;
-        }
-        if (!this.minorTickStroke.equals(that.minorTickStroke)) {
-            return false;
-        }
-        if (this.tickLabelsVisible != that.tickLabelsVisible) {
-            return false;
-        }
-        if (this.tickLabelOffset != that.tickLabelOffset) {
-            return false;
-        }
-        if (!this.tickLabelFont.equals(that.tickLabelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.tickLabelPaint, that.tickLabelPaint)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -956,36 +765,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        // lowerBound
-        long temp = Double.doubleToLongBits(this.lowerBound);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        // upperBound
-        temp = Double.doubleToLongBits(this.upperBound);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        // startAngle
-        temp = Double.doubleToLongBits(this.startAngle);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        // extent
-        temp = Double.doubleToLongBits(this.extent);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        // tickRadius
-        temp = Double.doubleToLongBits(this.tickRadius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        // majorTickIncrement
-        // majorTickLength
-        // majorTickPaint
-        // majorTickStroke
-        // minorTickCount
-        // minorTickLength
-        // minorTickPaint
-        // minorTickStroke
-        // tickLabelOffset
-        // tickLabelFont
-        // tickLabelsVisible
-        // tickLabelFormatter
-        // firstTickLabelsVisible
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -997,7 +777,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1024,8 +804,7 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.majorTickPaint = SerialUtils.readPaint(stream);
         this.majorTickStroke = SerialUtils.readStroke(stream);
@@ -1033,5 +812,4 @@ public class StandardDialScale extends AbstractDialLayer implements DialScale,
         this.minorTickStroke = SerialUtils.readStroke(stream);
         this.tickLabelPaint = SerialUtils.readPaint(stream);
     }
-
 }

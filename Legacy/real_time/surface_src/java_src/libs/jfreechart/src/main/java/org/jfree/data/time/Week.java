@@ -69,7 +69,6 @@
  * 16-Sep-2008 : Deprecated DEFAULT_TIME_ZONE (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -90,25 +89,39 @@ import java.util.TimeZone;
  */
 public class Week extends RegularTimePeriod implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1856387786939865061L;
 
-    /** Constant for the first week in the year. */
+    /**
+     * Constant for the first week in the year.
+     */
     public static final int FIRST_WEEK_IN_YEAR = 1;
 
-    /** Constant for the last week in the year. */
+    /**
+     * Constant for the last week in the year.
+     */
     public static final int LAST_WEEK_IN_YEAR = 53;
 
-    /** The year in which the week falls. */
+    /**
+     * The year in which the week falls.
+     */
     private short year;
 
-    /** The week (1-53). */
+    /**
+     * The week (1-53).
+     */
     private byte week;
 
-    /** The first millisecond. */
+    /**
+     * The first millisecond.
+     */
     private long firstMillisecond;
 
-    /** The last millisecond. */
+    /**
+     * The last millisecond.
+     */
     private long lastMillisecond;
 
     /**
@@ -127,8 +140,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     public Week(int week, int year) {
         if ((week < FIRST_WEEK_IN_YEAR) && (week > LAST_WEEK_IN_YEAR)) {
-            throw new IllegalArgumentException(
-                    "The 'week' argument must be in the range 1 - 53.");
+            throw new IllegalArgumentException("The 'week' argument must be in the range 1 - 53.");
         }
         this.week = (byte) week;
         this.year = (short) year;
@@ -143,13 +155,12 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     public Week(int week, Year year) {
         if ((week < FIRST_WEEK_IN_YEAR) && (week > LAST_WEEK_IN_YEAR)) {
-            throw new IllegalArgumentException(
-                    "The 'week' argument must be in the range 1 - 53.");
+            throw new IllegalArgumentException("The 'week' argument must be in the range 1 - 53.");
         }
         this.week = (byte) week;
         this.year = (short) year.getYear();
         peg(Calendar.getInstance());
-   }
+    }
 
     /**
      * Creates a time period for the week in which the specified date/time
@@ -188,23 +199,19 @@ public class Week extends RegularTimePeriod implements Serializable {
         }
         Calendar calendar = Calendar.getInstance(zone, locale);
         calendar.setTime(time);
-
         // sometimes the last few days of the year are considered to fall in
         // the *first* week of the following year.  Refer to the Javadocs for
         // GregorianCalendar.
         int tempWeek = calendar.get(Calendar.WEEK_OF_YEAR);
-        if (tempWeek == 1
-                && calendar.get(Calendar.MONTH) == Calendar.DECEMBER) {
+        if (tempWeek == 1 && calendar.get(Calendar.MONTH) == Calendar.DECEMBER) {
             this.week = 1;
             this.year = (short) (calendar.get(Calendar.YEAR) + 1);
-        }
-        else {
+        } else {
             this.week = (byte) Math.min(tempWeek, LAST_WEEK_IN_YEAR);
             int yyyy = calendar.get(Calendar.YEAR);
             // alternatively, sometimes the first few days of the year are
             // considered to fall in the *last* week of the previous year...
-            if (calendar.get(Calendar.MONTH) == Calendar.JANUARY
-                    && this.week >= 52) {
+            if (calendar.get(Calendar.MONTH) == Calendar.JANUARY && this.week >= 52) {
                 yyyy--;
             }
             this.year = (short) yyyy;
@@ -218,7 +225,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      * @return The year (never <code>null</code>).
      */
     public Year getYear() {
-        return new Year(this.year);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,7 +234,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      * @return The year.
      */
     public int getYearValue() {
-        return this.year;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +243,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      * @return The week.
      */
     public int getWeek() {
-        return this.week;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,7 +258,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond() {
-        return this.firstMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,7 +273,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond() {
-        return this.lastMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,8 +286,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public void peg(Calendar calendar) {
-        this.firstMillisecond = getFirstMillisecond(calendar);
-        this.lastMillisecond = getLastMillisecond(calendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -293,26 +299,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod previous() {
-
-        Week result;
-        if (this.week != FIRST_WEEK_IN_YEAR) {
-            result = new Week(this.week - 1, this.year);
-        }
-        else {
-            // we need to work out if the previous year has 52 or 53 weeks...
-            if (this.year > 1900) {
-                int yy = this.year - 1;
-                Calendar prevYearCalendar = Calendar.getInstance();
-                prevYearCalendar.set(yy, Calendar.DECEMBER, 31);
-                result = new Week(prevYearCalendar.getActualMaximum(
-                        Calendar.WEEK_OF_YEAR), yy);
-            }
-            else {
-                result = null;
-            }
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -326,30 +313,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod next() {
-
-        Week result;
-        if (this.week < 52) {
-            result = new Week(this.week + 1, this.year);
-        }
-        else {
-            Calendar calendar = Calendar.getInstance();
-            calendar.set(this.year, Calendar.DECEMBER, 31);
-            int actualMaxWeek
-                = calendar.getActualMaximum(Calendar.WEEK_OF_YEAR);
-            if (this.week < actualMaxWeek) {
-                result = new Week(this.week + 1, this.year);
-            }
-            else {
-                if (this.year < 9999) {
-                    result = new Week(FIRST_WEEK_IN_YEAR, this.year + 1);
-                }
-                else {
-                    result = null;
-                }
-            }
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +323,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getSerialIndex() {
-        return this.year * 53L + this.week;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -374,16 +338,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        Calendar c = (Calendar) calendar.clone();
-        c.clear();
-        c.set(Calendar.YEAR, this.year);
-        c.set(Calendar.WEEK_OF_YEAR, this.week);
-        c.set(Calendar.DAY_OF_WEEK, c.getFirstDayOfWeek());
-        c.set(Calendar.HOUR, 0);
-        c.set(Calendar.MINUTE, 0);
-        c.set(Calendar.SECOND, 0);
-        c.set(Calendar.MILLISECOND, 0);
-        return c.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -398,16 +353,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        Calendar c = (Calendar) calendar.clone();
-        c.clear();
-        c.set(Calendar.YEAR, this.year);
-        c.set(Calendar.WEEK_OF_YEAR, this.week + 1);
-        c.set(Calendar.DAY_OF_WEEK, c.getFirstDayOfWeek());
-        c.set(Calendar.HOUR, 0);
-        c.set(Calendar.MINUTE, 0);
-        c.set(Calendar.SECOND, 0);
-        c.set(Calendar.MILLISECOND, 0);
-        return c.getTimeInMillis() - 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,7 +365,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public String toString() {
-        return "Week " + this.week + ", " + this.year;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,22 +380,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Week)) {
-            return false;
-        }
-        Week that = (Week) obj;
-        if (this.week != that.week) {
-            return false;
-        }
-        if (this.year != that.year) {
-            return false;
-        }
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,10 +394,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 17;
-        result = 37 * result + this.week;
-        result = 37 * result + this.year;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -481,28 +409,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int compareTo(TimePeriod o1) {
-
-        int result;
-
-        // CASE 1 : Comparing to another Week object
-        // --------------------------------------------
-        if (o1 instanceof Week) {
-            Week w = (Week) o1;
-            result = this.year - w.getYear().getYear();
-            if (result == 0) {
-                result = this.week - w.getWeek();
-            }
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -517,53 +424,7 @@ public class Week extends RegularTimePeriod implements Serializable {
      *         otherwise.
      */
     public static Week parseWeek(String s) {
-
-        Week result = null;
-        if (s != null) {
-
-            // trim whitespace from either end of the string
-            s = s.trim();
-
-            int i = Week.findSeparator(s);
-            if (i != -1) {
-                String s1 = s.substring(0, i).trim();
-                String s2 = s.substring(i + 1, s.length()).trim();
-
-                Year y = Week.evaluateAsYear(s1);
-                int w;
-                if (y != null) {
-                    w = Week.stringToWeek(s2);
-                    if (w == -1) {
-                        throw new TimePeriodFormatException(
-                                "Can't evaluate the week.");
-                    }
-                    result = new Week(w, y);
-                }
-                else {
-                    y = Week.evaluateAsYear(s2);
-                    if (y != null) {
-                        w = Week.stringToWeek(s1);
-                        if (w == -1) {
-                            throw new TimePeriodFormatException(
-                                    "Can't evaluate the week.");
-                        }
-                        result = new Week(w, y);
-                    }
-                    else {
-                        throw new TimePeriodFormatException(
-                                "Can't evaluate the year.");
-                    }
-                }
-
-            }
-            else {
-                throw new TimePeriodFormatException(
-                        "Could not find separator.");
-            }
-
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -575,7 +436,6 @@ public class Week extends RegularTimePeriod implements Serializable {
      *      index of the first occurrence otherwise.
      */
     private static int findSeparator(String s) {
-
         int result = s.indexOf('-');
         if (result == -1) {
             result = s.indexOf(',');
@@ -599,16 +459,13 @@ public class Week extends RegularTimePeriod implements Serializable {
      *         otherwise.
      */
     private static Year evaluateAsYear(String s) {
-
         Year result = null;
         try {
             result = Year.parseYear(s);
-        }
-        catch (TimePeriodFormatException e) {
+        } catch (TimePeriodFormatException e) {
             // suppress
         }
         return result;
-
     }
 
     /**
@@ -619,7 +476,6 @@ public class Week extends RegularTimePeriod implements Serializable {
      *         the number of the week otherwise.
      */
     private static int stringToWeek(String s) {
-
         int result = -1;
         s = s.replace('W', ' ');
         s = s.trim();
@@ -628,12 +484,9 @@ public class Week extends RegularTimePeriod implements Serializable {
             if ((result < 1) || (result > LAST_WEEK_IN_YEAR)) {
                 result = -1;
             }
-        }
-        catch (NumberFormatException e) {
+        } catch (NumberFormatException e) {
             // suppress
         }
         return result;
-
     }
-
 }

@@ -1,11 +1,12 @@
 package com.roboclub.robobuggy.nodes.localizers;
 
-
 /**
  * Private class used for representing a latitude and longitude combination
  */
 public class LocTuple {
+
     private double latitude;
+
     private double longitude;
 
     /**
@@ -25,7 +26,7 @@ public class LocTuple {
      * @return the latitude of the {@link LocTuple}
      */
     public double getLatitude() {
-        return latitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,7 +35,7 @@ public class LocTuple {
      * @return the longitude of the {@link LocTuple}
      */
     public double getLongitude() {
-        return longitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,8 +46,7 @@ public class LocTuple {
      * @return difference between the two {@link LocTuple} objects (in degrees)
      */
     public double getMagDiff(LocTuple loc) {
-        return Math.sqrt(Math.pow(this.latitude - loc.latitude, 2) +
-                Math.pow(this.longitude - loc.longitude, 2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +56,7 @@ public class LocTuple {
      * @return clockwise angle (in degrees)
      */
     public double getHeadingAngle() {
-        return ((Math.toDegrees(Math.atan2(latitude, longitude)) - 90.0) + 360.0) % 360.0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,8 +67,6 @@ public class LocTuple {
      * @return {@link LocTuple} representing lt1-lt2
      */
     public static LocTuple subtract(LocTuple lt1, LocTuple lt2) {
-        double lat = lt1.latitude - lt2.latitude;
-        double lon = lt1.longitude - lt2.longitude;
-        return new LocTuple(lat, lon);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

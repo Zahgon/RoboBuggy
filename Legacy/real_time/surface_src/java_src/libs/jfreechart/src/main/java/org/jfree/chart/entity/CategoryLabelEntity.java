@@ -39,11 +39,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.util.ObjectUtils;
@@ -55,7 +53,9 @@ import org.jfree.chart.util.ObjectUtils;
  */
 public class CategoryLabelEntity extends TickLabelEntity {
 
-    /** The category key. */
+    /**
+     * The category key.
+     */
     private Comparable key;
 
     /**
@@ -66,8 +66,7 @@ public class CategoryLabelEntity extends TickLabelEntity {
      * @param toolTipText  the tool tip text.
      * @param urlText  the URL text.
      */
-    public CategoryLabelEntity(Comparable key, Shape area,
-            String toolTipText, String urlText) {
+    public CategoryLabelEntity(Comparable key, Shape area, String toolTipText, String urlText) {
         super(area, toolTipText, urlText);
         this.key = key;
     }
@@ -78,7 +77,7 @@ public class CategoryLabelEntity extends TickLabelEntity {
      * @return The category key.
      */
     public Comparable getKey() {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,17 +89,7 @@ public class CategoryLabelEntity extends TickLabelEntity {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CategoryLabelEntity)) {
-            return false;
-        }
-        CategoryLabelEntity that = (CategoryLabelEntity) obj;
-        if (!ObjectUtils.equal(this.key, that.key)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,9 +99,7 @@ public class CategoryLabelEntity extends TickLabelEntity {
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = HashUtils.hashCode(result, this.key);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,11 +110,6 @@ public class CategoryLabelEntity extends TickLabelEntity {
      */
     @Override
     public String toString() {
-        StringBuilder buf = new StringBuilder("CategoryLabelEntity: ");
-        buf.append("category=");
-        buf.append(this.key);
-        buf.append(", tooltip=").append(getToolTipText());
-        buf.append(", url=").append(getURLText());
-        return buf.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

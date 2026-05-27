@@ -41,7 +41,6 @@
  *               exponent formatter (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 import java.text.DecimalFormat;
@@ -57,13 +56,19 @@ import java.text.ParsePosition;
  */
 public class LogFormat extends NumberFormat {
 
-    /** The log base value. */
+    /**
+     * The log base value.
+     */
     private double base;
 
-    /** The natural logarithm of the base value. */
+    /**
+     * The natural logarithm of the base value.
+     */
     private double baseLog;
 
-    /** The label for the log base (for example, "e"). */
+    /**
+     * The label for the log base (for example, "e").
+     */
     private String baseLabel;
 
     /**
@@ -73,10 +78,14 @@ public class LogFormat extends NumberFormat {
      */
     private String powerLabel;
 
-    /** A flag that controls whether or not the base is shown. */
+    /**
+     * A flag that controls whether or not the base is shown.
+     */
     private boolean showBase;
 
-    /** The number formatter for the exponent. */
+    /**
+     * The number formatter for the exponent.
+     */
     private NumberFormat formatter = new DecimalFormat("0.0#");
 
     /**
@@ -111,8 +120,7 @@ public class LogFormat extends NumberFormat {
      *
      * @since 1.0.10
      */
-    public LogFormat(double base, String baseLabel, String powerLabel,
-            boolean showBase) {
+    public LogFormat(double base, String baseLabel, String powerLabel, boolean showBase) {
         if (baseLabel == null) {
             throw new IllegalArgumentException("Null 'baseLabel' argument.");
         }
@@ -134,7 +142,7 @@ public class LogFormat extends NumberFormat {
      * @since 1.0.13.
      */
     public NumberFormat getExponentFormat() {
-        return (NumberFormat) this.formatter.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,10 +153,7 @@ public class LogFormat extends NumberFormat {
      * @since 1.0.13
      */
     public void setExponentFormat(NumberFormat format) {
-        if (format == null) {
-            throw new IllegalArgumentException("Null 'format' argument.");
-        }
-        this.formatter = format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,15 +177,8 @@ public class LogFormat extends NumberFormat {
      * @return A string buffer containing the formatted value.
      */
     @Override
-    public StringBuffer format(double number, StringBuffer toAppendTo,
-            FieldPosition pos) {
-        StringBuffer result = new StringBuffer();
-        if (this.showBase) {
-            result.append(this.baseLabel);
-            result.append(this.powerLabel);
-        }
-        result.append(this.formatter.format(calculateLog(number)));
-        return result;
+    public StringBuffer format(double number, StringBuffer toAppendTo, FieldPosition pos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,15 +192,8 @@ public class LogFormat extends NumberFormat {
      * @return The string buffer.
      */
     @Override
-    public StringBuffer format(long number, StringBuffer toAppendTo,
-            FieldPosition pos) {
-        StringBuffer result = new StringBuffer();
-        if (this.showBase) {
-            result.append(this.baseLabel);
-            result.append(this.powerLabel);
-        }
-        result.append(this.formatter.format(calculateLog(number)));
-        return result;
+    public StringBuffer format(long number, StringBuffer toAppendTo, FieldPosition pos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,8 +206,8 @@ public class LogFormat extends NumberFormat {
      * @return Always <code>null</code>.
      */
     @Override
-    public Number parse (String source, ParsePosition parsePosition) {
-        return null; // don't bother with parsing
+    public Number parse(String source, ParsePosition parsePosition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,29 +219,7 @@ public class LogFormat extends NumberFormat {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LogFormat)) {
-            return false;
-        }
-        LogFormat that = (LogFormat) obj;
-        if (this.base != that.base) {
-            return false;
-        }
-        if (!this.baseLabel.equals(that.baseLabel)) {
-            return false;
-        }
-        if (this.baseLog != that.baseLog) {
-            return false;
-        }
-        if (this.showBase != that.showBase) {
-            return false;
-        }
-        if (!this.formatter.equals(that.formatter)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,9 +229,6 @@ public class LogFormat extends NumberFormat {
      */
     @Override
     public Object clone() {
-        LogFormat clone = (LogFormat) super.clone();
-        clone.formatter = (NumberFormat) this.formatter.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

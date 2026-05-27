@@ -48,7 +48,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  * 
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.Font;
@@ -60,7 +59,6 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.ObjectUtils;
@@ -88,10 +86,11 @@ import org.jfree.data.xy.XYDataset;
  * <img src="../../../../../images/YIntervalRendererSample.png"
  * alt="YIntervalRendererSample.png">
  */
-public class YIntervalRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
+public class YIntervalRenderer extends AbstractXYItemRenderer implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -2951586537224143260L;
 
     /**
@@ -122,7 +121,7 @@ public class YIntervalRenderer extends AbstractXYItemRenderer
      * @since 1.0.10
      */
     public XYItemLabelGenerator getAdditionalItemLabelGenerator() {
-        return this.additionalItemLabelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,10 +136,8 @@ public class YIntervalRenderer extends AbstractXYItemRenderer
      *
      * @since 1.0.10
      */
-    public void setAdditionalItemLabelGenerator(
-            XYItemLabelGenerator generator) {
-        this.additionalItemLabelGenerator = generator;
-        fireChangeEvent();
+    public void setAdditionalItemLabelGenerator(XYItemLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +151,7 @@ public class YIntervalRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        return findRangeBounds(dataset, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,72 +173,8 @@ public class YIntervalRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index (ignored here).
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state, 
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot,
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        // setup for collecting optional entity info...
-        EntityCollection entities = null;
-        if (info != null) {
-            entities = info.getOwner().getEntityCollection();
-        }
-
-        IntervalXYDataset intervalDataset = (IntervalXYDataset) dataset;
-
-        double x = intervalDataset.getXValue(series, item);
-        double yLow   = intervalDataset.getStartYValue(series, item);
-        double yHigh  = intervalDataset.getEndYValue(series, item);
-
-        RectangleEdge xAxisLocation = plot.getDomainAxisEdge();
-        RectangleEdge yAxisLocation = plot.getRangeAxisEdge();
-
-        double xx = domainAxis.valueToJava2D(x, dataArea, xAxisLocation);
-        double yyLow = rangeAxis.valueToJava2D(yLow, dataArea, yAxisLocation);
-        double yyHigh = rangeAxis.valueToJava2D(yHigh, dataArea, yAxisLocation);
-
-        Paint p = getItemPaint(series, item);
-        Stroke s = getItemStroke(series, item);
-
-        Line2D line = null;
-        Shape shape = getItemShape(series, item);
-        Shape top = null;
-        Shape bottom = null;
-        PlotOrientation orientation = plot.getOrientation();
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            line = new Line2D.Double(yyLow, xx, yyHigh, xx);
-            top = ShapeUtils.createTranslatedShape(shape, yyHigh, xx);
-            bottom = ShapeUtils.createTranslatedShape(shape, yyLow, xx);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            line = new Line2D.Double(xx, yyLow, xx, yyHigh);
-            top = ShapeUtils.createTranslatedShape(shape, xx, yyHigh);
-            bottom = ShapeUtils.createTranslatedShape(shape, xx, yyLow);
-        }
-        g2.setPaint(p);
-        g2.setStroke(s);
-        g2.draw(line);
-
-        g2.fill(top);
-        g2.fill(bottom);
-
-        // for item labels, we have a special case because there is the
-        // possibility to draw (a) the regular item label near to just the
-        // upper y-value, or (b) the regular item label near the upper y-value
-        // PLUS an additional item label near the lower y-value.
-        if (isItemLabelVisible(series, item)) {
-            drawItemLabel(g2, orientation, dataset, series, item, xx, yyHigh,
-                    false);
-            drawAdditionalItemLabel(g2, orientation, dataset, series, item,
-                    xx, yyLow);
-        }
-
-        // add an entity for the item...
-        if (entities != null) {
-            addEntity(entities, line.getBounds(), dataset, series, item, 0.0,
-                    0.0);
-        }
-
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,28 +188,18 @@ public class YIntervalRenderer extends AbstractXYItemRenderer
      * @param x  the x coordinate (in Java2D space).
      * @param y  the y coordinate (in Java2D space).
      */
-    private void drawAdditionalItemLabel(Graphics2D g2,
-            PlotOrientation orientation, XYDataset dataset, int series,
-            int item, double x, double y) {
-
+    private void drawAdditionalItemLabel(Graphics2D g2, PlotOrientation orientation, XYDataset dataset, int series, int item, double x, double y) {
         if (this.additionalItemLabelGenerator == null) {
             return;
         }
-
         Font labelFont = getItemLabelFont(series, item);
         Paint paint = getItemLabelPaint(series, item);
         g2.setFont(labelFont);
         g2.setPaint(paint);
-        String label = this.additionalItemLabelGenerator.generateLabel(dataset,
-                series, item);
-
+        String label = this.additionalItemLabelGenerator.generateLabel(dataset, series, item);
         ItemLabelPosition position = getNegativeItemLabelPosition(series, item);
-        Point2D anchorPoint = calculateLabelAnchorPoint(
-                position.getItemLabelAnchor(), x, y, orientation);
-        TextUtilities.drawRotatedString(label, g2,
-                (float) anchorPoint.getX(), (float) anchorPoint.getY(),
-                position.getTextAnchor(), position.getAngle(),
-                position.getRotationAnchor());
+        Point2D anchorPoint = calculateLabelAnchorPoint(position.getItemLabelAnchor(), x, y, orientation);
+        TextUtilities.drawRotatedString(label, g2, (float) anchorPoint.getX(), (float) anchorPoint.getY(), position.getTextAnchor(), position.getAngle(), position.getRotationAnchor());
     }
 
     /**
@@ -288,18 +211,7 @@ public class YIntervalRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof YIntervalRenderer)) {
-            return false;
-        }
-        YIntervalRenderer that = (YIntervalRenderer) obj;
-        if (!ObjectUtils.equal(this.additionalItemLabelGenerator,
-                that.additionalItemLabelGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,7 +223,6 @@ public class YIntervalRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

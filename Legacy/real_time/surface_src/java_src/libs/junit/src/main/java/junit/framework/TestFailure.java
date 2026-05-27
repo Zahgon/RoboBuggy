@@ -3,7 +3,6 @@ package junit.framework;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
-
 /**
  * A {@code TestFailure} collects a failed test together with
  * the caught exception.
@@ -11,7 +10,9 @@ import java.io.StringWriter;
  * @see TestResult
  */
 public class TestFailure {
+
     protected Test fFailedTest;
+
     protected Throwable fThrownException;
 
     /**
@@ -26,14 +27,14 @@ public class TestFailure {
      * Gets the failed test.
      */
     public Test failedTest() {
-        return fFailedTest;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the thrown exception.
      */
     public Throwable thrownException() {
-        return fThrownException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,25 +42,22 @@ public class TestFailure {
      */
     @Override
     public String toString() {
-        return fFailedTest + ": " + fThrownException.getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a String containing the stack trace of the error
      * thrown by TestFailure.
      */
     public String trace() {
-        StringWriter stringWriter = new StringWriter();
-        PrintWriter writer = new PrintWriter(stringWriter);
-        thrownException().printStackTrace(writer);
-        return stringWriter.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a String containing the message from the thrown exception.
      */
     public String exceptionMessage() {
-        return thrownException().getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,6 +66,6 @@ public class TestFailure {
      * {@code false} otherwise.
      */
     public boolean isFailure() {
-        return thrownException() instanceof AssertionFailedError;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

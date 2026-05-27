@@ -37,7 +37,6 @@
  * 19-Jun-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.panel.selectionhandler;
 
 import java.awt.Paint;
@@ -47,21 +46,22 @@ import java.awt.Stroke;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.util.ShapeUtils;
 
 /**
  * A mouse handler that allows data items to be selected. The selection shape
  * is a rectangle that can be expanded by dragging the mouse away from the starting
- * point. 
- * 
+ * point.
+ *
  * Will only work together with a ChartPanel as event source
  * @author zinsmaie
  */
 public class RectangularRegionSelectionHandler extends RegionSelectionHandler {
 
-    /** a generated serial id. */
+    /**
+     * a generated serial id.
+     */
     private static final long serialVersionUID = -8496935828054326324L;
 
     /**
@@ -92,16 +92,15 @@ public class RectangularRegionSelectionHandler extends RegionSelectionHandler {
         this.selectionRect = null;
         this.startPoint = null;
     }
-    
+
     /**
      * Creates a new selection handler with the specified attributes.
-     * 
+     *
      * @param outlineStroke  the outline stroke.
      * @param outlinePaint  the outline paint.
      * @param fillPaint  the fill paint.
      */
-    public RectangularRegionSelectionHandler(Stroke outlineStroke,
-            Paint outlinePaint, Paint fillPaint) {
+    public RectangularRegionSelectionHandler(Stroke outlineStroke, Paint outlinePaint, Paint fillPaint) {
         super(outlineStroke, outlinePaint, fillPaint);
         this.selectionRect = null;
         this.startPoint = null;
@@ -109,51 +108,23 @@ public class RectangularRegionSelectionHandler extends RegionSelectionHandler {
 
     /**
      * starts the rectangle selection by fixing the left upper corner of the rectangle
-     * 
+     *
      * @param e the event.
      */
     @Override
     public void mousePressed(MouseEvent e) {
-        if (!(e.getSource() instanceof ChartPanel)) {
-            return;
-        }
-        ChartPanel panel = (ChartPanel) e.getSource();
-        Rectangle2D dataArea = panel.getScreenDataArea();
-        if (dataArea.contains(e.getPoint())) {
-            SelectionManager selectionManager = panel.getSelectionManager();
-            if (selectionManager != null) {
-                if (!e.isShiftDown()) {
-                    selectionManager.clearSelection();
-                }
-                Point pt = e.getPoint();
-                this.startPoint = new Point(pt);
-                this.selectionRect = new Rectangle(pt.x, pt.y, 1, 1);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * adjusts with and height of the rectangle by expanding it to the actual 
+     * adjusts with and height of the rectangle by expanding it to the actual
      * position
-     * 
+     *
      * @param e the event.
      */
     @Override
     public void mouseDragged(MouseEvent e) {
-        ChartPanel panel = (ChartPanel) e.getSource();
-        if (this.startPoint == null) {
-            panel.clearLiveMouseHandler();
-            return; // we never started a selection
-        }
-        Point pt = e.getPoint();
-        Point2D pt2 = ShapeUtils.getPointInRectangle(pt.x, pt.y,
-                panel.getScreenDataArea());
-
-        selectionRect = getRect(startPoint, pt2);
-        panel.setSelectionShape(selectionRect);
-        panel.setSelectionFillPaint(this.fillPaint);
-        panel.setSelectionOutlinePaint(this.outlinePaint);
-        panel.repaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,26 +134,9 @@ public class RectangularRegionSelectionHandler extends RegionSelectionHandler {
      */
     @Override
     public void mouseReleased(MouseEvent e) {
-        ChartPanel panel = (ChartPanel) e.getSource();
-        if (this.startPoint == null) {
-            panel.clearLiveMouseHandler();
-            return; // we never started a selection
-        }
-        SelectionManager selectionManager = panel.getSelectionManager();
-
-        // do something with the selection shape
-        if (selectionManager != null) {
-            selectionManager.select(selectionRect);
-        }
-
-        panel.setSelectionShape(null);
-        this.selectionRect = null;
-        this.startPoint = null;
-        panel.repaint();
-        panel.clearLiveMouseHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
     /**
      * creates a rectangle from two points
      * @param p1 one corner point
@@ -192,7 +146,6 @@ public class RectangularRegionSelectionHandler extends RegionSelectionHandler {
     private Rectangle getRect(Point2D p1, Point2D p2) {
         int minX, minY;
         int w, h;
-
         // process x and w
         if (p1.getX() < p2.getX()) {
             minX = (int) p1.getX();
@@ -204,7 +157,6 @@ public class RectangularRegionSelectionHandler extends RegionSelectionHandler {
                 w = 1;
             }
         }
-
         // process y and h
         if (p1.getY() < p2.getY()) {
             minY = (int) p1.getY();
@@ -216,7 +168,6 @@ public class RectangularRegionSelectionHandler extends RegionSelectionHandler {
                 h = 1;
             }
         }
-
         return new Rectangle(minX, minY, w, h);
     }
 }

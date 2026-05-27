@@ -46,27 +46,30 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.PublicCloneable;
 
 /**
  * A (key, value) pair.  This class provides a default implementation
  * of the {@link KeyedValue} interface.
  */
-public class DefaultKeyedValue implements KeyedValue, Cloneable,
-        PublicCloneable, Serializable {
+public class DefaultKeyedValue implements KeyedValue, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7388924517460437712L;
 
-    /** The key. */
+    /**
+     * The key.
+     */
     private Comparable key;
 
-    /** The value. */
+    /**
+     * The value.
+     */
     private Number value;
 
     /**
@@ -91,7 +94,7 @@ public class DefaultKeyedValue implements KeyedValue, Cloneable,
      */
     @Override
     public Comparable getKey() {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +104,7 @@ public class DefaultKeyedValue implements KeyedValue, Cloneable,
      */
     @Override
     public Number getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +113,7 @@ public class DefaultKeyedValue implements KeyedValue, Cloneable,
      * @param value  the value (<code>null</code> permitted).
      */
     public synchronized void setValue(Number value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,22 +125,7 @@ public class DefaultKeyedValue implements KeyedValue, Cloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultKeyedValue)) {
-            return false;
-        }
-        DefaultKeyedValue that = (DefaultKeyedValue) obj;
-
-        if (!this.key.equals(that.key)) {
-            return false;
-        }
-        if (this.value != null
-                ? !this.value.equals(that.value) : that.value != null) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,10 +135,7 @@ public class DefaultKeyedValue implements KeyedValue, Cloneable,
      */
     @Override
     public int hashCode() {
-        int result;
-        result = (this.key != null ? this.key.hashCode() : 0);
-        result = 29 * result + (this.value != null ? this.value.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,8 +150,7 @@ public class DefaultKeyedValue implements KeyedValue, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultKeyedValue clone = (DefaultKeyedValue) super.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +161,6 @@ public class DefaultKeyedValue implements KeyedValue, Cloneable,
      */
     @Override
     public String toString() {
-        return "(" + this.key.toString() + ", " + this.value.toString() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

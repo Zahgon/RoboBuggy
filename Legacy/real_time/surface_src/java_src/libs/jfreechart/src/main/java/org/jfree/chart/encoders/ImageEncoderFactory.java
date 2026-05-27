@@ -41,7 +41,6 @@
  * 02-Feb-2007 : Removed author tags all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.chart.encoders;
 
 import java.util.HashMap;
@@ -52,7 +51,9 @@ import java.util.HashMap;
  */
 public class ImageEncoderFactory {
 
-    /** Storage for the encoders. */
+    /**
+     * Storage for the encoders.
+     */
     private static HashMap<String, String> encoders = null;
 
     static {
@@ -75,9 +76,8 @@ public class ImageEncoderFactory {
      * @param format  The image format name.
      * @param imageEncoderClassName  The name of the ImageEncoder class.
      */
-    public static void setImageEncoder(String format,
-                                       String imageEncoderClassName) {
-        encoders.put(format, imageEncoderClassName);
+    public static void setImageEncoder(String format, String imageEncoderClassName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,20 +88,7 @@ public class ImageEncoderFactory {
      * @return The ImageEncoder or <code>null</code> if none available.
      */
     public static ImageEncoder newInstance(String format) {
-        ImageEncoder imageEncoder = null;
-        String className = encoders.get(format);
-        if (className == null) {
-            throw new IllegalArgumentException("Unsupported image format - "
-                    + format);
-        }
-        try {
-            Class imageEncoderClass = Class.forName(className);
-            imageEncoder = (ImageEncoder) imageEncoderClass.newInstance();
-        }
-        catch (Exception e) {
-            throw new IllegalArgumentException(e.toString());
-        }
-        return imageEncoder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,9 +100,7 @@ public class ImageEncoderFactory {
      * @return The ImageEncoder or <code>null</code> if none available.
      */
     public static ImageEncoder newInstance(String format, float quality) {
-        ImageEncoder imageEncoder = newInstance(format);
-        imageEncoder.setQuality(quality);
-        return imageEncoder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,11 +111,8 @@ public class ImageEncoderFactory {
      *
      * @return The ImageEncoder or <code>null</code> if none available.
      */
-    public static ImageEncoder newInstance(String format,
-                                           boolean encodingAlpha) {
-        ImageEncoder imageEncoder = newInstance(format);
-        imageEncoder.setEncodingAlpha(encodingAlpha);
-        return imageEncoder;
+    public static ImageEncoder newInstance(String format, boolean encodingAlpha) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,12 +124,7 @@ public class ImageEncoderFactory {
      *
      * @return The ImageEncoder or <code>null</code> if none available.
      */
-    public static ImageEncoder newInstance(String format, float quality,
-                                           boolean encodingAlpha) {
-        ImageEncoder imageEncoder = newInstance(format);
-        imageEncoder.setQuality(quality);
-        imageEncoder.setEncodingAlpha(encodingAlpha);
-        return imageEncoder;
+    public static ImageEncoder newInstance(String format, float quality, boolean encodingAlpha) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

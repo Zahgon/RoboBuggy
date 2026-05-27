@@ -90,7 +90,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
@@ -117,7 +116,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 import org.jfree.chart.LegendItem;
-
 import org.jfree.chart.axis.NumberAxis;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.event.PlotChangeEvent;
@@ -151,68 +149,106 @@ import org.jfree.data.general.ValueDataset;
  * <li>settable display location for the value text.</li>
  * </ol>
  */
-public class ThermometerPlot extends Plot implements ValueAxisPlot,
-        Zoomable, Cloneable, Serializable {
+public class ThermometerPlot extends Plot implements ValueAxisPlot, Zoomable, Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 4087093313147984390L;
 
-    /** A constant for unit type 'None'. */
+    /**
+     * A constant for unit type 'None'.
+     */
     public static final int UNITS_NONE = 0;
 
-    /** A constant for unit type 'Fahrenheit'. */
+    /**
+     * A constant for unit type 'Fahrenheit'.
+     */
     public static final int UNITS_FAHRENHEIT = 1;
 
-    /** A constant for unit type 'Celcius'. */
+    /**
+     * A constant for unit type 'Celcius'.
+     */
     public static final int UNITS_CELCIUS = 2;
 
-    /** A constant for unit type 'Kelvin'. */
+    /**
+     * A constant for unit type 'Kelvin'.
+     */
     public static final int UNITS_KELVIN = 3;
 
-    /** A constant for the value label position (no label). */
+    /**
+     * A constant for the value label position (no label).
+     */
     public static final int NONE = 0;
 
-    /** A constant for the value label position (right of the thermometer). */
+    /**
+     * A constant for the value label position (right of the thermometer).
+     */
     public static final int RIGHT = 1;
 
-    /** A constant for the value label position (left of the thermometer). */
+    /**
+     * A constant for the value label position (left of the thermometer).
+     */
     public static final int LEFT = 2;
 
-    /** A constant for the value label position (in the thermometer bulb). */
+    /**
+     * A constant for the value label position (in the thermometer bulb).
+     */
     public static final int BULB = 3;
 
-    /** A constant for the 'normal' range. */
+    /**
+     * A constant for the 'normal' range.
+     */
     public static final int NORMAL = 0;
 
-    /** A constant for the 'warning' range. */
+    /**
+     * A constant for the 'warning' range.
+     */
     public static final int WARNING = 1;
 
-    /** A constant for the 'critical' range. */
+    /**
+     * A constant for the 'critical' range.
+     */
     public static final int CRITICAL = 2;
 
-    /** The axis gap. */
+    /**
+     * The axis gap.
+     */
     protected static final int AXIS_GAP = 10;
 
-    /** The unit strings. */
-    protected static final String[] UNITS = {"", "\u00B0F", "\u00B0C",
-            "\u00B0K"};
+    /**
+     * The unit strings.
+     */
+    protected static final String[] UNITS = { "", "\u00B0F", "\u00B0C", "\u00B0K" };
 
-    /** Index for low value in subrangeInfo matrix. */
+    /**
+     * Index for low value in subrangeInfo matrix.
+     */
     protected static final int RANGE_LOW = 0;
 
-    /** Index for high value in subrangeInfo matrix. */
+    /**
+     * Index for high value in subrangeInfo matrix.
+     */
     protected static final int RANGE_HIGH = 1;
 
-    /** Index for display low value in subrangeInfo matrix. */
+    /**
+     * Index for display low value in subrangeInfo matrix.
+     */
     protected static final int DISPLAY_LOW = 2;
 
-    /** Index for display high value in subrangeInfo matrix. */
+    /**
+     * Index for display high value in subrangeInfo matrix.
+     */
     protected static final int DISPLAY_HIGH = 3;
 
-    /** The default lower bound. */
+    /**
+     * The default lower bound.
+     */
     protected static final double DEFAULT_LOWER_BOUND = 0.0;
 
-    /** The default upper bound. */
+    /**
+     * The default upper bound.
+     */
     protected static final double DEFAULT_UPPER_BOUND = 100.0;
 
     /**
@@ -236,16 +272,24 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     protected static final int DEFAULT_GAP = 5;
 
-    /** The dataset for the plot. */
+    /**
+     * The dataset for the plot.
+     */
     private ValueDataset dataset;
 
-    /** The range axis. */
+    /**
+     * The range axis.
+     */
     private ValueAxis rangeAxis;
 
-    /** The lower bound for the thermometer. */
+    /**
+     * The lower bound for the thermometer.
+     */
     private double lowerBound = DEFAULT_LOWER_BOUND;
 
-    /** The upper bound for the thermometer. */
+    /**
+     * The upper bound for the thermometer.
+     */
     private double upperBound = DEFAULT_UPPER_BOUND;
 
     /**
@@ -274,45 +318,65 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     private RectangleInsets padding;
 
-    /** Stroke for drawing the thermometer */
+    /**
+     * Stroke for drawing the thermometer
+     */
     private transient Stroke thermometerStroke = new BasicStroke(1.0f);
 
-    /** Paint for drawing the thermometer */
+    /**
+     * Paint for drawing the thermometer
+     */
     private transient Paint thermometerPaint = Color.BLACK;
 
-    /** The display units */
+    /**
+     * The display units
+     */
     private int units = UNITS_CELCIUS;
 
-    /** The value label position. */
+    /**
+     * The value label position.
+     */
     private int valueLocation = BULB;
 
-    /** The position of the axis **/
+    /**
+     * The position of the axis *
+     */
     private int axisLocation = LEFT;
 
-    /** The font to write the value in */
+    /**
+     * The font to write the value in
+     */
     private Font valueFont = new Font("SansSerif", Font.BOLD, 16);
 
-    /** Colour that the value is written in */
+    /**
+     * Colour that the value is written in
+     */
     private transient Paint valuePaint = Color.WHITE;
 
-    /** Number format for the value */
+    /**
+     * Number format for the value
+     */
     private NumberFormat valueFormat = new DecimalFormat();
 
-    /** The default paint for the mercury in the thermometer. */
+    /**
+     * The default paint for the mercury in the thermometer.
+     */
     private transient Paint mercuryPaint = Color.LIGHT_GRAY;
 
-    /** A flag that controls whether value lines are drawn. */
+    /**
+     * A flag that controls whether value lines are drawn.
+     */
     private boolean showValueLines = false;
 
-    /** The display sub-range. */
+    /**
+     * The display sub-range.
+     */
     private int subrange = -1;
 
-    /** The start and end values for the subranges. */
-    private double[][] subrangeInfo = {
-        {0.0, 50.0, 0.0, 50.0},
-        {50.0, 75.0, 50.0, 75.0},
-        {75.0, 100.0, 75.0, 100.0}
-    };
+    /**
+     * The start and end values for the subranges.
+     */
+    private double[][] subrangeInfo = { { 0.0, 50.0, 0.0, 50.0 }, { 50.0, 75.0, 50.0, 75.0 }, { 75.0, 100.0, 75.0, 100.0 } };
 
     /**
      * A flag that controls whether or not the axis range adjusts to the
@@ -326,23 +390,30 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     private boolean useSubrangePaint = true;
 
-    /** Paint for each range */
-    private transient Paint[] subrangePaint = {Color.GREEN, Color.ORANGE,
-            Color.RED};
+    /**
+     * Paint for each range
+     */
+    private transient Paint[] subrangePaint = { Color.GREEN, Color.ORANGE, Color.RED };
 
-    /** A flag that controls whether the sub-range indicators are visible. */
+    /**
+     * A flag that controls whether the sub-range indicators are visible.
+     */
     private boolean subrangeIndicatorsVisible = true;
 
-    /** The stroke for the sub-range indicators. */
+    /**
+     * The stroke for the sub-range indicators.
+     */
     private transient Stroke subrangeIndicatorStroke = new BasicStroke(2.0f);
 
-    /** The range indicator stroke. */
+    /**
+     * The range indicator stroke.
+     */
     private transient Stroke rangeIndicatorStroke = new BasicStroke(3.0f);
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
     /**
      * Creates a new thermometer plot.
@@ -357,11 +428,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param dataset  the data set.
      */
     public ThermometerPlot(ValueDataset dataset) {
-
         super();
-
-        this.padding = new RectangleInsets(UnitType.RELATIVE, 0.05, 0.05, 0.05,
-                0.05);
+        this.padding = new RectangleInsets(UnitType.RELATIVE, 0.05, 0.05, 0.05, 0.05);
         this.dataset = dataset;
         if (dataset != null) {
             dataset.addChangeListener(this);
@@ -383,7 +451,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setDataset(ValueDataset)
      */
     public ValueDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -395,24 +463,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getDataset()
      */
     public void setDataset(ValueDataset dataset) {
-
-        // if there is an existing dataset, remove the plot from the list
-        // of change listeners...
-        ValueDataset existing = this.dataset;
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-
-        // set the new dataset, and register the chart as a change listener...
-        this.dataset = dataset;
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self...
-        DatasetChangeEvent event = new DatasetChangeEvent(this, dataset);
-        datasetChanged(event);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +474,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setRangeAxis(ValueAxis)
      */
     public ValueAxis getRangeAxis() {
-        return this.rangeAxis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,16 +486,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getRangeAxis()
      */
     public void setRangeAxis(ValueAxis axis) {
-        if (axis == null) {
-            throw new IllegalArgumentException("Null 'axis' argument.");
-        }
-        // plot is registered as a listener with the existing axis...
-        this.rangeAxis.removeChangeListener(this);
-
-        axis.setPlot(this);
-        axis.addChangeListener(this);
-        this.rangeAxis = axis;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -456,7 +498,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setLowerBound(double)
      */
     public double getLowerBound() {
-        return this.lowerBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -467,8 +509,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getLowerBound()
      */
     public void setLowerBound(double lower) {
-        this.lowerBound = lower;
-        setAxisRange();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,7 +521,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setUpperBound(double)
      */
     public double getUpperBound() {
-        return this.upperBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -491,8 +532,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getUpperBound()
      */
     public void setUpperBound(double upper) {
-        this.upperBound = upper;
-        setAxisRange();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -502,9 +542,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param upper  the upper bound.
      */
     public void setRange(double lower, double upper) {
-        this.lowerBound = lower;
-        this.upperBound = upper;
-        setAxisRange();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -516,7 +554,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setPadding(RectangleInsets)
      */
     public RectangleInsets getPadding() {
-        return this.padding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,11 +566,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getPadding()
      */
     public void setPadding(RectangleInsets padding) {
-        if (padding == null) {
-            throw new IllegalArgumentException("Null 'padding' argument.");
-        }
-        this.padding = padding;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -544,7 +578,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getThermometerPaint()
      */
     public Stroke getThermometerStroke() {
-        return this.thermometerStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -556,10 +590,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getThermometerStroke()
      */
     public void setThermometerStroke(Stroke s) {
-        if (s != null) {
-            this.thermometerStroke = s;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -571,7 +602,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getThermometerStroke()
      */
     public Paint getThermometerPaint() {
-        return this.thermometerPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -583,10 +614,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getThermometerPaint()
      */
     public void setThermometerPaint(Paint paint) {
-        if (paint != null) {
-            this.thermometerPaint = paint;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -599,7 +627,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setUnits(int)
      */
     public int getUnits() {
-        return this.units;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -618,12 +646,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getUnits()
      */
     public void setUnits(int u) {
-        if ((u >= 0) && (u < UNITS.length)) {
-            if (this.units != u) {
-                this.units = u;
-                fireChangeEvent();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -634,7 +657,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      *         {@link #LEFT} and {@link #BULB}.).
      */
     public int getValueLocation() {
-        return this.valueLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -650,13 +673,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param location  the location.
      */
     public void setValueLocation(int location) {
-        if ((location >= 0) && (location < 4)) {
-            this.valueLocation = location;
-            fireChangeEvent();
-        }
-        else {
-            throw new IllegalArgumentException("Location not recognised.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -668,7 +685,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setAxisLocation(int)
      */
     public int getAxisLocation() {
-        return this.axisLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -682,13 +699,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getAxisLocation()
      */
     public void setAxisLocation(int location) {
-        if ((location >= 0) && (location < 3)) {
-            this.axisLocation = location;
-            fireChangeEvent();
-        }
-        else {
-            throw new IllegalArgumentException("Location not recognised.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -699,7 +710,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setValueFont(Font)
      */
     public Font getValueFont() {
-        return this.valueFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -710,24 +721,18 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getValueFont()
      */
     public void setValueFont(Font f) {
-        if (f == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        if (!this.valueFont.equals(f)) {
-            this.valueFont = f;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the paint used to display the current value.
-    *
+     *
      * @return The paint.
      *
      * @see #setValuePaint(Paint)
      */
     public Paint getValuePaint() {
-        return this.valuePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -739,17 +744,10 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getValuePaint()
      */
     public void setValuePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        if (!this.valuePaint.equals(paint)) {
-            this.valuePaint = paint;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // FIXME: No getValueFormat() method?
-
     /**
      * Sets the formatter for the value label and sends a
      * {@link PlotChangeEvent} to all registered listeners.
@@ -757,11 +755,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param formatter  the new formatter (<code>null</code> not permitted).
      */
     public void setValueFormat(NumberFormat formatter) {
-        if (formatter == null) {
-            throw new IllegalArgumentException("Null 'formatter' argument.");
-        }
-        this.valueFormat = formatter;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -772,7 +766,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setMercuryPaint(Paint)
      */
     public Paint getMercuryPaint() {
-        return this.mercuryPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,11 +778,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getMercuryPaint()
      */
     public void setMercuryPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.mercuryPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -799,7 +789,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param hi  the high value for the range
      */
     public void setSubrangeInfo(int range, double low, double hi) {
-        setSubrangeInfo(range, low, hi, low, hi);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -811,17 +801,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param displayLow  the new rangeInfo value
      * @param displayHigh  the new rangeInfo value
      */
-    public void setSubrangeInfo(int range,
-                                double rangeLow, double rangeHigh,
-                                double displayLow, double displayHigh) {
-
-        if ((range >= 0) && (range < 3)) {
-            setSubrange(range, rangeLow, rangeHigh);
-            setDisplayRange(range, displayLow, displayHigh);
-            setAxisRange();
-            fireChangeEvent();
-        }
-
+    public void setSubrangeInfo(int range, double rangeLow, double rangeHigh, double displayLow, double displayHigh) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -832,10 +813,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param high  the high value.
      */
     public void setSubrange(int range, double low, double high) {
-        if ((range >= 0) && (range < 3)) {
-            this.subrangeInfo[range][RANGE_HIGH] = high;
-            this.subrangeInfo[range][RANGE_LOW] = low;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -846,21 +824,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param high  the high value.
      */
     public void setDisplayRange(int range, double low, double high) {
-
-        if ((range >= 0) && (range < this.subrangeInfo.length)
-            && isValidNumber(high) && isValidNumber(low)) {
-
-            if (high > low) {
-                this.subrangeInfo[range][DISPLAY_HIGH] = high;
-                this.subrangeInfo[range][DISPLAY_LOW] = low;
-            }
-            else {
-                this.subrangeInfo[range][DISPLAY_HIGH] = low;
-                this.subrangeInfo[range][DISPLAY_LOW] = high;
-            }
-
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -873,12 +837,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setSubrangePaint(int, Paint)
      */
     public Paint getSubrangePaint(int range) {
-        if ((range >= 0) && (range < this.subrangePaint.length)) {
-            return this.subrangePaint[range];
-        }
-        else {
-            return this.mercuryPaint;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -891,11 +850,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getSubrangePaint(int)
      */
     public void setSubrangePaint(int range, Paint paint) {
-        if ((range >= 0)
-                && (range < this.subrangePaint.length) && (paint != null)) {
-            this.subrangePaint[range] = paint;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -905,7 +860,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @return The flag.
      */
     public boolean getFollowDataInSubranges() {
-        return this.followDataInSubranges;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -915,8 +870,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param flag  the flag.
      */
     public void setFollowDataInSubranges(boolean flag) {
-        this.followDataInSubranges = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -928,7 +882,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #setUseSubrangePaint(boolean)
      */
     public boolean getUseSubrangePaint() {
-        return this.useSubrangePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -939,19 +893,18 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @see #getUseSubrangePaint()
      */
     public void setUseSubrangePaint(boolean flag) {
-        this.useSubrangePaint = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the bulb radius, in Java2D units.
-
+     *
      * @return The bulb radius.
      *
      * @since 1.0.7
      */
     public int getBulbRadius() {
-        return this.bulbRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -965,8 +918,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     public void setBulbRadius(int r) {
-        this.bulbRadius = r;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -978,7 +930,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     public int getBulbDiameter() {
-        return getBulbRadius() * 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -991,7 +943,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     public int getColumnRadius() {
-        return this.columnRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1005,8 +957,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     public void setColumnRadius(int r) {
-        this.columnRadius = r;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1018,7 +969,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     public int getColumnDiameter() {
-        return getColumnRadius() * 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1032,7 +983,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     public int getGap() {
-        return this.gap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1047,8 +998,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     public void setGap(int gap) {
-        this.gap = gap;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1062,201 +1012,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param info  collects info about the drawing.
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-                     PlotState parentState,
-                     PlotRenderingInfo info) {
-
-        RoundRectangle2D outerStem = new RoundRectangle2D.Double();
-        RoundRectangle2D innerStem = new RoundRectangle2D.Double();
-        RoundRectangle2D mercuryStem = new RoundRectangle2D.Double();
-        Ellipse2D outerBulb = new Ellipse2D.Double();
-        Ellipse2D innerBulb = new Ellipse2D.Double();
-        String temp = null;
-        FontMetrics metrics = null;
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust for insets...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-        drawBackground(g2, area);
-
-        // adjust for padding...
-        Rectangle2D interior = (Rectangle2D) area.clone();
-        this.padding.trim(interior);
-        int midX = (int) (interior.getX() + (interior.getWidth() / 2));
-        int midY = (int) (interior.getY() + (interior.getHeight() / 2));
-        int stemTop = (int) (interior.getMinY() + getBulbRadius());
-        int stemBottom = (int) (interior.getMaxY() - getBulbDiameter());
-        Rectangle2D dataArea = new Rectangle2D.Double(midX - getColumnRadius(),
-                stemTop, getColumnRadius(), stemBottom - stemTop);
-
-        outerBulb.setFrame(midX - getBulbRadius(), stemBottom,
-                getBulbDiameter(), getBulbDiameter());
-
-        outerStem.setRoundRect(midX - getColumnRadius(), interior.getMinY(),
-                getColumnDiameter(), stemBottom + getBulbDiameter() - stemTop,
-                getColumnDiameter(), getColumnDiameter());
-
-        Area outerThermometer = new Area(outerBulb);
-        Area tempArea = new Area(outerStem);
-        outerThermometer.add(tempArea);
-
-        innerBulb.setFrame(midX - getBulbRadius() + getGap(), stemBottom
-                + getGap(), getBulbDiameter() - getGap() * 2, getBulbDiameter()
-                - getGap() * 2);
-
-        innerStem.setRoundRect(midX - getColumnRadius() + getGap(),
-                interior.getMinY() + getGap(), getColumnDiameter()
-                - getGap() * 2, stemBottom + getBulbDiameter() - getGap() * 2
-                - stemTop, getColumnDiameter() - getGap() * 2,
-                getColumnDiameter() - getGap() * 2);
-
-        Area innerThermometer = new Area(innerBulb);
-        tempArea = new Area(innerStem);
-        innerThermometer.add(tempArea);
-
-        if ((this.dataset != null) && (this.dataset.getValue() != null)) {
-            double current = this.dataset.getValue().doubleValue();
-            double ds = this.rangeAxis.valueToJava2D(current, dataArea,
-                    RectangleEdge.LEFT);
-
-            int i = getColumnDiameter() - getGap() * 2; // already calculated
-            int j = getColumnRadius() - getGap(); // already calculated
-            int l = (i / 2);
-            int k = (int) Math.round(ds);
-            if (k < (getGap() + interior.getMinY())) {
-                k = (int) (getGap() + interior.getMinY());
-                l = getBulbRadius();
-            }
-
-            Area mercury = new Area(innerBulb);
-
-            if (k < (stemBottom + getBulbRadius())) {
-                mercuryStem.setRoundRect(midX - j, k, i,
-                        (stemBottom + getBulbRadius()) - k, l, l);
-                tempArea = new Area(mercuryStem);
-                mercury.add(tempArea);
-            }
-
-            g2.setPaint(getCurrentPaint());
-            g2.fill(mercury);
-
-            // draw range indicators...
-            if (this.subrangeIndicatorsVisible) {
-                g2.setStroke(this.subrangeIndicatorStroke);
-                Range range = this.rangeAxis.getRange();
-
-                // draw start of normal range
-                double value = this.subrangeInfo[NORMAL][RANGE_LOW];
-                if (range.contains(value)) {
-                    double x = midX + getColumnRadius() + 2;
-                    double y = this.rangeAxis.valueToJava2D(value, dataArea,
-                            RectangleEdge.LEFT);
-                    Line2D line = new Line2D.Double(x, y, x + 10, y);
-                    g2.setPaint(this.subrangePaint[NORMAL]);
-                    g2.draw(line);
-                }
-
-                // draw start of warning range
-                value = this.subrangeInfo[WARNING][RANGE_LOW];
-                if (range.contains(value)) {
-                    double x = midX + getColumnRadius() + 2;
-                    double y = this.rangeAxis.valueToJava2D(value, dataArea,
-                            RectangleEdge.LEFT);
-                    Line2D line = new Line2D.Double(x, y, x + 10, y);
-                    g2.setPaint(this.subrangePaint[WARNING]);
-                    g2.draw(line);
-                }
-
-                // draw start of critical range
-                value = this.subrangeInfo[CRITICAL][RANGE_LOW];
-                if (range.contains(value)) {
-                    double x = midX + getColumnRadius() + 2;
-                    double y = this.rangeAxis.valueToJava2D(value, dataArea,
-                            RectangleEdge.LEFT);
-                    Line2D line = new Line2D.Double(x, y, x + 10, y);
-                    g2.setPaint(this.subrangePaint[CRITICAL]);
-                    g2.draw(line);
-                }
-            }
-
-            // draw the axis...
-            if ((this.rangeAxis != null) && (this.axisLocation != NONE)) {
-                int drawWidth = AXIS_GAP;
-                if (this.showValueLines) {
-                    drawWidth += getColumnDiameter();
-                }
-                Rectangle2D drawArea;
-                double cursor = 0;
-
-                switch (this.axisLocation) {
-                    case RIGHT:
-                        cursor = midX + getColumnRadius();
-                        drawArea = new Rectangle2D.Double(cursor,
-                                stemTop, drawWidth, (stemBottom - stemTop + 1));
-                        this.rangeAxis.draw(g2, cursor, area, drawArea,
-                                RectangleEdge.RIGHT, null);
-                        break;
-
-                    case LEFT:
-                    default:
-                        //cursor = midX - COLUMN_RADIUS - AXIS_GAP;
-                        cursor = midX - getColumnRadius();
-                        drawArea = new Rectangle2D.Double(cursor, stemTop,
-                                drawWidth, (stemBottom - stemTop + 1));
-                        this.rangeAxis.draw(g2, cursor, area, drawArea,
-                                RectangleEdge.LEFT, null);
-                        break;
-                }
-
-            }
-
-            // draw text value on screen
-            g2.setFont(this.valueFont);
-            g2.setPaint(this.valuePaint);
-            metrics = g2.getFontMetrics();
-            switch (this.valueLocation) {
-                case RIGHT:
-                    g2.drawString(this.valueFormat.format(current),
-                            midX + getColumnRadius() + getGap(), midY);
-                    break;
-                case LEFT:
-                    String valueString = this.valueFormat.format(current);
-                    int stringWidth = metrics.stringWidth(valueString);
-                    g2.drawString(valueString, midX - getColumnRadius()
-                            - getGap() - stringWidth, midY);
-                    break;
-                case BULB:
-                    temp = this.valueFormat.format(current);
-                    i = metrics.stringWidth(temp) / 2;
-                    g2.drawString(temp, midX - i,
-                            stemBottom + getBulbRadius() + getGap());
-                    break;
-                default:
-            }
-            /***/
-        }
-
-        g2.setPaint(this.thermometerPaint);
-        g2.setFont(this.valueFont);
-
-        //  draw units indicator
-        metrics = g2.getFontMetrics();
-        int tickX1 = midX - getColumnRadius() - getGap() * 2
-                     - metrics.stringWidth(UNITS[this.units]);
-        if (tickX1 > area.getMinX()) {
-            g2.drawString(UNITS[this.units], tickX1,
-                    (int) (area.getMinY() + 20));
-        }
-
-        // draw thermometer outline
-        g2.setStroke(this.thermometerStroke);
-        g2.draw(outerThermometer);
-        g2.draw(innerThermometer);
-
-        drawOutline(g2, area);
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1268,7 +1025,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public void zoom(double percent) {
-        // intentionally blank
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1278,7 +1035,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public String getPlotType() {
-        return localizationResources.getString("Thermometer_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1288,26 +1045,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        if (this.dataset != null) {
-            Number vn = this.dataset.getValue();
-            if (vn != null) {
-                double value = vn.doubleValue();
-                if (inSubrange(NORMAL, value)) {
-                    this.subrange = NORMAL;
-                }
-                else if (inSubrange(WARNING, value)) {
-                   this.subrange = WARNING;
-                }
-                else if (inSubrange(CRITICAL, value)) {
-                    this.subrange = CRITICAL;
-                }
-                else {
-                    this.subrange = -1;
-                }
-                setAxisRange();
-            }
-        }
-        super.datasetChanged(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1319,21 +1057,14 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public Range getDataRange(ValueAxis axis) {
-       return new Range(this.lowerBound, this.upperBound);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the axis range to the current values in the rangeInfo array.
      */
     protected void setAxisRange() {
-        if ((this.subrange >= 0) && (this.followDataInSubranges)) {
-            this.rangeAxis.setRange(
-                    new Range(this.subrangeInfo[this.subrange][DISPLAY_LOW],
-                    this.subrangeInfo[this.subrange][DISPLAY_HIGH]));
-        }
-        else {
-            this.rangeAxis.setRange(this.lowerBound, this.upperBound);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1344,7 +1075,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        return new ArrayList<LegendItem>(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1354,7 +1085,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public PlotOrientation getOrientation() {
-        return PlotOrientation.VERTICAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1366,7 +1097,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      *         <code>false</code> otherwise.
      */
     protected static boolean isValidNumber(double d) {
-        return (!(Double.isNaN(d) || Double.isInfinite(d)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1378,8 +1109,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @return A boolean.
      */
     private boolean inSubrange(int subrange, double value) {
-        return (value > this.subrangeInfo[subrange][RANGE_LOW]
-            && value <= this.subrangeInfo[subrange][RANGE_HIGH]);
+        return (value > this.subrangeInfo[subrange][RANGE_LOW] && value <= this.subrangeInfo[subrange][RANGE_HIGH]);
     }
 
     /**
@@ -1395,11 +1125,9 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
             double value = this.dataset.getValue().doubleValue();
             if (inSubrange(NORMAL, value)) {
                 result = this.subrangePaint[NORMAL];
-            }
-            else if (inSubrange(WARNING, value)) {
+            } else if (inSubrange(WARNING, value)) {
                 result = this.subrangePaint[WARNING];
-            }
-            else if (inSubrange(CRITICAL, value)) {
+            } else if (inSubrange(CRITICAL, value)) {
                 result = this.subrangePaint[CRITICAL];
             }
         }
@@ -1416,88 +1144,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ThermometerPlot)) {
-            return false;
-        }
-        ThermometerPlot that = (ThermometerPlot) obj;
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeAxis, that.rangeAxis)) {
-            return false;
-        }
-        if (this.axisLocation != that.axisLocation) {
-            return false;
-        }
-        if (this.lowerBound != that.lowerBound) {
-            return false;
-        }
-        if (this.upperBound != that.upperBound) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.padding, that.padding)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.thermometerStroke,
-                that.thermometerStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.thermometerPaint,
-                that.thermometerPaint)) {
-            return false;
-        }
-        if (this.units != that.units) {
-            return false;
-        }
-        if (this.valueLocation != that.valueLocation) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.valueFont, that.valueFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.valuePaint, that.valuePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.valueFormat, that.valueFormat)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.mercuryPaint, that.mercuryPaint)) {
-            return false;
-        }
-        if (this.showValueLines != that.showValueLines) {
-            return false;
-        }
-        if (this.subrange != that.subrange) {
-            return false;
-        }
-        if (this.followDataInSubranges != that.followDataInSubranges) {
-            return false;
-        }
-        if (!equal(this.subrangeInfo, that.subrangeInfo)) {
-            return false;
-        }
-        if (this.useSubrangePaint != that.useSubrangePaint) {
-            return false;
-        }
-        if (this.bulbRadius != that.bulbRadius) {
-            return false;
-        }
-        if (this.columnRadius != that.columnRadius) {
-            return false;
-        }
-        if (this.gap != that.gap) {
-            return false;
-        }
-        for (int i = 0; i < this.subrangePaint.length; i++) {
-            if (!PaintUtils.equal(this.subrangePaint[i],
-                    that.subrangePaint[i])) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1535,22 +1182,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-
-        ThermometerPlot clone = (ThermometerPlot) super.clone();
-
-        if (clone.dataset != null) {
-            clone.dataset.addChangeListener(clone);
-        }
-        clone.rangeAxis = ObjectUtils.clone(this.rangeAxis);
-        if (clone.rangeAxis != null) {
-            clone.rangeAxis.setPlot(clone);
-            clone.rangeAxis.addChangeListener(clone);
-        }
-        clone.valueFormat = (NumberFormat) this.valueFormat.clone();
-        clone.subrangePaint = this.subrangePaint.clone();
-
-        return clone;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1581,8 +1213,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream) throws IOException,
-            ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.thermometerStroke = SerialUtils.readStroke(stream);
         this.thermometerPaint = SerialUtils.readPaint(stream);
@@ -1607,9 +1238,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param source  the source point.
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo state,
-                               Point2D source) {
-        // no domain axis to zoom
+    public void zoomDomainAxes(double factor, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1624,9 +1254,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo state,
-                               Point2D source, boolean useAnchor) {
-        // no domain axis to zoom
+    public void zoomDomainAxes(double factor, PlotRenderingInfo state, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1637,9 +1266,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param source  the source point.
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo state,
-                              Point2D source) {
-        this.rangeAxis.resizeRange(factor);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1654,11 +1282,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @since 1.0.7
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo state,
-                              Point2D source, boolean useAnchor) {
-        double anchorY = this.getRangeAxis().java2DToValue(source.getY(),
-                state.getDataArea(), RectangleEdge.LEFT);
-        this.rangeAxis.resizeRange(factor, anchorY);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo state, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1670,9 +1295,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param source  the source point.
      */
     @Override
-    public void zoomDomainAxes(double lowerPercent, double upperPercent,
-                               PlotRenderingInfo state, Point2D source) {
-        // no domain axis to zoom
+    public void zoomDomainAxes(double lowerPercent, double upperPercent, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1684,9 +1308,8 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      * @param source  the source point.
      */
     @Override
-    public void zoomRangeAxes(double lowerPercent, double upperPercent,
-                              PlotRenderingInfo state, Point2D source) {
-        this.rangeAxis.zoomRange(lowerPercent, upperPercent);
+    public void zoomRangeAxes(double lowerPercent, double upperPercent, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1696,7 +1319,7 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public boolean isDomainZoomable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1706,7 +1329,6 @@ public class ThermometerPlot extends Plot implements ValueAxisPlot,
      */
     @Override
     public boolean isRangeZoomable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

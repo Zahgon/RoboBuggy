@@ -37,7 +37,6 @@
  * 20-Oct-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.data.ComparableObjectItem;
@@ -59,8 +58,7 @@ public class XYIntervalDataItem extends ComparableObjectItem {
      * @param yLow  the lower bound of the y-interval.
      * @param yHigh  the upper bound of the y-interval.
      */
-    public XYIntervalDataItem(double x, double xLow, double xHigh, double y,
-            double yLow, double yHigh) {
+    public XYIntervalDataItem(double x, double xLow, double xHigh, double y, double yLow, double yHigh) {
         super(x, new XYInterval(xLow, xHigh, y, yLow, yHigh));
     }
 
@@ -70,7 +68,7 @@ public class XYIntervalDataItem extends ComparableObjectItem {
      * @return The x-value (never <code>null</code>).
      */
     public Double getX() {
-        return (Double) getComparable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,13 +77,7 @@ public class XYIntervalDataItem extends ComparableObjectItem {
      * @return The y-value.
      */
     public double getYValue() {
-        XYInterval interval = (XYInterval) getObject();
-        if (interval != null) {
-            return interval.getY();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,13 +86,7 @@ public class XYIntervalDataItem extends ComparableObjectItem {
      * @return The lower bound of the x-interval.
      */
     public double getXLowValue() {
-        XYInterval interval = (XYInterval) getObject();
-        if (interval != null) {
-            return interval.getXLow();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,13 +95,7 @@ public class XYIntervalDataItem extends ComparableObjectItem {
      * @return The upper bound of the x-interval.
      */
     public double getXHighValue() {
-        XYInterval interval = (XYInterval) getObject();
-        if (interval != null) {
-            return interval.getXHigh();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,13 +104,7 @@ public class XYIntervalDataItem extends ComparableObjectItem {
      * @return The lower bound of the y-interval.
      */
     public double getYLowValue() {
-        XYInterval interval = (XYInterval) getObject();
-        if (interval != null) {
-            return interval.getYLow();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,13 +113,6 @@ public class XYIntervalDataItem extends ComparableObjectItem {
      * @return The upper bound of the y-interval.
      */
     public double getYHighValue() {
-        XYInterval interval = (XYInterval) getObject();
-        if (interval != null) {
-            return interval.getYHigh();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

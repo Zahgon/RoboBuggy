@@ -38,34 +38,39 @@
  *     (http://www.object-refinery.com/orsoncharts) (DG);
  *
  */
-
 package org.jfree.data.xyz;
 
 import java.io.Serializable;
 
 /**
- * Represents a single <code>(x, y, z)</code> data item, which can be added to 
+ * Represents a single <code>(x, y, z)</code> data item, which can be added to
  * a {@link XYZSeries}.  Instances of this class are immutable.
  * <br><br>
- * NOTE: This class is serializable, but the serialization format is subject 
- * to change in future releases and should not be relied upon for persisting 
- * instances of this class. 
+ * NOTE: This class is serializable, but the serialization format is subject
+ * to change in future releases and should not be relied upon for persisting
+ * instances of this class.
  */
 @SuppressWarnings("serial")
 public class XYZDataItem implements Serializable {
 
-    /** The x-value. */
+    /**
+     * The x-value.
+     */
     private final double x;
 
-    /** The y-value. */
+    /**
+     * The y-value.
+     */
     private final double y;
 
-    /** The z-value. */
+    /**
+     * The z-value.
+     */
     private final double z;
 
     /**
      * Creates a new (immutable) instance.
-     * 
+     *
      * @param x  the x-value.
      * @param y  the y-value.
      * @param z  the z-value.
@@ -78,69 +83,45 @@ public class XYZDataItem implements Serializable {
 
     /**
      * Returns the x-value.
-     * 
-     * @return The x-value. 
+     *
+     * @return The x-value.
      */
     public double getX() {
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the y-value.
-     * 
+     *
      * @return The y-value.
      */
     public double getY() {
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the z-value.
-     * 
-     * @return The z-value. 
+     *
+     * @return The z-value.
      */
     public double getZ() {
-        return z;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Tests this instance for equality with an arbitrary object.
-     * 
+     *
      * @param obj  the object (<code>null</code> permitted).
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYZDataItem)) {
-            return false;
-        }
-        XYZDataItem that = (XYZDataItem) obj;
-        if (this.x != that.x) {
-            return false;
-        }
-        if (this.y != that.y) {
-            return false;
-        }
-        if (this.z != that.z) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 5;
-        hash = 79 * hash + (int) (Double.doubleToLongBits(this.x) 
-                ^ (Double.doubleToLongBits(this.x) >>> 32));
-        hash = 79 * hash + (int) (Double.doubleToLongBits(this.y) 
-                ^ (Double.doubleToLongBits(this.y) >>> 32));
-        hash = 79 * hash + (int) (Double.doubleToLongBits(this.z) 
-                ^ (Double.doubleToLongBits(this.z) >>> 32));
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

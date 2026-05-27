@@ -9,12 +9,13 @@ import com.roboclub.robobuggy.ui.RobobuggyGUITabs;
 import com.roboclub.robobuggy.ui.Gui;
 import com.roboclub.robobuggy.ui.MainGuiWindow;
 
-
 /**
  * Created by Robot on 1/24/2017.
  */
 public final class CommTestRobot extends AbstractRobot {
+
     private static CommTestRobot instance;
+
     private static final int ARDUINO_BOOTLOADER_TIMEOUT_MS = 2000;
 
     /**
@@ -24,10 +25,7 @@ public final class CommTestRobot extends AbstractRobot {
      * @return a reference to the one instance of the {@link Robot} object
      */
     public static CommTestRobot getInstance() {
-        if (instance == null) {
-            instance = new CommTestRobot();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CommTestRobot() {
@@ -37,18 +35,13 @@ public final class CommTestRobot extends AbstractRobot {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-
-        nodeList.add(new RBSMNode(NodeChannel.ENCODER, NodeChannel.STEERING,
-                RobobuggyConfigFile.getComPortRBSM(), RobobuggyConfigFile.RBSM_COMMAND_PERIOD));
+        nodeList.add(new RBSMNode(NodeChannel.ENCODER, NodeChannel.STEERING, RobobuggyConfigFile.getComPortRBSM(), RobobuggyConfigFile.RBSM_COMMAND_PERIOD));
         nodeList.add(new SweepNode(NodeChannel.DRIVE_CTRL));
-
         //setup the gui
         RobobuggyJFrame mainWindow = new RobobuggyJFrame("MainWindow", 1.0, 1.0);
         Gui.getInstance().addWindow(mainWindow);
         RobobuggyGUITabs tabs = new RobobuggyGUITabs();
         mainWindow.addComponent(tabs, 0.0, 0.0, 1.0, 1.0);
         tabs.addTab(new MainGuiWindow(), "Home");
-
     }
-
 }

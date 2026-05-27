@@ -92,7 +92,6 @@
  *               a line (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 import java.awt.BasicStroke;
@@ -112,9 +111,7 @@ import java.util.EventListener;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.BooleanList;
@@ -151,69 +148,89 @@ import org.jfree.chart.util.SerialUtils;
  */
 public abstract class AbstractRenderer implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -828267569428206075L;
 
-    /** Zero represented as a <code>Double</code>. */
+    /**
+     * Zero represented as a <code>Double</code>.
+     */
     public static final Double ZERO = 0.0;
 
-    /** The default paint. */
+    /**
+     * The default paint.
+     */
     public static final Paint DEFAULT_PAINT = Color.BLUE;
 
-    /** The default outline paint. */
+    /**
+     * The default outline paint.
+     */
     public static final Paint DEFAULT_OUTLINE_PAINT = Color.GRAY;
 
-    /** The default stroke. */
+    /**
+     * The default stroke.
+     */
     public static final Stroke DEFAULT_STROKE = new BasicStroke(1.0f);
 
-    /** The default outline stroke. */
+    /**
+     * The default outline stroke.
+     */
     public static final Stroke DEFAULT_OUTLINE_STROKE = new BasicStroke(1.0f);
 
-    /** The default shape. */
-    public static final Shape DEFAULT_SHAPE
-            = new Rectangle2D.Double(-3.0, -3.0, 6.0, 6.0);
+    /**
+     * The default shape.
+     */
+    public static final Shape DEFAULT_SHAPE = new Rectangle2D.Double(-3.0, -3.0, 6.0, 6.0);
 
-    /** The default value label font. */
-    public static final Font DEFAULT_VALUE_LABEL_FONT
-            = new Font("SansSerif", Font.PLAIN, 10);
+    /**
+     * The default value label font.
+     */
+    public static final Font DEFAULT_VALUE_LABEL_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
-    /** The default value label paint. */
+    /**
+     * The default value label paint.
+     */
     public static final Paint DEFAULT_VALUE_LABEL_PAINT = Color.BLACK;
 
-    /** 
-     * A hook that allows to control the rendering of individual item labels 
+    /**
+     * A hook that allows to control the rendering of individual item labels
      * (if the renderer uses {@link #getItemLabelFont(int, int)} ... )
      */
     private LabelIRS labelIRS = new DefaultLabelIRS(this);
 
-    /** 
-     * A hook that allows to control the painting of individual items (if the 
+    /**
+     * A hook that allows to control the painting of individual items (if the
      * renderer uses {@link #getItemPaint(int, int)} ... )
      */
     private PaintIRS paintIRS = new DefaultPaintIRS(this);
 
-    /** 
+    /**
      * A hook that allows to control the shape of individual items
      *  (if the renderer uses {@link #getItemShape(int, int)} ... )
      */
     private ShapeIRS shapeIRS = new DefaultShapeIRS(this);
 
-    /** 
-     * A hook that allows to use individual strokes for each item 
+    /**
+     * A hook that allows to use individual strokes for each item
      * (if the renderer uses {@link #getItemStroke(int, int)} ... )
      */
     private StrokeIRS strokeIRS = new DefaultStrokeIRS(this);
 
-    /** 
+    /**
      * A hook that allows to control the visibility of individual items
      * (if the renderer uses {@link #getItemVisible(int, int)} ... )
      */
     private VisibilityIRS visibilityIRS = new DefaultVisibilityIRS(this);
 
-    /** A list of flags that controls whether or not each series is visible. */
+    /**
+     * A list of flags that controls whether or not each series is visible.
+     */
     private BooleanList seriesVisibleList;
 
-    /** The default visibility for all series. */
+    /**
+     * The default visibility for all series.
+     */
     private boolean defaultSeriesVisible;
 
     /**
@@ -222,11 +239,13 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private BooleanList seriesVisibleInLegendList;
 
-    /** The default visibility for each series in the legend. */
+    /**
+     * The default visibility for each series in the legend.
+     */
     private boolean defaultSeriesVisibleInLegend;
 
-    /** 
-     * Storage for the paint assigned to each series (never <code>null</code>). 
+    /**
+     * Storage for the paint assigned to each series (never <code>null</code>).
      */
     private transient Map<Integer, Paint> paintMap;
 
@@ -238,10 +257,14 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private boolean autoPopulateSeriesPaint;
 
-    /** The default paint, used when there is no paint assigned for a series. */
+    /**
+     * The default paint, used when there is no paint assigned for a series.
+     */
     private transient Paint defaultPaint;
 
-    /** Storage for the fill paint assigned to each series. */
+    /**
+     * Storage for the fill paint assigned to each series.
+     */
     private transient Map<Integer, Paint> fillPaintMap;
 
     /**
@@ -252,10 +275,14 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private boolean autoPopulateSeriesFillPaint;
 
-    /** The base fill paint. */
+    /**
+     * The base fill paint.
+     */
     private transient Paint defaultFillPaint;
 
-    /** Storage for the outline paint assigned to each series. */
+    /**
+     * Storage for the outline paint assigned to each series.
+     */
     private transient Map<Integer, Paint> outlinePaintMap;
 
     /**
@@ -266,10 +293,14 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private boolean autoPopulateSeriesOutlinePaint;
 
-    /** The base outline paint. */
+    /**
+     * The base outline paint.
+     */
     private transient Paint defaultOutlinePaint;
 
-    /** The stroke list. */
+    /**
+     * The stroke list.
+     */
     private StrokeList strokeList;
 
     /**
@@ -280,13 +311,19 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private boolean autoPopulateSeriesStroke;
 
-    /** The base stroke. */
+    /**
+     * The base stroke.
+     */
     private transient Stroke defaultStroke;
 
-    /** The outline stroke list. */
+    /**
+     * The outline stroke list.
+     */
     private StrokeList outlineStrokeList;
 
-    /** The base outline stroke. */
+    /**
+     * The base outline stroke.
+     */
     private transient Stroke defaultOutlineStroke;
 
     /**
@@ -297,7 +334,9 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private boolean autoPopulateSeriesOutlineStroke;
 
-    /** A shape list. */
+    /**
+     * A shape list.
+     */
     private ShapeList shapeList;
 
     /**
@@ -308,40 +347,64 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private boolean autoPopulateSeriesShape;
 
-    /** The base shape. */
+    /**
+     * The base shape.
+     */
     private transient Shape defaultShape;
 
-    /** Visibility of the item labels PER series. */
+    /**
+     * Visibility of the item labels PER series.
+     */
     private BooleanList itemLabelsVisibleList;
 
-    /** The base item labels visible. */
+    /**
+     * The base item labels visible.
+     */
     private Boolean defaultItemLabelsVisible;
 
-    /** The item label font list (one font per series). */
+    /**
+     * The item label font list (one font per series).
+     */
     private Map<Integer, Font> itemLabelFontMap;
 
-    /** The base item label font. */
+    /**
+     * The base item label font.
+     */
     private Font defaultItemLabelFont;
 
-    /** The item label paint list (one paint per series). */
+    /**
+     * The item label paint list (one paint per series).
+     */
     private transient Map<Integer, Paint> itemLabelPaintMap;
 
-    /** The base item label paint. */
+    /**
+     * The base item label paint.
+     */
     private transient Paint defaultItemLabelPaint;
 
-    /** The positive item label position (per series). */
+    /**
+     * The positive item label position (per series).
+     */
     private Map<Integer, ItemLabelPosition> positiveItemLabelPositionMap;
 
-    /** The fallback positive item label position. */
+    /**
+     * The fallback positive item label position.
+     */
     private ItemLabelPosition defaultPositiveItemLabelPosition;
 
-    /** The negative item label position (per series). */
+    /**
+     * The negative item label position (per series).
+     */
     private Map<Integer, ItemLabelPosition> negativeItemLabelPositionMap;
 
-    /** The fallback negative item label position. */
+    /**
+     * The fallback negative item label position.
+     */
     private ItemLabelPosition defaultNegativeItemLabelPosition;
 
-    /** The item label anchor offset. */
+    /**
+     * The item label anchor offset.
+     */
     private double itemLabelAnchorOffset = 2.0;
 
     /**
@@ -417,13 +480,19 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     private boolean dataBoundsIncludesVisibleSeriesOnly = true;
 
-    /** The default radius for the entity 'hotspot' */
+    /**
+     * The default radius for the entity 'hotspot'
+     */
     private int defaultEntityRadius;
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private transient EventListenerList listenerList;
 
-    /** An event for re-use. */
+    /**
+     * An event for re-use.
+     */
     private transient RendererChangeEvent event;
 
     /**
@@ -432,71 +501,47 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
     public AbstractRenderer() {
         this.seriesVisibleList = new BooleanList();
         this.defaultSeriesVisible = true;
-
         this.seriesVisibleInLegendList = new BooleanList();
         this.defaultSeriesVisibleInLegend = true;
-
         this.paintMap = new HashMap<Integer, Paint>();
         this.defaultPaint = DEFAULT_PAINT;
         this.autoPopulateSeriesPaint = true;
-
         this.fillPaintMap = new HashMap<Integer, Paint>();
         this.defaultFillPaint = Color.WHITE;
         this.autoPopulateSeriesFillPaint = false;
-
         this.outlinePaintMap = new HashMap<Integer, Paint>();
         this.defaultOutlinePaint = DEFAULT_OUTLINE_PAINT;
         this.autoPopulateSeriesOutlinePaint = false;
-
         this.strokeList = new StrokeList();
         this.defaultStroke = DEFAULT_STROKE;
         this.autoPopulateSeriesStroke = true;
-
         this.outlineStrokeList = new StrokeList();
         this.defaultOutlineStroke = DEFAULT_OUTLINE_STROKE;
         this.autoPopulateSeriesOutlineStroke = false;
-
         this.shapeList = new ShapeList();
         this.defaultShape = DEFAULT_SHAPE;
         this.autoPopulateSeriesShape = true;
-
         this.itemLabelsVisibleList = new BooleanList();
         this.defaultItemLabelsVisible = Boolean.FALSE;
-
         this.itemLabelFontMap = new HashMap<Integer, Font>();
         this.defaultItemLabelFont = new Font("SansSerif", Font.PLAIN, 10);
-
         this.itemLabelPaintMap = new HashMap<Integer, Paint>();
         this.defaultItemLabelPaint = Color.BLACK;
-
-        this.positiveItemLabelPositionMap 
-                = new HashMap<Integer, ItemLabelPosition>();
-        this.defaultPositiveItemLabelPosition = new ItemLabelPosition(
-                ItemLabelAnchor.OUTSIDE12, TextAnchor.BOTTOM_CENTER);
-
-        this.negativeItemLabelPositionMap 
-                = new HashMap<Integer, ItemLabelPosition>();
-        this.defaultNegativeItemLabelPosition = new ItemLabelPosition(
-                ItemLabelAnchor.OUTSIDE6, TextAnchor.TOP_CENTER);
-
+        this.positiveItemLabelPositionMap = new HashMap<Integer, ItemLabelPosition>();
+        this.defaultPositiveItemLabelPosition = new ItemLabelPosition(ItemLabelAnchor.OUTSIDE12, TextAnchor.BOTTOM_CENTER);
+        this.negativeItemLabelPositionMap = new HashMap<Integer, ItemLabelPosition>();
+        this.defaultNegativeItemLabelPosition = new ItemLabelPosition(ItemLabelAnchor.OUTSIDE6, TextAnchor.TOP_CENTER);
         this.createEntitiesList = new BooleanList();
         this.defaultCreateEntities = true;
-
         this.defaultEntityRadius = 3;
-
         this.legendShapeList = new ShapeList();
         this.defaultLegendShape = null;
-
         this.treatLegendShapeAsLine = false;
-
         this.legendTextFontMap = new HashMap<Integer, Font>();
         this.defaultLegendTextFont = new Font("Dialog", Font.PLAIN, 12);
-
         this.legendTextPaintMap = new HashMap<Integer, Paint>();
         this.defaultLegendTextPaint = null;
-
         this.listenerList = new EventListenerList();
-
     }
 
     /**
@@ -505,61 +550,54 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The drawing supplier.
      */
     public abstract DrawingSupplier getDrawingSupplier();
-        
+
     // SETTER FOR ITEM RENDERING STRATEGIES
-        
     /**
      * @param labelIRS {@link #labelIRS} (<code>null</code> not permitted)
      */
     public void setLabelIRS(LabelIRS labelIRS) {
-        ParamChecks.nullNotPermitted(labelIRS, "labelIRS");
-        this.labelIRS = labelIRS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-        
+
     /**
      * @param paintIRS {@link #paintIRS} (<code>null</code> not permitted)
      */
     public void setPaintIRS(PaintIRS paintIRS) {
-        ParamChecks.nullNotPermitted(paintIRS, "paintIRS");
-        this.paintIRS = paintIRS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-        
+
     /**
      * @param shapeIRS {@link #shapeIRS} (<code>null</code> not permitted)
      */
     public void setShapeIRS(ShapeIRS shapeIRS) {
-        ParamChecks.nullNotPermitted(shapeIRS, "shapeIRS");
-        this.shapeIRS = shapeIRS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-        
+
     /**
      * @param strokeIRS {@link #strokeIRS} (<code>null</code> not permitted)
      */
     public void setStrokeIRS(StrokeIRS strokeIRS) {
-        ParamChecks.nullNotPermitted(strokeIRS, "strokeIRS");
-        this.strokeIRS = strokeIRS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-       
+
     /**
-     * @param visibilityIRS {@link #visibilityIRS} (<code>null</code> not 
+     * @param visibilityIRS {@link #visibilityIRS} (<code>null</code> not
      *     permitted)
      */
     public void setVisibilityIRS(VisibilityIRS visibilityIRS) {
-        ParamChecks.nullNotPermitted(visibilityIRS, null);
-        this.visibilityIRS = visibilityIRS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    // SERIES VISIBLE (not yet respected by all renderers)
 
+    // SERIES VISIBLE (not yet respected by all renderers)
     /**
      * Returns a boolean that indicates whether or not the specified item
      * should be drawn (this is typically used to hide an entire series).
      * <p>
-     * The default implementation passes control to the 
-     * {@link DefaultVisibilityIRS} which uses the 
+     * The default implementation passes control to the
+     * {@link DefaultVisibilityIRS} which uses the
      * <code>isSeriesVisible(series)</code> method. You can implement your
-     * own {@link VisibilityIRS} or override this method if you require 
-     * different behavior. 
+     * own {@link VisibilityIRS} or override this method if you require
+     * different behavior.
      *
      * @param series  the series index.
      * @param item  the column (or category) index (zero-based).
@@ -567,7 +605,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The item visibility
      */
     public boolean getItemVisible(int series, int item) {
-        return visibilityIRS.getItemVisible(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -579,12 +617,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean isSeriesVisible(int series) {
-        boolean result = this.defaultSeriesVisible;
-        Boolean b = this.seriesVisibleList.getBoolean(series);
-        if (b != null) {
-            result = b;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -597,7 +630,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesVisible(int, Boolean)
      */
     public Boolean getSeriesVisible(int series) {
-        return this.seriesVisibleList.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -610,7 +643,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesVisible(int)
      */
     public void setSeriesVisible(int series, Boolean visible) {
-        setSeriesVisible(series, visible, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -625,15 +658,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesVisible(int)
      */
     public void setSeriesVisible(int series, Boolean visible, boolean notify) {
-        this.seriesVisibleList.setBoolean(series, visible);
-        if (notify) {
-            // we create an event with a special flag set...the purpose of
-            // this is to communicate to the plot (the default receiver of
-            // the event) that series visibility has changed so the axis
-            // ranges might need updating...
-            RendererChangeEvent e = new RendererChangeEvent(this, true);
-            notifyListeners(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -644,11 +669,11 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultSeriesVisible(boolean)
      */
     public boolean getDefaultSeriesVisible() {
-        return this.defaultSeriesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default series visibility and sends a 
+     * Sets the default series visibility and sends a
      * {@link RendererChangeEvent} to all registered listeners.
      *
      * @param visible  the flag.
@@ -656,8 +681,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultSeriesVisible()
      */
     public void setDefaultSeriesVisible(boolean visible) {
-        // defer argument checking...
-        setDefaultSeriesVisible(visible, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -670,19 +694,10 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultSeriesVisible()
      */
     public void setDefaultSeriesVisible(boolean visible, boolean notify) {
-        this.defaultSeriesVisible = visible;
-        if (notify) {
-            // we create an event with a special flag set...the purpose of
-            // this is to communicate to the plot (the default receiver of
-            // the event) that series visibility has changed so the axis
-            // ranges might need updating...
-            RendererChangeEvent e = new RendererChangeEvent(this, true);
-            notifyListeners(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SERIES VISIBLE IN LEGEND (not yet respected by all renderers)
-
     /**
      * Returns <code>true</code> if the series should be shown in the legend,
      * and <code>false</code> otherwise.
@@ -692,12 +707,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean isSeriesVisibleInLegend(int series) {
-        boolean result = this.defaultSeriesVisibleInLegend;
-        Boolean b = this.seriesVisibleInLegendList.getBoolean(series);
-        if (b != null) {
-            result = b;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -713,7 +723,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesVisibleInLegend(int, Boolean)
      */
     public Boolean getSeriesVisibleInLegend(int series) {
-        return this.seriesVisibleInLegendList.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -726,7 +736,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesVisibleInLegend(int)
      */
     public void setSeriesVisibleInLegend(int series, Boolean visible) {
-        setSeriesVisibleInLegend(series, visible, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -740,12 +750,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesVisibleInLegend(int)
      */
-    public void setSeriesVisibleInLegend(int series, Boolean visible,
-                                         boolean notify) {
-        this.seriesVisibleInLegendList.setBoolean(series, visible);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesVisibleInLegend(int series, Boolean visible, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -756,7 +762,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultSeriesVisibleInLegend(boolean)
      */
     public boolean getDefaultSeriesVisibleInLegend() {
-        return this.defaultSeriesVisibleInLegend;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -768,8 +774,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultSeriesVisibleInLegend()
      */
     public void setDefaultSeriesVisibleInLegend(boolean visible) {
-        // defer argument checking...
-        setDefaultSeriesVisibleInLegend(visible, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -781,24 +786,19 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getDefaultSeriesVisibleInLegend()
      */
-    public void setDefaultSeriesVisibleInLegend(boolean visible, 
-            boolean notify) {
-        this.defaultSeriesVisibleInLegend = visible;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultSeriesVisibleInLegend(boolean visible, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // PAINT
-
     /**
      * Returns the paint used to fill data items as they are drawn.
      * (this is typically the same for an entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultPaintIRS}
-     * which uses the <code>lookupSeriesPaint(row)</code> method. You can 
-     * implement your own {@link PaintIRS} or override this method if you 
-     * require different behavior. 
+     * which uses the <code>lookupSeriesPaint(row)</code> method. You can
+     * implement your own {@link PaintIRS} or override this method if you
+     * require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -806,7 +806,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getItemPaint(int row, int column) {
-        return paintIRS.getItemPaint(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -819,20 +819,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public Paint lookupSeriesPaint(int series) {
-
-        Paint seriesPaint = getSeriesPaint(series);
-        if (seriesPaint == null && this.autoPopulateSeriesPaint) {
-            DrawingSupplier supplier = getDrawingSupplier();
-            if (supplier != null) {
-                seriesPaint = supplier.getNextPaint();
-                setSeriesPaint(series, seriesPaint, false);
-            }
-        }
-        if (seriesPaint == null) {
-            seriesPaint = this.defaultPaint;
-        }
-        return seriesPaint;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -845,7 +832,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesPaint(int, Paint)
      */
     public Paint getSeriesPaint(int series) {
-        return this.paintMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -858,7 +845,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesPaint(int)
      */
     public void setSeriesPaint(int series, Paint paint) {
-        setSeriesPaint(series, paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -872,10 +859,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesPaint(int)
      */
     public void setSeriesPaint(int series, Paint paint, boolean notify) {
-        this.paintMap.put(series, paint);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -887,10 +871,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void clearSeriesPaints(boolean notify) {
-        this.paintMap.clear();
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -901,7 +882,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultPaint(Paint)
      */
     public Paint getDefaultPaint() {
-        return this.defaultPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -913,8 +894,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultPaint()
      */
     public void setDefaultPaint(Paint paint) {
-        // defer argument checking...
-        setDefaultPaint(paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -927,10 +907,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultPaint()
      */
     public void setDefaultPaint(Paint paint, boolean notify) {
-        this.defaultPaint = paint;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -944,7 +921,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setAutoPopulateSeriesPaint(boolean)
      */
     public boolean getAutoPopulateSeriesPaint() {
-        return this.autoPopulateSeriesPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -958,19 +935,18 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getAutoPopulateSeriesPaint()
      */
     public void setAutoPopulateSeriesPaint(boolean auto) {
-        this.autoPopulateSeriesPaint = auto;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// FILL PAINT //////////////////////////////////////////////////////////
-
     /**
      * Returns the paint used to fill data items as they are drawn.
      * (this is typically the same for an entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultPaintIRS}
-     * which uses the <code>lookupSeriesFillPaint(row)</code> method. You can 
-     * implement your own {@link PaintIRS} or override this method if you 
-     * require different behavior. 
+     * which uses the <code>lookupSeriesFillPaint(row)</code> method. You can
+     * implement your own {@link PaintIRS} or override this method if you
+     * require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -978,7 +954,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getItemFillPaint(int row, int column) {
-        return paintIRS.getItemFillPaint(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -991,20 +967,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public Paint lookupSeriesFillPaint(int series) {
-
-        Paint seriesFillPaint = getSeriesFillPaint(series);
-        if (seriesFillPaint == null && this.autoPopulateSeriesFillPaint) {
-            DrawingSupplier supplier = getDrawingSupplier();
-            if (supplier != null) {
-                seriesFillPaint = supplier.getNextFillPaint();
-                setSeriesFillPaint(series, seriesFillPaint, false);
-            }
-        }
-        if (seriesFillPaint == null) {
-            seriesFillPaint = this.defaultFillPaint;
-        }
-        return seriesFillPaint;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1017,7 +980,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesFillPaint(int, Paint)
      */
     public Paint getSeriesFillPaint(int series) {
-        return this.fillPaintMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1030,7 +993,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesFillPaint(int)
      */
     public void setSeriesFillPaint(int series, Paint paint) {
-        setSeriesFillPaint(series, paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1044,10 +1007,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesFillPaint(int)
      */
     public void setSeriesFillPaint(int series, Paint paint, boolean notify) {
-        this.fillPaintMap.put(series, paint);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1058,7 +1018,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultFillPaint(Paint)
      */
     public Paint getDefaultFillPaint() {
-        return this.defaultFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1070,8 +1030,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultFillPaint()
      */
     public void setDefaultFillPaint(Paint paint) {
-        // defer argument checking...
-        setDefaultFillPaint(paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1084,11 +1043,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultFillPaint()
      */
     public void setDefaultFillPaint(Paint paint, boolean notify) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.defaultFillPaint = paint;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1103,7 +1058,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setAutoPopulateSeriesFillPaint(boolean)
      */
     public boolean getAutoPopulateSeriesFillPaint() {
-        return this.autoPopulateSeriesFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1118,19 +1073,18 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getAutoPopulateSeriesFillPaint()
      */
     public void setAutoPopulateSeriesFillPaint(boolean auto) {
-        this.autoPopulateSeriesFillPaint = auto;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // OUTLINE PAINT //////////////////////////////////////////////////////////
-
     /**
      * Returns the paint used to outline data items as they are drawn.
      * (this is typically the same for an entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultPaintIRS}
-     * which uses the <code>return lookupSeriesOutlinePaint(row)</code> method. 
-     * You can implement your own {@link PaintIRS} or override this method if 
-     * you require different behavior. 
+     * which uses the <code>return lookupSeriesOutlinePaint(row)</code> method.
+     * You can implement your own {@link PaintIRS} or override this method if
+     * you require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -1138,7 +1092,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getItemOutlinePaint(int row, int column) {
-        return paintIRS.getItemOutlinePaint(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1151,20 +1105,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public Paint lookupSeriesOutlinePaint(int series) {
-
-        Paint seriesOutlinePaint = getSeriesOutlinePaint(series);
-        if (seriesOutlinePaint == null && this.autoPopulateSeriesOutlinePaint) {
-            DrawingSupplier supplier = getDrawingSupplier();
-            if (supplier != null) {
-                seriesOutlinePaint = supplier.getNextOutlinePaint();
-                setSeriesOutlinePaint(series, seriesOutlinePaint, false);
-            }
-        }
-        if (seriesOutlinePaint == null) {
-            seriesOutlinePaint = this.defaultOutlinePaint;
-        }
-        return seriesOutlinePaint;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1177,7 +1118,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesOutlinePaint(int, Paint)
      */
     public Paint getSeriesOutlinePaint(int series) {
-        return this.outlinePaintMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1190,7 +1131,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesOutlinePaint(int)
      */
     public void setSeriesOutlinePaint(int series, Paint paint) {
-        setSeriesOutlinePaint(series, paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1204,10 +1145,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesOutlinePaint(int)
      */
     public void setSeriesOutlinePaint(int series, Paint paint, boolean notify) {
-        this.outlinePaintMap.put(series, paint);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1218,7 +1156,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultOutlinePaint(Paint)
      */
     public Paint getDefaultOutlinePaint() {
-        return this.defaultOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1230,8 +1168,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultOutlinePaint()
      */
     public void setDefaultOutlinePaint(Paint paint) {
-        // defer argument checking...
-        setDefaultOutlinePaint(paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1244,11 +1181,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultOutlinePaint()
      */
     public void setDefaultOutlinePaint(Paint paint, boolean notify) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.defaultOutlinePaint = paint;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1263,7 +1196,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setAutoPopulateSeriesOutlinePaint(boolean)
      */
     public boolean getAutoPopulateSeriesOutlinePaint() {
-        return this.autoPopulateSeriesOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1278,19 +1211,18 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getAutoPopulateSeriesOutlinePaint()
      */
     public void setAutoPopulateSeriesOutlinePaint(boolean auto) {
-        this.autoPopulateSeriesOutlinePaint = auto;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // STROKE
-
     /**
      * Returns the stroke used to draw data items.
      * (this is typically the same for an entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultStrokeIRS}
-     * which uses the <code>lookupSeriesStroke(row)</code> method. You can 
-     * implement your own {@link StrokeIRS} or override this method if you 
-     * require different behavior. 
+     * which uses the <code>lookupSeriesStroke(row)</code> method. You can
+     * implement your own {@link StrokeIRS} or override this method if you
+     * require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -1298,7 +1230,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The stroke (never <code>null</code>).
      */
     public Stroke getItemStroke(int row, int column) {
-        return strokeIRS.getItemStroke(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1311,20 +1243,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public Stroke lookupSeriesStroke(int series) {
-
-        Stroke result = getSeriesStroke(series);
-        if (result == null && this.autoPopulateSeriesStroke) {
-            DrawingSupplier supplier = getDrawingSupplier();
-            if (supplier != null) {
-                result = supplier.getNextStroke();
-                setSeriesStroke(series, result, false);
-            }
-        }
-        if (result == null) {
-            result = this.defaultStroke;
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1337,7 +1256,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesStroke(int, Stroke)
      */
     public Stroke getSeriesStroke(int series) {
-        return this.strokeList.getStroke(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1350,7 +1269,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesStroke(int)
      */
     public void setSeriesStroke(int series, Stroke stroke) {
-        setSeriesStroke(series, stroke, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1364,10 +1283,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesStroke(int)
      */
     public void setSeriesStroke(int series, Stroke stroke, boolean notify) {
-        this.strokeList.setStroke(series, stroke);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1379,10 +1295,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void clearSeriesStrokes(boolean notify) {
-        this.strokeList.clear();
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1393,7 +1306,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultStroke(Stroke)
      */
     public Stroke getDefaultStroke() {
-        return this.defaultStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1405,8 +1318,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultStroke()
      */
     public void setDefaultStroke(Stroke stroke) {
-        // defer argument checking...
-        setDefaultStroke(stroke, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1419,11 +1331,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultStroke()
      */
     public void setDefaultStroke(Stroke stroke, boolean notify) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.defaultStroke = stroke;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1437,7 +1345,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setAutoPopulateSeriesStroke(boolean)
      */
     public boolean getAutoPopulateSeriesStroke() {
-        return this.autoPopulateSeriesStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1451,19 +1359,18 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getAutoPopulateSeriesStroke()
      */
     public void setAutoPopulateSeriesStroke(boolean auto) {
-        this.autoPopulateSeriesStroke = auto;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // OUTLINE STROKE
-
     /**
      * Returns the stroke used to outline data items
      * (this is typically the same for an entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultStrokeIRS}
-     * which uses the <code>lookupSeriesOutlineStroke(row)</code> method. You 
+     * which uses the <code>lookupSeriesOutlineStroke(row)</code> method. You
      * can implement your own {@link StrokeIRS} or override this method if you
-     * require different behavior. 
+     * require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -1471,7 +1378,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The stroke (never <code>null</code>).
      */
     public Stroke getItemOutlineStroke(int row, int column) {
-        return strokeIRS.getItemOutlineStroke(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1484,20 +1391,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public Stroke lookupSeriesOutlineStroke(int series) {
-
-        Stroke result = getSeriesOutlineStroke(series);
-        if (result == null && this.autoPopulateSeriesOutlineStroke) {
-            DrawingSupplier supplier = getDrawingSupplier();
-            if (supplier != null) {
-                result = supplier.getNextOutlineStroke();
-                setSeriesOutlineStroke(series, result, false);
-            }
-        }
-        if (result == null) {
-            result = this.defaultOutlineStroke;
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1510,7 +1404,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesOutlineStroke(int, Stroke)
      */
     public Stroke getSeriesOutlineStroke(int series) {
-        return this.outlineStrokeList.getStroke(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1523,7 +1417,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesOutlineStroke(int)
      */
     public void setSeriesOutlineStroke(int series, Stroke stroke) {
-        setSeriesOutlineStroke(series, stroke, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1536,12 +1430,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesOutlineStroke(int)
      */
-    public void setSeriesOutlineStroke(int series, Stroke stroke,
-                                       boolean notify) {
-        this.outlineStrokeList.setStroke(series, stroke);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesOutlineStroke(int series, Stroke stroke, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1552,11 +1442,11 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultOutlineStroke(Stroke)
      */
     public Stroke getDefaultOutlineStroke() {
-        return this.defaultOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default outline stroke and sends a {@link RendererChangeEvent} 
+     * Sets the default outline stroke and sends a {@link RendererChangeEvent}
      * to all registered listeners.
      *
      * @param stroke  the stroke (<code>null</code> not permitted).
@@ -1564,7 +1454,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultOutlineStroke()
      */
     public void setDefaultOutlineStroke(Stroke stroke) {
-        setDefaultOutlineStroke(stroke, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1578,11 +1468,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultOutlineStroke()
      */
     public void setDefaultOutlineStroke(Stroke stroke, boolean notify) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.defaultOutlineStroke = stroke;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1597,7 +1483,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setAutoPopulateSeriesOutlineStroke(boolean)
      */
     public boolean getAutoPopulateSeriesOutlineStroke() {
-        return this.autoPopulateSeriesOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1612,19 +1498,18 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getAutoPopulateSeriesOutlineStroke()
      */
     public void setAutoPopulateSeriesOutlineStroke(boolean auto) {
-        this.autoPopulateSeriesOutlineStroke = auto;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SHAPE
-
     /**
      *  Returns a shape used to represent a data item.
      * (this is typically the same for an entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultShapeIRS}
-     * which uses the <code>lookupSeriesShape(row)</code> method. You can 
-     * implement your own {@link ShapeIRS} or override this method if you 
-     * require different behavior. 
+     * which uses the <code>lookupSeriesShape(row)</code> method. You can
+     * implement your own {@link ShapeIRS} or override this method if you
+     * require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -1632,7 +1517,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The shape (never <code>null</code>).
      */
     public Shape getItemShape(int row, int column) {
-        return shapeIRS.getItemShape(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1645,20 +1530,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public Shape lookupSeriesShape(int series) {
-
-        Shape result = getSeriesShape(series);
-        if (result == null && this.autoPopulateSeriesShape) {
-            DrawingSupplier supplier = getDrawingSupplier();
-            if (supplier != null) {
-                result = supplier.getNextShape();
-                setSeriesShape(series, result, false);
-            }
-        }
-        if (result == null) {
-            result = this.defaultShape;
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1671,7 +1543,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesShape(int, Shape)
      */
     public Shape getSeriesShape(int series) {
-        return this.shapeList.getShape(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1684,7 +1556,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesShape(int)
      */
     public void setSeriesShape(int series, Shape shape) {
-        setSeriesShape(series, shape, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1698,10 +1570,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesShape(int)
      */
     public void setSeriesShape(int series, Shape shape, boolean notify) {
-        this.shapeList.setShape(series, shape);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1712,7 +1581,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultShape(Shape)
      */
     public Shape getDefaultShape() {
-        return this.defaultShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1724,8 +1593,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultShape()
      */
     public void setDefaultShape(Shape shape) {
-        // defer argument checking...
-        setDefaultShape(shape, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1738,11 +1606,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultShape()
      */
     public void setDefaultShape(Shape shape, boolean notify) {
-        ParamChecks.nullNotPermitted(shape, "shape");
-        this.defaultShape = shape;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1756,7 +1620,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setAutoPopulateSeriesShape(boolean)
      */
     public boolean getAutoPopulateSeriesShape() {
-        return this.autoPopulateSeriesShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1770,21 +1634,20 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getAutoPopulateSeriesShape()
      */
     public void setAutoPopulateSeriesShape(boolean auto) {
-        this.autoPopulateSeriesShape = auto;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ITEM LABEL VISIBILITY...
-
     /**
      * Returns <code>true</code> if an item label is visible, and
-     * <code>false</code> otherwise (this is typically the same for an entire 
+     * <code>false</code> otherwise (this is typically the same for an entire
      * series).
      * <p>
-     * The default implementation passes control to the 
-     * {@link DefaultVisibilityIRS} which uses the 
-     * <code>isSeriesItemLabelsVisible(row)</code> method. You can implement 
-     * your own {@link VisibilityIRS} or override this method if you require 
-     * different behavior. 
+     * The default implementation passes control to the
+     * {@link DefaultVisibilityIRS} which uses the
+     * <code>isSeriesItemLabelsVisible(row)</code> method. You can implement
+     * your own {@link VisibilityIRS} or override this method if you require
+     * different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -1792,7 +1655,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return true if the item label is visible
      */
     public boolean isItemLabelVisible(int row, int column) {
-        return labelIRS.isItemLabelVisible(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1804,14 +1667,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean isSeriesItemLabelsVisible(int series) {
-        Boolean b = this.itemLabelsVisibleList.getBoolean(series);
-        if (b == null) {
-            b = this.defaultItemLabelsVisible;
-        }
-        if (b == null) {
-            b = Boolean.FALSE;
-        }
-        return b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1822,7 +1678,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @param visible  the flag.
      */
     public void setSeriesItemLabelsVisible(int series, boolean visible) {
-        setSeriesItemLabelsVisible(series, Boolean.valueOf(visible));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1833,7 +1689,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @param visible  the flag (<code>null</code> permitted).
      */
     public void setSeriesItemLabelsVisible(int series, Boolean visible) {
-        setSeriesItemLabelsVisible(series, visible, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1845,12 +1701,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @param notify  a flag that controls whether or not listeners are
      *                notified.
      */
-    public void setSeriesItemLabelsVisible(int series, Boolean visible,
-                                           boolean notify) {
-        this.itemLabelsVisibleList.setBoolean(series, visible);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesItemLabelsVisible(int series, Boolean visible, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1861,12 +1713,12 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultItemLabelsVisible(boolean)
      */
     public boolean getDefaultItemLabelsVisible() {
-        return this.defaultItemLabelsVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default flag that controls whether or not item labels are 
-     * visible, and sends a {@link RendererChangeEvent} to all registered 
+     * Sets the default flag that controls whether or not item labels are
+     * visible, and sends a {@link RendererChangeEvent} to all registered
      * listeners.
      *
      * @param visible  the flag.
@@ -1874,7 +1726,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultItemLabelsVisible()
      */
     public void setDefaultItemLabelsVisible(boolean visible) {
-        setDefaultItemLabelsVisible(visible, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1886,24 +1738,20 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @param notify  a flag that controls whether or not listeners are
      *                notified.
      *
-     * @see #getDefaultItemLabelsVisible() 
+     * @see #getDefaultItemLabelsVisible()
      */
     public void setDefaultItemLabelsVisible(boolean visible, boolean notify) {
-        this.defaultItemLabelsVisible = visible;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// ITEM LABEL FONT //////////////////////////////////////////////////////
-
     /**
-     * Returns the font for an item label (this is typically the same for an 
+     * Returns the font for an item label (this is typically the same for an
      * entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultLabelIRS}
-     * You can implement your own {@link LabelIRS} or override this method if 
-     * you require different behavior. 
+     * You can implement your own {@link LabelIRS} or override this method if
+     * you require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -1911,7 +1759,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The font (never <code>null</code>).
      */
     public Font getItemLabelFont(int row, int column) {
-        return labelIRS.getItemLabelFont(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1924,7 +1772,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesItemLabelFont(int, Font)
      */
     public Font getSeriesItemLabelFont(int series) {
-        return this.itemLabelFontMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1937,7 +1785,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesItemLabelFont(int)
      */
     public void setSeriesItemLabelFont(int series, Font font) {
-        setSeriesItemLabelFont(series, font, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1952,10 +1800,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesItemLabelFont(int)
      */
     public void setSeriesItemLabelFont(int series, Font font, boolean notify) {
-        this.itemLabelFontMap.put(series, font);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1967,11 +1812,11 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultItemLabelFont(Font)
      */
     public Font getDefaultItemLabelFont() {
-        return this.defaultItemLabelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default item label font and sends a {@link RendererChangeEvent} 
+     * Sets the default item label font and sends a {@link RendererChangeEvent}
      * to all registered listeners.
      *
      * @param font  the font (<code>null</code> not permitted).
@@ -1979,8 +1824,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultItemLabelFont()
      */
     public void setDefaultItemLabelFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        setDefaultItemLabelFont(font, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1994,14 +1838,10 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultItemLabelFont()
      */
     public void setDefaultItemLabelFont(Font font, boolean notify) {
-        this.defaultItemLabelFont = font;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// ITEM LABEL PAINT  ////////////////////////////////////////////////////
-
     /**
      * Returns the paint used to draw an item label.
      *
@@ -2011,11 +1851,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getItemLabelPaint(int row, int column) {
-        Paint result = getSeriesItemLabelPaint(row);
-        if (result == null) {
-            result = this.defaultItemLabelPaint;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2028,7 +1864,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesItemLabelPaint(int, Paint)
      */
     public Paint getSeriesItemLabelPaint(int series) {
-        return this.itemLabelPaintMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2041,7 +1877,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesItemLabelPaint(int)
      */
     public void setSeriesItemLabelPaint(int series, Paint paint) {
-        setSeriesItemLabelPaint(series, paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2055,12 +1891,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesItemLabelPaint(int)
      */
-    public void setSeriesItemLabelPaint(int series, Paint paint,
-                                        boolean notify) {
-        this.itemLabelPaintMap.put(series, paint);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesItemLabelPaint(int series, Paint paint, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2071,7 +1903,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultItemLabelPaint(Paint)
      */
     public Paint getDefaultItemLabelPaint() {
-        return this.defaultItemLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2083,8 +1915,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultItemLabelPaint()
      */
     public void setDefaultItemLabelPaint(Paint paint) {
-        // defer argument checking...
-        setDefaultItemLabelPaint(paint, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2098,22 +1929,17 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultItemLabelPaint()
      */
     public void setDefaultItemLabelPaint(Paint paint, boolean notify) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.defaultItemLabelPaint = paint;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // POSITIVE ITEM LABEL POSITION...
-
     /**
-     * Returns the item label position for positive values (this is typically 
+     * Returns the item label position for positive values (this is typically
      * the same for an entire series).
      * <p>
      * The default implementation passes control to the {@link DefaultLabelIRS}
-     * You can implement your own {@link LabelIRS} or override this method if 
-     * you require different behavior. 
+     * You can implement your own {@link LabelIRS} or override this method if
+     * you require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -2123,7 +1949,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getNegativeItemLabelPosition(int, int)
      */
     public ItemLabelPosition getPositiveItemLabelPosition(int row, int column) {
-        return labelIRS.getPositiveItemLabelPosition(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2136,14 +1962,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesPositiveItemLabelPosition(int, ItemLabelPosition)
      */
     public ItemLabelPosition getSeriesPositiveItemLabelPosition(int series) {
-
-        ItemLabelPosition position 
-                = this.positiveItemLabelPositionMap.get(series);
-        if (position == null) {
-            position = this.defaultPositiveItemLabelPosition;
-        }
-        return position;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2155,9 +1974,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesPositiveItemLabelPosition(int)
      */
-    public void setSeriesPositiveItemLabelPosition(int series,
-            ItemLabelPosition position) {
-        setSeriesPositiveItemLabelPosition(series, position, true);
+    public void setSeriesPositiveItemLabelPosition(int series, ItemLabelPosition position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2171,12 +1989,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesPositiveItemLabelPosition(int)
      */
-    public void setSeriesPositiveItemLabelPosition(int series,
-            ItemLabelPosition position, boolean notify) {
-        this.positiveItemLabelPositionMap.put(series, position);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesPositiveItemLabelPosition(int series, ItemLabelPosition position, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2187,7 +2001,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultPositiveItemLabelPosition(ItemLabelPosition)
      */
     public ItemLabelPosition getDefaultPositiveItemLabelPosition() {
-        return this.defaultPositiveItemLabelPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2197,10 +2011,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getDefaultPositiveItemLabelPosition()
      */
-    public void setDefaultPositiveItemLabelPosition(
-            ItemLabelPosition position) {
-        // defer argument checking...
-        setDefaultPositiveItemLabelPosition(position, true);
+    public void setDefaultPositiveItemLabelPosition(ItemLabelPosition position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2212,24 +2024,18 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getDefaultPositiveItemLabelPosition()
      */
-    public void setDefaultPositiveItemLabelPosition(ItemLabelPosition position,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(position, "positions");
-        this.defaultPositiveItemLabelPosition = position;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultPositiveItemLabelPosition(ItemLabelPosition position, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // NEGATIVE ITEM LABEL POSITION...
-
     /**
-     * Returns the item label position for negative values (this is typically 
+     * Returns the item label position for negative values (this is typically
      * the same for an entire series).
-    * <p>
+     * <p>
      * The default implementation passes control to the {@link DefaultLabelIRS}
-     * You can implement your own {@link LabelIRS} or override this method if 
-     * you require different behavior. 
+     * You can implement your own {@link LabelIRS} or override this method if
+     * you require different behavior.
      *
      * @param row  the row (or series) index (zero-based).
      * @param column  the column (or category) index (zero-based).
@@ -2239,7 +2045,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getPositiveItemLabelPosition(int, int)
      */
     public ItemLabelPosition getNegativeItemLabelPosition(int row, int column) {
-        return labelIRS.getNegativeItemLabelPosition(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2252,12 +2058,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesNegativeItemLabelPosition(int, ItemLabelPosition)
      */
     public ItemLabelPosition getSeriesNegativeItemLabelPosition(int series) {
-        ItemLabelPosition position = this.negativeItemLabelPositionMap.get(
-                series);
-        if (position == null) {
-            position = this.defaultNegativeItemLabelPosition;
-        }
-        return position;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2269,9 +2070,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesNegativeItemLabelPosition(int)
      */
-    public void setSeriesNegativeItemLabelPosition(int series,
-            ItemLabelPosition position) {
-        setSeriesNegativeItemLabelPosition(series, position, true);
+    public void setSeriesNegativeItemLabelPosition(int series, ItemLabelPosition position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2285,12 +2085,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesNegativeItemLabelPosition(int)
      */
-    public void setSeriesNegativeItemLabelPosition(int series,
-            ItemLabelPosition position, boolean notify) {
-        this.negativeItemLabelPositionMap.put(series, position);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesNegativeItemLabelPosition(int series, ItemLabelPosition position, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2301,7 +2097,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultNegativeItemLabelPosition(ItemLabelPosition)
      */
     public ItemLabelPosition getDefaultNegativeItemLabelPosition() {
-        return this.defaultNegativeItemLabelPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2312,9 +2108,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getDefaultNegativeItemLabelPosition()
      */
-    public void setDefaultNegativeItemLabelPosition(
-            ItemLabelPosition position) {
-        setDefaultNegativeItemLabelPosition(position, true);
+    public void setDefaultNegativeItemLabelPosition(ItemLabelPosition position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2326,13 +2121,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getDefaultNegativeItemLabelPosition()
      */
-    public void setDefaultNegativeItemLabelPosition(ItemLabelPosition position,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(position, "positions");
-        this.defaultNegativeItemLabelPosition = position;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultNegativeItemLabelPosition(ItemLabelPosition position, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2343,7 +2133,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setItemLabelAnchorOffset(double)
      */
     public double getItemLabelAnchorOffset() {
-        return this.itemLabelAnchorOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2354,8 +2144,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getItemLabelAnchorOffset()
      */
     public void setItemLabelAnchorOffset(double offset) {
-        this.itemLabelAnchorOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2368,12 +2157,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean getItemCreateEntity(int series, int item) {
-        Boolean b = getSeriesCreateEntities(series);
-        if (b != null) {
-            return b;
-        }
-        // otherwise...
-        return this.defaultCreateEntities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2387,7 +2171,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setSeriesCreateEntities(int, Boolean)
      */
     public Boolean getSeriesCreateEntities(int series) {
-        return this.createEntitiesList.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2400,7 +2184,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getSeriesCreateEntities(int)
      */
     public void setSeriesCreateEntities(int series, Boolean create) {
-        setSeriesCreateEntities(series, create, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2414,12 +2198,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @see #getSeriesCreateEntities(int)
      */
-    public void setSeriesCreateEntities(int series, Boolean create,
-                                        boolean notify) {
-        this.createEntitiesList.setBoolean(series, create);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesCreateEntities(int series, Boolean create, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2430,7 +2210,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultCreateEntities(boolean)
      */
     public boolean getDefaultCreateEntities() {
-        return this.defaultCreateEntities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2443,8 +2223,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultCreateEntities()
      */
     public void setDefaultCreateEntities(boolean create) {
-        // defer argument checking...
-        setDefaultCreateEntities(create, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2458,10 +2237,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultCreateEntities()
      */
     public void setDefaultCreateEntities(boolean create, boolean notify) {
-        this.defaultCreateEntities = create;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2473,7 +2249,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #setDefaultEntityRadius(int)
      */
     public int getDefaultEntityRadius() {
-        return this.defaultEntityRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2485,7 +2261,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #getDefaultEntityRadius()
      */
     public void setDefaultEntityRadius(int radius) {
-        this.defaultEntityRadius = radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2498,14 +2274,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Shape lookupLegendShape(int series) {
-        Shape result = getLegendShape(series);
-        if (result == null) {
-            result = this.defaultLegendShape;
-        }
-        if (result == null) {
-            result = lookupSeriesShape(series);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2521,7 +2290,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Shape getLegendShape(int series) {
-        return this.legendShapeList.getShape(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2534,8 +2303,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setLegendShape(int series, Shape shape) {
-        this.legendShapeList.setShape(series, shape);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2546,7 +2314,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Shape getDefaultLegendShape() {
-        return this.defaultLegendShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2558,8 +2326,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setDefaultLegendShape(Shape shape) {
-        this.defaultLegendShape = shape;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2571,7 +2338,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.14
      */
     protected boolean getTreatLegendShapeAsLine() {
-        return this.treatLegendShapeAsLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2583,10 +2350,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.14
      */
     protected void setTreatLegendShapeAsLine(boolean treatAsLine) {
-        if (this.treatLegendShapeAsLine != treatAsLine) {
-            this.treatLegendShapeAsLine = treatAsLine;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2599,11 +2363,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Font lookupLegendTextFont(int series) {
-        Font result = getLegendTextFont(series);
-        if (result == null) {
-            result = this.defaultLegendTextFont;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2619,7 +2379,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Font getLegendTextFont(int series) {
-        return this.legendTextFontMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2632,8 +2392,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setLegendTextFont(int series, Font font) {
-        this.legendTextFontMap.put(series, font);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2644,7 +2403,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Font getDefaultLegendTextFont() {
-        return this.defaultLegendTextFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2656,9 +2415,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setDefaultLegendTextFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.defaultLegendTextFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2671,11 +2428,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Paint lookupLegendTextPaint(int series) {
-        Paint result = getLegendTextPaint(series);
-        if (result == null) {
-            result = this.defaultLegendTextPaint;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2691,7 +2444,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Paint getLegendTextPaint(int series) {
-        return this.legendTextPaintMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2704,8 +2457,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setLegendTextPaint(int series, Paint paint) {
-        this.legendTextPaintMap.put(series, paint);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2716,7 +2468,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Paint getDefaultLegendTextPaint() {
-        return this.defaultLegendTextPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2728,8 +2480,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setDefaultLegendTextPaint(Paint paint) {
-        this.defaultLegendTextPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2741,7 +2492,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.13
      */
     public boolean getDataBoundsIncludesVisibleSeriesOnly() {
-        return this.dataBoundsIncludesVisibleSeriesOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2754,14 +2505,17 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.13
      */
     public void setDataBoundsIncludesVisibleSeriesOnly(boolean visibleOnly) {
-        this.dataBoundsIncludesVisibleSeriesOnly = visibleOnly;
-        notifyListeners(new RendererChangeEvent(this, true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The adjacent offset. */
+    /**
+     * The adjacent offset.
+     */
     private static final double ADJ = Math.cos(Math.PI / 6.0);
 
-    /** The opposite offset. */
+    /**
+     * The opposite offset.
+     */
     private static final double OPP = Math.sin(Math.PI / 6.0);
 
     /**
@@ -2774,113 +2528,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      *
      * @return The anchor point (never <code>null</code>).
      */
-    protected Point2D calculateLabelAnchorPoint(ItemLabelAnchor anchor,
-            double x, double y, PlotOrientation orientation) {
-        Point2D result = null;
-        if (anchor == ItemLabelAnchor.CENTER) {
-            result = new Point2D.Double(x, y);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE1) {
-            result = new Point2D.Double(x + OPP * this.itemLabelAnchorOffset,
-                    y - ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE2) {
-            result = new Point2D.Double(x + ADJ * this.itemLabelAnchorOffset,
-                    y - OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE3) {
-            result = new Point2D.Double(x + this.itemLabelAnchorOffset, y);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE4) {
-            result = new Point2D.Double(x + ADJ * this.itemLabelAnchorOffset,
-                    y + OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE5) {
-            result = new Point2D.Double(x + OPP * this.itemLabelAnchorOffset,
-                    y + ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE6) {
-            result = new Point2D.Double(x, y + this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE7) {
-            result = new Point2D.Double(x - OPP * this.itemLabelAnchorOffset,
-                    y + ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE8) {
-            result = new Point2D.Double(x - ADJ * this.itemLabelAnchorOffset,
-                    y + OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE9) {
-            result = new Point2D.Double(x - this.itemLabelAnchorOffset, y);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE10) {
-            result = new Point2D.Double(x - ADJ * this.itemLabelAnchorOffset,
-                    y - OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE11) {
-            result = new Point2D.Double(x - OPP * this.itemLabelAnchorOffset,
-                    y - ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE12) {
-            result = new Point2D.Double(x, y - this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE1) {
-            result = new Point2D.Double(
-                    x + 2.0 * OPP * this.itemLabelAnchorOffset,
-                    y - 2.0 * ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE2) {
-            result = new Point2D.Double(
-                    x + 2.0 * ADJ * this.itemLabelAnchorOffset,
-                    y - 2.0 * OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE3) {
-            result = new Point2D.Double(x + 2.0 * this.itemLabelAnchorOffset,
-                    y);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE4) {
-            result = new Point2D.Double(
-                    x + 2.0 * ADJ * this.itemLabelAnchorOffset,
-                    y + 2.0 * OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE5) {
-            result = new Point2D.Double(
-                    x + 2.0 * OPP * this.itemLabelAnchorOffset,
-                    y + 2.0 * ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE6) {
-            result = new Point2D.Double(x,
-                    y + 2.0 * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE7) {
-            result = new Point2D.Double(
-                    x - 2.0 * OPP * this.itemLabelAnchorOffset,
-                    y + 2.0 * ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE8) {
-            result = new Point2D.Double(
-                    x - 2.0 * ADJ * this.itemLabelAnchorOffset,
-                    y + 2.0 * OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE9) {
-            result = new Point2D.Double(x - 2.0 * this.itemLabelAnchorOffset,
-                    y);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE10) {
-            result = new Point2D.Double(
-                    x - 2.0 * ADJ * this.itemLabelAnchorOffset,
-                    y - 2.0 * OPP * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE11) {
-            result = new Point2D.Double(
-                x - 2.0 * OPP * this.itemLabelAnchorOffset,
-                y - 2.0 * ADJ * this.itemLabelAnchorOffset);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE12) {
-            result = new Point2D.Double(x,
-                    y - 2.0 * this.itemLabelAnchorOffset);
-        }
-        return result;
+    protected Point2D calculateLabelAnchorPoint(ItemLabelAnchor anchor, double x, double y, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2891,8 +2540,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #removeChangeListener(RendererChangeListener)
      */
     public void addChangeListener(RendererChangeListener listener) {
-        ParamChecks.nullNotPermitted(listener, "listener");
-        this.listenerList.add(RendererChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2904,8 +2552,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @see #addChangeListener(RendererChangeListener)
      */
     public void removeChangeListener(RendererChangeListener listener) {
-        ParamChecks.nullNotPermitted(listener, "listener");
-        this.listenerList.remove(RendererChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2918,8 +2565,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean hasListener(EventListener listener) {
-        List<Object> list = Arrays.asList(this.listenerList.getListenerList());
-        return list.contains(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2928,17 +2574,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @since 1.0.5
      */
     protected void fireChangeEvent() {
-
-        // the commented out code would be better, but only if
-        // RendererChangeEvent is immutable, which it isn't.  See if there is
-        // a way to fix this...
-
-        //if (this.event == null) {
-        //    this.event = new RendererChangeEvent(this);
-        //}
-        //notifyListeners(this.event);
-
-        notifyListeners(new RendererChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2947,14 +2583,9 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @param event  information about the change event.
      */
     public void notifyListeners(RendererChangeEvent event) {
-        Object[] ls = this.listenerList.getListenerList();
-        for (int i = ls.length - 2; i >= 0; i -= 2) {
-            if (ls[i] == RendererChangeListener.class) {
-                ((RendererChangeListener) ls[i + 1]).rendererChanged(event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-   
+
     /**
      * Tests this renderer for equality with another object.
      *
@@ -2964,156 +2595,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractRenderer)) {
-            return false;
-        }
-        AbstractRenderer that = (AbstractRenderer) obj;
-        if (this.dataBoundsIncludesVisibleSeriesOnly
-                != that.dataBoundsIncludesVisibleSeriesOnly) {
-            return false;
-        }
-        if (this.treatLegendShapeAsLine != that.treatLegendShapeAsLine) {
-            return false;
-        }
-        if (this.defaultEntityRadius != that.defaultEntityRadius) {
-            return false;
-        }
-        if (!this.seriesVisibleList.equals(that.seriesVisibleList)) {
-            return false;
-        }
-        if (this.defaultSeriesVisible != that.defaultSeriesVisible) {
-            return false;
-        }
-        if (!this.seriesVisibleInLegendList.equals(
-                that.seriesVisibleInLegendList)) {
-            return false;
-        }
-        if (this.defaultSeriesVisibleInLegend
-                != that.defaultSeriesVisibleInLegend) {
-            return false;
-        }
-        if (!PaintUtils.equalMaps(this.paintMap, that.paintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.defaultPaint, that.defaultPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equalMaps(this.fillPaintMap, that.fillPaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.defaultFillPaint,
-                that.defaultFillPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equalMaps(this.outlinePaintMap, 
-                that.outlinePaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.defaultOutlinePaint,
-                that.defaultOutlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.strokeList, that.strokeList)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultStroke, that.defaultStroke)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.outlineStrokeList,
-                that.outlineStrokeList)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultOutlineStroke,
-                that.defaultOutlineStroke)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.shapeList, that.shapeList)) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.defaultShape, that.defaultShape)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.itemLabelsVisibleList,
-                that.itemLabelsVisibleList)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultItemLabelsVisible,
-                that.defaultItemLabelsVisible)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.itemLabelFontMap,
-                that.itemLabelFontMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultItemLabelFont,
-                that.defaultItemLabelFont)) {
-            return false;
-        }
-
-        if (!PaintUtils.equalMaps(this.itemLabelPaintMap,
-                that.itemLabelPaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.defaultItemLabelPaint,
-                that.defaultItemLabelPaint)) {
-            return false;
-        }
-
-        if (!ObjectUtils.equal(this.positiveItemLabelPositionMap,
-                that.positiveItemLabelPositionMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultPositiveItemLabelPosition,
-                that.defaultPositiveItemLabelPosition)) {
-            return false;
-        }
-
-        if (!ObjectUtils.equal(this.negativeItemLabelPositionMap,
-                that.negativeItemLabelPositionMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultNegativeItemLabelPosition,
-                that.defaultNegativeItemLabelPosition)) {
-            return false;
-        }
-        if (this.itemLabelAnchorOffset != that.itemLabelAnchorOffset) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.createEntitiesList,
-                that.createEntitiesList)) {
-            return false;
-        }
-        if (this.defaultCreateEntities != that.defaultCreateEntities) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendShapeList,
-                that.legendShapeList)) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.defaultLegendShape,
-                that.defaultLegendShape)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendTextFontMap, 
-                that.legendTextFontMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultLegendTextFont,
-                that.defaultLegendTextFont)) {
-            return false;
-        }
-        if (!PaintUtils.equalMaps(this.legendTextPaintMap,
-                that.legendTextPaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.defaultLegendTextPaint,
-                that.defaultLegendTextPaint)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3123,37 +2605,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = HashUtils.hashCode(result, this.seriesVisibleList);
-        result = HashUtils.hashCode(result, this.defaultSeriesVisible);
-        result = HashUtils.hashCode(result, this.seriesVisibleInLegendList);
-        result = HashUtils.hashCode(result, this.defaultSeriesVisibleInLegend);
-        result = HashUtils.hashCode(result, this.paintMap);
-        result = HashUtils.hashCode(result, this.defaultPaint);
-        result = HashUtils.hashCode(result, this.fillPaintMap);
-        result = HashUtils.hashCode(result, this.defaultFillPaint);
-        result = HashUtils.hashCode(result, this.outlinePaintMap);
-        result = HashUtils.hashCode(result, this.defaultOutlinePaint);
-        result = HashUtils.hashCode(result, this.strokeList);
-        result = HashUtils.hashCode(result, this.defaultStroke);
-        result = HashUtils.hashCode(result, this.outlineStrokeList);
-        result = HashUtils.hashCode(result, this.defaultOutlineStroke);
-        // shapeList
-        // baseShape
-        result = HashUtils.hashCode(result, this.itemLabelsVisibleList);
-        result = HashUtils.hashCode(result, this.defaultItemLabelsVisible);
-        // itemLabelFontList
-        // baseItemLabelFont
-        // itemLabelPaintList
-        // baseItemLabelPaint
-        // positiveItemLabelPositionList
-        // basePositiveItemLabelPosition
-        // negativeItemLabelPositionList
-        // baseNegativeItemLabelPosition
-        // itemLabelAnchorOffset
-        // createEntityList
-        // baseCreateEntities
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3166,102 +2618,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      */
     @Override
     protected Object clone() throws CloneNotSupportedException {
-        AbstractRenderer clone = (AbstractRenderer) super.clone();
-
-        if (this.seriesVisibleList != null) {
-            clone.seriesVisibleList
-                    = (BooleanList) this.seriesVisibleList.clone();
-        }
-
-        if (this.seriesVisibleInLegendList != null) {
-            clone.seriesVisibleInLegendList
-                    = (BooleanList) this.seriesVisibleInLegendList.clone();
-        }
-
-        // 'paint' : immutable, no need to clone reference
-        clone.paintMap = new HashMap<Integer, Paint>(this.paintMap);
-        
-        // 'basePaint' : immutable, no need to clone reference
-
-        clone.fillPaintMap = new HashMap<Integer, Paint>(this.fillPaintMap);
-
-        // 'outlinePaint' : immutable, no need to clone reference
-        clone.outlinePaintMap 
-                = new HashMap<Integer, Paint>(this.outlinePaintMap);
-        // 'baseOutlinePaint' : immutable, no need to clone reference
-
-        // 'stroke' : immutable, no need to clone reference
-        if (this.strokeList != null) {
-            clone.strokeList = (StrokeList) this.strokeList.clone();
-        }
-        // 'baseStroke' : immutable, no need to clone reference
-
-        // 'outlineStroke' : immutable, no need to clone reference
-        if (this.outlineStrokeList != null) {
-            clone.outlineStrokeList
-                = (StrokeList) this.outlineStrokeList.clone();
-        }
-        // 'baseOutlineStroke' : immutable, no need to clone reference
-
-        if (this.shapeList != null) {
-            clone.shapeList = (ShapeList) this.shapeList.clone();
-        }
-        if (this.defaultShape != null) {
-            clone.defaultShape = ShapeUtils.clone(this.defaultShape);
-        }
-
-        // 'itemLabelsVisible' : immutable, no need to clone reference
-        if (this.itemLabelsVisibleList != null) {
-            clone.itemLabelsVisibleList
-                = (BooleanList) this.itemLabelsVisibleList.clone();
-        }
-        // 'basePaint' : immutable, no need to clone reference
-
-        // 'itemLabelFont' : immutable, no need to clone reference
-        if (this.itemLabelFontMap != null) {
-            clone.itemLabelFontMap 
-                    = new HashMap<Integer, Font>(this.itemLabelFontMap);
-        }
-        // 'baseItemLabelFont' : immutable, no need to clone reference
-
-        // 'itemLabelPaint' : immutable, no need to clone reference
-        if (this.itemLabelPaintMap != null) {
-            clone.itemLabelPaintMap
-                = new HashMap<Integer, Paint>(this.itemLabelPaintMap);
-        }
-        // 'baseItemLabelPaint' : immutable, no need to clone reference
-
-        if (this.positiveItemLabelPositionMap != null) {
-            clone.positiveItemLabelPositionMap 
-                    = new HashMap<Integer, ItemLabelPosition>(
-                            this.positiveItemLabelPositionMap);
-        }
-
-        if (this.negativeItemLabelPositionMap != null) {
-            clone.negativeItemLabelPositionMap
-                = new HashMap<Integer, ItemLabelPosition>(
-                            this.negativeItemLabelPositionMap);
-        }
-
-        if (this.createEntitiesList != null) {
-            clone.createEntitiesList
-                    = (BooleanList) this.createEntitiesList.clone();
-        }
-
-        if (this.legendShapeList != null) {
-            clone.legendShapeList = (ShapeList) this.legendShapeList.clone();
-        }
-        if (this.legendTextFontMap != null) {
-            clone.legendTextFontMap 
-                    = new HashMap<Integer, Font>(this.legendTextFontMap);
-        }
-        if (this.legendTextPaintMap != null) {
-            clone.legendTextPaintMap 
-                    = new HashMap<Integer, Paint>(this.legendTextPaintMap);
-        }
-        clone.listenerList = new EventListenerList();
-        clone.event = null;
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3297,8 +2654,7 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.defaultPaint = SerialUtils.readPaint(stream);
         this.paintMap = SerialUtils.readPaintMap(stream);
@@ -3314,10 +2670,8 @@ public abstract class AbstractRenderer implements Cloneable, Serializable {
         this.defaultLegendShape = SerialUtils.readShape(stream);
         this.defaultLegendTextPaint = SerialUtils.readPaint(stream);
         this.legendTextPaintMap = SerialUtils.readPaintMap(stream);
-
         // listeners are not restored automatically, but storage must be
         // provided...
         this.listenerList = new EventListenerList();
     }
-
- }
+}

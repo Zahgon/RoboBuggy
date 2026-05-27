@@ -42,11 +42,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.general;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 
@@ -55,13 +53,16 @@ import org.jfree.chart.util.PublicCloneable;
  * This class provides a default implementation of the {@link ValueDataset}
  * interface.
  */
-public class DefaultValueDataset extends AbstractDataset
-        implements ValueDataset, Cloneable, PublicCloneable, Serializable {
+public class DefaultValueDataset extends AbstractDataset implements ValueDataset, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8137521217249294891L;
 
-    /** The value. */
+    /**
+     * The value.
+     */
     private Number value;
 
     /**
@@ -97,7 +98,7 @@ public class DefaultValueDataset extends AbstractDataset
      */
     @Override
     public Number getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,8 +108,7 @@ public class DefaultValueDataset extends AbstractDataset
      * @param value  the new value (<code>null</code> permitted).
      */
     public void setValue(Number value) {
-        this.value = value;
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,14 +120,7 @@ public class DefaultValueDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ValueDataset) {
-            ValueDataset vd = (ValueDataset) obj;
-            return ObjectUtils.equal(this.value, vd.getValue());
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +130,6 @@ public class DefaultValueDataset extends AbstractDataset
      */
     @Override
     public int hashCode() {
-        return (this.value != null ? this.value.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

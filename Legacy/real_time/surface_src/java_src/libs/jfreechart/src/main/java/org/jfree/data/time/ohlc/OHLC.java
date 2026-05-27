@@ -38,7 +38,6 @@
  * 23-May-2009 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.data.time.ohlc;
 
 import java.io.Serializable;
@@ -52,16 +51,24 @@ import org.jfree.chart.util.HashUtils;
  */
 public class OHLC implements Serializable {
 
-    /** The open value. */
+    /**
+     * The open value.
+     */
     private double open;
 
-    /** The close value. */
+    /**
+     * The close value.
+     */
     private double close;
 
-    /** The high value. */
+    /**
+     * The high value.
+     */
     private double high;
 
-    /** The low value. */
+    /**
+     * The low value.
+     */
     private double low;
 
     /**
@@ -85,7 +92,7 @@ public class OHLC implements Serializable {
      * @return The open value.
      */
     public double getOpen() {
-        return this.open;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +101,7 @@ public class OHLC implements Serializable {
      * @return The close value.
      */
     public double getClose() {
-        return this.close;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +110,7 @@ public class OHLC implements Serializable {
      * @return The high value.
      */
     public double getHigh() {
-        return this.high;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +119,7 @@ public class OHLC implements Serializable {
      * @return The low value.
      */
     public double getLow() {
-        return this.low;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,26 +131,7 @@ public class OHLC implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof OHLC)) {
-            return false;
-        }
-        OHLC that = (OHLC) obj;
-        if (this.open != that.open) {
-            return false;
-        }
-        if (this.close != that.close) {
-            return false;
-        }
-        if (this.high != that.high) {
-            return false;
-        }
-        if (this.low != that.low) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,12 +141,6 @@ public class OHLC implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = HashUtils.hashCode(result, this.open);
-        result = HashUtils.hashCode(result, this.high);
-        result = HashUtils.hashCode(result, this.low);
-        result = HashUtils.hashCode(result, this.close);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

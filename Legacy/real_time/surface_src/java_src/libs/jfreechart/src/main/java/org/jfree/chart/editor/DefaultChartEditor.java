@@ -40,7 +40,6 @@
  *               Jess Thrysoee (DG);
  *
  */
-
 package org.jfree.chart.editor;
 
 import java.awt.BorderLayout;
@@ -49,7 +48,6 @@ import java.awt.Paint;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -59,7 +57,6 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
 import org.jfree.chart.drawable.ColorPainter;
-
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.ui.LCBLayout;
 import org.jfree.chart.ui.PaintSample;
@@ -74,10 +71,14 @@ import org.jfree.chart.util.ResourceBundleWrapper;
  */
 class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
 
-    /** A panel for displaying/editing the properties of the title. */
+    /**
+     * A panel for displaying/editing the properties of the title.
+     */
     private DefaultTitleEditor titleEditor;
 
-    /** A panel for displaying/editing the properties of the plot. */
+    /**
+     * A panel for displaying/editing the properties of the plot.
+     */
     private DefaultPlotEditor plotEditor;
 
     /**
@@ -86,13 +87,15 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      */
     private JCheckBox antialias;
 
-    /** The chart background color. */
+    /**
+     * The chart background color.
+     */
     private PaintSample background;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.editor.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.editor.LocalizationBundle");
 
     /**
      * Standard constructor - the property panel is made up of a number of
@@ -102,97 +105,69 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      */
     public DefaultChartEditor(JFreeChart chart) {
         setLayout(new BorderLayout());
-
         JPanel other = new JPanel(new BorderLayout());
         other.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
-
         JPanel general = new JPanel(new BorderLayout());
-        general.setBorder(BorderFactory.createTitledBorder(
-            BorderFactory.createEtchedBorder(),
-            localizationResources.getString("General")));
-
+        general.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), localizationResources.getString("General")));
         JPanel interior = new JPanel(new LCBLayout(6));
         interior.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
-
-        this.antialias = new JCheckBox(localizationResources.getString(
-                "Draw_anti-aliased"));
+        this.antialias = new JCheckBox(localizationResources.getString("Draw_anti-aliased"));
         this.antialias.setSelected(chart.getAntiAlias());
         interior.add(this.antialias);
         interior.add(new JLabel(""));
         interior.add(new JLabel(""));
-        interior.add(new JLabel(localizationResources.getString(
-                "Background_paint")));
-        this.background = new PaintSample(Color.WHITE);  // FIXME
+        interior.add(new JLabel(localizationResources.getString("Background_paint")));
+        // FIXME
+        this.background = new PaintSample(Color.WHITE);
         interior.add(this.background);
-        JButton button = new JButton(localizationResources.getString(
-                "Select..."));
+        JButton button = new JButton(localizationResources.getString("Select..."));
         button.setActionCommand("BackgroundPaint");
         button.addActionListener(this);
         interior.add(button);
-
-        interior.add(new JLabel(localizationResources.getString(
-                "Series_Paint")));
-        JTextField info = new JTextField(localizationResources.getString(
-                "No_editor_implemented"));
+        interior.add(new JLabel(localizationResources.getString("Series_Paint")));
+        JTextField info = new JTextField(localizationResources.getString("No_editor_implemented"));
         info.setEnabled(false);
         interior.add(info);
         button = new JButton(localizationResources.getString("Edit..."));
         button.setEnabled(false);
         interior.add(button);
-
-        interior.add(new JLabel(localizationResources.getString(
-                "Series_Stroke")));
-        info = new JTextField(localizationResources.getString(
-                "No_editor_implemented"));
+        interior.add(new JLabel(localizationResources.getString("Series_Stroke")));
+        info = new JTextField(localizationResources.getString("No_editor_implemented"));
         info.setEnabled(false);
         interior.add(info);
         button = new JButton(localizationResources.getString("Edit..."));
         button.setEnabled(false);
         interior.add(button);
-
-        interior.add(new JLabel(localizationResources.getString(
-                "Series_Outline_Paint")));
-        info = new JTextField(localizationResources.getString(
-                "No_editor_implemented"));
+        interior.add(new JLabel(localizationResources.getString("Series_Outline_Paint")));
+        info = new JTextField(localizationResources.getString("No_editor_implemented"));
         info.setEnabled(false);
         interior.add(info);
         button = new JButton(localizationResources.getString("Edit..."));
         button.setEnabled(false);
         interior.add(button);
-
-        interior.add(new JLabel(localizationResources.getString(
-                "Series_Outline_Stroke")));
-        info = new JTextField(localizationResources.getString(
-                "No_editor_implemented"));
+        interior.add(new JLabel(localizationResources.getString("Series_Outline_Stroke")));
+        info = new JTextField(localizationResources.getString("No_editor_implemented"));
         info.setEnabled(false);
         interior.add(info);
         button = new JButton(localizationResources.getString("Edit..."));
         button.setEnabled(false);
         interior.add(button);
-
         general.add(interior, BorderLayout.NORTH);
         other.add(general, BorderLayout.NORTH);
-
         JPanel parts = new JPanel(new BorderLayout());
-
         Title title = chart.getTitle();
         Plot plot = chart.getPlot();
-
         JTabbedPane tabs = new JTabbedPane();
-
         this.titleEditor = new DefaultTitleEditor(title);
         this.titleEditor.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
         tabs.addTab(localizationResources.getString("Title"), this.titleEditor);
-
         if (plot instanceof PolarPlot) {
             this.plotEditor = new DefaultPolarPlotEditor((PolarPlot) plot);
-        }
-        else {
+        } else {
             this.plotEditor = new DefaultPlotEditor(plot);
         }
         this.plotEditor.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
         tabs.addTab(localizationResources.getString("Plot"), this.plotEditor);
-
         tabs.add(localizationResources.getString("Other"), other);
         parts.add(tabs, BorderLayout.NORTH);
         add(parts);
@@ -204,7 +179,7 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      * @return A panel for editing the title.
      */
     public DefaultTitleEditor getTitleEditor() {
-      return this.titleEditor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +188,7 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      * @return A panel for editing the plot properties.
      */
     public DefaultPlotEditor getPlotEditor() {
-        return this.plotEditor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,7 +197,7 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      * @return <code>true</code> if anti-aliasing is enabled.
      */
     public boolean getAntiAlias() {
-        return this.antialias.isSelected();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,7 +206,7 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      * @return The current background paint.
      */
     public Paint getBackgroundPaint() {
-        return this.background.getPaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,10 +216,7 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      */
     @Override
     public void actionPerformed(ActionEvent event) {
-        String command = event.getActionCommand();
-        if (command.equals("BackgroundPaint")) {
-            attemptModifyBackgroundPaint();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,8 +226,7 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      */
     private void attemptModifyBackgroundPaint() {
         Color c;
-        c = JColorChooser.showDialog(this, localizationResources.getString(
-                "Background_Color"), Color.BLUE);
+        c = JColorChooser.showDialog(this, localizationResources.getString("Background_Color"), Color.BLUE);
         if (c != null) {
             this.background.setPaint(c);
         }
@@ -269,12 +240,6 @@ class DefaultChartEditor extends JPanel implements ActionListener, ChartEditor {
      */
     @Override
     public void updateChart(JFreeChart chart) {
-
-        this.titleEditor.setTitleProperties(chart);
-        this.plotEditor.updatePlotProperties(chart.getPlot());
-
-        chart.setAntiAlias(getAntiAlias());
-        chart.setBackgroundPainter(new ColorPainter((Color) getBackgroundPaint()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

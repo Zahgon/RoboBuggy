@@ -36,7 +36,6 @@
  * -------
  * 25-Apr-2014 : Version 1 (DG);
  */
-
 package org.jfree.chart.drawable;
 
 import java.awt.BasicStroke;
@@ -60,13 +59,13 @@ import org.jfree.chart.util.SerialUtils;
 public class BorderPainter implements Drawable, Serializable {
 
     private Color color;
-    
+
     private transient Stroke stroke;
-    
+
     private double arcHeight;
-    
+
     private double arcWidth;
-    
+
     /**
      * Creates a new instance.
      */
@@ -76,17 +75,17 @@ public class BorderPainter implements Drawable, Serializable {
 
     /**
      * Creates a new instance.
-     * 
+     *
      * @param color  the color (<code>null</code> not permitted).
      * @param stroke  the stroke (<code>null</code> not permitted).
      */
     public BorderPainter(Color color, Stroke stroke) {
         this(color, stroke, 0.0, 0.0);
     }
-    
+
     /**
      * Creates a new instance.
-     * 
+     *
      * @param color  the color (<code>null</code> not permitted).
      * @param stroke  the stroke (<code>null</code> not permitted).
      * @param arcH  the arc height (for rounded corners).
@@ -96,114 +95,77 @@ public class BorderPainter implements Drawable, Serializable {
         this.color = color;
         this.stroke = stroke;
         this.arcHeight = arcH;
-        this.arcWidth = arcW;        
+        this.arcWidth = arcW;
     }
-    
+
     /**
      * Returns the color used to draw the border.  The default value is
      * <code>BLACK</code>.
-     * 
-     * @return The color (never <code>null</code>). 
+     *
+     * @return The color (never <code>null</code>).
      */
     public Color getColor() {
-        return color;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the stroke used to draw the border.  The default value is
      * <code>BasicStroke(1.0f)</code>.
-     * 
-     * @return The stroke (never <code>null</code>). 
+     *
+     * @return The stroke (never <code>null</code>).
      */
     public Stroke getStroke() {
-        return stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the arc height for rounded corners.  If this is 0.0, the
      * border will have square corners.  The default value is 0.0.
-     * 
-     * @return The arc height. 
+     *
+     * @return The arc height.
      */
     public double getArcHeight() {
-        return arcHeight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the arc width for rounded corners.  If this is 0.0, the
      * border will have square corners.  The default value is 0.0.
-     * 
-     * @return The arc height. 
+     *
+     * @return The arc height.
      */
     public double getArcWidth() {
-        return arcWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Draws the border for the specified <code>area</code>.
-     * 
+     *
      * @param g2  the graphics target (<code>null</code> not permitted).
      * @param area  the area for the border (<code>null</code> not permitted).
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        RectangularShape border;
-        if (this.arcHeight > 0.0 && this.arcWidth > 0.0) {
-            border = new RoundRectangle2D.Double(0, 0, 0, 0, 
-                    this.arcWidth, this.arcHeight);
-        } else {
-            border = new Rectangle2D.Double();
-        }
-        border.setFrame(area.getX(), area.getY(), area.getWidth() - 1.0, 
-                area.getHeight() - 1.0);
-        g2.setColor(this.color);
-        g2.setStroke(this.stroke);
-        g2.draw(border);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Tests this instance for equality with an arbitrary object.
-     * 
+     *
      * @param obj  the object (<code>null</code> permitted).
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof BorderPainter)) {
-            return false;
-        }
-        BorderPainter that = (BorderPainter) obj;
-        if (!this.color.equals(that.color)) {
-            return false;
-        }
-        if (!this.stroke.equals(that.stroke)) {
-            return false;
-        }
-        if (this.arcHeight != that.arcHeight) {
-            return false;
-        }
-        if (this.arcWidth != that.arcWidth) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 83 * hash + Objects.hashCode(this.color);
-        hash = 83 * hash + Objects.hashCode(this.stroke);
-        hash = 83 * hash + (int) (Double.doubleToLongBits(this.arcHeight) 
-                ^ (Double.doubleToLongBits(this.arcHeight) >>> 32));
-        hash = 83 * hash + (int) (Double.doubleToLongBits(this.arcWidth) 
-                ^ (Double.doubleToLongBits(this.arcWidth) >>> 32));
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Provides serialization support.
      *
@@ -224,8 +186,7 @@ public class BorderPainter implements Drawable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.stroke = SerialUtils.readStroke(stream);
     }

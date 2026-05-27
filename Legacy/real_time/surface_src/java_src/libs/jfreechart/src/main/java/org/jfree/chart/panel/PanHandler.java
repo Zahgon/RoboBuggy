@@ -37,14 +37,12 @@
  * 11-Jun-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.panel;
 
 import java.awt.Cursor;
 import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.Pannable;
@@ -57,8 +55,10 @@ import org.jfree.chart.plot.PlotRenderingInfo;
  * them.
  */
 public class PanHandler extends AbstractMouseHandler {
-    
-    /** a generated serial id. */
+
+    /**
+     * a generated serial id.
+     */
     private static final long serialVersionUID = -2454906267665359292L;
 
     /**
@@ -67,7 +67,9 @@ public class PanHandler extends AbstractMouseHandler {
      */
     private double panW, panH;
 
-    /** The last mouse position during panning. */
+    /**
+     * The last mouse position during panning.
+     */
     private Point panLast;
 
     /**
@@ -79,89 +81,33 @@ public class PanHandler extends AbstractMouseHandler {
 
     /**
      * Creates a new instance.
-     * 
-     * @param modifier  the modifier keys that select this handler. 
+     *
+     * @param modifier  the modifier keys that select this handler.
      */
     public PanHandler(int modifier) {
         super(modifier);
         this.panLast = null;
     }
-    
 
     @Override
     public void mousePressed(MouseEvent e) {
-        ChartPanel panel = (ChartPanel) e.getSource();
-        Plot plot = panel.getChart().getPlot();
-        if (!(plot instanceof Pannable)) {
-            panel.clearLiveMouseHandler();
-            return;  // there's nothing for us to do (except unregistering)
-        }
-        Pannable pannable = (Pannable) plot;
-        if (pannable.isDomainPannable() || pannable.isRangePannable()) {
-            Rectangle2D screenDataArea = panel.getScreenDataArea(e.getX(),
-                    e.getY());
-            if (screenDataArea != null && screenDataArea.contains(
-                    e.getPoint())) {
-                this.panW = screenDataArea.getWidth();
-                this.panH = screenDataArea.getHeight();
-                this.panLast = e.getPoint();
-                panel.setCursor(Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR));
-            }
-        }
-        // the actual panning occurs later in the mouseDragged() method
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        ChartPanel panel = (ChartPanel) e.getSource();
-
-        if (this.panLast == null) {
-            //handle panning if we have a start point else unregister
-            panel.clearLiveMouseHandler();
-            return;
-        }
-
-        JFreeChart chart = panel.getChart();
-        double dx = e.getX() - this.panLast.getX();
-        double dy = e.getY() - this.panLast.getY();
-        if (dx == 0.0 && dy == 0.0) {
-            return;
-        }
-        double wPercent = -dx / this.panW;
-        double hPercent = dy / this.panH;
-        boolean old = chart.getPlot().isNotify();
-        chart.getPlot().setNotify(false);
-        Pannable p = (Pannable) chart.getPlot();
-        PlotRenderingInfo info = panel.getChartRenderingInfo().getPlotInfo();
-        if (p.getOrientation() == PlotOrientation.VERTICAL) {
-            p.panDomainAxes(wPercent, info, this.panLast);
-            p.panRangeAxes(hPercent, info, this.panLast);
-        }
-        else {
-            p.panDomainAxes(hPercent, info, this.panLast);
-            p.panRangeAxes(wPercent, info, this.panLast);
-        }
-        this.panLast = e.getPoint();
-        chart.getPlot().setNotify(old);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        ChartPanel panel = (ChartPanel) e.getSource();
-        //if we have been panning reset the cursor
-        //unregister in any case
-        if (this.panLast != null) {
-            panel.setCursor(Cursor.getDefaultCursor());
-        }
-        this.panLast = null;
-        panel.clearLiveMouseHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @see AbstractMouseHandler#isLiveHandler()
      */
     public boolean isLiveHandler() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

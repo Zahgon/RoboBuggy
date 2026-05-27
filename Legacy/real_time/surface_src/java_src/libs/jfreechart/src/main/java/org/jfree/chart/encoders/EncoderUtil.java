@@ -38,7 +38,6 @@
  * 02-Feb-2007 : Removed author tags all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.chart.encoders;
 
 import java.awt.image.BufferedImage;
@@ -60,10 +59,8 @@ public class EncoderUtil {
      * @return The byte[] that is the encoded image.
      * @throws IOException if there is an IO problem.
      */
-    public static byte[] encode(BufferedImage image, String format)
-        throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format);
-        return imageEncoder.encode(image);
+    public static byte[] encode(BufferedImage image, String format) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,11 +73,8 @@ public class EncoderUtil {
      * @return The byte[] that is the encoded image.
      * @throws IOException if there is an IO problem.
      */
-    public static byte[] encode(BufferedImage image, String format,
-                                boolean encodeAlpha) throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format, 
-                encodeAlpha);
-        return imageEncoder.encode(image);
+    public static byte[] encode(BufferedImage image, String format, boolean encodeAlpha) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,11 +87,8 @@ public class EncoderUtil {
      * @return The byte[] that is the encoded image.
      * @throws IOException if there is an IO problem.
      */
-    public static byte[] encode(BufferedImage image, String format,
-                                float quality) throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format, 
-                quality);
-        return imageEncoder.encode(image);
+    public static byte[] encode(BufferedImage image, String format, float quality) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,11 +103,8 @@ public class EncoderUtil {
      * @return The byte[] that is the encoded image.
      * @throws IOException if there is an IO problem.
      */
-    public static byte[] encode(BufferedImage image, String format,
-            float quality, boolean encodeAlpha) throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format, 
-                quality, encodeAlpha);
-        return imageEncoder.encode(image);
+    public static byte[] encode(BufferedImage image, String format, float quality, boolean encodeAlpha) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,10 +115,8 @@ public class EncoderUtil {
      * @param outputStream  The OutputStream to write the encoded image to.
      * @throws IOException if there is an IO problem.
      */
-    public static void writeBufferedImage(BufferedImage image, String format,
-            OutputStream outputStream) throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format);
-        imageEncoder.encode(image, outputStream);
+    public static void writeBufferedImage(BufferedImage image, String format, OutputStream outputStream) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,11 +129,8 @@ public class EncoderUtil {
      *                 supported by all ImageEncoders).
      * @throws IOException if there is an IO problem.
      */
-    public static void writeBufferedImage(BufferedImage image, String format,
-        OutputStream outputStream, float quality) throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format, 
-                quality);
-        imageEncoder.encode(image, outputStream);
+    public static void writeBufferedImage(BufferedImage image, String format, OutputStream outputStream, float quality) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,11 +143,8 @@ public class EncoderUtil {
      *                     supported by all ImageEncoders).
      * @throws IOException if there is an IO problem.
      */
-    public static void writeBufferedImage(BufferedImage image, String format,
-        OutputStream outputStream, boolean encodeAlpha) throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format, 
-                encodeAlpha);
-        imageEncoder.encode(image, outputStream);
+    public static void writeBufferedImage(BufferedImage image, String format, OutputStream outputStream, boolean encodeAlpha) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,12 +159,7 @@ public class EncoderUtil {
      *                     by all ImageEncoders).
      * @throws IOException if there is an IO problem.
      */
-    public static void writeBufferedImage(BufferedImage image, String format,
-            OutputStream outputStream, float quality, boolean encodeAlpha)
-            throws IOException {
-        ImageEncoder imageEncoder = ImageEncoderFactory.newInstance(format, 
-                quality, encodeAlpha);
-        imageEncoder.encode(image, outputStream);
+    public static void writeBufferedImage(BufferedImage image, String format, OutputStream outputStream, float quality, boolean encodeAlpha) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

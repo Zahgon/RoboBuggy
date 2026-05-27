@@ -37,7 +37,6 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.data.extension.impl;
 
 import org.jfree.data.extension.DatasetCursor;
@@ -48,12 +47,19 @@ import org.jfree.data.extension.DatasetCursor;
  */
 public class XYCursor implements DatasetCursor {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = -8005904310382047935L;
-    
-    /** stores the series position */
+
+    /**
+     * stores the series position
+     */
     public int series;
-    /** stores the item position */
+
+    /**
+     * stores the item position
+     */
     public int item;
 
     /**
@@ -62,11 +68,11 @@ public class XYCursor implements DatasetCursor {
      */
     public XYCursor() {
     }
-    
+
     /**
-     * Default xy cursor constructor. Sets the cursor position to the specified 
+     * Default xy cursor constructor. Sets the cursor position to the specified
      * values.
-     * 
+     *
      * @param series  the series index.
      * @param item  the item index.
      */
@@ -81,41 +87,18 @@ public class XYCursor implements DatasetCursor {
      * @param item  the item index.
      */
     public void setPosition(int series, int item) {
-        this.series = series;
-        this.item = item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //in contrast to the other cursor implementations
     //hasCode and equals for the XYCursor work guaranteed as expected
-    
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + item;
-        result = prime * result + series;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        XYCursor other = (XYCursor) obj;
-        if (item != other.item) {
-            return false;
-        }
-        if (series != other.series) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,8 +1,6 @@
 package junit.textui;
 
-
 import java.io.PrintStream;
-
 import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestResult;
@@ -28,10 +26,13 @@ import junit.runner.Version;
  * summary at the end.
  */
 public class TestRunner extends BaseTestRunner {
+
     private ResultPrinter fPrinter;
 
     public static final int SUCCESS_EXIT = 0;
+
     public static final int FAILURE_EXIT = 1;
+
     public static final int EXCEPTION_EXIT = 2;
 
     /**
@@ -59,7 +60,7 @@ public class TestRunner extends BaseTestRunner {
      * Runs a suite extracted from a TestCase subclass.
      */
     static public void run(Class<? extends TestCase> testClass) {
-        run(new TestSuite(testClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,8 +74,7 @@ public class TestRunner extends BaseTestRunner {
      * </pre>
      */
     static public TestResult run(Test test) {
-        TestRunner runner = new TestRunner();
-        return runner.doRun(test);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,125 +82,65 @@ public class TestRunner extends BaseTestRunner {
      * types RETURN.
      */
     static public void runAndWait(Test suite) {
-        TestRunner aTestRunner = new TestRunner();
-        aTestRunner.doRun(suite, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testFailed(int status, Test test, Throwable e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testStarted(String testName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testEnded(String testName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates the TestResult to be used for the test run.
      */
     protected TestResult createTestResult() {
-        return new TestResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TestResult doRun(Test test) {
-        return doRun(test, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TestResult doRun(Test suite, boolean wait) {
-        TestResult result = createTestResult();
-        result.addListener(fPrinter);
-        long startTime = System.currentTimeMillis();
-        suite.run(result);
-        long endTime = System.currentTimeMillis();
-        long runTime = endTime - startTime;
-        fPrinter.print(result, runTime);
-
-        pause(wait);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void pause(boolean wait) {
-        if (!wait) return;
-        fPrinter.printWaitPrompt();
-        try {
-            System.in.read();
-        } catch (Exception e) {
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void main(String args[]) {
-        TestRunner aTestRunner = new TestRunner();
-        try {
-            TestResult r = aTestRunner.start(args);
-            if (!r.wasSuccessful()) {
-                System.exit(FAILURE_EXIT);
-            }
-            System.exit(SUCCESS_EXIT);
-        } catch (Exception e) {
-            System.err.println(e.getMessage());
-            System.exit(EXCEPTION_EXIT);
-        }
+    public static void main(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Starts a test run. Analyzes the command line arguments and runs the given
      * test suite.
      */
-    public TestResult start(String args[]) throws Exception {
-        String testCase = "";
-        String method = "";
-        boolean wait = false;
-
-        for (int i = 0; i < args.length; i++) {
-            if (args[i].equals("-wait")) {
-                wait = true;
-            } else if (args[i].equals("-c")) {
-                testCase = extractClassName(args[++i]);
-            } else if (args[i].equals("-m")) {
-                String arg = args[++i];
-                int lastIndex = arg.lastIndexOf('.');
-                testCase = arg.substring(0, lastIndex);
-                method = arg.substring(lastIndex + 1);
-            } else if (args[i].equals("-v")) {
-                System.err.println("JUnit " + Version.id() + " by Kent Beck and Erich Gamma");
-            } else {
-                testCase = args[i];
-            }
-        }
-
-        if (testCase.equals("")) {
-            throw new Exception("Usage: TestRunner [-wait] testCaseName, where name is the name of the TestCase class");
-        }
-
-        try {
-            if (!method.equals("")) {
-                return runSingleMethod(testCase, method, wait);
-            }
-            Test suite = getTest(testCase);
-            return doRun(suite, wait);
-        } catch (Exception e) {
-            throw new Exception("Could not create and run test suite: " + e);
-        }
+    public TestResult start(String[] args) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected TestResult runSingleMethod(String testCase, String method, boolean wait) throws Exception {
-        Class<? extends TestCase> testClass = loadSuiteClass(testCase).asSubclass(TestCase.class);
-        Test test = TestSuite.createTest(testClass, method);
-        return doRun(test, wait);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void runFailed(String message) {
-        System.err.println(message);
-        System.exit(FAILURE_EXIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPrinter(ResultPrinter printer) {
-        fPrinter = printer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

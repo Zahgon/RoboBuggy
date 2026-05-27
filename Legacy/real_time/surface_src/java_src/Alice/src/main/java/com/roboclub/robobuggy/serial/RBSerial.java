@@ -22,24 +22,7 @@ public final class RBSerial {
      * @return {@link RBPair} with the number of read bytes and the message
      */
     public static RBPair peel(byte[] buf, int start, int numElements) {
-        // If there aren't enough bytes, fail immediately
-        if (numElements < MSG_LEN) {
-            return new RBPair(0, null);
-        }
-
-        // Peel an ID, or fail
-        byte header = buf[start];
-        if (!RBSMConfigReader.getInstance().isValidHeader(header)) {
-            return new RBPair(1, null);
-        }
-        if (buf[(start + 5) % buf.length] != 0x0A) {
-            return new RBPair(1, null);
-        }
-        // Parse an int, or fail
-        int payload = parseInt(buf, start, numElements);
-
-        return new RBPair(MSG_LEN, new RBSerialMessage(header, payload));
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int parseInt(byte[] buf, int start, int numElements) {

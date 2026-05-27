@@ -39,7 +39,6 @@
  * 07-Apr-2008 : Added a toString() override for debugging (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -49,13 +48,19 @@ import java.io.Serializable;
  */
 public class TimePeriodValue implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3390443360845711275L;
 
-    /** The time period. */
+    /**
+     * The time period.
+     */
     private TimePeriod period;
 
-    /** The value associated with the time period. */
+    /**
+     * The value associated with the time period.
+     */
     private Number value;
 
     /**
@@ -94,7 +99,7 @@ public class TimePeriodValue implements Cloneable, Serializable {
      * @return The time period (never <code>null</code>).
      */
     public TimePeriod getPeriod() {
-        return this.period;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +110,7 @@ public class TimePeriodValue implements Cloneable, Serializable {
      * @see #setValue(Number)
      */
     public Number getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +121,7 @@ public class TimePeriodValue implements Cloneable, Serializable {
      * @see #getValue()
      */
     public void setValue(Number value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,25 +133,7 @@ public class TimePeriodValue implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof TimePeriodValue)) {
-            return false;
-        }
-
-        TimePeriodValue timePeriodValue = (TimePeriodValue) obj;
-
-        if (this.period != null ? !this.period.equals(timePeriodValue.period)
-                : timePeriodValue.period != null) {
-            return false;
-        }
-        if (this.value != null ? !this.value.equals(timePeriodValue.value)
-                : timePeriodValue.value != null) {
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,10 +143,7 @@ public class TimePeriodValue implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result;
-        result = (this.period != null ? this.period.hashCode() : 0);
-        result = 29 * result + (this.value != null ? this.value.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,14 +156,7 @@ public class TimePeriodValue implements Cloneable, Serializable {
      */
     @Override
     public Object clone() {
-        Object clone = null;
-        try {
-            clone = super.clone();
-        }
-        catch (CloneNotSupportedException e) { // won't get here...
-            e.printStackTrace();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,7 +167,6 @@ public class TimePeriodValue implements Cloneable, Serializable {
      */
     @Override
     public String toString() {
-        return "TimePeriodValue[" + getPeriod() + "," + getValue() + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

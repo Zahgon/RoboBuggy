@@ -39,26 +39,29 @@
  * 22-Mar-2014 : Renamed SimpleHistogramBin --> HistogramBin (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.PublicCloneable;
 
 /**
  * A bin for the {@link HistogramDataset}.
  */
-public class HistogramBin implements Comparable,
-        Cloneable, PublicCloneable, Serializable {
+public class HistogramBin implements Comparable, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3480862537505941742L;
 
-    /** The lower bound for the bin. */
+    /**
+     * The lower bound for the bin.
+     */
     private double lowerBound;
 
-    /** The upper bound for the bin. */
+    /**
+     * The upper bound for the bin.
+     */
     private double upperBound;
 
     /**
@@ -73,7 +76,9 @@ public class HistogramBin implements Comparable,
      */
     private boolean includeUpperBound;
 
-    /** The item count. */
+    /**
+     * The item count.
+     */
     private int itemCount;
 
     /**
@@ -94,9 +99,7 @@ public class HistogramBin implements Comparable,
      * @param includeLowerBound  include the lower bound?
      * @param includeUpperBound  include the upper bound?
      */
-    public HistogramBin(double lowerBound, double upperBound,
-                              boolean includeLowerBound,
-                              boolean includeUpperBound) {
+    public HistogramBin(double lowerBound, double upperBound, boolean includeLowerBound, boolean includeUpperBound) {
         if (lowerBound >= upperBound) {
             throw new IllegalArgumentException("Invalid bounds");
         }
@@ -113,7 +116,7 @@ public class HistogramBin implements Comparable,
      * @return The lower bound.
      */
     public double getLowerBound() {
-        return this.lowerBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +125,7 @@ public class HistogramBin implements Comparable,
      * @return The upper bound.
      */
     public double getUpperBound() {
-        return this.upperBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +134,7 @@ public class HistogramBin implements Comparable,
      * @return The item count.
      */
     public int getItemCount() {
-        return this.itemCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +143,7 @@ public class HistogramBin implements Comparable,
      * @param count  the item count.
      */
     public void setItemCount(int count) {
-        this.itemCount = count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,22 +155,7 @@ public class HistogramBin implements Comparable,
      * @return A boolean.
      */
     public boolean accepts(double value) {
-        if (Double.isNaN(value)) {
-            return false;
-        }
-        if (value < this.lowerBound) {
-            return false;
-        }
-        if (value > this.upperBound) {
-            return false;
-        }
-        if (value == this.lowerBound) {
-            return this.includeLowerBound;
-        }
-        if (value == this.upperBound) {
-            return this.includeUpperBound;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,19 +167,7 @@ public class HistogramBin implements Comparable,
      * @return A boolean.
      */
     public boolean overlapsWith(HistogramBin bin) {
-        if (this.upperBound < bin.lowerBound) {
-            return false;
-        }
-        if (this.lowerBound > bin.upperBound) {
-            return false;
-        }
-        if (this.upperBound == bin.lowerBound) {
-            return this.includeUpperBound && bin.includeLowerBound;
-        }
-        if (this.lowerBound == bin.upperBound) {
-            return this.includeLowerBound && bin.includeUpperBound;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,24 +181,7 @@ public class HistogramBin implements Comparable,
      */
     @Override
     public int compareTo(Object obj) {
-        if (!(obj instanceof HistogramBin)) {
-            return 0;
-        }
-        HistogramBin bin = (HistogramBin) obj;
-        if (this.lowerBound < bin.lowerBound) {
-            return -1;
-        }
-        if (this.lowerBound > bin.lowerBound) {
-            return 1;
-        }
-        // lower bounds are the same
-        if (this.upperBound < bin.upperBound) {
-            return -1;
-        }
-        if (this.upperBound > bin.upperBound) {
-            return 1;
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,26 +193,7 @@ public class HistogramBin implements Comparable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof HistogramBin)) {
-            return false;
-        }
-        HistogramBin that = (HistogramBin) obj;
-        if (this.lowerBound != that.lowerBound) {
-            return false;
-        }
-        if (this.upperBound != that.upperBound) {
-            return false;
-        }
-        if (this.includeLowerBound != that.includeLowerBound) {
-            return false;
-        }
-        if (this.includeUpperBound != that.includeUpperBound) {
-            return false;
-        }
-        if (this.itemCount != that.itemCount) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,7 +205,6 @@ public class HistogramBin implements Comparable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

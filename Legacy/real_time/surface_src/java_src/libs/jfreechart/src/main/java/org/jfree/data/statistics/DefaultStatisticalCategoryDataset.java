@@ -55,11 +55,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.util.List;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.KeyedObjects2D;
 import org.jfree.data.Range;
@@ -71,22 +69,31 @@ import org.jfree.data.general.DatasetChangeEvent;
  * A convenience class that provides a default implementation of the
  * {@link StatisticalCategoryDataset} interface.
  */
-public class DefaultStatisticalCategoryDataset extends AbstractDataset
-        implements StatisticalCategoryDataset, RangeInfo, PublicCloneable {
+public class DefaultStatisticalCategoryDataset extends AbstractDataset implements StatisticalCategoryDataset, RangeInfo, PublicCloneable {
 
-    /** Storage for the data. */
+    /**
+     * Storage for the data.
+     */
     private KeyedObjects2D data;
 
-    /** The minimum range value. */
+    /**
+     * The minimum range value.
+     */
     private double minimumRangeValue;
 
-    /** The row index for the minimum range value. */
+    /**
+     * The row index for the minimum range value.
+     */
     private int minimumRangeValueRow;
 
-    /** The column index for the minimum range value. */
+    /**
+     * The column index for the minimum range value.
+     */
     private int minimumRangeValueColumn;
 
-    /** The minimum range value including the standard deviation. */
+    /**
+     * The minimum range value including the standard deviation.
+     */
     private double minimumRangeValueIncStdDev;
 
     /**
@@ -101,16 +108,24 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     private int minimumRangeValueIncStdDevColumn;
 
-    /** The maximum range value. */
+    /**
+     * The maximum range value.
+     */
     private double maximumRangeValue;
 
-    /** The row index for the maximum range value. */
+    /**
+     * The row index for the maximum range value.
+     */
     private int maximumRangeValueRow;
 
-    /** The column index for the maximum range value. */
+    /**
+     * The column index for the maximum range value.
+     */
     private int maximumRangeValueColumn;
 
-    /** The maximum range value including the standard deviation. */
+    /**
+     * The maximum range value including the standard deviation.
+     */
     private double maximumRangeValueIncStdDev;
 
     /**
@@ -154,13 +169,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMeanValue(int row, int column) {
-        Number result = null;
-        MeanAndStandardDeviation masd = (MeanAndStandardDeviation)
-                this.data.getObject(row, column);
-        if (masd != null) {
-            result = masd.getMean();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +183,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(int row, int column) {
-        return getMeanValue(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +197,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(Comparable rowKey, Comparable columnKey) {
-        return getMeanValue(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,13 +210,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMeanValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        MeanAndStandardDeviation masd = (MeanAndStandardDeviation)
-                this.data.getObject(rowKey, columnKey);
-        if (masd != null) {
-            result = masd.getMean();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,13 +223,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getStdDevValue(int row, int column) {
-        Number result = null;
-        MeanAndStandardDeviation masd = (MeanAndStandardDeviation)
-                this.data.getObject(row, column);
-        if (masd != null) {
-            result = masd.getStandardDeviation();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,13 +236,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getStdDevValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        MeanAndStandardDeviation masd = (MeanAndStandardDeviation)
-                this.data.getObject(rowKey, columnKey);
-        if (masd != null) {
-            result = masd.getStandardDeviation();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,8 +248,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnIndex(Comparable key) {
-        // defer null argument check
-        return this.data.getColumnIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,7 +260,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getColumnKey(int column) {
-        return this.data.getColumnKey(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,7 +270,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getColumnKeys() {
-        return this.data.getColumnKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,8 +282,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowIndex(Comparable key) {
-        // defer null argument check
-        return this.data.getRowIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,7 +294,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getRowKey(int row) {
-        return this.data.getRowKey(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,7 +304,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getRowKeys() {
-        return this.data.getRowKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,7 +316,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowCount() {
-        return this.data.getRowCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +328,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnCount() {
-        return this.data.getColumnCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,9 +339,8 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @param rowKey  the row key.
      * @param columnKey  the column key.
      */
-    public void add(double mean, double standardDeviation,
-                    Comparable rowKey, Comparable columnKey) {
-        add(new Double(mean), new Double(standardDeviation), rowKey, columnKey);
+    public void add(double mean, double standardDeviation, Comparable rowKey, Comparable columnKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,74 +351,8 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @param rowKey  the row key.
      * @param columnKey  the column key.
      */
-    public void add(Number mean, Number standardDeviation,
-                    Comparable rowKey, Comparable columnKey) {
-        MeanAndStandardDeviation item = new MeanAndStandardDeviation(
-                mean, standardDeviation);
-        this.data.addObject(item, rowKey, columnKey);
-
-        double m = Double.NaN;
-        double sd = Double.NaN;
-        if (mean != null) {
-            m = mean.doubleValue();
-        }
-        if (standardDeviation != null) {
-            sd = standardDeviation.doubleValue();
-        }
-
-        // update cached range values
-        int r = this.data.getColumnIndex(columnKey);
-        int c = this.data.getRowIndex(rowKey);
-        if ((r == this.maximumRangeValueRow && c
-                == this.maximumRangeValueColumn) || (r
-                == this.maximumRangeValueIncStdDevRow && c
-                == this.maximumRangeValueIncStdDevColumn) || (r
-                == this.minimumRangeValueRow && c
-                == this.minimumRangeValueColumn) || (r
-                == this.minimumRangeValueIncStdDevRow && c
-                == this.minimumRangeValueIncStdDevColumn)) {
-
-            // iterate over all data items and update mins and maxes
-            updateBounds();
-        }
-        else {
-            if (!Double.isNaN(m)) {
-                if (Double.isNaN(this.maximumRangeValue)
-                        || m > this.maximumRangeValue) {
-                    this.maximumRangeValue = m;
-                    this.maximumRangeValueRow = r;
-                    this.maximumRangeValueColumn = c;
-                }
-            }
-
-            if (!Double.isNaN(m + sd)) {
-                if (Double.isNaN(this.maximumRangeValueIncStdDev)
-                        || (m + sd) > this.maximumRangeValueIncStdDev) {
-                    this.maximumRangeValueIncStdDev = m + sd;
-                    this.maximumRangeValueIncStdDevRow = r;
-                    this.maximumRangeValueIncStdDevColumn = c;
-                }
-            }
-
-            if (!Double.isNaN(m)) {
-                if (Double.isNaN(this.minimumRangeValue)
-                        || m < this.minimumRangeValue) {
-                    this.minimumRangeValue = m;
-                    this.minimumRangeValueRow = r;
-                    this.minimumRangeValueColumn = c;
-                }
-            }
-
-            if (!Double.isNaN(m - sd)) {
-                if (Double.isNaN(this.minimumRangeValueIncStdDev)
-                        || (m - sd) < this.minimumRangeValueIncStdDev) {
-                    this.minimumRangeValueIncStdDev = m - sd;
-                    this.minimumRangeValueIncStdDevRow = r;
-                    this.minimumRangeValueIncStdDevColumn = c;
-                }
-            }
-        }
-        fireDatasetChanged();
+    public void add(Number mean, Number standardDeviation, Comparable rowKey, Comparable columnKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -445,29 +367,8 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void remove(Comparable rowKey, Comparable columnKey) {
-        // defer null argument checks
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        this.data.removeObject(rowKey, columnKey);
-
-        // if this cell held a maximum and/or minimum value, we'll need to
-        // update the cached bounds...
-        if ((r == this.maximumRangeValueRow && c
-                == this.maximumRangeValueColumn) || (r
-                == this.maximumRangeValueIncStdDevRow && c
-                == this.maximumRangeValueIncStdDevColumn) || (r
-                == this.minimumRangeValueRow && c
-                == this.minimumRangeValueColumn) || (r
-                == this.minimumRangeValueIncStdDevRow && c
-                == this.minimumRangeValueIncStdDevColumn)) {
-
-            // iterate over all data items and update mins and maxes
-            updateBounds();
-        }
-
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Removes a row from the dataset and sends a {@link DatasetChangeEvent}
@@ -480,9 +381,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeRow(int rowIndex) {
-        this.data.removeRow(rowIndex);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -496,9 +395,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeRow(Comparable rowKey) {
-        this.data.removeRow(rowKey);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,9 +409,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeColumn(int columnIndex) {
-        this.data.removeColumn(columnIndex);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,9 +423,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeColumn(Comparable columnKey) {
-        this.data.removeColumn(columnKey);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -540,9 +433,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void clear() {
-        this.data.clear();
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -561,71 +452,60 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
         this.minimumRangeValueIncStdDev = Double.NaN;
         this.minimumRangeValueIncStdDevRow = -1;
         this.minimumRangeValueIncStdDevColumn = -1;
-
         int rowCount = this.data.getRowCount();
         int columnCount = this.data.getColumnCount();
         for (int r = 0; r < rowCount; r++) {
             for (int c = 0; c < columnCount; c++) {
-                MeanAndStandardDeviation masd = (MeanAndStandardDeviation)
-                        this.data.getObject(r, c);
+                MeanAndStandardDeviation masd = (MeanAndStandardDeviation) this.data.getObject(r, c);
                 if (masd == null) {
                     continue;
                 }
                 double m = masd.getMeanValue();
                 double sd = masd.getStandardDeviationValue();
-
                 if (!Double.isNaN(m)) {
-
                     // update the max value
                     if (Double.isNaN(this.maximumRangeValue)) {
                         this.maximumRangeValue = m;
                         this.maximumRangeValueRow = r;
                         this.maximumRangeValueColumn = c;
-                    }
-                    else {
+                    } else {
                         if (m > this.maximumRangeValue) {
                             this.maximumRangeValue = m;
                             this.maximumRangeValueRow = r;
                             this.maximumRangeValueColumn = c;
                         }
                     }
-
                     // update the min value
                     if (Double.isNaN(this.minimumRangeValue)) {
                         this.minimumRangeValue = m;
                         this.minimumRangeValueRow = r;
                         this.minimumRangeValueColumn = c;
-                    }
-                    else {
+                    } else {
                         if (m < this.minimumRangeValue) {
                             this.minimumRangeValue = m;
                             this.minimumRangeValueRow = r;
                             this.minimumRangeValueColumn = c;
                         }
                     }
-
                     if (!Double.isNaN(sd)) {
                         // update the max value
                         if (Double.isNaN(this.maximumRangeValueIncStdDev)) {
                             this.maximumRangeValueIncStdDev = m + sd;
                             this.maximumRangeValueIncStdDevRow = r;
                             this.maximumRangeValueIncStdDevColumn = c;
-                        }
-                        else {
+                        } else {
                             if (m + sd > this.maximumRangeValueIncStdDev) {
                                 this.maximumRangeValueIncStdDev = m + sd;
                                 this.maximumRangeValueIncStdDevRow = r;
                                 this.maximumRangeValueIncStdDevColumn = c;
                             }
                         }
-
                         // update the min value
                         if (Double.isNaN(this.minimumRangeValueIncStdDev)) {
                             this.minimumRangeValueIncStdDev = m - sd;
                             this.minimumRangeValueIncStdDevRow = r;
                             this.minimumRangeValueIncStdDevColumn = c;
-                        }
-                        else {
+                        } else {
                             if (m - sd < this.minimumRangeValueIncStdDev) {
                                 this.minimumRangeValueIncStdDev = m - sd;
                                 this.minimumRangeValueIncStdDevRow = r;
@@ -650,12 +530,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public double getRangeLowerBound(boolean includeInterval) {
-        if (includeInterval && !Double.isNaN(this.minimumRangeValueIncStdDev)) {
-            return this.minimumRangeValueIncStdDev;
-        }
-        else {
-            return this.minimumRangeValue;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -670,12 +545,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public double getRangeUpperBound(boolean includeInterval) {
-        if (includeInterval && !Double.isNaN(this.maximumRangeValueIncStdDev)) {
-            return this.maximumRangeValueIncStdDev;
-        }
-        else {
-            return this.maximumRangeValue;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -688,12 +558,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Range getRangeBounds(boolean includeInterval) {
-        double lower = getRangeLowerBound(includeInterval);
-        double upper = getRangeUpperBound(includeInterval);
-        if (Double.isNaN(lower) && Double.isNaN(upper)) {
-            return null;
-        }
-        return new Range(lower, upper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -705,18 +570,7 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultStatisticalCategoryDataset)) {
-            return false;
-        }
-        DefaultStatisticalCategoryDataset that
-                = (DefaultStatisticalCategoryDataset) obj;
-        if (!this.data.equals(that.data)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -728,9 +582,6 @@ public class DefaultStatisticalCategoryDataset extends AbstractDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultStatisticalCategoryDataset clone
-                = (DefaultStatisticalCategoryDataset) super.clone();
-        clone.data = (KeyedObjects2D) this.data.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

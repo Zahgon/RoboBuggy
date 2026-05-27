@@ -3,7 +3,6 @@ package org.junit.runners.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.junit.internal.Throwables;
 
 /**
@@ -12,6 +11,7 @@ import org.junit.internal.Throwables;
  * @since 4.9
  */
 public class MultipleFailureException extends Exception {
+
     private static final long serialVersionUID = 1L;
 
     /*
@@ -26,17 +26,12 @@ public class MultipleFailureException extends Exception {
     }
 
     public List<Throwable> getFailures() {
-        return Collections.unmodifiableList(fErrors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMessage() {
-        StringBuilder sb = new StringBuilder(
-                String.format("There were %d errors:", fErrors.size()));
-        for (Throwable e : fErrors) {
-            sb.append(String.format("\n  %s(%s)", e.getClass().getName(), e.getMessage()));
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,20 +45,6 @@ public class MultipleFailureException extends Exception {
      */
     @SuppressWarnings("deprecation")
     public static void assertEmpty(List<Throwable> errors) throws Exception {
-        if (errors.isEmpty()) {
-            return;
-        }
-        if (errors.size() == 1) {
-            throw Throwables.rethrowAsException(errors.get(0));
-        }
-
-        /*
-           * Many places in the code are documented to throw
-           * org.junit.internal.runners.model.MultipleFailureException.
-           * That class now extends this one, so we throw the internal
-           * exception in case developers have tests that catch
-           * MultipleFailureException.
-           */
-        throw new org.junit.internal.runners.model.MultipleFailureException(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

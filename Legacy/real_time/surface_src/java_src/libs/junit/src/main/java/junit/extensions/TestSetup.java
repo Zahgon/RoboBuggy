@@ -17,20 +17,14 @@ public class TestSetup extends TestDecorator {
 
     @Override
     public void run(final TestResult result) {
-        Protectable p = new Protectable() {
-            public void protect() throws Exception {
-                setUp();
-                basicRun(result);
-                tearDown();
-            }
-        };
-        result.runProtected(this, p);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets up the fixture. Override to set up additional fixture state.
      */
     protected void setUp() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,5 +32,6 @@ public class TestSetup extends TestDecorator {
      * state.
      */
     protected void tearDown() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,6 +13,7 @@ public class DriveControlMessage extends BaseMessage {
      *  Angle is supposed to be in radians
      */
     private final double angle;
+
     private GpsMeasurement currentWaypoint;
 
     /**
@@ -45,7 +46,7 @@ public class DriveControlMessage extends BaseMessage {
      * @return the commanded angle of the steering as a double (in degrees)
      */
     public double getAngleDouble() {
-        return angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,6 +57,6 @@ public class DriveControlMessage extends BaseMessage {
      * from this DriveControlMessage
      */
     public GpsMeasurement getWaypoint() {
-        return currentWaypoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

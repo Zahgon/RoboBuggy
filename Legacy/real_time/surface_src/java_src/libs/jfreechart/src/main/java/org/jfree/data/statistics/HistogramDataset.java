@@ -40,14 +40,12 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.chart.util.PublicCloneable;
@@ -59,17 +57,21 @@ import org.jfree.data.xy.IntervalXYDataset;
 /**
  * A dataset used for creating simple histograms with custom defined bins.
  */
-public class HistogramDataset extends AbstractIntervalXYDataset
-        implements IntervalXYDataset, Cloneable, PublicCloneable,
-        Serializable {
+public class HistogramDataset extends AbstractIntervalXYDataset implements IntervalXYDataset, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7997996479768018443L;
 
-    /** The series key. */
+    /**
+     * The series key.
+     */
     private Comparable key;
 
-    /** The bins. */
+    /**
+     * The bins.
+     */
     private List<HistogramBin> bins;
 
     /**
@@ -100,7 +102,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @see #setAdjustForBinSize(boolean)
      */
     public boolean getAdjustForBinSize() {
-        return this.adjustForBinSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,8 +115,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @see #getAdjustForBinSize()
      */
     public void setAdjustForBinSize(boolean adjust) {
-        this.adjustForBinSize = adjust;
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +125,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +138,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +148,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public DomainOrder getDomainOrder() {
-        return DomainOrder.ASCENDING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +161,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return this.bins.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,14 +173,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @see #removeAllBins()
      */
     public void addBin(HistogramBin bin) {
-        // check that the new bin doesn't overlap with any existing bin
-        for (HistogramBin existingBin : this.bins) {
-            if (bin.overlapsWith(existingBin)) {
-                throw new RuntimeException("Overlapping bin");
-            }
-        }
-        this.bins.add(bin);
-        Collections.sort(this.bins);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,7 +184,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @param value  the value.
      */
     public void addObservation(double value) {
-        addObservation(value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,20 +196,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @param notify  send {@link DatasetChangeEvent} to listeners?
      */
     public void addObservation(double value, boolean notify) {
-        boolean placed = false;
-        for (HistogramBin bin : this.bins) {
-            if (bin.accepts(value)) {
-                bin.setItemCount(bin.getItemCount() + 1);
-                placed = true;
-                break;
-            }
-        }
-        if (!placed) {
-            throw new RuntimeException("No bin.");
-        }
-        if (notify) {
-            notifyListeners(new DatasetChangeEvent(this, this));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,10 +208,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @see #clearObservations()
      */
     public void addObservations(double[] values) {
-        for (double value : values) {
-            addObservation(value, false);
-        }
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,10 +221,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @see #removeAllBins()
      */
     public void clearObservations() {
-        for (HistogramBin bin : this.bins) {
-            bin.setItemCount(0);
-        }
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,8 +233,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      * @see #addBin(HistogramBin)
      */
     public void removeAllBins() {
-        this.bins = new ArrayList<HistogramBin>();
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,7 +248,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return getXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,8 +261,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getXValue(int series, int item) {
-        HistogramBin bin = this.bins.get(item);
-        return (bin.getLowerBound() + bin.getUpperBound()) / 2.0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,7 +274,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,14 +289,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getYValue(int series, int item) {
-        HistogramBin bin = this.bins.get(item);
-        if (this.adjustForBinSize) {
-            return bin.getItemCount()
-                   / (bin.getUpperBound() - bin.getLowerBound());
-        }
-        else {
-            return bin.getItemCount();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,7 +302,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartX(int series, int item) {
-        return getStartXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,8 +316,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getStartXValue(int series, int item) {
-        HistogramBin bin = this.bins.get(item);
-        return bin.getLowerBound();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,7 +329,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndX(int series, int item) {
-        return getEndXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -378,8 +343,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getEndXValue(int series, int item) {
-        HistogramBin bin = this.bins.get(item);
-        return bin.getUpperBound();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -392,7 +356,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -406,7 +370,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getStartYValue(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,7 +383,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -433,7 +397,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getEndYValue(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -445,23 +409,7 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof HistogramDataset)) {
-            return false;
-        }
-        HistogramDataset that = (HistogramDataset) obj;
-        if (!this.key.equals(that.key)) {
-            return false;
-        }
-        if (this.adjustForBinSize != that.adjustForBinSize) {
-            return false;
-        }
-        if (!this.bins.equals(that.bins)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -474,9 +422,6 @@ public class HistogramDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        HistogramDataset clone = (HistogramDataset) super.clone();
-        clone.bins = ObjectUtils.deepClone(this.bins);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

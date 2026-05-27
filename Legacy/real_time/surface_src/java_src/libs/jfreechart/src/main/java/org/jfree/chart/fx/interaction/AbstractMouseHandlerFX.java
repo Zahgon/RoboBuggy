@@ -37,7 +37,6 @@
  * 25-Jun-2014 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.fx.interaction;
 
 import javafx.scene.input.MouseEvent;
@@ -48,49 +47,58 @@ import org.jfree.chart.util.ParamChecks;
 /**
  * A base class that can be used to implement the {@link MouseHandlerFX}
  * interface.
- * 
+ *
  * <p>THE API FOR THIS CLASS IS SUBJECT TO CHANGE IN FUTURE RELEASES.  This is
- * so that we can incorporate feedback on the (new) JavaFX support in 
+ * so that we can incorporate feedback on the (new) JavaFX support in
  * JFreeChart.</p>
- * 
+ *
  * @since 1.0.18
  */
 public class AbstractMouseHandlerFX implements MouseHandlerFX {
 
-    /** The handler id. */
+    /**
+     * The handler id.
+     */
     private String id;
-    
-    /** 
+
+    /**
      * A flag used to enable/disable the handler (usually temporarily, removing
      * a handler is the preferred way to disable it permanently).
      */
     private boolean enabled;
-    
-    /** Requires ALT key modifier? */
+
+    /**
+     * Requires ALT key modifier?
+     */
     private boolean altKey;
-    
-    /** Requires CTRL key modifier? */
+
+    /**
+     * Requires CTRL key modifier?
+     */
     private boolean ctrlKey;
 
-    /** Requires META key modifier? */
-    private boolean metaKey;
-    
-    /** Requires SHIFT key modifier? */
-    private boolean shiftKey;
-    
     /**
-     * Creates a new instance.  The modifier keys are used to select a 
+     * Requires META key modifier?
+     */
+    private boolean metaKey;
+
+    /**
+     * Requires SHIFT key modifier?
+     */
+    private boolean shiftKey;
+
+    /**
+     * Creates a new instance.  The modifier keys are used to select a
      * mouse handler to be the current "live" handler (when a handler is
      * used as an auxiliary handler, the modifier keys are not relevant).
-     * 
+     *
      * @param id  the handler id (<code>null</code> not permitted).
      * @param altKey  require ALT key modifier?
      * @param ctrlKey  require ALT key modifier?
      * @param metaKey  require ALT key modifier?
      * @param shiftKey   require ALT key modifier?
      */
-    public AbstractMouseHandlerFX(String id, boolean altKey, boolean ctrlKey, 
-            boolean metaKey, boolean shiftKey) {
+    public AbstractMouseHandlerFX(String id, boolean altKey, boolean ctrlKey, boolean metaKey, boolean shiftKey) {
         ParamChecks.nullNotPermitted(id, "id");
         this.id = id;
         this.enabled = true;
@@ -99,124 +107,118 @@ public class AbstractMouseHandlerFX implements MouseHandlerFX {
         this.metaKey = metaKey;
         this.shiftKey = shiftKey;
     }
-    
+
     /**
      * Returns the ID for the handler.
-     * 
+     *
      * @return The ID (never <code>null</code>).
      */
     @Override
     public String getID() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the flag that controls whether or not the handler is enabled.
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     @Override
     public boolean isEnabled() {
-        return this.enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the flag that controls the enabled/disabled state of the handler.
-     * 
-     * @param enabled  the new flag value. 
+     *
+     * @param enabled  the new flag value.
      */
     public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns <code>true</code> if the specified mouse event has modifier
      * keys that match this handler.
-     * 
+     *
      * @param e  the mouse event (<code>null</code> not permitted).
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     @Override
     public boolean hasMatchingModifiers(MouseEvent e) {
-        boolean b = true;
-        b = b && (this.altKey == e.isAltDown());
-        b = b && (this.ctrlKey == e.isControlDown());
-        b = b && (this.metaKey == e.isMetaDown());
-        b = b && (this.shiftKey == e.isShiftDown());
-        return b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Handles a mouse moved event.  This implementation does nothing,
      * override the method if required.
-     * 
+     *
      * @param canvas  the canvas (<code>null</code> not permitted).
      * @param e  the event (<code>null</code> not permitted).
      */
     @Override
     public void handleMouseMoved(ChartCanvas canvas, MouseEvent e) {
-        // does nothing unless overridden
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Handles a mouse clicked event.  This implementation does nothing,
      * override the method if required.
-     * 
+     *
      * @param canvas  the canvas (<code>null</code> not permitted).
      * @param e  the event (<code>null</code> not permitted).
      */
     @Override
     public void handleMouseClicked(ChartCanvas canvas, MouseEvent e) {
-        // does nothing unless overridden
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Handles a mouse pressed event.  This implementation does nothing,
      * override the method if required.
-     * 
+     *
      * @param canvas  the canvas (<code>null</code> not permitted).
      * @param e  the event (<code>null</code> not permitted).
      */
     @Override
     public void handleMousePressed(ChartCanvas canvas, MouseEvent e) {
-        // does nothing unless overridden        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Handles a mouse dragged event.  This implementation does nothing,
      * override the method if required.
-     * 
+     *
      * @param canvas  the canvas (<code>null</code> not permitted).
      * @param e  the event (<code>null</code> not permitted).
      */
     @Override
     public void handleMouseDragged(ChartCanvas canvas, MouseEvent e) {
-        // does nothing unless overridden
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Handles a mouse released event.  This implementation does nothing,
      * override the method if required.
-     * 
+     *
      * @param canvas  the canvas (<code>null</code> not permitted).
      * @param e  the event (<code>null</code> not permitted).
      */
     @Override
     public void handleMouseReleased(ChartCanvas canvas, MouseEvent e) {
-        // does nothing unless overridden
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Handles a scroll event.  This implementation does nothing,
      * override the method if required.
-     * 
+     *
      * @param canvas  the canvas (<code>null</code> not permitted).
      * @param e  the event (<code>null</code> not permitted).
      */
     @Override
     public void handleScroll(ChartCanvas canvas, ScrollEvent e) {
-        // does nothing unless overridden
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

@@ -1,7 +1,6 @@
 package com.roboclub.robobuggy.messages;
 
 import com.roboclub.robobuggy.nodes.localizers.LocalizerUtil;
-
 import java.util.Date;
 
 /**
@@ -17,18 +16,29 @@ import java.util.Date;
  *          DESCRIPTION: TODO
  */
 public class GpsMeasurement extends BaseMessage {
+
     public static final String VERSION_ID = "gpsV0.2";
 
     private Date gpsTimestamp;
+
     private double latitude;
+
     private boolean north;
+
     private double longitude;
+
     private boolean west;
+
     private int qualityValue;
+
     private int numSatellites;
+
     private double horizontalDilutionOfPrecision;
+
     private double antennaAltitude;
+
     private double rawGPSLat;
+
     private double rawGPSLong;
 
     /**
@@ -46,9 +56,7 @@ public class GpsMeasurement extends BaseMessage {
      * @param rawGPSLat                     raw GPS latitude
      * @param rawGPSLong                    raw GPS longitude
      */
-    public GpsMeasurement(Date gpsTimestamp, double latitude, boolean north, double longitude,
-                          boolean west, int qualityValue, int numSatellites,
-                          double horizontalDilutionOfPrecision, double antennaAltitude, double rawGPSLat, double rawGPSLong) {
+    public GpsMeasurement(Date gpsTimestamp, double latitude, boolean north, double longitude, boolean west, int qualityValue, int numSatellites, double horizontalDilutionOfPrecision, double antennaAltitude, double rawGPSLat, double rawGPSLong) {
         this.timestamp = new Date().getTime();
         this.gpsTimestamp = new Date(gpsTimestamp.getTime());
         this.latitude = latitude;
@@ -77,8 +85,7 @@ public class GpsMeasurement extends BaseMessage {
      * @param horizontalDilutionOfPrecision horizontal dilation of precision
      * @param antennaAltitude               altitude of the antenna
      */
-    public GpsMeasurement(Date messageTimestamp, Date gpsTimestamp, double latitude, boolean north, double longitude,
-                          boolean west, int qualityValue, int numSatellites, double horizontalDilutionOfPrecision, double antennaAltitude) {
+    public GpsMeasurement(Date messageTimestamp, Date gpsTimestamp, double latitude, boolean north, double longitude, boolean west, int qualityValue, int numSatellites, double horizontalDilutionOfPrecision, double antennaAltitude) {
         this.timestamp = new Date(messageTimestamp.getTime()).getTime();
         this.gpsTimestamp = new Date(gpsTimestamp.getTime());
         this.latitude = latitude;
@@ -116,7 +123,7 @@ public class GpsMeasurement extends BaseMessage {
      * @return the latitude of the {@link GpsMeasurement}
      */
     public double getLatitude() {
-        return latitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +132,7 @@ public class GpsMeasurement extends BaseMessage {
      * @return the longitude of the {@link GpsMeasurement}
      */
     public double getLongitude() {
-        return longitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +141,7 @@ public class GpsMeasurement extends BaseMessage {
      * @return the west value of the {@link GpsMeasurement}
      */
     public boolean getWest() {
-        return west;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,16 +150,24 @@ public class GpsMeasurement extends BaseMessage {
      * @return the north value of the {@link GpsMeasurement}
      */
     public boolean getNorth() {
-        return north;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public int getNumSatellites() {return numSatellites; }
+    public int getNumSatellites() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public double getHorizontalDilutionOfPosition() {return horizontalDilutionOfPrecision; }
+    public double getHorizontalDilutionOfPosition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public int getQualityValue() {return qualityValue; }
+    public int getQualityValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    public double getAntennaAltitude() { return antennaAltitude; }
+    public double getAntennaAltitude() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * evaluates to a GPSPoseMessage with the same values encoded in this GPSMeasurement
@@ -161,6 +176,6 @@ public class GpsMeasurement extends BaseMessage {
      * @return the gps pose message encoding of this message
      */
     public GPSPoseMessage toGpsPoseMessage(double heading) {
-        return new GPSPoseMessage(gpsTimestamp, latitude, longitude, heading);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

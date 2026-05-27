@@ -5,7 +5,6 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import org.junit.runner.Description;
 import org.junit.runner.Result;
 
@@ -58,6 +57,7 @@ public class RunListener {
      * @param description describes the tests to be run
      */
     public void testRunStarted(Description description) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,6 +67,7 @@ public class RunListener {
      * @param result the summary of the test run, including all the tests that failed
      */
     public void testRunFinished(Result result) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,6 +77,7 @@ public class RunListener {
      * (generally a class and method name)
      */
     public void testStarted(Description description) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,6 +86,7 @@ public class RunListener {
      * @param description the description of the test that just ran
      */
     public void testFinished(Description description) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,6 +104,7 @@ public class RunListener {
      * @param failure describes the test that failed and the exception that was thrown
      */
     public void testFailure(Failure failure) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,6 +115,7 @@ public class RunListener {
      * {@link org.junit.AssumptionViolatedException} that was thrown
      */
     public void testAssumptionFailure(Failure failure) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,8 +125,8 @@ public class RunListener {
      * @param description describes the test that will not be run
      */
     public void testIgnored(Description description) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Indicates a {@code RunListener} that can have its methods called

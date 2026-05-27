@@ -40,7 +40,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 /**
@@ -49,16 +48,22 @@ package org.jfree.chart.ui;
  */
 public enum LengthAdjustmentType {
 
-    /** NO_CHANGE. */
+    /**
+     * NO_CHANGE.
+     */
     NO_CHANGE("NO_CHANGE"),
-
-    /** EXPAND. */
+    /**
+     * EXPAND.
+     */
     EXPAND("EXPAND"),
-
-    /** CONTRACT. */
+    /**
+     * CONTRACT.
+     */
     CONTRACT("CONTRACT");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -77,7 +82,6 @@ public enum LengthAdjustmentType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -15,28 +15,30 @@ import org.junit.runner.Request;
  * @since 4.0
  */
 public abstract class Filter {
+
     /**
      * A null <code>Filter</code> that passes all tests through.
      */
     public static final Filter ALL = new Filter() {
+
         @Override
         public boolean shouldRun(Description description) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String describe() {
-            return "all tests";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void apply(Object child) throws NoTestsRemainException {
-            // do nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Filter intersect(Filter second) {
-            return second;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -45,29 +47,8 @@ public abstract class Filter {
      * {@code desiredDescription}
      */
     public static Filter matchMethodDescription(final Description desiredDescription) {
-        return new Filter() {
-            @Override
-            public boolean shouldRun(Description description) {
-                if (description.isTest()) {
-                    return desiredDescription.equals(description);
-                }
-
-                // explicitly check if any children want to run
-                for (Description each : description.getChildren()) {
-                    if (shouldRun(each)) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-
-            @Override
-            public String describe() {
-                return String.format("Method %s", desiredDescription.getDisplayName());
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * @param description the description of the test to be run
@@ -90,11 +71,7 @@ public abstract class Filter {
      * @throws NoTestsRemainException if the receiver removes all tests
      */
     public void apply(Object child) throws NoTestsRemainException {
-        if (!(child instanceof Filterable)) {
-            return;
-        }
-        Filterable filterable = (Filterable) child;
-        filterable.filter(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,21 +79,6 @@ public abstract class Filter {
      * by this Filter and {@code second}
      */
     public Filter intersect(final Filter second) {
-        if (second == this || second == ALL) {
-            return this;
-        }
-        final Filter first = this;
-        return new Filter() {
-            @Override
-            public boolean shouldRun(Description description) {
-                return first.shouldRun(description)
-                        && second.shouldRun(description);
-            }
-
-            @Override
-            public String describe() {
-                return first.describe() + " and " + second.describe();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

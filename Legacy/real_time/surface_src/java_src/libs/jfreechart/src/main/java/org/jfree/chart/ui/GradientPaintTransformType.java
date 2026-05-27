@@ -38,7 +38,6 @@
  * 12-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 /**
@@ -48,19 +47,26 @@ package org.jfree.chart.ui;
  */
 public enum GradientPaintTransformType {
 
-    /** Vertical. */
+    /**
+     * Vertical.
+     */
     VERTICAL("GradientPaintTransformType.VERTICAL"),
-
-    /** Horizontal. */
+    /**
+     * Horizontal.
+     */
     HORIZONTAL("GradientPaintTransformType.HORIZONTAL"),
-
-    /** Center/vertical. */
+    /**
+     * Center/vertical.
+     */
     CENTER_VERTICAL("GradientPaintTransformType.CENTER_VERTICAL"),
-
-    /** Center/horizontal. */
+    /**
+     * Center/horizontal.
+     */
     CENTER_HORIZONTAL("GradientPaintTransformType.CENTER_HORIZONTAL");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -79,8 +85,6 @@ public enum GradientPaintTransformType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

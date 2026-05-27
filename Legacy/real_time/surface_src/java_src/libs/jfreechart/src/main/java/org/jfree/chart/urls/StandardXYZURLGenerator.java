@@ -37,7 +37,6 @@
  * 03-Feb-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.urls;
 
 import org.jfree.data.xy.XYZDataset;
@@ -45,8 +44,7 @@ import org.jfree.data.xy.XYZDataset;
 /**
  * A URL generator.
  */
-public class StandardXYZURLGenerator extends StandardXYURLGenerator
-        implements XYZURLGenerator {
+public class StandardXYZURLGenerator extends StandardXYURLGenerator implements XYZURLGenerator {
 
     /**
      * Generates a URL for a particular item within a series.
@@ -59,7 +57,6 @@ public class StandardXYZURLGenerator extends StandardXYURLGenerator
      */
     @Override
     public String generateURL(XYZDataset dataset, int series, int item) {
-        return super.generateURL(dataset, series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -18,18 +18,13 @@ public class AutonomousPanel extends RobobuggyGUIContainer {
 
             @Override
             public double getY(Message m) {
-                DriveControlMessage steerM = (DriveControlMessage) m;
-                return steerM.getAngleDouble();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public double getX(Message m) {
-                DriveControlMessage steerM = (DriveControlMessage) m;
-                return steerM.getTimestamp().getTime();
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }), 0, 0, 1, 1);
-
     }
-
 }

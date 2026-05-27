@@ -41,7 +41,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
@@ -50,7 +49,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.xy.XYDataset;
@@ -59,22 +57,31 @@ import org.jfree.data.xy.XYDataset;
  * A series label generator for plots that use data from
  * an {@link org.jfree.data.xy.XYDataset}.
  */
-public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
-        Cloneable, PublicCloneable, Serializable {
+public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 138976236941898560L;
 
-    /** The default item label format. */
+    /**
+     * The default item label format.
+     */
     public static final String DEFAULT_LABEL_FORMAT = "{0}";
 
-    /** The format pattern for the initial part of the label. */
+    /**
+     * The format pattern for the initial part of the label.
+     */
     private String formatPattern;
 
-    /** The format pattern for additional labels. */
+    /**
+     * The format pattern for additional labels.
+     */
     private String additionalFormatPattern;
 
-    /** Storage for the additional series labels. */
+    /**
+     * Storage for the additional series labels.
+     */
     private Map<Integer, List<String>> seriesLabelLists;
 
     /**
@@ -105,13 +112,7 @@ public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      * @param label  the label.
      */
     public void addSeriesLabel(int series, String label) {
-        Integer key = series;
-        List<String> labelList = this.seriesLabelLists.get(key);
-        if (labelList == null) {
-            labelList = new java.util.ArrayList<String>();
-            this.seriesLabelLists.put(key, labelList);
-        }
-        labelList.add(label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,8 +121,7 @@ public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      * @param series  the series index.
      */
     public void clearSeriesLabels(int series) {
-        Integer key = series;
-        this.seriesLabelLists.put(key, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,22 +135,7 @@ public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public String generateLabel(XYDataset dataset, int series) {
-        if (dataset == null) {
-            throw new IllegalArgumentException("Null 'dataset' argument.");
-        }
-        StringBuilder label = new StringBuilder();
-        label.append(MessageFormat.format(this.formatPattern,
-                createItemArray(dataset, series)));
-        Integer key = series;
-        List<String> extraLabels = this.seriesLabelLists.get(key);
-        if (extraLabels != null) {
-            for (String extraLabel : extraLabels) {
-                String labelAddition = MessageFormat.format(
-                        this.additionalFormatPattern, extraLabel);
-                label.append(labelAddition);
-            }
-        }
-        return label.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,9 +148,7 @@ public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      * @return The items (never <code>null</code>).
      */
     protected Object[] createItemArray(XYDataset dataset, int series) {
-        Object[] result = new Object[1];
-        result[0] = dataset.getSeriesKey(series).toString();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,20 +160,7 @@ public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        MultipleXYSeriesLabelGenerator clone
-                = (MultipleXYSeriesLabelGenerator) super.clone();
-        clone.seriesLabelLists = new HashMap<Integer, List<String>>();
-        Set<Integer> keys = this.seriesLabelLists.keySet();
-        for (Integer key : keys) {
-            List<String> entry = this.seriesLabelLists.get(key);
-            List<String> toAdd = entry;
-            if (entry instanceof PublicCloneable) {
-                PublicCloneable pc = (PublicCloneable) entry;
-                toAdd = (List<String>) pc.clone();
-            }
-            clone.seriesLabelLists.put(key, toAdd);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,25 +172,7 @@ public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MultipleXYSeriesLabelGenerator)) {
-            return false;
-        }
-        MultipleXYSeriesLabelGenerator that
-                = (MultipleXYSeriesLabelGenerator) obj;
-        if (!this.formatPattern.equals(that.formatPattern)) {
-            return false;
-        }
-        if (!this.additionalFormatPattern.equals(
-                that.additionalFormatPattern)) {
-            return false;
-        }
-        if (!this.seriesLabelLists.equals(that.seriesLabelLists)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,11 +182,6 @@ public class MultipleXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public int hashCode() {
-        int result = 127;
-        result = HashUtils.hashCode(result, this.formatPattern);
-        result = HashUtils.hashCode(result, this.additionalFormatPattern);
-        result = HashUtils.hashCode(result, this.seriesLabelLists);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

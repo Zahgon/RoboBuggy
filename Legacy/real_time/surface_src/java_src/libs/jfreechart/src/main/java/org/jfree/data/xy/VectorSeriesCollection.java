@@ -42,7 +42,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -57,10 +56,11 @@ import org.jfree.data.general.DatasetChangeEvent;
  *
  * @since 1.0.6
  */
-public class VectorSeriesCollection extends AbstractXYDataset
-        implements VectorXYDataset, PublicCloneable, Serializable {
+public class VectorSeriesCollection extends AbstractXYDataset implements VectorXYDataset, PublicCloneable, Serializable {
 
-    /** Storage for the data series. */
+    /**
+     * Storage for the data series.
+     */
     private List<VectorSeries> data;
 
     /**
@@ -77,10 +77,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      * @param series  the series (<code>null</code> not permitted).
      */
     public void addSeries(VectorSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        this.data.add(series);
-        series.addChangeListener(this);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,13 +90,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      *         removed.
      */
     public boolean removeSeries(VectorSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        boolean removed = this.data.remove(series);
-        if (removed) {
-            series.removeChangeListener(this);
-            fireDatasetChanged();
-        }
-        return removed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,14 +98,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      * {@link DatasetChangeEvent} to all registered listeners.
      */
     public void removeAllSeries() {
-        // deregister the collection as a change listener to each series in the
-        // collection
-        for (VectorSeries series : this.data) {
-            series.removeChangeListener(this);
-        }
-        // remove all the series from the collection and notify listeners.
-        this.data.clear();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +108,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,10 +122,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      *     range <code>0</code> to <code>getSeriesCount() - 1</code>.
      */
     public VectorSeries getSeries(int series) {
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException("Series index out of bounds");
-        }
-        return this.data.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,8 +138,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        // defer argument checking
-        return getSeries(series).getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,8 +150,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      * @return The series index.
      */
     public int indexOf(VectorSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        return this.data.indexOf(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,8 +165,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        // defer argument checking
-        return getSeries(series).getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,9 +178,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public double getXValue(int series, int item) {
-        VectorSeries s = this.data.get(series);
-        VectorDataItem di = (VectorDataItem) s.getDataItem(item);
-        return di.getXValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,7 +193,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return getXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,9 +206,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public double getYValue(int series, int item) {
-        VectorSeries s = this.data.get(series);
-        VectorDataItem di = (VectorDataItem) s.getDataItem(item);
-        return di.getYValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +221,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,9 +234,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public Vector getVector(int series, int item) {
-        VectorSeries s = this.data.get(series);
-        VectorDataItem di = (VectorDataItem) s.getDataItem(item);
-        return di.getVector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -275,9 +247,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public double getVectorXValue(int series, int item) {
-        VectorSeries s = this.data.get(series);
-        VectorDataItem di = (VectorDataItem) s.getDataItem(item);
-        return di.getVectorX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,9 +260,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public double getVectorYValue(int series, int item) {
-        VectorSeries s = this.data.get(series);
-        VectorDataItem di = (VectorDataItem) s.getDataItem(item);
-        return di.getVectorY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,14 +272,7 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof VectorSeriesCollection)) {
-            return false;
-        }
-        VectorSeriesCollection that = (VectorSeriesCollection) obj;
-        return ObjectUtils.equal(this.data, that.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -323,10 +284,6 @@ public class VectorSeriesCollection extends AbstractXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        VectorSeriesCollection clone
-                = (VectorSeriesCollection) super.clone();
-        clone.data = ObjectUtils.deepClone(this.data);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

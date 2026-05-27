@@ -16,7 +16,7 @@ public class RobobuggyGUITabs extends JTabbedPane {
      * @param newTab the compoent to be added to a new tab
      */
     public void addTab(JComponent newTab) {
-        this.addTab(newTab.getName(), newTab);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -26,7 +26,6 @@ public class RobobuggyGUITabs extends JTabbedPane {
      * @param title  the name for that tab
      */
     public void addTab(JComponent newTab, String title) {
-        this.addTab(title, newTab);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

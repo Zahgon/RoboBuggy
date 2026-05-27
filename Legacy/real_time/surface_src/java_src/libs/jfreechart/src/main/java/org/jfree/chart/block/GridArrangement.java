@@ -40,14 +40,12 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.ui.Size2D;
 
 /**
@@ -55,13 +53,19 @@ import org.jfree.chart.ui.Size2D;
  */
 public class GridArrangement implements Arrangement, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -2563758090144655938L;
 
-    /** The rows. */
+    /**
+     * The rows.
+     */
     private int rows;
 
-    /** The columns. */
+    /**
+     * The columns.
+     */
     private int columns;
 
     /**
@@ -86,7 +90,7 @@ public class GridArrangement implements Arrangement, Serializable {
      */
     @Override
     public void add(Block block, Object key) {
-        // can safely ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,50 +104,8 @@ public class GridArrangement implements Arrangement, Serializable {
      * @return The size following the arrangement.
      */
     @Override
-    public Size2D arrange(BlockContainer container, Graphics2D g2,
-                          RectangleConstraint constraint) {
-        LengthConstraintType w = constraint.getWidthConstraintType();
-        LengthConstraintType h = constraint.getHeightConstraintType();
-        if (w == LengthConstraintType.NONE) {
-            if (h == LengthConstraintType.NONE) {
-                return arrangeNN(container, g2);
-            }
-            else if (h == LengthConstraintType.FIXED) {
-                return arrangeNF(container, g2, constraint);
-            }
-            else if (h == LengthConstraintType.RANGE) {
-                // find optimum height, then map to range
-                return arrangeNR(container, g2, constraint);
-            }
-        }
-        else if (w == LengthConstraintType.FIXED) {
-            if (h == LengthConstraintType.NONE) {
-                // find optimum height
-                return arrangeFN(container, g2, constraint);
-            }
-            else if (h == LengthConstraintType.FIXED) {
-                return arrangeFF(container, g2, constraint);
-            }
-            else if (h == LengthConstraintType.RANGE) {
-                // find optimum height and map to range
-                return arrangeFR(container, g2, constraint);
-            }
-        }
-        else if (w == LengthConstraintType.RANGE) {
-            // find optimum width and map to range
-            if (h == LengthConstraintType.NONE) {
-                // find optimum height
-                return arrangeRN(container, g2, constraint);
-            }
-            else if (h == LengthConstraintType.FIXED) {
-                // fixed width
-                return arrangeRF(container, g2, constraint);
-            }
-            else if (h == LengthConstraintType.RANGE) {
-                return arrangeRR(container, g2, constraint);
-            }
-        }
-        throw new RuntimeException("Should never get to here!");
+    public Size2D arrange(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,20 +117,7 @@ public class GridArrangement implements Arrangement, Serializable {
      * @return The size.
      */
     protected Size2D arrangeNN(BlockContainer container, Graphics2D g2) {
-        double maxW = 0.0;
-        double maxH = 0.0;
-        List<Block> blocks = container.getBlocks();
-        for (Block b : blocks) {
-            if (b != null) {
-                Size2D s = b.arrange(g2, RectangleConstraint.NONE);
-                maxW = Math.max(maxW, s.width);
-                maxH = Math.max(maxH, s.height);
-            }
-        }
-        double width = this.columns * maxW;
-        double height = this.rows * maxH;
-        RectangleConstraint c = new RectangleConstraint(width, height);
-        return arrangeFF(container, g2, c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,25 +129,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size following the arrangement.
      */
-    protected Size2D arrangeFF(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-        double width = constraint.getWidth() / this.columns;
-        double height = constraint.getHeight() / this.rows;
-        List<Block> blocks = container.getBlocks();
-        for (int c = 0; c < this.columns; c++) {
-            for (int r = 0; r < this.rows; r++) {
-                int index = r * this.columns + c;
-                if (index >= blocks.size()) {
-                    break;
-                }
-                Block b = blocks.get(index);
-                if (b != null) {
-                    b.setBounds(new Rectangle2D.Double(c * width, r * height,
-                            width, height));
-                }
-            }
-        }
-        return new Size2D(this.columns * width, this.rows * height);
+    protected Size2D arrangeFF(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,20 +142,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size of the arrangement.
      */
-    protected Size2D arrangeFR(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-
-        RectangleConstraint c1 = constraint.toUnconstrainedHeight();
-        Size2D size1 = arrange(container, g2, c1);
-
-        if (constraint.getHeightRange().contains(size1.getHeight())) {
-            return size1;
-        }
-        else {
-            double h = constraint.getHeightRange().constrain(size1.getHeight());
-            RectangleConstraint c2 = constraint.toFixedHeight(h);
-            return arrange(container, g2, c2);
-        }
+    protected Size2D arrangeFR(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,20 +155,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size of the arrangement.
      */
-    protected Size2D arrangeRF(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-
-        RectangleConstraint c1 = constraint.toUnconstrainedWidth();
-        Size2D size1 = arrange(container, g2, c1);
-
-        if (constraint.getWidthRange().contains(size1.getWidth())) {
-            return size1;
-        }
-        else {
-            double w = constraint.getWidthRange().constrain(size1.getWidth());
-            RectangleConstraint c2 = constraint.toFixedWidth(w);
-            return arrange(container, g2, c2);
-        }
+    protected Size2D arrangeRF(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,20 +168,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size of the arrangement.
      */
-    protected Size2D arrangeRN(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-
-        RectangleConstraint c1 = constraint.toUnconstrainedWidth();
-        Size2D size1 = arrange(container, g2, c1);
-
-        if (constraint.getWidthRange().contains(size1.getWidth())) {
-            return size1;
-        }
-        else {
-            double w = constraint.getWidthRange().constrain(size1.getWidth());
-            RectangleConstraint c2 = constraint.toFixedWidth(w);
-            return arrange(container, g2, c2);
-        }
+    protected Size2D arrangeRN(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,20 +181,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size of the arrangement.
      */
-    protected Size2D arrangeNR(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-
-        RectangleConstraint c1 = constraint.toUnconstrainedHeight();
-        Size2D size1 = arrange(container, g2, c1);
-
-        if (constraint.getHeightRange().contains(size1.getHeight())) {
-            return size1;
-        }
-        else {
-            double h = constraint.getHeightRange().constrain(size1.getHeight());
-            RectangleConstraint c2 = constraint.toFixedHeight(h);
-            return arrange(container, g2, c2);
-        }
+    protected Size2D arrangeNR(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,43 +194,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size of the arrangement.
      */
-    protected Size2D arrangeRR(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-
-        Size2D size1 = arrange(container, g2, RectangleConstraint.NONE);
-
-        if (constraint.getWidthRange().contains(size1.getWidth())) {
-            if (constraint.getHeightRange().contains(size1.getHeight())) {
-                return size1;
-            }
-            else {
-                // width is OK, but height must be constrained
-                double h = constraint.getHeightRange().constrain(
-                        size1.getHeight());
-                RectangleConstraint cc = new RectangleConstraint(
-                        size1.getWidth(), h);
-                return arrangeFF(container, g2, cc);
-            }
-        }
-        else {
-            if (constraint.getHeightRange().contains(size1.getHeight())) {
-                // height is OK, but width must be constrained
-                double w = constraint.getWidthRange().constrain(
-                        size1.getWidth());
-                RectangleConstraint cc = new RectangleConstraint(w,
-                        size1.getHeight());
-                return arrangeFF(container, g2, cc);
-
-            }
-            else {
-                double w = constraint.getWidthRange().constrain(
-                        size1.getWidth());
-                double h = constraint.getHeightRange().constrain(
-                        size1.getHeight());
-                RectangleConstraint cc = new RectangleConstraint(w, h);
-                return arrangeFF(container, g2, cc);
-            }
-        }
+    protected Size2D arrangeRR(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,28 +207,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size of the arrangement.
      */
-    protected Size2D arrangeFN(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-
-        double width = constraint.getWidth() / this.columns;
-        RectangleConstraint bc = constraint.toFixedWidth(width);
-        List<Block> blocks = container.getBlocks();
-        double maxH = 0.0;
-        for (int r = 0; r < this.rows; r++) {
-            for (int c = 0; c < this.columns; c++) {
-                int index = r * this.columns + c;
-                if (index >= blocks.size()) {
-                    break;
-                }
-                Block b = blocks.get(index);
-                if (b != null) {
-                    Size2D s = b.arrange(g2, bc);
-                    maxH = Math.max(maxH, s.getHeight());
-                }
-            }
-        }
-        RectangleConstraint cc = constraint.toFixedHeight(maxH * this.rows);
-        return arrange(container, g2, cc);
+    protected Size2D arrangeFN(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -391,28 +220,8 @@ public class GridArrangement implements Arrangement, Serializable {
      *
      * @return The size of the arrangement.
      */
-    protected Size2D arrangeNF(BlockContainer container, Graphics2D g2,
-                               RectangleConstraint constraint) {
-
-        double height = constraint.getHeight() / this.rows;
-        RectangleConstraint bc = constraint.toFixedHeight(height);
-        List<Block> blocks = container.getBlocks();
-        double maxW = 0.0;
-        for (int r = 0; r < this.rows; r++) {
-            for (int c = 0; c < this.columns; c++) {
-                int index = r * this.columns + c;
-                if (index >= blocks.size()) {
-                    break;
-                }
-                Block b = blocks.get(index);
-                if (b != null) {
-                    Size2D s = b.arrange(g2, bc);
-                    maxW = Math.max(maxW, s.getWidth());
-                }
-            }
-        }
-        RectangleConstraint cc = constraint.toFixedWidth(maxW * this.columns);
-        return arrange(container, g2, cc);
+    protected Size2D arrangeNF(BlockContainer container, Graphics2D g2, RectangleConstraint constraint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -420,7 +229,7 @@ public class GridArrangement implements Arrangement, Serializable {
      */
     @Override
     public void clear() {
-        // nothing to clear
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -432,20 +241,6 @@ public class GridArrangement implements Arrangement, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof GridArrangement)) {
-            return false;
-        }
-        GridArrangement that = (GridArrangement) obj;
-        if (this.columns != that.columns) {
-            return false;
-        }
-        if (this.rows != that.rows) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -42,14 +42,12 @@
  * 04-Nov-2009 : Pass mouse wheel notification to PiePlot (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
-
 import org.jfree.chart.plot.PiePlot;
 import org.jfree.chart.plot.Plot;
 import org.jfree.chart.plot.PlotRenderingInfo;
@@ -62,10 +60,14 @@ import org.jfree.chart.plot.Zoomable;
  */
 class MouseWheelHandler implements MouseWheelListener, Serializable {
 
-    /** The chart panel. */
+    /**
+     * The chart panel.
+     */
     private ChartPanel chartPanel;
 
-    /** The zoom factor. */
+    /**
+     * The zoom factor.
+     */
     double zoomFactor;
 
     /**
@@ -88,7 +90,7 @@ class MouseWheelHandler implements MouseWheelListener, Serializable {
      * @see #setZoomFactor(double)
      */
     public double getZoomFactor() {
-        return this.zoomFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +101,7 @@ class MouseWheelHandler implements MouseWheelListener, Serializable {
      * @see #getZoomFactor()
      */
     public void setZoomFactor(double zoomFactor) {
-        this.zoomFactor = zoomFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,19 +111,7 @@ class MouseWheelHandler implements MouseWheelListener, Serializable {
      */
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
-        JFreeChart chart = this.chartPanel.getChart();
-        if (chart == null) {
-            return;
-        }
-        Plot plot = chart.getPlot();
-        if (plot instanceof Zoomable) {
-            Zoomable zoomable = (Zoomable) plot;
-            handleZoomable(zoomable, e);
-        }
-        else if (plot instanceof PiePlot) {
-            PiePlot pp = (PiePlot) plot;
-            pp.handleMouseWheelRotation(e.getWheelRotation());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +128,6 @@ class MouseWheelHandler implements MouseWheelListener, Serializable {
         if (!pinfo.getDataArea().contains(p)) {
             return;
         }
-
         Plot plot = (Plot) zoomable;
         // do not notify while zooming each axis
         boolean notifyState = plot.isNotify();
@@ -154,7 +143,7 @@ class MouseWheelHandler implements MouseWheelListener, Serializable {
         if (this.chartPanel.isRangeZoomable()) {
             zoomable.zoomRangeAxes(zf, pinfo, p, true);
         }
-        plot.setNotify(notifyState);  // this generates the change event too
+        // this generates the change event too
+        plot.setNotify(notifyState);
     }
-
 }

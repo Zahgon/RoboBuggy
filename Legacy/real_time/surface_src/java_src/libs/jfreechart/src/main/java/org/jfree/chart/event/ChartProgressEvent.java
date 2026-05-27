@@ -38,7 +38,6 @@
  * 20-Jan-2010 : Fixed bug in constructor (DG);
  *
  */
-
 package org.jfree.chart.event;
 
 import org.jfree.chart.JFreeChart;
@@ -48,19 +47,29 @@ import org.jfree.chart.JFreeChart;
  */
 public class ChartProgressEvent extends java.util.EventObject {
 
-    /** Indicates drawing has started. */
+    /**
+     * Indicates drawing has started.
+     */
     public static final int DRAWING_STARTED = 1;
 
-    /** Indicates drawing has finished. */
+    /**
+     * Indicates drawing has finished.
+     */
     public static final int DRAWING_FINISHED = 2;
 
-    /** The type of event. */
+    /**
+     * The type of event.
+     */
     private int type;
 
-    /** The percentage of completion. */
+    /**
+     * The percentage of completion.
+     */
     private int percent;
 
-    /** The chart that generated the event. */
+    /**
+     * The chart that generated the event.
+     */
     private JFreeChart chart;
 
     /**
@@ -72,8 +81,7 @@ public class ChartProgressEvent extends java.util.EventObject {
      * @param type  the type of event.
      * @param percent  the percentage of completion.
      */
-    public ChartProgressEvent(Object source, JFreeChart chart, int type,
-                              int percent) {
+    public ChartProgressEvent(Object source, JFreeChart chart, int type, int percent) {
         super(source);
         this.chart = chart;
         this.type = type;
@@ -86,7 +94,7 @@ public class ChartProgressEvent extends java.util.EventObject {
      * @return The chart that generated the change event.
      */
     public JFreeChart getChart() {
-        return this.chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +103,7 @@ public class ChartProgressEvent extends java.util.EventObject {
      * @param chart  the chart that generated the event.
      */
     public void setChart(JFreeChart chart) {
-        this.chart = chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +112,7 @@ public class ChartProgressEvent extends java.util.EventObject {
      * @return The event type.
      */
     public int getType() {
-        return this.type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +121,7 @@ public class ChartProgressEvent extends java.util.EventObject {
      * @param type  the event type.
      */
     public void setType(int type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +130,7 @@ public class ChartProgressEvent extends java.util.EventObject {
      * @return The percentage complete.
      */
     public int getPercent() {
-        return this.percent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +139,6 @@ public class ChartProgressEvent extends java.util.EventObject {
      * @param percent  the percentage.
      */
     public void setPercent(int percent) {
-        this.percent = percent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

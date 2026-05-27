@@ -41,12 +41,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.MessageFormat;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.xy.XYDataset;
@@ -58,16 +56,21 @@ import org.jfree.data.xy.XYDataset;
  * This class implements <code>PublicCloneable</code> by mistake but we retain
  * this for the sake of backward compatibility.
  */
-public class StandardXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
-        Cloneable, PublicCloneable, Serializable {
+public class StandardXYSeriesLabelGenerator implements XYSeriesLabelGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1916017081848400024L;
 
-    /** The default item label format. */
+    /**
+     * The default item label format.
+     */
     public static final String DEFAULT_LABEL_FORMAT = "{0}";
 
-    /** The format pattern. */
+    /**
+     * The format pattern.
+     */
     private String formatPattern;
 
     /**
@@ -101,13 +104,7 @@ public class StandardXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public String generateLabel(XYDataset dataset, int series) {
-        if (dataset == null) {
-            throw new IllegalArgumentException("Null 'dataset' argument.");
-        }
-        String label = MessageFormat.format(
-            this.formatPattern, createItemArray(dataset, series)
-        );
-        return label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,9 +117,7 @@ public class StandardXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      * @return The items (never <code>null</code>).
      */
     protected Object[] createItemArray(XYDataset dataset, int series) {
-        Object[] result = new Object[1];
-        result[0] = dataset.getSeriesKey(series).toString();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +131,7 @@ public class StandardXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,18 +143,7 @@ public class StandardXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardXYSeriesLabelGenerator)) {
-            return false;
-        }
-        StandardXYSeriesLabelGenerator that
-                = (StandardXYSeriesLabelGenerator) obj;
-        if (!this.formatPattern.equals(that.formatPattern)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,9 +153,6 @@ public class StandardXYSeriesLabelGenerator implements XYSeriesLabelGenerator,
      */
     @Override
     public int hashCode() {
-        int result = 127;
-        result = HashUtils.hashCode(result, this.formatPattern);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

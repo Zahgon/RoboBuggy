@@ -15,10 +15,15 @@ import java.util.List;
  * @see Test
  */
 public class TestResult {
+
     protected List<TestFailure> fFailures;
+
     protected List<TestFailure> fErrors;
+
     protected List<TestListener> fListeners;
+
     protected int fRunTests;
+
     private boolean fStop;
 
     public TestResult() {
@@ -34,10 +39,7 @@ public class TestResult {
      * caused the error.
      */
     public synchronized void addError(Test test, Throwable e) {
-        fErrors.add(new TestFailure(test, e));
-        for (TestListener each : cloneListeners()) {
-            each.addError(test, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,24 +47,21 @@ public class TestResult {
      * caused the failure.
      */
     public synchronized void addFailure(Test test, AssertionFailedError e) {
-        fFailures.add(new TestFailure(test, e));
-        for (TestListener each : cloneListeners()) {
-            each.addFailure(test, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Registers a TestListener
      */
     public synchronized void addListener(TestListener listener) {
-        fListeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Unregisters a TestListener
      */
     public synchronized void removeListener(TestListener listener) {
-        fListeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,108 +77,83 @@ public class TestResult {
      * Informs the result that a test was completed.
      */
     public void endTest(Test test) {
-        for (TestListener each : cloneListeners()) {
-            each.endTest(test);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the number of detected errors.
      */
     public synchronized int errorCount() {
-        return fErrors.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an Enumeration for the errors
      */
     public synchronized Enumeration<TestFailure> errors() {
-        return Collections.enumeration(fErrors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Gets the number of detected failures.
      */
     public synchronized int failureCount() {
-        return fFailures.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an Enumeration for the failures
      */
     public synchronized Enumeration<TestFailure> failures() {
-        return Collections.enumeration(fFailures);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Runs a TestCase.
      */
     protected void run(final TestCase test) {
-        startTest(test);
-        Protectable p = new Protectable() {
-            public void protect() throws Throwable {
-                test.runBare();
-            }
-        };
-        runProtected(test, p);
-
-        endTest(test);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the number of run tests.
      */
     public synchronized int runCount() {
-        return fRunTests;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Runs a TestCase.
      */
     public void runProtected(final Test test, Protectable p) {
-        try {
-            p.protect();
-        } catch (AssertionFailedError e) {
-            addFailure(test, e);
-        } catch (ThreadDeath e) { // don't catch ThreadDeath by accident
-            throw e;
-        } catch (Throwable e) {
-            addError(test, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks whether the test run should stop
      */
     public synchronized boolean shouldStop() {
-        return fStop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Informs the result that a test will be started.
      */
     public void startTest(Test test) {
-        final int count = test.countTestCases();
-        synchronized (this) {
-            fRunTests += count;
-        }
-        for (TestListener each : cloneListeners()) {
-            each.startTest(test);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Marks that the test run should stop.
      */
     public synchronized void stop() {
-        fStop = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns whether the entire test was successful or not.
      */
     public synchronized boolean wasSuccessful() {
-        return failureCount() == 0 && errorCount() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

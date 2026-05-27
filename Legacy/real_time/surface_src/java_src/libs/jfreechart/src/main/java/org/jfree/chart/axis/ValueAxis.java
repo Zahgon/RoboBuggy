@@ -108,7 +108,6 @@
  * 15-Jun-2012 : Remove JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.Font;
@@ -126,7 +125,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.util.ObjectUtils;
@@ -143,34 +141,51 @@ import org.jfree.data.Range;
  * using the <code>double</code> primitive.  The two key subclasses are
  * {@link DateAxis} and {@link NumberAxis}.
  */
-public abstract class ValueAxis extends Axis
-        implements Cloneable, PublicCloneable, Serializable {
+public abstract class ValueAxis extends Axis implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3698345477322391456L;
 
-    /** The default axis range. */
+    /**
+     * The default axis range.
+     */
     public static final Range DEFAULT_RANGE = new Range(0.0, 1.0);
 
-    /** The default auto-range value. */
+    /**
+     * The default auto-range value.
+     */
     public static final boolean DEFAULT_AUTO_RANGE = true;
 
-    /** The default inverted flag setting. */
+    /**
+     * The default inverted flag setting.
+     */
     public static final boolean DEFAULT_INVERTED = false;
 
-    /** The default minimum auto range. */
+    /**
+     * The default minimum auto range.
+     */
     public static final double DEFAULT_AUTO_RANGE_MINIMUM_SIZE = 0.00000001;
 
-    /** The default value for the lower margin (0.05 = 5%). */
+    /**
+     * The default value for the lower margin (0.05 = 5%).
+     */
     public static final double DEFAULT_LOWER_MARGIN = 0.05;
 
-    /** The default value for the upper margin (0.05 = 5%). */
+    /**
+     * The default value for the upper margin (0.05 = 5%).
+     */
     public static final double DEFAULT_UPPER_MARGIN = 0.05;
 
-    /** The default auto-tick-unit-selection value. */
+    /**
+     * The default auto-tick-unit-selection value.
+     */
     public static final boolean DEFAULT_AUTO_TICK_UNIT_SELECTION = true;
 
-    /** The maximum tick count. */
+    /**
+     * The maximum tick count.
+     */
     public static final int MAXIMUM_TICK_COUNT = 500;
 
     /**
@@ -185,22 +200,34 @@ public abstract class ValueAxis extends Axis
      */
     private boolean negativeArrowVisible;
 
-    /** The shape used for an up arrow. */
+    /**
+     * The shape used for an up arrow.
+     */
     private transient Shape upArrow;
 
-    /** The shape used for a down arrow. */
+    /**
+     * The shape used for a down arrow.
+     */
     private transient Shape downArrow;
 
-    /** The shape used for a left arrow. */
+    /**
+     * The shape used for a left arrow.
+     */
     private transient Shape leftArrow;
 
-    /** The shape used for a right arrow. */
+    /**
+     * The shape used for a right arrow.
+     */
     private transient Shape rightArrow;
 
-    /** A flag that affects the orientation of the values on the axis. */
+    /**
+     * A flag that affects the orientation of the values on the axis.
+     */
     private boolean inverted;
 
-    /** The axis range. */
+    /**
+     * The axis range.
+     */
     private Range range;
 
     /**
@@ -209,7 +236,9 @@ public abstract class ValueAxis extends Axis
      */
     private boolean autoRange;
 
-    /** The minimum size for the 'auto' axis range (excluding margins). */
+    /**
+     * The minimum size for the 'auto' axis range (excluding margins).
+     */
     private double autoRangeMinimumSize;
 
     /**
@@ -247,13 +276,19 @@ public abstract class ValueAxis extends Axis
      */
     private boolean autoTickUnitSelection;
 
-    /** The standard tick units for the axis. */
+    /**
+     * The standard tick units for the axis.
+     */
     private TickUnitSource standardTickUnits;
 
-    /** An index into an array of standard tick values. */
+    /**
+     * An index into an array of standard tick values.
+     */
     private int autoTickIndex;
 
-    /** A flag indicating whether or not tick labels are rotated to vertical. */
+    /**
+     * A flag indicating whether or not tick labels are rotated to vertical.
+     */
     private boolean verticalTickLabels;
 
     /**
@@ -267,50 +302,36 @@ public abstract class ValueAxis extends Axis
         super(label);
         this.positiveArrowVisible = false;
         this.negativeArrowVisible = false;
-
         this.range = DEFAULT_RANGE;
         this.autoRange = DEFAULT_AUTO_RANGE;
         this.defaultAutoRange = DEFAULT_RANGE;
-
         this.inverted = DEFAULT_INVERTED;
         this.autoRangeMinimumSize = DEFAULT_AUTO_RANGE_MINIMUM_SIZE;
-
         this.lowerMargin = DEFAULT_LOWER_MARGIN;
         this.upperMargin = DEFAULT_UPPER_MARGIN;
-
         this.fixedAutoRange = 0.0;
-
         this.autoTickUnitSelection = DEFAULT_AUTO_TICK_UNIT_SELECTION;
         this.standardTickUnits = standardTickUnits;
-
         Polygon p1 = new Polygon();
         p1.addPoint(0, 0);
         p1.addPoint(-2, 2);
         p1.addPoint(2, 2);
-
         this.upArrow = p1;
-
         Polygon p2 = new Polygon();
         p2.addPoint(0, 0);
         p2.addPoint(-2, -2);
         p2.addPoint(2, -2);
-
         this.downArrow = p2;
-
         Polygon p3 = new Polygon();
         p3.addPoint(0, 0);
         p3.addPoint(-2, -2);
         p3.addPoint(-2, 2);
-
         this.rightArrow = p3;
-
         Polygon p4 = new Polygon();
         p4.addPoint(0, 0);
         p4.addPoint(2, -2);
         p4.addPoint(2, 2);
-
         this.leftArrow = p4;
-
         this.verticalTickLabels = false;
     }
 
@@ -323,7 +344,7 @@ public abstract class ValueAxis extends Axis
      * @see #setVerticalTickLabels(boolean)
      */
     public boolean isVerticalTickLabels() {
-        return this.verticalTickLabels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,10 +358,7 @@ public abstract class ValueAxis extends Axis
      * @see #isVerticalTickLabels()
      */
     public void setVerticalTickLabels(boolean flag) {
-        if (this.verticalTickLabels != flag) {
-            this.verticalTickLabels = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,7 +370,7 @@ public abstract class ValueAxis extends Axis
      * @see #setPositiveArrowVisible(boolean)
      */
     public boolean isPositiveArrowVisible() {
-        return this.positiveArrowVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -365,8 +383,7 @@ public abstract class ValueAxis extends Axis
      * @see #isPositiveArrowVisible()
      */
     public void setPositiveArrowVisible(boolean visible) {
-        this.positiveArrowVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -378,7 +395,7 @@ public abstract class ValueAxis extends Axis
      * @see #setNegativeArrowVisible(boolean)
      */
     public boolean isNegativeArrowVisible() {
-        return this.negativeArrowVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -391,8 +408,7 @@ public abstract class ValueAxis extends Axis
      * @see #setNegativeArrowVisible(boolean)
      */
     public void setNegativeArrowVisible(boolean visible) {
-        this.negativeArrowVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -404,7 +420,7 @@ public abstract class ValueAxis extends Axis
      * @see #setUpArrow(Shape)
      */
     public Shape getUpArrow() {
-        return this.upArrow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,9 +433,7 @@ public abstract class ValueAxis extends Axis
      * @see #getUpArrow()
      */
     public void setUpArrow(Shape arrow) {
-        ParamChecks.nullNotPermitted(arrow, "arrow");
-        this.upArrow = arrow;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,7 +445,7 @@ public abstract class ValueAxis extends Axis
      * @see #setDownArrow(Shape)
      */
     public Shape getDownArrow() {
-        return this.downArrow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -444,9 +458,7 @@ public abstract class ValueAxis extends Axis
      * @see #getDownArrow()
      */
     public void setDownArrow(Shape arrow) {
-        ParamChecks.nullNotPermitted(arrow, "arrow");
-        this.downArrow = arrow;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,7 +470,7 @@ public abstract class ValueAxis extends Axis
      * @see #setLeftArrow(Shape)
      */
     public Shape getLeftArrow() {
-        return this.leftArrow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -471,9 +483,7 @@ public abstract class ValueAxis extends Axis
      * @see #getLeftArrow()
      */
     public void setLeftArrow(Shape arrow) {
-        ParamChecks.nullNotPermitted(arrow, "arrow");
-        this.leftArrow = arrow;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -485,7 +495,7 @@ public abstract class ValueAxis extends Axis
      * @see #setRightArrow(Shape)
      */
     public Shape getRightArrow() {
-        return this.rightArrow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -498,9 +508,7 @@ public abstract class ValueAxis extends Axis
      * @see #getRightArrow()
      */
     public void setRightArrow(Shape arrow) {
-        ParamChecks.nullNotPermitted(arrow, "arrow");
-        this.rightArrow = arrow;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,95 +520,8 @@ public abstract class ValueAxis extends Axis
      * @param edge  the edge.
      */
     @Override
-    protected void drawAxisLine(Graphics2D g2, double cursor,
-                                Rectangle2D dataArea, RectangleEdge edge) {
-        Line2D axisLine = null;
-        double c = cursor;
-        if (edge == RectangleEdge.TOP) {
-            axisLine = new Line2D.Double(dataArea.getX(), c, dataArea.getMaxX(),
-                    c);
-        } else if (edge == RectangleEdge.BOTTOM) {
-            axisLine = new Line2D.Double(dataArea.getX(), c, dataArea.getMaxX(),
-                    c);
-        } else if (edge == RectangleEdge.LEFT) {
-            axisLine = new Line2D.Double(c, dataArea.getY(), c, 
-                    dataArea.getMaxY());
-        } else if (edge == RectangleEdge.RIGHT) {
-            axisLine = new Line2D.Double(c, dataArea.getY(), c,
-                    dataArea.getMaxY());
-        }
-        g2.setPaint(getAxisLinePaint());
-        g2.setStroke(getAxisLineStroke());
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        g2.draw(axisLine);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
-
-        boolean drawUpOrRight = false;
-        boolean drawDownOrLeft = false;
-        if (this.positiveArrowVisible) {
-            if (this.inverted) {
-                drawDownOrLeft = true;
-            }
-            else {
-                drawUpOrRight = true;
-            }
-        }
-        if (this.negativeArrowVisible) {
-            if (this.inverted) {
-                drawUpOrRight = true;
-            } else {
-                drawDownOrLeft = true;
-            }
-        }
-        if (drawUpOrRight) {
-            double x = 0.0;
-            double y = 0.0;
-            Shape arrow = null;
-            if (edge == RectangleEdge.TOP || edge == RectangleEdge.BOTTOM) {
-                x = dataArea.getMaxX();
-                y = cursor;
-                arrow = this.rightArrow;
-            } else if (edge == RectangleEdge.LEFT
-                    || edge == RectangleEdge.RIGHT) {
-                x = cursor;
-                y = dataArea.getMinY();
-                arrow = this.upArrow;
-            }
-
-            // draw the arrow...
-            AffineTransform transformer = new AffineTransform();
-            transformer.setToTranslation(x, y);
-            Shape shape = transformer.createTransformedShape(arrow);
-            g2.fill(shape);
-            g2.draw(shape);
-        }
-
-        if (drawDownOrLeft) {
-            double x = 0.0;
-            double y = 0.0;
-            Shape arrow = null;
-            if (edge == RectangleEdge.TOP || edge == RectangleEdge.BOTTOM) {
-                x = dataArea.getMinX();
-                y = cursor;
-                arrow = this.leftArrow;
-            }
-            else if (edge == RectangleEdge.LEFT
-                    || edge == RectangleEdge.RIGHT) {
-                x = cursor;
-                y = dataArea.getMaxY();
-                arrow = this.downArrow;
-            }
-
-            // draw the arrow...
-            AffineTransform transformer = new AffineTransform();
-            transformer.setToTranslation(x, y);
-            Shape shape = transformer.createTransformedShape(arrow);
-            g2.fill(shape);
-            g2.draw(shape);
-        }
-
+    protected void drawAxisLine(Graphics2D g2, double cursor, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -613,28 +534,8 @@ public abstract class ValueAxis extends Axis
      *
      * @return The x and y coordinates of the anchor point.
      */
-    protected float[] calculateAnchorPoint(ValueTick tick, double cursor,
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        RectangleInsets insets = getTickLabelInsets();
-        float[] result = new float[2];
-        if (edge == RectangleEdge.TOP) {
-            result[0] = (float) valueToJava2D(tick.getValue(), dataArea, edge);
-            result[1] = (float) (cursor - insets.getBottom() - 2.0);
-        }
-        else if (edge == RectangleEdge.BOTTOM) {
-            result[0] = (float) valueToJava2D(tick.getValue(), dataArea, edge);
-            result[1] = (float) (cursor + insets.getTop() + 2.0);
-        }
-        else if (edge == RectangleEdge.LEFT) {
-            result[0] = (float) (cursor - insets.getLeft() - 2.0);
-            result[1] = (float) valueToJava2D(tick.getValue(), dataArea, edge);
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            result[0] = (float) (cursor + insets.getRight() + 2.0);
-            result[1] = (float) valueToJava2D(tick.getValue(), dataArea, edge);
-        }
-        return result;
+    protected float[] calculateAnchorPoint(ValueTick tick, double cursor, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -644,105 +545,13 @@ public abstract class ValueAxis extends Axis
      * @param cursor  the cursor.
      * @param plotArea  the plot area (<code>null</code> not permitted).
      * @param dataArea  the data area (<code>null</code> not permitted).
-     * @param edge  the edge that the axis is aligned with (<code>null</code> 
+     * @param edge  the edge that the axis is aligned with (<code>null</code>
      *     not permitted).
      *
      * @return The width or height used to draw the axis.
      */
-    protected AxisState drawTickMarksAndLabels(Graphics2D g2,
-            double cursor, Rectangle2D plotArea, Rectangle2D dataArea,
-            RectangleEdge edge) {
-
-        AxisState state = new AxisState(cursor);
-        if (isAxisLineVisible()) {
-            drawAxisLine(g2, cursor, dataArea, edge);
-        }
-        List<ValueTick> ticks = refreshTicks(g2, state, dataArea, edge);
-        state.setTicks(ticks);
-        g2.setFont(getTickLabelFont());
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        for (ValueTick tick : ticks) {
-            if (isTickLabelsVisible()) {
-                g2.setPaint(getTickLabelPaint());
-                float[] anchorPoint = calculateAnchorPoint(tick, cursor,
-                        dataArea, edge);
-                if (tick instanceof LogTick) {
-                    LogTick lt = (LogTick) tick;
-                    if (lt.getAttributedLabel() == null) {
-                        continue;
-                    }
-                    TextUtilities.drawRotatedString(lt.getAttributedLabel(), 
-                            g2, anchorPoint[0], anchorPoint[1], 
-                            tick.getTextAnchor(), tick.getAngle(), 
-                            tick.getRotationAnchor());
-                } else {
-                    if (tick.getText() == null) {
-                        continue;
-                    }
-                    TextUtilities.drawRotatedString(tick.getText(), g2,
-                            anchorPoint[0], anchorPoint[1], 
-                            tick.getTextAnchor(), tick.getAngle(), 
-                            tick.getRotationAnchor());
-                }
-            }
-
-            if ((isTickMarksVisible() && tick.getTickType().equals(
-                    TickType.MAJOR)) || (isMinorTickMarksVisible()
-                    && tick.getTickType().equals(TickType.MINOR))) {
-
-                double ol = (tick.getTickType().equals(TickType.MINOR))
-                        ? getMinorTickMarkOutsideLength()
-                        : getTickMarkOutsideLength();
-
-                double il = (tick.getTickType().equals(TickType.MINOR))
-                        ? getMinorTickMarkInsideLength()
-                        : getTickMarkInsideLength();
-
-                float xx = (float) valueToJava2D(tick.getValue(), dataArea,
-                        edge);
-                Line2D mark = null;
-                g2.setStroke(getTickMarkStroke());
-                g2.setPaint(getTickMarkPaint());
-                if (edge == RectangleEdge.LEFT) {
-                    mark = new Line2D.Double(cursor - ol, xx, cursor + il, xx);
-                } else if (edge == RectangleEdge.RIGHT) {
-                    mark = new Line2D.Double(cursor + ol, xx, cursor - il, xx);
-                } else if (edge == RectangleEdge.TOP) {
-                    mark = new Line2D.Double(xx, cursor - ol, xx, cursor + il);
-                } else if (edge == RectangleEdge.BOTTOM) {
-                    mark = new Line2D.Double(xx, cursor + ol, xx, cursor - il);
-                }
-                g2.draw(mark);
-            }
-        }
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
-
-        // need to work out the space used by the tick labels...
-        // so we can update the cursor...
-        double used = 0.0;
-        if (isTickLabelsVisible()) {
-            if (edge == RectangleEdge.LEFT) {
-                used += findMaximumTickLabelWidth(ticks, g2, plotArea,
-                        isVerticalTickLabels());
-                state.cursorLeft(used);
-            } else if (edge == RectangleEdge.RIGHT) {
-                used = findMaximumTickLabelWidth(ticks, g2, plotArea,
-                        isVerticalTickLabels());
-                state.cursorRight(used);
-            } else if (edge == RectangleEdge.TOP) {
-                used = findMaximumTickLabelHeight(ticks, g2, plotArea,
-                        isVerticalTickLabels());
-                state.cursorUp(used);
-            } else if (edge == RectangleEdge.BOTTOM) {
-                used = findMaximumTickLabelHeight(ticks, g2, plotArea,
-                        isVerticalTickLabels());
-                state.cursorDown(used);
-            }
-        }
-
-        return state;
+    protected AxisState drawTickMarksAndLabels(Graphics2D g2, double cursor, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -757,8 +566,7 @@ public abstract class ValueAxis extends Axis
      * @return The list of ticks.
      */
     @Override
-    public abstract List<ValueTick> refreshTicks(Graphics2D g2, AxisState state,
-            Rectangle2D dataArea, RectangleEdge edge);
+    public abstract List<ValueTick> refreshTicks(Graphics2D g2, AxisState state, Rectangle2D dataArea, RectangleEdge edge);
 
     /**
      * Returns the space required to draw the axis.
@@ -773,56 +581,8 @@ public abstract class ValueAxis extends Axis
      *         space).
      */
     @Override
-    public AxisSpace reserveSpace(Graphics2D g2, Plot plot,
-            Rectangle2D plotArea, RectangleEdge edge, AxisSpace space) {
-
-        // create a new space object if one wasn't supplied...
-        if (space == null) {
-            space = new AxisSpace();
-        }
-
-        // if the axis is not visible, no additional space is required...
-        if (!isVisible()) {
-            return space;
-        }
-
-        // if the axis has a fixed dimension, return it...
-        double dimension = getFixedDimension();
-        if (dimension > 0.0) {
-            space.add(dimension, edge);
-            return space;
-        }
-
-        // calculate the max size of the tick labels (if visible)...
-        double tickLabelHeight = 0.0;
-        double tickLabelWidth = 0.0;
-        if (isTickLabelsVisible()) {
-            g2.setFont(getTickLabelFont());
-            List<ValueTick> ticks = refreshTicks(g2, new AxisState(), plotArea,
-                    edge);
-            if (RectangleEdge.isTopOrBottom(edge)) {
-                tickLabelHeight = findMaximumTickLabelHeight(ticks, g2,
-                        plotArea, isVerticalTickLabels());
-            }
-            else if (RectangleEdge.isLeftOrRight(edge)) {
-                tickLabelWidth = findMaximumTickLabelWidth(ticks, g2, plotArea,
-                        isVerticalTickLabels());
-            }
-        }
-
-        // get the axis label size and update the space object...
-        Rectangle2D labelEnclosure = getLabelEnclosure(g2, edge);
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            double labelHeight = labelEnclosure.getHeight();
-            space.add(labelHeight + tickLabelHeight, edge);
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            double labelWidth = labelEnclosure.getWidth();
-            space.add(labelWidth + tickLabelWidth, edge);
-        }
-
-        return space;
-
+    public AxisSpace reserveSpace(Graphics2D g2, Plot plot, Rectangle2D plotArea, RectangleEdge edge, AxisSpace space) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -836,41 +596,8 @@ public abstract class ValueAxis extends Axis
      *
      * @return The height of the tallest tick label.
      */
-    protected double findMaximumTickLabelHeight(List<ValueTick> ticks, 
-            Graphics2D g2, Rectangle2D drawArea, boolean vertical) {
-
-        RectangleInsets insets = getTickLabelInsets();
-        Font font = getTickLabelFont();
-        g2.setFont(font);
-        double maxHeight = 0.0;
-        if (vertical) {
-            FontMetrics fm = g2.getFontMetrics(font);
-            for (Tick tick : ticks) {
-                Rectangle2D labelBounds = null;
-                if (tick instanceof LogTick) {
-                    LogTick lt = (LogTick) tick;
-                    if (lt.getAttributedLabel() != null) {
-                        labelBounds = TextUtilities.getTextBounds(
-                                lt.getAttributedLabel(), g2);
-                    }
-                } else if (tick.getText() != null) {
-                    labelBounds = TextUtilities.getTextBounds(
-                            tick.getText(), g2, fm);
-                }
-                if (labelBounds != null && labelBounds.getWidth() 
-                        + insets.getTop() + insets.getBottom() > maxHeight) {
-                    maxHeight = labelBounds.getWidth()
-                            + insets.getTop() + insets.getBottom();
-                }
-            }
-        } else {
-            LineMetrics metrics = font.getLineMetrics("ABCxyz",
-                    g2.getFontRenderContext());
-            maxHeight = metrics.getHeight()
-                        + insets.getTop() + insets.getBottom();
-        }
-        return maxHeight;
-
+    protected double findMaximumTickLabelHeight(List<ValueTick> ticks, Graphics2D g2, Rectangle2D drawArea, boolean vertical) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -884,41 +611,8 @@ public abstract class ValueAxis extends Axis
      *
      * @return The width of the tallest tick label.
      */
-    protected double findMaximumTickLabelWidth(List<ValueTick> ticks, 
-            Graphics2D g2, Rectangle2D drawArea, boolean vertical) {
-
-        RectangleInsets insets = getTickLabelInsets();
-        Font font = getTickLabelFont();
-        double maxWidth = 0.0;
-        if (!vertical) {
-            FontMetrics fm = g2.getFontMetrics(font);
-            for (ValueTick tick : ticks) {
-                Rectangle2D labelBounds = null;
-                if (tick instanceof LogTick) {
-                    LogTick lt = (LogTick) tick;
-                    if (lt.getAttributedLabel() != null) {
-                        labelBounds = TextUtilities.getTextBounds(
-                                lt.getAttributedLabel(), g2);
-                    }
-                } else if (tick.getText() != null) {
-                    labelBounds = TextUtilities.getTextBounds(tick.getText(), 
-                            g2, fm);
-                }
-                if (labelBounds != null 
-                        && labelBounds.getWidth() + insets.getLeft()
-                        + insets.getRight() > maxWidth) {
-                    maxWidth = labelBounds.getWidth()
-                            + insets.getLeft() + insets.getRight();
-                }
-            }
-        } else {
-            LineMetrics metrics = font.getLineMetrics("ABCxyz",
-                    g2.getFontRenderContext());
-            maxWidth = metrics.getHeight()
-                       + insets.getTop() + insets.getBottom();
-        }
-        return maxWidth;
-
+    protected double findMaximumTickLabelWidth(List<ValueTick> ticks, Graphics2D g2, Rectangle2D drawArea, boolean vertical) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -933,7 +627,7 @@ public abstract class ValueAxis extends Axis
      * @see #setInverted(boolean)
      */
     public boolean isInverted() {
-        return this.inverted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -945,10 +639,7 @@ public abstract class ValueAxis extends Axis
      * @see #isInverted()
      */
     public void setInverted(boolean flag) {
-        if (this.inverted != flag) {
-            this.inverted = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -960,7 +651,7 @@ public abstract class ValueAxis extends Axis
      * @see #setAutoRange(boolean)
      */
     public boolean isAutoRange() {
-        return this.autoRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -973,7 +664,7 @@ public abstract class ValueAxis extends Axis
      * @see #isAutoRange()
      */
     public void setAutoRange(boolean auto) {
-        setAutoRange(auto, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -986,15 +677,7 @@ public abstract class ValueAxis extends Axis
      * @see #isAutoRange()
      */
     protected void setAutoRange(boolean auto, boolean notify) {
-        if (this.autoRange != auto) {
-            this.autoRange = auto;
-            if (this.autoRange) {
-                autoAdjustRange();
-            }
-            if (notify) {
-                fireChangeEvent();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1006,7 +689,7 @@ public abstract class ValueAxis extends Axis
      * @see #setAutoRangeMinimumSize(double)
      */
     public double getAutoRangeMinimumSize() {
-        return this.autoRangeMinimumSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1018,7 +701,7 @@ public abstract class ValueAxis extends Axis
      * @see #getAutoRangeMinimumSize()
      */
     public void setAutoRangeMinimumSize(double size) {
-        setAutoRangeMinimumSize(size, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1032,20 +715,7 @@ public abstract class ValueAxis extends Axis
      * @param notify  notify listeners?
      */
     public void setAutoRangeMinimumSize(double size, boolean notify) {
-        if (size <= 0.0) {
-            throw new IllegalArgumentException(
-                "NumberAxis.setAutoRangeMinimumSize(double): must be > 0.0.");
-        }
-        if (this.autoRangeMinimumSize != size) {
-            this.autoRangeMinimumSize = size;
-            if (this.autoRange) {
-                autoAdjustRange();
-            }
-            if (notify) {
-                fireChangeEvent();
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1058,7 +728,7 @@ public abstract class ValueAxis extends Axis
      * @since 1.0.5
      */
     public Range getDefaultAutoRange() {
-        return this.defaultAutoRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1072,9 +742,7 @@ public abstract class ValueAxis extends Axis
      * @since 1.0.5
      */
     public void setDefaultAutoRange(Range range) {
-        ParamChecks.nullNotPermitted(range, "range");
-        this.defaultAutoRange = range;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1088,7 +756,7 @@ public abstract class ValueAxis extends Axis
      * @see #setLowerMargin(double)
      */
     public double getLowerMargin() {
-        return this.lowerMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1103,11 +771,7 @@ public abstract class ValueAxis extends Axis
      * @see #setUpperMargin(double)
      */
     public void setLowerMargin(double margin) {
-        this.lowerMargin = margin;
-        if (isAutoRange()) {
-            autoAdjustRange();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1121,7 +785,7 @@ public abstract class ValueAxis extends Axis
      * @see #setUpperMargin(double)
      */
     public double getUpperMargin() {
-        return this.upperMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1136,11 +800,7 @@ public abstract class ValueAxis extends Axis
      * @see #setLowerMargin(double)
      */
     public void setUpperMargin(double margin) {
-        this.upperMargin = margin;
-        if (isAutoRange()) {
-            autoAdjustRange();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1151,7 +811,7 @@ public abstract class ValueAxis extends Axis
      * @see #setFixedAutoRange(double)
      */
     public double getFixedAutoRange() {
-        return this.fixedAutoRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1162,11 +822,7 @@ public abstract class ValueAxis extends Axis
      * @see #getFixedAutoRange()
      */
     public void setFixedAutoRange(double length) {
-        this.fixedAutoRange = length;
-        if (isAutoRange()) {
-            autoAdjustRange();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1177,7 +833,7 @@ public abstract class ValueAxis extends Axis
      * @see #setLowerBound(double)
      */
     public double getLowerBound() {
-        return this.range.getLowerBound();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1189,12 +845,7 @@ public abstract class ValueAxis extends Axis
      * @see #getLowerBound()
      */
     public void setLowerBound(double min) {
-        if (this.range.getUpperBound() > min) {
-            setRange(new Range(min, this.range.getUpperBound()));
-        }
-        else {
-            setRange(new Range(min, min + 1.0));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1205,7 +856,7 @@ public abstract class ValueAxis extends Axis
      * @see #setUpperBound(double)
      */
     public double getUpperBound() {
-        return this.range.getUpperBound();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1217,12 +868,7 @@ public abstract class ValueAxis extends Axis
      * @see #getUpperBound()
      */
     public void setUpperBound(double max) {
-        if (this.range.getLowerBound() < max) {
-            setRange(new Range(this.range.getLowerBound(), max));
-        }
-        else {
-            setRange(max - 1.0, max);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1233,11 +879,11 @@ public abstract class ValueAxis extends Axis
      * @see #setRange(Range)
      */
     public Range getRange() {
-        return this.range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the range for the axis and sends a change event to all registered 
+     * Sets the range for the axis and sends a change event to all registered
      * listeners.  As a side-effect, the auto-range flag is set to
      * <code>false</code>.
      *
@@ -1246,14 +892,13 @@ public abstract class ValueAxis extends Axis
      * @see #getRange()
      */
     public void setRange(Range range) {
-        // defer argument checking
-        setRange(range, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the range for the axis and, if requested, sends a change event to 
+     * Sets the range for the axis and, if requested, sends a change event to
      * all registered listeners.  Furthermore, if <code>turnOffAutoRange</code>
-     * is <code>true</code>, the auto-range flag is set to <code>false</code> 
+     * is <code>true</code>, the auto-range flag is set to <code>false</code>
      * (normally when setting the axis range manually the caller expects that
      * range to remain in force).
      *
@@ -1265,24 +910,12 @@ public abstract class ValueAxis extends Axis
      *
      * @see #getRange()
      */
-    public void setRange(Range range, boolean turnOffAutoRange,
-                         boolean notify) {
-        ParamChecks.nullNotPermitted(range, "range");
-        if (range.getLength() <= 0.0) {
-            throw new IllegalArgumentException(
-                    "A positive range length is required: " + range);
-        }
-        if (turnOffAutoRange) {
-            this.autoRange = false;
-        }
-        this.range = range;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setRange(Range range, boolean turnOffAutoRange, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the range for the axis and sends a change event to all registered 
+     * Sets the range for the axis and sends a change event to all registered
      * listeners.  As a side-effect, the auto-range flag is set to
      * <code>false</code>.
      *
@@ -1293,7 +926,7 @@ public abstract class ValueAxis extends Axis
      * @see #setRange(Range)
      */
     public void setRange(double lower, double upper) {
-        setRange(new Range(lower, upper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1304,7 +937,7 @@ public abstract class ValueAxis extends Axis
      * @param range  the range (<code>null</code> not permitted).
      */
     public void setRangeWithMargins(Range range) {
-        setRangeWithMargins(range, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1320,11 +953,8 @@ public abstract class ValueAxis extends Axis
      * @param notify  a flag that controls whether or not listeners are
      *                notified.
      */
-    public void setRangeWithMargins(Range range, boolean turnOffAutoRange,
-                                    boolean notify) {
-        ParamChecks.nullNotPermitted(range, "range");
-        setRange(Range.expand(range, getLowerMargin(), getUpperMargin()),
-                turnOffAutoRange, notify);
+    public void setRangeWithMargins(Range range, boolean turnOffAutoRange, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1336,7 +966,7 @@ public abstract class ValueAxis extends Axis
      * @param upper  the upper axis limit.
      */
     public void setRangeWithMargins(double lower, double upper) {
-        setRangeWithMargins(new Range(lower, upper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1347,7 +977,7 @@ public abstract class ValueAxis extends Axis
      * @param length  the range length.
      */
     public void setRangeAboutValue(double value, double length) {
-        setRange(new Range(value - length / 2, value + length / 2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1360,7 +990,7 @@ public abstract class ValueAxis extends Axis
      * @see #setAutoTickUnitSelection(boolean)
      */
     public boolean isAutoTickUnitSelection() {
-        return this.autoTickUnitSelection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1373,7 +1003,7 @@ public abstract class ValueAxis extends Axis
      * @see #isAutoTickUnitSelection()
      */
     public void setAutoTickUnitSelection(boolean flag) {
-        setAutoTickUnitSelection(flag, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1386,13 +1016,7 @@ public abstract class ValueAxis extends Axis
      * @see #isAutoTickUnitSelection()
      */
     public void setAutoTickUnitSelection(boolean flag, boolean notify) {
-
-        if (this.autoTickUnitSelection != flag) {
-            this.autoTickUnitSelection = flag;
-            if (notify) {
-                fireChangeEvent();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1403,7 +1027,7 @@ public abstract class ValueAxis extends Axis
      * @see #setStandardTickUnits(TickUnitSource)
      */
     public TickUnitSource getStandardTickUnits() {
-        return this.standardTickUnits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1419,8 +1043,7 @@ public abstract class ValueAxis extends Axis
      * @see #getStandardTickUnits()
      */
     public void setStandardTickUnits(TickUnitSource source) {
-        this.standardTickUnits = source;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1437,8 +1060,7 @@ public abstract class ValueAxis extends Axis
      *
      * @see #java2DToValue(double, Rectangle2D, RectangleEdge)
      */
-    public abstract double valueToJava2D(double value, Rectangle2D area,
-                                         RectangleEdge edge);
+    public abstract double valueToJava2D(double value, Rectangle2D area, RectangleEdge edge);
 
     /**
      * Converts a length in data coordinates into the corresponding length in
@@ -1450,11 +1072,8 @@ public abstract class ValueAxis extends Axis
      *
      * @return The length in Java2D coordinates.
      */
-    public double lengthToJava2D(double length, Rectangle2D area,
-                                 RectangleEdge edge) {
-        double zero = valueToJava2D(0.0, area, edge);
-        double l = valueToJava2D(length, area, edge);
-        return Math.abs(l - zero);
+    public double lengthToJava2D(double length, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1469,8 +1088,7 @@ public abstract class ValueAxis extends Axis
      *
      * @see #valueToJava2D(double, Rectangle2D, RectangleEdge)
      */
-    public abstract double java2DToValue(double java2DValue, Rectangle2D area, 
-                                         RectangleEdge edge);
+    public abstract double java2DToValue(double java2DValue, Rectangle2D area, RectangleEdge edge);
 
     /**
      * Automatically sets the axis range to fit the range of values in the
@@ -1487,10 +1105,7 @@ public abstract class ValueAxis extends Axis
      * @param value  the center value.
      */
     public void centerRange(double value) {
-        double central = this.range.getCentralValue();
-        Range adjusted = new Range(this.range.getLowerBound() + value - central,
-                this.range.getUpperBound() + value - central);
-        setRange(adjusted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1506,7 +1121,7 @@ public abstract class ValueAxis extends Axis
      * @see #resizeRange(double, double)
      */
     public void resizeRange(double percent) {
-        resizeRange(percent, this.range.getCentralValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1523,15 +1138,7 @@ public abstract class ValueAxis extends Axis
      * @see #resizeRange(double)
      */
     public void resizeRange(double percent, double anchorValue) {
-        if (percent > 0.0) {
-            double halfLength = this.range.getLength() * percent / 2;
-            Range adjusted = new Range(anchorValue - halfLength,
-                    anchorValue + halfLength);
-            setRange(adjusted);
-        }
-        else {
-            setAutoRange(true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1550,16 +1157,7 @@ public abstract class ValueAxis extends Axis
      * @since 1.0.13
      */
     public void resizeRange2(double percent, double anchorValue) {
-        if (percent > 0.0) {
-            double left = anchorValue - getLowerBound();
-            double right = getUpperBound() - anchorValue;
-            Range adjusted = new Range(anchorValue - left * percent,
-                    anchorValue + right * percent);
-            setRange(adjusted);
-        }
-        else {
-            setAutoRange(true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1569,20 +1167,7 @@ public abstract class ValueAxis extends Axis
      * @param upperPercent  the new upper bound.
      */
     public void zoomRange(double lowerPercent, double upperPercent) {
-        double start = this.range.getLowerBound();
-        double length = this.range.getLength();
-        double r0, r1;
-        if (isInverted()) {
-            r0 = start + (length * (1 - upperPercent));
-            r1 = start + (length * (1 - lowerPercent));
-        }
-        else {
-            r0 = start + length * lowerPercent;
-            r1 = start + length * upperPercent;
-        }
-        if ((r1 > r0) && !Double.isInfinite(r1 - r0)) {
-            setRange(new Range(r0, r1));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1593,12 +1178,7 @@ public abstract class ValueAxis extends Axis
      * @since 1.0.13
      */
     public void pan(double percent) {
-        Range r = getRange();
-        double length = range.getLength();
-        double adj = length * percent;
-        double lower = r.getLowerBound() + adj;
-        double upper = r.getUpperBound() + adj;
-        setRange(lower, upper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1609,7 +1189,7 @@ public abstract class ValueAxis extends Axis
      * @see #setAutoTickIndex(int)
      */
     protected int getAutoTickIndex() {
-        return this.autoTickIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1620,7 +1200,7 @@ public abstract class ValueAxis extends Axis
      * @see #getAutoTickIndex()
      */
     protected void setAutoTickIndex(int index) {
-        this.autoTickIndex = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1632,55 +1212,7 @@ public abstract class ValueAxis extends Axis
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ValueAxis)) {
-            return false;
-        }
-        ValueAxis that = (ValueAxis) obj;
-        if (this.positiveArrowVisible != that.positiveArrowVisible) {
-            return false;
-        }
-        if (this.negativeArrowVisible != that.negativeArrowVisible) {
-            return false;
-        }
-        if (this.inverted != that.inverted) {
-            return false;
-        }
-        // if autoRange is true, then the current range is irrelevant
-        if (!this.autoRange && !ObjectUtils.equal(this.range, that.range)) {
-            return false;
-        }
-        if (this.autoRange != that.autoRange) {
-            return false;
-        }
-        if (this.autoRangeMinimumSize != that.autoRangeMinimumSize) {
-            return false;
-        }
-        if (!this.defaultAutoRange.equals(that.defaultAutoRange)) {
-            return false;
-        }
-        if (this.upperMargin != that.upperMargin) {
-            return false;
-        }
-        if (this.lowerMargin != that.lowerMargin) {
-            return false;
-        }
-        if (this.fixedAutoRange != that.fixedAutoRange) {
-            return false;
-        }
-        if (this.autoTickUnitSelection != that.autoTickUnitSelection) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.standardTickUnits,
-                that.standardTickUnits)) {
-            return false;
-        }
-        if (this.verticalTickLabels != that.verticalTickLabels) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1693,8 +1225,7 @@ public abstract class ValueAxis extends Axis
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        ValueAxis clone = (ValueAxis) super.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1720,14 +1251,11 @@ public abstract class ValueAxis extends Axis
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
-
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.upArrow = SerialUtils.readShape(stream);
         this.downArrow = SerialUtils.readShape(stream);
         this.leftArrow = SerialUtils.readShape(stream);
         this.rightArrow = SerialUtils.readShape(stream);
     }
-
 }

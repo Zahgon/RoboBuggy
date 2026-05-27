@@ -42,7 +42,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.BasicStroke;
@@ -58,7 +57,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.chart.util.ShapeUtils;
@@ -95,16 +93,21 @@ import org.jfree.data.xy.XYZDataset;
  *
  * @since 1.0.11
  */
-public class XYShapeRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, Cloneable, Serializable {
+public class XYShapeRenderer extends AbstractXYItemRenderer implements XYItemRenderer, Cloneable, Serializable {
 
-    /** Auto generated serial version id. */
+    /**
+     * Auto generated serial version id.
+     */
     private static final long serialVersionUID = 8320552104211173221L;
 
-    /** The paint scale (never null). */
+    /**
+     * The paint scale (never null).
+     */
     private PaintScale paintScale;
 
-    /** A flag that controls whether or not the shape outlines are drawn. */
+    /**
+     * A flag that controls whether or not the shape outlines are drawn.
+     */
     private boolean drawOutlines;
 
     /**
@@ -119,13 +122,19 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      */
     private boolean useFillPaint;
 
-    /** Flag indicating if guide lines should be drawn for every item. */
+    /**
+     * Flag indicating if guide lines should be drawn for every item.
+     */
     private boolean guideLinesVisible;
 
-    /** The paint used for drawing the guide lines (never null). */
+    /**
+     * The paint used for drawing the guide lines (never null).
+     */
     private transient Paint guideLinePaint;
 
-    /** The stroke used for drawing the guide lines (never null). */
+    /**
+     * The stroke used for drawing the guide lines (never null).
+     */
     private transient Stroke guideLineStroke;
 
     /**
@@ -152,7 +161,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #setPaintScale(PaintScale)
      */
     public PaintScale getPaintScale() {
-        return this.paintScale;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,11 +173,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #getPaintScale()
      */
     public void setPaintScale(PaintScale scale) {
-        if (scale == null) {
-            throw new IllegalArgumentException("Null 'scale' argument.");
-        }
-        this.paintScale = scale;
-        notifyListeners(new RendererChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +185,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #setDrawOutlines(boolean)
      */
     public boolean getDrawOutlines() {
-        return this.drawOutlines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,8 +201,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #getDrawOutlines()
      */
     public void setDrawOutlines(boolean flag) {
-        this.drawOutlines = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +218,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #getUseOutlinePaint()
      */
     public boolean getUseFillPaint() {
-        return this.useFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,8 +231,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #getUseFillPaint()
      */
     public void setUseFillPaint(boolean flag) {
-        this.useFillPaint = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,7 +243,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #setUseOutlinePaint(boolean)
      */
     public boolean getUseOutlinePaint() {
-        return this.useOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,8 +256,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #getUseOutlinePaint()
      */
     public void setUseOutlinePaint(boolean use) {
-        this.useOutlinePaint = use;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +269,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #setGuideLinesVisible(boolean)
      */
     public boolean isGuideLinesVisible() {
-        return this.guideLinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,8 +282,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #isGuideLinesVisible()
      */
     public void setGuideLinesVisible(boolean visible) {
-        this.guideLinesVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,7 +293,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #setGuideLinePaint(Paint)
      */
     public Paint getGuideLinePaint() {
-        return this.guideLinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,11 +305,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #getGuideLinePaint()
      */
     public void setGuideLinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.guideLinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,7 +316,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #setGuideLineStroke(Stroke)
      */
     public Stroke getGuideLineStroke() {
-        return this.guideLineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,11 +328,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @see #getGuideLineStroke()
      */
     public void setGuideLineStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.guideLineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,16 +342,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Range findDomainBounds(XYDataset dataset) {
-        if (dataset == null) {
-            return null;
-        }
-        Range r = DatasetUtilities.findDomainBounds(dataset, false);
-        if (r == null) {
-            return null;
-        }
-        double offset = 0; // TODO getSeriesShape(n).getBounds().width / 2;
-        return new Range(r.getLowerBound() + offset,
-                         r.getUpperBound() + offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,33 +356,19 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        if (dataset == null) {
-            return null;
-        }
-        Range r = DatasetUtilities.findRangeBounds(dataset, false);
-        if (r == null) {
-            return null;
-        }
-        double offset = 0; // TODO getSeriesShape(n).getBounds().height / 2;
-        return new Range(r.getLowerBound() + offset, r.getUpperBound()
-                + offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Return the range of z-values in the specified dataset.
-     *  
+     *
      * @param dataset  the dataset (<code>null</code> permitted).
-     * 
+     *
      * @return The range (<code>null</code> if the dataset is <code>null</code>
      *         or empty).
      */
     public Range findZBounds(XYZDataset dataset) {
-        if (dataset != null) {
-            return DatasetUtilities.findZBounds(dataset);
-        }
-        else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,7 +378,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public int getPassCount() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -428,78 +398,8 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state,
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot,
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        Shape hotspot;
-        EntityCollection entities = null;
-        if (info != null) {
-            entities = info.getOwner().getEntityCollection();
-        }
-
-        double x = dataset.getXValue(series, item);
-        double y = dataset.getYValue(series, item);
-        if (Double.isNaN(x) || Double.isNaN(y)) {
-            // can't draw anything
-            return;
-        }
-
-        double transX = domainAxis.valueToJava2D(x, dataArea,
-                plot.getDomainAxisEdge());
-        double transY = rangeAxis.valueToJava2D(y, dataArea,
-                plot.getRangeAxisEdge());
-
-        PlotOrientation orientation = plot.getOrientation();
-
-        // draw optional guide lines
-        if ((pass == 0) && this.guideLinesVisible) {
-            g2.setStroke(this.guideLineStroke);
-            g2.setPaint(this.guideLinePaint);
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                g2.draw(new Line2D.Double(transY, dataArea.getMinY(), transY,
-                        dataArea.getMaxY()));
-                g2.draw(new Line2D.Double(dataArea.getMinX(), transX,
-                        dataArea.getMaxX(), transX));
-            } else {
-                g2.draw(new Line2D.Double(transX, dataArea.getMinY(), transX,
-                        dataArea.getMaxY()));
-                g2.draw(new Line2D.Double(dataArea.getMinX(), transY,
-                        dataArea.getMaxX(), transY));
-            }
-        }
-        else if (pass == 1) {
-            Shape shape = getItemShape(series, item);
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, transY, transX);
-            } else if (orientation == PlotOrientation.VERTICAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, transX, transY);
-            }
-            hotspot = shape;
-            if (shape.intersects(dataArea)) {
-                //if (getItemShapeFilled(series, item)) {
-                    g2.setPaint(getPaint(dataset, series, item));
-                    g2.fill(shape);
-               //}
-                if (this.drawOutlines) {
-                    if (getUseOutlinePaint()) {
-                        g2.setPaint(getItemOutlinePaint(series, item));
-                    }
-                    else {
-                        g2.setPaint(getItemPaint(series, item));
-                    }
-                    g2.setStroke(getItemOutlineStroke(series, item));
-                    g2.draw(shape);
-                }
-            }
-
-            // add an entity for the item...
-            if (entities != null) {
-                addEntity(entities, hotspot, dataset, series, item, transX,
-                        transY);
-            }
-        }
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,18 +412,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @return The paint.
      */
     protected Paint getPaint(XYDataset dataset, int series, int item) {
-        Paint p;
-        if (dataset instanceof XYZDataset) {
-            double z = ((XYZDataset) dataset).getZValue(series, item);
-            p = this.paintScale.getPaint(z);
-        } else {
-            if (this.useFillPaint) {
-                p = getItemFillPaint(series, item);
-            } else {
-                p = getItemPaint(series, item);
-            }
-        }
-        return p;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -542,35 +431,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYShapeRenderer)) {
-            return false;
-        }
-        XYShapeRenderer that = (XYShapeRenderer) obj;
-        if (!this.paintScale.equals(that.paintScale)) {
-            return false;
-        }
-        if (this.drawOutlines != that.drawOutlines) {
-            return false;
-        }
-        if (this.useOutlinePaint != that.useOutlinePaint) {
-            return false;
-        }
-        if (this.useFillPaint != that.useFillPaint) {
-            return false;
-        }
-        if (this.guideLinesVisible != that.guideLinesVisible) {
-            return false;
-        }
-        if (!this.guideLinePaint.equals(that.guideLinePaint)) {
-            return false;
-        }
-        if (!this.guideLineStroke.equals(that.guideLineStroke)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -583,12 +444,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYShapeRenderer clone = (XYShapeRenderer) super.clone();
-        if (this.paintScale instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.paintScale;
-            clone.paintScale = (PaintScale) pc.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -599,8 +455,7 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.guideLinePaint = SerialUtils.readPaint(stream);
         this.guideLineStroke = SerialUtils.readStroke(stream);
@@ -618,5 +473,4 @@ public class XYShapeRenderer extends AbstractXYItemRenderer
         SerialUtils.writePaint(this.guideLinePaint, stream);
         SerialUtils.writeStroke(this.guideLineStroke, stream);
     }
-
 }

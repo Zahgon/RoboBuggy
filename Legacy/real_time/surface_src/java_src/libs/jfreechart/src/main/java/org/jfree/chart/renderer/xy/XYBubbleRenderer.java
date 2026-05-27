@@ -61,7 +61,6 @@
  * 17-Jun-2012 : Remove JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.Graphics2D;
@@ -72,7 +71,6 @@ import java.awt.Stroke;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -97,21 +95,24 @@ import org.jfree.data.xy.XYZDataset;
  * <img src="../../../../../images/XYBubbleRendererSample.png"
  * alt="XYBubbleRendererSample.png">
  */
-public class XYBubbleRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, PublicCloneable {
+public class XYBubbleRenderer extends AbstractXYItemRenderer implements XYItemRenderer, PublicCloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     public static final long serialVersionUID = -5221991598674249125L;
 
-    /** Controls how the width and height of the bubble are scaled. */
+    /**
+     * Controls how the width and height of the bubble are scaled.
+     */
     private ScaleType scaleType;
 
-    /** 
-     * A flag that controls whether or not outlines are drawn around the 
-     * bubbles. 
+    /**
+     * A flag that controls whether or not outlines are drawn around the
+     * bubbles.
      */
     private boolean drawOutlines;
-    
+
     /**
      * Constructs a new renderer.
      */
@@ -138,84 +139,42 @@ public class XYBubbleRenderer extends AbstractXYItemRenderer
      * @return The scale type (never <code>null</code>).
      */
     public ScaleType getScaleType() {
-        return this.scaleType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns the flag that controls whether or not outlines are drawn for 
+     * Returns the flag that controls whether or not outlines are drawn for
      * the bubbles.  The default value is <code>false</code>.
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     public boolean getDrawOutlines() {
-        return this.drawOutlines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the flag that controls whether or not outlines are drawn for the
      * bubbles and sends a change event to all registered listeners.
-     * 
+     *
      * @param drawOutlines  the new flag value.
      */
     public void setDrawOutlines(boolean drawOutlines) {
-        this.drawOutlines = drawOutlines;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Range findDomainBounds(XYDataset dataset)  {
-        XYZDataset datazet = (XYZDataset) dataset;
-        double min = Double.POSITIVE_INFINITY;
-        double max = Double.NEGATIVE_INFINITY;
-        double factor = 1.0;
-        if (this.scaleType == ScaleType.Y_AXIS) {
-            // the factor will be the y-axis length / x-axis length
-        }
-        for (int s = 0; s < dataset.getSeriesCount(); s++) {
-            if (this.isSeriesVisible(s)) {
-                for (int i = 0; i < dataset.getItemCount(s); i++) {
-                    double x = dataset.getXValue(s, i);
-                    double z = datazet.getZValue(s, i);
-                    double zAdj = Double.isNaN(z) ? 0.0 : z / 2.0;
-                    double xLow = x - zAdj;
-                    double xHigh = x + zAdj;
-                    if (!Double.isNaN(x)) {
-                        min = Math.min(min, xLow);
-                        max = Math.max(max, xHigh);
-                    }
-                }
-            }
-        }
-        return (min < max) ? new Range(min, max) : null;
+    public Range findDomainBounds(XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        return findRangeBounds(dataset, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected Range findRangeBounds(XYDataset dataset, 
-            boolean includeInterval) {
-        XYZDataset datazet = (XYZDataset) dataset;
-        double min = Double.POSITIVE_INFINITY;
-        double max = Double.NEGATIVE_INFINITY;
-        for (int s = 0; s < dataset.getSeriesCount(); s++) {
-            if (this.isSeriesVisible(s)) {
-                for (int i = 0; i < dataset.getItemCount(s); i++) {
-                    double y = dataset.getYValue(s, i);
-                    double z = datazet.getZValue(s, i);
-                    double zAdj = Double.isNaN(z) ? 0.0 : z / 2.0;
-                    double yLow = y - zAdj;
-                    double yHigh = y + zAdj;
-                    if (!Double.isNaN(y)) {
-                        min = Math.min(min, yLow);
-                        max = Math.max(max, yHigh);
-                    }
-                }
-            }
-        }
-        return (min < max) ? new Range(min, max) : null;
+    protected Range findRangeBounds(XYDataset dataset, boolean includeInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,112 +196,8 @@ public class XYBubbleRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state,
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot,
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        // return straight away if the item is not visible
-        if (!getItemVisible(series, item)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        double x = dataset.getXValue(series, item);
-        double y = dataset.getYValue(series, item);
-        double z = Double.NaN;
-        if (dataset instanceof XYZDataset) {
-            XYZDataset xyzData = (XYZDataset) dataset;
-            z = xyzData.getZValue(series, item);
-        }
-        if (Double.isNaN(z)) {
-            return;
-        }
-        RectangleEdge domainAxisLocation = plot.getDomainAxisEdge();
-        RectangleEdge rangeAxisLocation = plot.getRangeAxisEdge();
-        double transX = domainAxis.valueToJava2D(x, dataArea, 
-                domainAxisLocation);
-        double transY = rangeAxis.valueToJava2D(y, dataArea, rangeAxisLocation);
-
-        double transDomain = 0.0;
-        double transRange = 0.0;
-        double zero;
-
-        if (this.scaleType.equals(ScaleType.X_AXIS)) {
-            zero = domainAxis.valueToJava2D(0.0, dataArea, domainAxisLocation);
-            transDomain = domainAxis.valueToJava2D(z, dataArea,
-                    domainAxisLocation) - zero;
-            transRange = transDomain;   
-        } else if (this.scaleType.equals(ScaleType.Y_AXIS)) {
-            zero = rangeAxis.valueToJava2D(0.0, dataArea, rangeAxisLocation);
-            transRange = zero - rangeAxis.valueToJava2D(z, dataArea,
-                    rangeAxisLocation);
-            transDomain = transRange;                
-        } else if (this.scaleType.equals(ScaleType.BOTH_AXES)) {
-            double xzero = domainAxis.valueToJava2D(0.0, dataArea,
-                    domainAxisLocation);
-            double yzero = rangeAxis.valueToJava2D(0.0, dataArea, 
-                    rangeAxisLocation);
-            transDomain = domainAxis.valueToJava2D(z, dataArea,
-                    domainAxisLocation) - xzero;
-            transRange = yzero - rangeAxis.valueToJava2D(z, dataArea,
-                    rangeAxisLocation); 
-        }
-        transDomain = Math.abs(transDomain);
-        transRange = Math.abs(transRange);
-        Ellipse2D circle = null;
-        if (orientation == PlotOrientation.VERTICAL) {
-            circle = new Ellipse2D.Double(transX - transDomain / 2.0,
-                    transY - transRange / 2.0, transDomain, transRange);
-        } else if (orientation == PlotOrientation.HORIZONTAL) {
-            circle = new Ellipse2D.Double(transY - transRange / 2.0,
-                    transX - transDomain / 2.0, transRange, transDomain);
-        } else {
-            throw new IllegalStateException("Unrecognised plot orientation.");
-        }
-        Paint itemPaint = getItemPaint(series, item);
-        if (itemPaint instanceof RadialGradientPaint) {
-            RadialGradientPaint source = (RadialGradientPaint) itemPaint;
-            Point2D center = new Point2D.Double(circle.getCenterX(), 
-                    circle.getCenterY());
-            RadialGradientPaint rgp = new RadialGradientPaint(center, 
-                    (float) (Math.max(transRange, transDomain) / 2.0), 
-                    source.getFractions(), source.getColors());
-            g2.setPaint(rgp);
-            g2.fill(circle);
-        } else {
-            g2.setPaint(itemPaint);
-            g2.fill(circle);
-        }
-        if (this.drawOutlines) {
-            g2.setStroke(getItemOutlineStroke(series, item));
-            g2.setPaint(getItemOutlinePaint(series, item));
-            g2.draw(circle);
-        }
-        if (isItemLabelVisible(series, item)) {
-            if (orientation == PlotOrientation.VERTICAL) {
-                drawItemLabel(g2, orientation, dataset, series, item,
-                        transX, transY, false);
-            } else if (orientation == PlotOrientation.HORIZONTAL) {
-                drawItemLabel(g2, orientation, dataset, series, item,
-                        transY, transX, false);
-            }
-        }
-
-        // add an entity if this info is being collected
-        EntityCollection entities;
-        if (info != null) {
-            entities = info.getOwner().getEntityCollection();
-            if (entities != null && circle.intersects(dataArea)) {
-                addEntity(entities, circle, dataset, series, item,
-                        circle.getCenterX(), circle.getCenterY());
-            }
-        }
-
-        int domainAxisIndex = plot.getDomainAxisIndex(domainAxis);
-        int rangeAxisIndex = plot.getRangeAxisIndex(rangeAxis);
-        updateCrosshairValues(crosshairState, x, y, domainAxisIndex,
-                rangeAxisIndex, transX, transY, orientation);
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,46 +211,7 @@ public class XYBubbleRenderer extends AbstractXYItemRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-        LegendItem result = null;
-        XYPlot plot = getPlot();
-        if (plot == null) {
-            return null;
-        }
-
-        XYDataset dataset = plot.getDataset(datasetIndex);
-        if (dataset != null) {
-            if (getItemVisible(series, 0)) {
-                String label = getLegendItemLabelGenerator().generateLabel(
-                        dataset, series);
-                String description = label;
-                String toolTipText = null;
-                if (getLegendItemToolTipGenerator() != null) {
-                    toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                            dataset, series);
-                }
-                String urlText = null;
-                if (getLegendItemURLGenerator() != null) {
-                    urlText = getLegendItemURLGenerator().generateLabel(
-                            dataset, series);
-                }
-                Shape shape = lookupLegendShape(series);
-                Paint paint = lookupSeriesPaint(series);
-                Paint outlinePaint = lookupSeriesOutlinePaint(series);
-                Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-                result = new LegendItem(label, description, toolTipText,
-                        urlText, shape, paint, outlineStroke, outlinePaint);
-                result.setLabelFont(lookupLegendTextFont(series));
-                Paint labelPaint = lookupLegendTextPaint(series);
-                if (labelPaint != null) {
-                    result.setLabelPaint(labelPaint);
-                }
-                result.setDataset(dataset);
-                result.setDatasetIndex(datasetIndex);
-                result.setSeriesKey(dataset.getSeriesKey(series));
-                result.setSeriesIndex(series);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -407,17 +223,7 @@ public class XYBubbleRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYBubbleRenderer)) {
-            return false;
-        }
-        XYBubbleRenderer that = (XYBubbleRenderer) obj;
-        if (this.scaleType != that.scaleType) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -429,7 +235,6 @@ public class XYBubbleRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

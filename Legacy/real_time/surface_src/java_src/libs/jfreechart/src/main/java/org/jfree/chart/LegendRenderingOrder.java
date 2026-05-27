@@ -37,7 +37,6 @@
  * 26-Mar-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart;
 
 /**
@@ -45,13 +44,18 @@ package org.jfree.chart;
  */
 public enum LegendRenderingOrder {
 
-   /** In order. */
+    /**
+     * In order.
+     */
     STANDARD("LegendRenderingOrder.STANDARD"),
-
-    /** In reverse order. */
+    /**
+     * In reverse order.
+     */
     REVERSE("LegendRenderingOrder.REVERSE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -70,7 +74,6 @@ public enum LegendRenderingOrder {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -5,6 +5,7 @@ import org.junit.runner.Runner;
 import org.junit.runner.notification.RunNotifier;
 
 public class IgnoredClassRunner extends Runner {
+
     private final Class<?> clazz;
 
     public IgnoredClassRunner(Class<?> testClass) {
@@ -13,11 +14,11 @@ public class IgnoredClassRunner extends Runner {
 
     @Override
     public void run(RunNotifier notifier) {
-        notifier.fireTestIgnored(getDescription());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Description getDescription() {
-        return Description.createSuiteDescription(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -42,7 +42,6 @@
  * 22-Nov-2007 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.chart.needle;
 
 import java.awt.Graphics2D;
@@ -56,10 +55,11 @@ import java.io.Serializable;
  * A needle in the shape of a ship, for use with the
  * {@link org.jfree.chart.plot.CompassPlot} class.
  */
-public class ShipNeedle extends MeterNeedle
-                        implements Cloneable, Serializable {
+public class ShipNeedle extends MeterNeedle implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 149554868169435612L;
 
     /**
@@ -71,26 +71,8 @@ public class ShipNeedle extends MeterNeedle
      * @param angle  the angle.
      */
     @Override
-    protected void drawNeedle(Graphics2D g2, Rectangle2D plotArea,
-                              Point2D rotate, double angle) {
-
-        GeneralPath shape = new GeneralPath();
-        shape.append(new Arc2D.Double(-9.0, -7.0, 10, 14, 0.0, 25.5,
-                Arc2D.OPEN), true);
-        shape.append(new Arc2D.Double(0.0, -7.0, 10, 14, 154.5, 25.5,
-                Arc2D.OPEN), true);
-        shape.closePath();
-        getTransform().setToTranslation(plotArea.getMinX(), plotArea.getMaxY());
-        getTransform().scale(plotArea.getWidth(), plotArea.getHeight() / 3);
-        shape.transform(getTransform());
-
-        if ((rotate != null) && (angle != 0)) {
-            /// we have rotation
-            getTransform().setToRotation(angle, rotate.getX(), rotate.getY());
-            shape.transform(getTransform());
-        }
-
-        defaultDisplay(g2, shape);
+    protected void drawNeedle(Graphics2D g2, Rectangle2D plotArea, Point2D rotate, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,16 +84,7 @@ public class ShipNeedle extends MeterNeedle
      */
     @Override
     public boolean equals(Object object) {
-        if (object == null) {
-            return false;
-        }
-        if (object == this) {
-            return true;
-        }
-        if (super.equals(object) && object instanceof ShipNeedle) {
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +94,7 @@ public class ShipNeedle extends MeterNeedle
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,8 +107,6 @@ public class ShipNeedle extends MeterNeedle
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

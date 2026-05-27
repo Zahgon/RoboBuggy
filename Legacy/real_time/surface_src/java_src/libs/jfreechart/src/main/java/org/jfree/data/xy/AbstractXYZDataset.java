@@ -38,15 +38,13 @@
  * 15-Jul-2004 : Switched getZ() and getZValue() (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 /**
  * An base class that you can use to create new implementations of the
  * {@link XYZDataset} interface.
  */
-public abstract class AbstractXYZDataset extends AbstractXYDataset
-        implements XYZDataset {
+public abstract class AbstractXYZDataset extends AbstractXYDataset implements XYZDataset {
 
     /**
      * Returns the z-value (as a double primitive) for an item within a series.
@@ -58,12 +56,6 @@ public abstract class AbstractXYZDataset extends AbstractXYDataset
      */
     @Override
     public double getZValue(int series, int item) {
-        double result = Double.NaN;
-        Number z = getZ(series, item);
-        if (z != null) {
-            result = z.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -6,10 +6,13 @@ package junit.framework;
  * Inspired by a patch from Alex Chaffee mailto:alex@purpletech.com
  */
 public class ComparisonFailure extends AssertionFailedError {
+
     private static final int MAX_CONTEXT_LENGTH = 20;
+
     private static final long serialVersionUID = 1L;
 
     private String fExpected;
+
     private String fActual;
 
     /**
@@ -33,7 +36,7 @@ public class ComparisonFailure extends AssertionFailedError {
      */
     @Override
     public String getMessage() {
-        return new ComparisonCompactor(MAX_CONTEXT_LENGTH, fExpected, fActual).compact(super.getMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,7 +45,7 @@ public class ComparisonFailure extends AssertionFailedError {
      * @return the actual string value
      */
     public String getActual() {
-        return fActual;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,6 +54,6 @@ public class ComparisonFailure extends AssertionFailedError {
      * @return the expected string value
      */
     public String getExpected() {
-        return fExpected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

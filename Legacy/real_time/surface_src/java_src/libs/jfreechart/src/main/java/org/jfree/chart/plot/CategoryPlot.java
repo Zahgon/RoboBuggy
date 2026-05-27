@@ -182,7 +182,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection class (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -258,11 +257,11 @@ import org.jfree.data.general.DatasetUtilities;
  * A general plotting class that uses data from a {@link CategoryDataset} and
  * renders each data item using a {@link CategoryItemRenderer}.
  */
-public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
-        Zoomable, AnnotationChangeListener, RendererChangeListener,
-        Cloneable, PublicCloneable, Serializable {
+public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable, AnnotationChangeListener, RendererChangeListener, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -3537691700434728188L;
 
     /**
@@ -277,17 +276,20 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     public static final boolean DEFAULT_RANGE_GRIDLINES_VISIBLE = true;
 
-    /** The default grid line stroke. */
-    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(0.5f,
-            BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0.0f, new float[]
-            {2.0f, 2.0f}, 0.0f);
+    /**
+     * The default grid line stroke.
+     */
+    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(0.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0.0f, new float[] { 2.0f, 2.0f }, 0.0f);
 
-    /** The default grid line paint. */
+    /**
+     * The default grid line paint.
+     */
     public static final Paint DEFAULT_GRIDLINE_PAINT = Color.LIGHT_GRAY;
 
-    /** The default value label font. */
-    public static final Font DEFAULT_VALUE_LABEL_FONT = new Font("SansSerif",
-            Font.PLAIN, 10);
+    /**
+     * The default value label font.
+     */
+    public static final Font DEFAULT_VALUE_LABEL_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
     /**
      * The default crosshair visibility.
@@ -301,8 +303,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @since 1.0.5
      */
-    public static final Stroke DEFAULT_CROSSHAIR_STROKE
-            = DEFAULT_GRIDLINE_STROKE;
+    public static final Stroke DEFAULT_CROSSHAIR_STROKE = DEFAULT_GRIDLINE_STROKE;
 
     /**
      * The default crosshair paint.
@@ -311,21 +312,29 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     public static final Paint DEFAULT_CROSSHAIR_PAINT = Color.BLUE;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-            "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
-    /** The plot orientation. */
+    /**
+     * The plot orientation.
+     */
     private PlotOrientation orientation;
 
-    /** The offset between the data area and the axes. */
+    /**
+     * The offset between the data area and the axes.
+     */
     private RectangleInsets axisOffset;
 
-    /** Storage for the domain axes. */
+    /**
+     * Storage for the domain axes.
+     */
     private Map<Integer, CategoryAxis> domainAxes;
 
-    /** Storage for the domain axis locations. */
+    /**
+     * Storage for the domain axis locations.
+     */
     private Map<Integer, AxisLocation> domainAxisLocations;
 
     /**
@@ -334,27 +343,40 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private boolean drawSharedDomainAxis;
 
-    /** Storage for the range axes. */
+    /**
+     * Storage for the range axes.
+     */
     private Map<Integer, ValueAxis> rangeAxes;
 
-    /** Storage for the range axis locations. */
+    /**
+     * Storage for the range axis locations.
+     */
     private Map<Integer, AxisLocation> rangeAxisLocations;
 
-    /** Storage for the datasets. */
+    /**
+     * Storage for the datasets.
+     */
     private Map<Integer, CategoryDataset> datasets;
 
-    /** Storage for keys that map datasets to domain axes. */
+    /**
+     * Storage for keys that map datasets to domain axes.
+     */
     private TreeMap<Integer, List<Integer>> datasetToDomainAxesMap;
 
-    /** Storage for keys that map datasets to range axes. */
+    /**
+     * Storage for keys that map datasets to range axes.
+     */
     private TreeMap<Integer, List<Integer>> datasetToRangeAxesMap;
 
-    /** Storage for the renderers. */
+    /**
+     * Storage for the renderers.
+     */
     private Map<Integer, CategoryItemRenderer> renderers;
 
-    /** The dataset rendering order. */
-    private DatasetRenderingOrder renderingOrder
-            = DatasetRenderingOrder.REVERSE;
+    /**
+     * The dataset rendering order.
+     */
+    private DatasetRenderingOrder renderingOrder = DatasetRenderingOrder.REVERSE;
 
     /**
      * Controls the order in which the columns are traversed when rendering the
@@ -374,13 +396,19 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private boolean domainGridlinesVisible;
 
-    /** The position of the domain gridlines relative to the category. */
+    /**
+     * The position of the domain gridlines relative to the category.
+     */
     private CategoryAnchor domainGridlinePosition;
 
-    /** The stroke used to draw the domain grid-lines. */
+    /**
+     * The stroke used to draw the domain grid-lines.
+     */
     private transient Stroke domainGridlineStroke;
 
-    /** The paint used to draw the domain  grid-lines. */
+    /**
+     * The paint used to draw the domain  grid-lines.
+     */
     private transient Paint domainGridlinePaint;
 
     /**
@@ -411,10 +439,14 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private boolean rangeGridlinesVisible;
 
-    /** The stroke used to draw the range axis grid-lines. */
+    /**
+     * The stroke used to draw the range axis grid-lines.
+     */
     private transient Stroke rangeGridlineStroke;
 
-    /** The paint used to draw the range axis grid-lines. */
+    /**
+     * The paint used to draw the range axis grid-lines.
+     */
     private transient Paint rangeGridlinePaint;
 
     /**
@@ -439,7 +471,9 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private transient Paint rangeMinorGridlinePaint;
 
-    /** The anchor value. */
+    /**
+     * The anchor value.
+     */
     private double anchorValue;
 
     /**
@@ -485,16 +519,24 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private transient Paint domainCrosshairPaint;
 
-    /** A flag that controls whether or not a range crosshair is drawn. */
+    /**
+     * A flag that controls whether or not a range crosshair is drawn.
+     */
     private boolean rangeCrosshairVisible;
 
-    /** The range crosshair value. */
+    /**
+     * The range crosshair value.
+     */
     private double rangeCrosshairValue;
 
-    /** The pen/brush used to draw the crosshair (if any). */
+    /**
+     * The pen/brush used to draw the crosshair (if any).
+     */
     private transient Stroke rangeCrosshairStroke;
 
-    /** The color used to draw the crosshair (if any). */
+    /**
+     * The color used to draw the crosshair (if any).
+     */
     private transient Paint rangeCrosshairPaint;
 
     /**
@@ -503,16 +545,24 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private boolean rangeCrosshairLockedOnData = true;
 
-    /** A map containing lists of markers for the domain axes. */
+    /**
+     * A map containing lists of markers for the domain axes.
+     */
     private Map<Integer, Collection<Marker>> foregroundDomainMarkers;
 
-    /** A map containing lists of markers for the domain axes. */
+    /**
+     * A map containing lists of markers for the domain axes.
+     */
     private Map<Integer, Collection<Marker>> backgroundDomainMarkers;
 
-    /** A map containing lists of markers for the range axes. */
+    /**
+     * A map containing lists of markers for the range axes.
+     */
     private Map<Integer, Collection<Marker>> foregroundRangeMarkers;
 
-    /** A map containing lists of markers for the range axes. */
+    /**
+     * A map containing lists of markers for the range axes.
+     */
     private Map<Integer, Collection<Marker>> backgroundRangeMarkers;
 
     /**
@@ -528,10 +578,14 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private int weight;
 
-    /** The fixed space for the domain axis. */
+    /**
+     * The fixed space for the domain axis.
+     */
     private AxisSpace fixedDomainAxisSpace;
 
-    /** The fixed space for the range axis. */
+    /**
+     * The fixed space for the range axis.
+     */
     private AxisSpace fixedRangeAxisSpace;
 
     /**
@@ -569,43 +623,31 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param domainAxis  the domain axis (<code>null</code> permitted).
      * @param rangeAxis  the range axis (<code>null</code> permitted).
      * @param renderer  the item renderer (<code>null</code> permitted).
-     *
      */
-    public CategoryPlot(CategoryDataset dataset, CategoryAxis domainAxis,
-            ValueAxis rangeAxis, CategoryItemRenderer renderer) {
-
+    public CategoryPlot(CategoryDataset dataset, CategoryAxis domainAxis, ValueAxis rangeAxis, CategoryItemRenderer renderer) {
         super();
-
         this.orientation = PlotOrientation.VERTICAL;
-
         // allocate storage for dataset, axes and renderers
         this.domainAxes = new HashMap<Integer, CategoryAxis>();
         this.domainAxisLocations = new HashMap<Integer, AxisLocation>();
         this.rangeAxes = new HashMap<Integer, ValueAxis>();
         this.rangeAxisLocations = new HashMap<Integer, AxisLocation>();
-
         this.datasetToDomainAxesMap = new TreeMap<Integer, List<Integer>>();
         this.datasetToRangeAxesMap = new TreeMap<Integer, List<Integer>>();
-
         this.renderers = new HashMap<Integer, CategoryItemRenderer>();
-
         this.datasets = new HashMap<Integer, CategoryDataset>();
         this.datasets.put(0, dataset);
         if (dataset != null) {
             dataset.addChangeListener(this);
         }
-
         this.axisOffset = RectangleInsets.ZERO_INSETS;
-
         this.domainAxisLocations.put(0, AxisLocation.BOTTOM_OR_LEFT);
         this.rangeAxisLocations.put(0, AxisLocation.TOP_OR_LEFT);
-
         this.renderers.put(0, renderer);
         if (renderer != null) {
             renderer.setPlot(this);
             renderer.addChangeListener(this);
         }
-
         this.domainAxes.put(0, domainAxis);
         this.mapDatasetToDomainAxis(0, 0);
         if (domainAxis != null) {
@@ -613,52 +655,40 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
             domainAxis.addChangeListener(this);
         }
         this.drawSharedDomainAxis = false;
-
         this.rangeAxes.put(0, rangeAxis);
         this.mapDatasetToRangeAxis(0, 0);
         if (rangeAxis != null) {
             rangeAxis.setPlot(this);
             rangeAxis.addChangeListener(this);
         }
-
         configureDomainAxes();
         configureRangeAxes();
-
         this.domainGridlinesVisible = DEFAULT_DOMAIN_GRIDLINES_VISIBLE;
         this.domainGridlinePosition = CategoryAnchor.MIDDLE;
         this.domainGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.domainGridlinePaint = DEFAULT_GRIDLINE_PAINT;
-
         this.rangeZeroBaselineVisible = false;
         this.rangeZeroBaselinePaint = Color.BLACK;
         this.rangeZeroBaselineStroke = new BasicStroke(0.5f);
-
         this.rangeGridlinesVisible = DEFAULT_RANGE_GRIDLINES_VISIBLE;
         this.rangeGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.rangeGridlinePaint = DEFAULT_GRIDLINE_PAINT;
-
         this.rangeMinorGridlinesVisible = false;
         this.rangeMinorGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.rangeMinorGridlinePaint = Color.WHITE;
-
         this.foregroundDomainMarkers = new HashMap<Integer, Collection<Marker>>();
         this.backgroundDomainMarkers = new HashMap<Integer, Collection<Marker>>();
         this.foregroundRangeMarkers = new HashMap<Integer, Collection<Marker>>();
         this.backgroundRangeMarkers = new HashMap<Integer, Collection<Marker>>();
-
         this.anchorValue = 0.0;
-
         this.domainCrosshairVisible = false;
         this.domainCrosshairStroke = DEFAULT_CROSSHAIR_STROKE;
         this.domainCrosshairPaint = DEFAULT_CROSSHAIR_PAINT;
-
         this.rangeCrosshairVisible = DEFAULT_CROSSHAIR_VISIBLE;
         this.rangeCrosshairValue = 0.0;
         this.rangeCrosshairStroke = DEFAULT_CROSSHAIR_STROKE;
         this.rangeCrosshairPaint = DEFAULT_CROSSHAIR_PAINT;
-
         this.annotations = new java.util.ArrayList<CategoryAnnotation>();
-
         this.rangePannable = false;
         this.shadowGenerator = null;
     }
@@ -670,7 +700,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public String getPlotType() {
-        return localizationResources.getString("Category_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -682,7 +712,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public PlotOrientation getOrientation() {
-        return this.orientation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -694,9 +724,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getOrientation()
      */
     public void setOrientation(PlotOrientation orientation) {
-        ParamChecks.nullNotPermitted(orientation, "orientation");
-        this.orientation = orientation;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -707,7 +735,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setAxisOffset(RectangleInsets)
      */
     public RectangleInsets getAxisOffset() {
-        return this.axisOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -719,9 +747,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getAxisOffset()
      */
     public void setAxisOffset(RectangleInsets offset) {
-        ParamChecks.nullNotPermitted(offset, "offset");
-        this.axisOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -734,7 +760,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxis(CategoryAxis)
      */
     public CategoryAxis getDomainAxis() {
-        return getDomainAxis(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -747,15 +773,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxis(int, CategoryAxis)
      */
     public CategoryAxis getDomainAxis(int index) {
-        CategoryAxis result = this.domainAxes.get(index);
-        if (result == null) {
-            Plot parent = getParent();
-            if (parent instanceof CategoryPlot) {
-                CategoryPlot cp = (CategoryPlot) parent;
-                result = cp.getDomainAxis(index);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -767,7 +785,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainAxis()
      */
     public void setDomainAxis(CategoryAxis axis) {
-        setDomainAxis(0, axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -780,7 +798,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainAxis(int)
      */
     public void setDomainAxis(int index, CategoryAxis axis) {
-        setDomainAxis(index, axis, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -792,21 +810,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param notify  notify listeners?
      */
     public void setDomainAxis(int index, CategoryAxis axis, boolean notify) {
-        CategoryAxis existing = this.domainAxes.get(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        if (axis != null) {
-            axis.setPlot(this);
-        }
-        this.domainAxes.put(index, axis);
-        if (axis != null) {
-            axis.configure();
-            axis.addChangeListener(this);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -818,10 +822,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeAxes(ValueAxis[])
      */
     public void setDomainAxes(CategoryAxis[] axes) {
-        for (int i = 0; i < axes.length; i++) {
-            setDomainAxis(i, axes[i], false);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -838,13 +839,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.3
      */
     public int getDomainAxisIndex(CategoryAxis axis) {
-        ParamChecks.nullNotPermitted(axis, "axis");
-        for (Map.Entry<Integer, CategoryAxis> entry : this.domainAxes.entrySet()) {
-            if (entry.getValue() == axis) {
-                return entry.getKey();
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -855,7 +850,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeAxisLocation()
      */
     public AxisLocation getDomainAxisLocation() {
-        return getDomainAxisLocation(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -868,11 +863,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxisLocation(int, AxisLocation)
      */
     public AxisLocation getDomainAxisLocation(int index) {
-        AxisLocation result = this.domainAxisLocations.get(index);
-        if (result == null) {
-            result = AxisLocation.getOpposite(getDomainAxisLocation(0));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -885,8 +876,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxisLocation(int, AxisLocation)
      */
     public void setDomainAxisLocation(AxisLocation location) {
-        // delegate...
-        setDomainAxisLocation(0, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -897,8 +887,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param notify  a flag that controls whether listeners are notified.
      */
     public void setDomainAxisLocation(AxisLocation location, boolean notify) {
-        // delegate...
-        setDomainAxisLocation(0, location, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -912,8 +901,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeAxisLocation(int, AxisLocation)
      */
     public void setDomainAxisLocation(int index, AxisLocation location) {
-        // delegate...
-        setDomainAxisLocation(index, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -929,16 +917,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainAxisLocation(int)
      * @see #setRangeAxisLocation(int, AxisLocation, boolean)
      */
-    public void setDomainAxisLocation(int index, AxisLocation location,
-            boolean notify) {
-        if (index == 0 && location == null) {
-            throw new IllegalArgumentException(
-                    "Null 'location' for index 0 not permitted.");
-        }
-        this.domainAxisLocations.put(index, location);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDomainAxisLocation(int index, AxisLocation location, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -948,7 +928,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The edge (never <code>null</code>).
      */
     public RectangleEdge getDomainAxisEdge() {
-        return getDomainAxisEdge(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -959,15 +939,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The edge (never <code>null</code>).
      */
     public RectangleEdge getDomainAxisEdge(int index) {
-        RectangleEdge result;
-        AxisLocation location = getDomainAxisLocation(index);
-        if (location != null) {
-            result = Plot.resolveDomainAxisLocation(location, this.orientation);
-        }
-        else {
-            result = RectangleEdge.opposite(getDomainAxisEdge(0));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -976,7 +948,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The axis count.
      */
     public int getDomainAxisCount() {
-        return this.domainAxes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -984,24 +956,14 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * to all registered listeners.
      */
     public void clearDomainAxes() {
-        for (CategoryAxis axis : this.domainAxes.values()) {
-            if (axis != null) {
-                axis.removeChangeListener(this);
-            }
-        }
-        this.domainAxes.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Configures the domain axes.
      */
     public void configureDomainAxes() {
-        for (CategoryAxis axis : this.domainAxes.values()) {
-            if (axis != null) {
-                axis.configure();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1012,7 +974,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The range axis (possibly <code>null</code>).
      */
     public ValueAxis getRangeAxis() {
-        return getRangeAxis(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1023,15 +985,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The axis (<code>null</code> possible).
      */
     public ValueAxis getRangeAxis(int index) {
-        ValueAxis result = this.rangeAxes.get(index);
-        if (result == null) {
-            Plot parent = getParent();
-            if (parent instanceof CategoryPlot) {
-                CategoryPlot cp = (CategoryPlot) parent;
-                result = cp.getRangeAxis(index);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1041,7 +995,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param axis  the axis (<code>null</code> permitted).
      */
     public void setRangeAxis(ValueAxis axis) {
-        setRangeAxis(0, axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1052,7 +1006,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param axis  the axis.
      */
     public void setRangeAxis(int index, ValueAxis axis) {
-        setRangeAxis(index, axis, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1064,21 +1018,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param notify  notify listeners?
      */
     public void setRangeAxis(int index, ValueAxis axis, boolean notify) {
-        ValueAxis existing = this.rangeAxes.get(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        if (axis != null) {
-            axis.setPlot(this);
-        }
-        this.rangeAxes.put(index, axis);
-        if (axis != null) {
-            axis.configure();
-            axis.addChangeListener(this);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1090,10 +1030,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxes(CategoryAxis[])
      */
     public void setRangeAxes(ValueAxis[] axes) {
-        for (int i = 0; i < axes.length; i++) {
-            setRangeAxis(i, axes[i], false);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1110,16 +1047,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     public int getRangeAxisIndex(ValueAxis axis) {
-        ParamChecks.nullNotPermitted(axis, "axis");
-        int result = findRangeAxisIndex(axis);
-        if (result < 0) { // try the parent plot
-            Plot parent = getParent();
-            if (parent instanceof CategoryPlot) {
-                CategoryPlot p = (CategoryPlot) parent;
-                result = p.getRangeAxisIndex(axis);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int findRangeAxisIndex(ValueAxis axis) {
@@ -1130,13 +1058,14 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
         }
         return -1;
     }
+
     /**
      * Returns the range axis location.
      *
      * @return The location (never <code>null</code>).
      */
     public AxisLocation getRangeAxisLocation() {
-        return getRangeAxisLocation(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1149,11 +1078,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeAxisLocation(int, AxisLocation)
      */
     public AxisLocation getRangeAxisLocation(int index) {
-        AxisLocation result = this.rangeAxisLocations.get(index);
-        if (result == null) {
-            result = AxisLocation.getOpposite(getRangeAxisLocation(0));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1166,8 +1091,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxisLocation(AxisLocation)
      */
     public void setRangeAxisLocation(AxisLocation location) {
-        // defer argument checking...
-        setRangeAxisLocation(location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1180,7 +1104,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxisLocation(AxisLocation, boolean)
      */
     public void setRangeAxisLocation(AxisLocation location, boolean notify) {
-        setRangeAxisLocation(0, location, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1194,7 +1118,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeAxisLocation(int, AxisLocation, boolean)
      */
     public void setRangeAxisLocation(int index, AxisLocation location) {
-        setRangeAxisLocation(index, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1208,16 +1132,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeAxisLocation(int)
      * @see #setDomainAxisLocation(int, AxisLocation, boolean)
      */
-    public void setRangeAxisLocation(int index, AxisLocation location,
-            boolean notify) {
-        if (index == 0 && location == null) {
-            throw new IllegalArgumentException(
-                    "Null 'location' for index 0 not permitted.");
-        }
-        this.rangeAxisLocations.put(index, location);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setRangeAxisLocation(int index, AxisLocation location, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1226,7 +1142,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The edge (never <code>null</code>).
      */
     public RectangleEdge getRangeAxisEdge() {
-        return getRangeAxisEdge(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1237,8 +1153,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The edge.
      */
     public RectangleEdge getRangeAxisEdge(int index) {
-        AxisLocation location = getRangeAxisLocation(index);
-        return Plot.resolveRangeAxisLocation(location, this.orientation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1247,7 +1162,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The axis count.
      */
     public int getRangeAxisCount() {
-        return this.rangeAxes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1255,24 +1170,14 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * to all registered listeners.
      */
     public void clearRangeAxes() {
-        for (ValueAxis axis : this.rangeAxes.values()) {
-            if (axis != null) {
-                axis.removeChangeListener(this);
-            }
-        }
-        this.rangeAxes.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Configures the range axes.
      */
     public void configureRangeAxes() {
-        for (ValueAxis axis : this.rangeAxes.values()) {
-            if (axis != null) {
-                axis.configure();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1283,7 +1188,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDataset(CategoryDataset)
      */
     public CategoryDataset getDataset() {
-        return getDataset(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1297,7 +1202,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDataset(int, CategoryDataset)
      */
     public CategoryDataset getDataset(int index) {
-        return this.datasets.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1312,7 +1217,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDataset()
      */
     public void setDataset(CategoryDataset dataset) {
-        setDataset(0, dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1325,17 +1230,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDataset(int)
      */
     public void setDataset(int index, CategoryDataset dataset) {
-        CategoryDataset existing = this.datasets.get(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.datasets.put(index, dataset);
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-        // send a dataset change event to self...
-        DatasetChangeEvent event = new DatasetChangeEvent(this, dataset);
-        datasetChanged(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1346,7 +1241,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.2
      */
     public int getDatasetCount() {
-        return this.datasets.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1360,13 +1255,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public int findDatasetIndex(CategoryDataset dataset) {
-        for (Map.Entry<Integer, CategoryDataset> entry: 
-                this.datasets.entrySet()) {
-            if (dataset == entry.getValue()) {
-                return entry.getKey();
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1378,9 +1267,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainAxisForDataset(int)
      */
     public void mapDatasetToDomainAxis(int index, int axisIndex) {
-        List<Integer> axisIndices = new java.util.ArrayList<Integer>(1);
-        axisIndices.add(axisIndex);
-        mapDatasetToDomainAxes(index, axisIndices);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1394,12 +1281,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.12
      */
     public void mapDatasetToDomainAxes(int index, List<Integer> axisIndices) {
-        ParamChecks.requireNonNegative(index, "index");
-        checkAxisIndices(axisIndices);
-        this.datasetToDomainAxesMap.put(index, new ArrayList<Integer>(
-                axisIndices));
-        // fake a dataset change event to update axes...
-        datasetChanged(new DatasetChangeEvent(this, getDataset(index)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1414,7 +1296,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
         // 1.  null;
         // 2.  non-empty, containing only Integer objects that are unique.
         if (indices == null) {
-            return;  // OK
+            // OK
+            return;
         }
         int count = indices.size();
         if (count == 0) {
@@ -1440,21 +1323,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #mapDatasetToDomainAxis(int, int)
      */
     public CategoryAxis getDomainAxisForDataset(int index) {
-        if (index < 0) {
-            throw new IllegalArgumentException("Negative 'index'.");
-        }
-        CategoryAxis axis;
-        List<Integer> axisIndices = this.datasetToDomainAxesMap.get(
-                Integer.valueOf(index));
-        if (axisIndices != null) {
-            // the first axis in the list is used for data <--> Java2D
-            Integer axisIndex = axisIndices.get(0);
-            axis = getDomainAxis(axisIndex);
-        }
-        else {
-            axis = getDomainAxis(0);
-        }
-        return axis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1466,9 +1335,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeAxisForDataset(int)
      */
     public void mapDatasetToRangeAxis(int index, int axisIndex) {
-        List<Integer> axisIndices = new java.util.ArrayList<Integer>(1);
-        axisIndices.add(axisIndex);
-        mapDatasetToRangeAxes(index, axisIndices);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1482,14 +1349,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.12
      */
     public void mapDatasetToRangeAxes(int index, List<Integer> axisIndices) {
-        if (index < 0) {
-            throw new IllegalArgumentException("Requires 'index' >= 0.");
-        }
-        checkAxisIndices(axisIndices);
-        Integer key = index;
-        this.datasetToRangeAxesMap.put(key, new ArrayList<Integer>(axisIndices));
-        // fake a dataset change event to update axes...
-        datasetChanged(new DatasetChangeEvent(this, getDataset(index)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1503,21 +1363,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #mapDatasetToRangeAxis(int, int)
      */
     public ValueAxis getRangeAxisForDataset(int index) {
-        if (index < 0) {
-            throw new IllegalArgumentException("Negative 'index'.");
-        }
-        ValueAxis axis;
-        List<Integer> axisIndices = this.datasetToRangeAxesMap.get(
-                Integer.valueOf(index));
-        if (axisIndices != null) {
-            // the first axis in the list is used for data <--> Java2D
-            Integer axisIndex = axisIndices.get(0);
-            axis = getRangeAxis(axisIndex);
-        }
-        else {
-            axis = getRangeAxis(0);
-        }
-        return axis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1528,7 +1374,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public int getRendererCount() {
-        return this.renderers.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1539,7 +1385,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRenderer(CategoryItemRenderer)
      */
     public CategoryItemRenderer getRenderer() {
-        return getRenderer(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1552,7 +1398,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRenderer(int, CategoryItemRenderer)
      */
     public CategoryItemRenderer getRenderer(int index) {
-        return this.renderers.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1564,12 +1410,12 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRenderer()
      */
     public void setRenderer(CategoryItemRenderer renderer) {
-        setRenderer(0, renderer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the renderer at index 0 (sometimes referred to as the "primary"
-     * renderer) and, if requested, sends a change event to all registered 
+     * renderer) and, if requested, sends a change event to all registered
      * listeners.
      * <p>
      * You can set the renderer to <code>null</code>, but this is not
@@ -1585,7 +1431,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRenderer()
      */
     public void setRenderer(CategoryItemRenderer renderer, boolean notify) {
-        setRenderer(0, renderer, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1601,13 +1447,13 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRenderer(int, CategoryItemRenderer, boolean)
      */
     public void setRenderer(int index, CategoryItemRenderer renderer) {
-        setRenderer(index, renderer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the renderer to use for the dataset with the specified index and,
-     * if requested, sends a change event to all registered listeners.  Note 
-     * that each dataset should have its own renderer, you should not use one 
+     * if requested, sends a change event to all registered listeners.  Note
+     * that each dataset should have its own renderer, you should not use one
      * renderer for multiple datasets.
      *
      * @param index  the index.
@@ -1616,24 +1462,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @see #getRenderer(int)
      */
-    public void setRenderer(int index, CategoryItemRenderer renderer,
-            boolean notify) {
-        CategoryItemRenderer existing = this.renderers.get(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.renderers.put(index, renderer);
-        if (renderer != null) {
-            renderer.setPlot(this);
-            renderer.addChangeListener(this);
-        }
-
-        configureDomainAxes();
-        configureRangeAxes();
-
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setRenderer(int index, CategoryItemRenderer renderer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1643,10 +1473,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param renderers  the renderers.
      */
     public void setRenderers(CategoryItemRenderer[] renderers) {
-        for (int i = 0; i < renderers.length; i++) {
-            setRenderer(i, renderers[i], false);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1658,15 +1485,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The renderer (possibly {@code null}).
      */
     public CategoryItemRenderer getRendererForDataset(CategoryDataset dataset) {
-        int datasetIndex = findDatasetIndex(dataset);
-        if (datasetIndex < 0) {
-            return null;
-        } 
-        CategoryItemRenderer renderer = this.renderers.get(datasetIndex);
-        if (renderer == null) {
-            return getRenderer();
-        }
-        return renderer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1678,13 +1497,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The renderer index.
      */
     public int findRendererIndex(CategoryItemRenderer renderer) {
-        for (Map.Entry<Integer, CategoryItemRenderer> entry 
-                : this.renderers.entrySet()) {
-            if (entry.getValue() == renderer) {
-                return entry.getKey();
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1695,7 +1508,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDatasetRenderingOrder(DatasetRenderingOrder)
      */
     public DatasetRenderingOrder getDatasetRenderingOrder() {
-        return this.renderingOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1709,9 +1522,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDatasetRenderingOrder()
      */
     public void setDatasetRenderingOrder(DatasetRenderingOrder order) {
-        ParamChecks.nullNotPermitted(order, "order");
-        this.renderingOrder = order;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1723,7 +1534,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setColumnRenderingOrder(SortOrder)
      */
     public SortOrder getColumnRenderingOrder() {
-        return this.columnRenderingOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1738,9 +1549,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRowRenderingOrder(SortOrder)
      */
     public void setColumnRenderingOrder(SortOrder order) {
-        ParamChecks.nullNotPermitted(order, "order");
-        this.columnRenderingOrder = order;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1752,7 +1561,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRowRenderingOrder(SortOrder)
      */
     public SortOrder getRowRenderingOrder() {
-        return this.rowRenderingOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1767,9 +1576,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setColumnRenderingOrder(SortOrder)
      */
     public void setRowRenderingOrder(SortOrder order) {
-        ParamChecks.nullNotPermitted(order, "order");
-        this.rowRenderingOrder = order;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1780,7 +1587,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainGridlinesVisible(boolean)
      */
     public boolean isDomainGridlinesVisible() {
-        return this.domainGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1795,10 +1602,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #isDomainGridlinesVisible()
      */
     public void setDomainGridlinesVisible(boolean visible) {
-        if (this.domainGridlinesVisible != visible) {
-            this.domainGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1809,7 +1613,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainGridlinePosition(CategoryAnchor)
      */
     public CategoryAnchor getDomainGridlinePosition() {
-        return this.domainGridlinePosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1821,9 +1625,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainGridlinePosition()
      */
     public void setDomainGridlinePosition(CategoryAnchor position) {
-        ParamChecks.nullNotPermitted(position, "position");
-        this.domainGridlinePosition = position;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1834,7 +1636,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainGridlineStroke(Stroke)
      */
     public Stroke getDomainGridlineStroke() {
-        return this.domainGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1846,9 +1648,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainGridlineStroke()
      */
     public void setDomainGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.domainGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1859,7 +1659,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainGridlinePaint(Paint)
      */
     public Paint getDomainGridlinePaint() {
-        return this.domainGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1871,9 +1671,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainGridlinePaint()
      */
     public void setDomainGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.domainGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1887,7 +1685,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public boolean isRangeZeroBaselineVisible() {
-        return this.rangeZeroBaselineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1902,8 +1700,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangeZeroBaselineVisible(boolean visible) {
-        this.rangeZeroBaselineVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1916,7 +1713,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public Stroke getRangeZeroBaselineStroke() {
-        return this.rangeZeroBaselineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1930,9 +1727,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangeZeroBaselineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeZeroBaselineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1946,7 +1741,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public Paint getRangeZeroBaselinePaint() {
-        return this.rangeZeroBaselinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1960,9 +1755,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangeZeroBaselinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeZeroBaselinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1973,7 +1766,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeGridlinesVisible(boolean)
      */
     public boolean isRangeGridlinesVisible() {
-        return this.rangeGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1986,10 +1779,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #isRangeGridlinesVisible()
      */
     public void setRangeGridlinesVisible(boolean visible) {
-        if (this.rangeGridlinesVisible != visible) {
-            this.rangeGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2000,7 +1790,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeGridlineStroke(Stroke)
      */
     public Stroke getRangeGridlineStroke() {
-        return this.rangeGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2012,9 +1802,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeGridlineStroke()
      */
     public void setRangeGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2025,7 +1813,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeGridlinePaint(Paint)
      */
     public Paint getRangeGridlinePaint() {
-        return this.rangeGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2037,9 +1825,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeGridlinePaint()
      */
     public void setRangeGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2053,7 +1839,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public boolean isRangeMinorGridlinesVisible() {
-        return this.rangeMinorGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2070,10 +1856,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangeMinorGridlinesVisible(boolean visible) {
-        if (this.rangeMinorGridlinesVisible != visible) {
-            this.rangeMinorGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2087,7 +1870,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public Stroke getRangeMinorGridlineStroke() {
-        return this.rangeMinorGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2101,9 +1884,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangeMinorGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeMinorGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2117,7 +1898,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public Paint getRangeMinorGridlinePaint() {
-        return this.rangeMinorGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2131,9 +1912,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangeMinorGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeMinorGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2141,10 +1920,10 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @return The legend items (possibly {@code null}).
      *
-     * @see #setFixedLegendItems(java.util.List) 
+     * @see #setFixedLegendItems(java.util.List)
      */
     public List<LegendItem> getFixedLegendItems() {
-        return this.fixedLegendItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2157,8 +1936,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getFixedLegendItems()
      */
     public void setFixedLegendItems(List<LegendItem> items) {
-        this.fixedLegendItems = items;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2170,22 +1948,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        if (this.fixedLegendItems != null) {
-            return this.fixedLegendItems;
-        }
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        // get the legend items for the datasets...
-        for (CategoryDataset dataset: this.datasets.values()) {
-            if (dataset == null) {
-                continue;
-            }
-            int datasetIndex = findDatasetIndex(dataset);
-            CategoryItemRenderer renderer = getRenderer(datasetIndex);
-            if (renderer != null) {
-                result.addAll(renderer.getLegendItems());
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2194,29 +1957,10 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param x  x-coordinate of the click (in Java2D space).
      * @param y  y-coordinate of the click (in Java2D space).
      * @param info  information about the plot's dimensions.
-     *
      */
     @Override
     public void handleClick(int x, int y, PlotRenderingInfo info) {
-
-        Rectangle2D dataArea = info.getDataArea();
-        if (dataArea.contains(x, y)) {
-            // set the anchor value for the range axis...
-            double java2D = 0.0;
-            if (this.orientation == PlotOrientation.HORIZONTAL) {
-                java2D = x;
-            }
-            else if (this.orientation == PlotOrientation.VERTICAL) {
-                java2D = y;
-            }
-            RectangleEdge edge = Plot.resolveRangeAxisLocation(
-                    getRangeAxisLocation(), this.orientation);
-            double value = getRangeAxis().java2DToValue(
-                    java2D, info.getDataArea(), edge);
-            setAnchorValue(value);
-            setRangeCrosshairValue(value);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2230,15 +1974,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public void zoom(double percent) {
-        if (percent > 0.0) {
-            double range = getRangeAxis().getRange().getLength();
-            double scaledRange = range * percent;
-            getRangeAxis().setRange(this.anchorValue - scaledRange / 2.0,
-                    this.anchorValue + scaledRange / 2.0);
-        }
-        else {
-            getRangeAxis().setAutoRange(true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2251,13 +1987,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public void annotationChanged(AnnotationChangeEvent event) {
-        if (getParent() != null) {
-            getParent().annotationChanged(event);
-        }
-        else {
-            PlotChangeEvent e = new PlotChangeEvent(this);
-            notifyListeners(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2269,18 +1999,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        for (ValueAxis yAxis : this.rangeAxes.values()) {
-            if (yAxis != null) {
-                yAxis.configure();
-            }
-        }
-        if (getParent() != null) {
-            getParent().datasetChanged(event);
-        } else {
-            PlotChangeEvent e = new PlotChangeEvent(this);
-            e.setType(ChartChangeEventType.DATASET_UPDATED);
-            notifyListeners(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2290,24 +2009,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public void rendererChanged(RendererChangeEvent event) {
-        Plot parent = getParent();
-        if (parent != null) {
-            if (parent instanceof RendererChangeListener) {
-                RendererChangeListener rcl = (RendererChangeListener) parent;
-                rcl.rendererChanged(event);
-            }
-            else {
-                // this should never happen with the existing code, but throw
-                // an exception in case future changes make it possible...
-                throw new RuntimeException(
-                    "The renderer has changed and I don't know what to do!");
-            }
-        }
-        else {
-            configureRangeAxes();
-            PlotChangeEvent e = new PlotChangeEvent(this);
-            notifyListeners(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2321,7 +2023,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #removeDomainMarker(Marker)
      */
     public void addDomainMarker(CategoryMarker marker) {
-        addDomainMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2337,7 +2039,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #removeDomainMarker(Marker, Layer)
      */
     public void addDomainMarker(CategoryMarker marker, Layer layer) {
-        addDomainMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2354,7 +2056,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #removeDomainMarker(int, Marker, Layer)
      */
     public void addDomainMarker(int index, CategoryMarker marker, Layer layer) {
-        addDomainMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2373,33 +2075,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @see #removeDomainMarker(int, Marker, Layer, boolean)
      */
-    public void addDomainMarker(int index, CategoryMarker marker, Layer layer,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(marker, "marker");
-        ParamChecks.nullNotPermitted(layer, "layer");
-        Collection<Marker> markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = this.foregroundDomainMarkers.get(
-                    index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.foregroundDomainMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            markers = this.backgroundDomainMarkers.get(
-                    index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.backgroundDomainMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        marker.addChangeListener(this);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void addDomainMarker(int index, CategoryMarker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2409,21 +2086,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #clearRangeMarkers()
      */
     public void clearDomainMarkers() {
-        if (this.backgroundDomainMarkers != null) {
-            Set<Integer> keys = this.backgroundDomainMarkers.keySet();
-            for (Integer key : keys) {
-                clearDomainMarkers(key);
-            }
-            this.backgroundDomainMarkers.clear();
-        }
-        if (this.foregroundDomainMarkers != null) {
-            Set<Integer> keys = this.foregroundDomainMarkers.keySet();
-            for (Integer key : keys) {
-                clearDomainMarkers(key);
-            }
-            this.foregroundDomainMarkers.clear();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2434,7 +2097,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The list of domain markers.
      */
     public Collection<Marker> getDomainMarkers(Layer layer) {
-        return getDomainMarkers(0, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2447,17 +2110,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return A collection of markers (possibly <code>null</code>).
      */
     public Collection<Marker> getDomainMarkers(int index, Layer layer) {
-        Collection<Marker> result = null;
-        if (layer == Layer.FOREGROUND) {
-            result = this.foregroundDomainMarkers.get(index);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            result = this.backgroundDomainMarkers.get(index);
-        }
-        if (result != null) {
-            result = Collections.unmodifiableCollection(result);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2468,26 +2121,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #clearRangeMarkers(int)
      */
     public void clearDomainMarkers(int index) {
-        if (this.backgroundDomainMarkers != null) {
-            Collection<Marker> markers
-                = this.backgroundDomainMarkers.get(index);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        if (this.foregroundDomainMarkers != null) {
-            Collection<Marker> markers = this.foregroundDomainMarkers.get(index);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2502,7 +2136,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     public boolean removeDomainMarker(Marker marker) {
-        return removeDomainMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2518,7 +2152,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     public boolean removeDomainMarker(Marker marker, Layer layer) {
-        return removeDomainMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2535,7 +2169,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     public boolean removeDomainMarker(int index, Marker marker, Layer layer) {
-        return removeDomainMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2552,23 +2186,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @since 1.0.10
      */
-    public boolean removeDomainMarker(int index, Marker marker, Layer layer,
-            boolean notify) {
-        Collection<Marker> markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = this.foregroundDomainMarkers.get(index);
-        }
-        else {
-            markers = this.backgroundDomainMarkers.get(index);
-        }
-        if (markers == null) {
-            return false;
-        }
-        boolean removed = markers.remove(marker);
-        if (removed && notify) {
-            fireChangeEvent();
-        }
-        return removed;
+    public boolean removeDomainMarker(int index, Marker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2582,7 +2201,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #removeRangeMarker(Marker)
      */
     public void addRangeMarker(Marker marker) {
-        addRangeMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2598,7 +2217,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #removeRangeMarker(Marker, Layer)
      */
     public void addRangeMarker(Marker marker, Layer layer) {
-        addRangeMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2615,7 +2234,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #removeRangeMarker(int, Marker, Layer)
      */
     public void addRangeMarker(int index, Marker marker, Layer layer) {
-        addRangeMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2634,31 +2253,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @see #removeRangeMarker(int, Marker, Layer, boolean)
      */
-    public void addRangeMarker(int index, Marker marker, Layer layer,
-            boolean notify) {
-        Collection<Marker> markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = this.foregroundRangeMarkers.get(
-                    index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.foregroundRangeMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            markers = this.backgroundRangeMarkers.get(
-                    index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.backgroundRangeMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        marker.addChangeListener(this);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void addRangeMarker(int index, Marker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2668,21 +2264,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #clearDomainMarkers()
      */
     public void clearRangeMarkers() {
-        if (this.backgroundRangeMarkers != null) {
-            Set<Integer> keys = this.backgroundRangeMarkers.keySet();
-            for (Integer key : keys) {
-                clearRangeMarkers(key);
-            }
-            this.backgroundRangeMarkers.clear();
-        }
-        if (this.foregroundRangeMarkers != null) {
-            Set<Integer> keys = this.foregroundRangeMarkers.keySet();
-            for (Integer key : keys) {
-                clearRangeMarkers(key);
-            }
-            this.foregroundRangeMarkers.clear();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2695,7 +2277,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeMarkers(int, Layer)
      */
     public Collection<Marker> getRangeMarkers(Layer layer) {
-        return getRangeMarkers(0, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2708,18 +2290,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return A collection of markers (possibly <code>null</code>).
      */
     public Collection<Marker> getRangeMarkers(int index, Layer layer) {
-        Collection<Marker> result = null;
-        Integer key = index;
-        if (layer == Layer.FOREGROUND) {
-            result = this.foregroundRangeMarkers.get(key);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            result = this.backgroundRangeMarkers.get(key);
-        }
-        if (result != null) {
-            result = Collections.unmodifiableCollection(result);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2730,26 +2301,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #clearDomainMarkers(int)
      */
     public void clearRangeMarkers(int index) {
-        Integer key = index;
-        if (this.backgroundRangeMarkers != null) {
-            Collection<Marker> markers = this.backgroundRangeMarkers.get(key);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        if (this.foregroundRangeMarkers != null) {
-            Collection<Marker> markers = this.foregroundRangeMarkers.get(key);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2766,7 +2318,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #addRangeMarker(Marker)
      */
     public boolean removeRangeMarker(Marker marker) {
-        return removeRangeMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2784,7 +2336,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #addRangeMarker(Marker, Layer)
      */
     public boolean removeRangeMarker(Marker marker, Layer layer) {
-        return removeRangeMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2803,7 +2355,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #addRangeMarker(int, Marker, Layer)
      */
     public boolean removeRangeMarker(int index, Marker marker, Layer layer) {
-        return removeRangeMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2822,24 +2374,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @see #addRangeMarker(int, Marker, Layer, boolean)
      */
-    public boolean removeRangeMarker(int index, Marker marker, Layer layer,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(marker, "marker");
-        Collection<Marker> markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = this.foregroundRangeMarkers.get(index);
-        }
-        else {
-            markers = this.backgroundRangeMarkers.get(index);
-        }
-        if (markers == null) {
-            return false;
-        }
-        boolean removed = markers.remove(marker);
-        if (removed && notify) {
-            fireChangeEvent();
-        }
-        return removed;
+    public boolean removeRangeMarker(int index, Marker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2853,7 +2389,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainCrosshairVisible(boolean)
      */
     public boolean isDomainCrosshairVisible() {
-        return this.domainCrosshairVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2869,10 +2405,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeCrosshairVisible(boolean)
      */
     public void setDomainCrosshairVisible(boolean flag) {
-        if (this.domainCrosshairVisible != flag) {
-            this.domainCrosshairVisible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2883,7 +2416,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public Comparable getDomainCrosshairRowKey() {
-        return this.domainCrosshairRowKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2895,7 +2428,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public void setDomainCrosshairRowKey(Comparable key) {
-        setDomainCrosshairRowKey(key, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2908,10 +2441,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public void setDomainCrosshairRowKey(Comparable key, boolean notify) {
-        this.domainCrosshairRowKey = key;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2922,7 +2452,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public Comparable getDomainCrosshairColumnKey() {
-        return this.domainCrosshairColumnKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2934,7 +2464,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public void setDomainCrosshairColumnKey(Comparable key) {
-        setDomainCrosshairColumnKey(key, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2947,10 +2477,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public void setDomainCrosshairColumnKey(Comparable key, boolean notify) {
-        this.domainCrosshairColumnKey = key;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2961,7 +2488,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public int getCrosshairDatasetIndex() {
-        return this.crosshairDatasetIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2973,7 +2500,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public void setCrosshairDatasetIndex(int index) {
-        setCrosshairDatasetIndex(index, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2986,10 +2513,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.11
      */
     public void setCrosshairDatasetIndex(int index, boolean notify) {
-        this.crosshairDatasetIndex = index;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3003,7 +2527,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainCrosshairStroke()
      */
     public Paint getDomainCrosshairPaint() {
-        return this.domainCrosshairPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3016,9 +2540,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainCrosshairPaint()
      */
     public void setDomainCrosshairPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.domainCrosshairPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3032,7 +2554,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainCrosshairPaint()
      */
     public Stroke getDomainCrosshairStroke() {
-        return this.domainCrosshairStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3046,8 +2568,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainCrosshairStroke()
      */
     public void setDomainCrosshairStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.domainCrosshairStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3058,7 +2579,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeCrosshairVisible(boolean)
      */
     public boolean isRangeCrosshairVisible() {
-        return this.rangeCrosshairVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3069,10 +2590,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #isRangeCrosshairVisible()
      */
     public void setRangeCrosshairVisible(boolean flag) {
-        if (this.rangeCrosshairVisible != flag) {
-            this.rangeCrosshairVisible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3084,7 +2602,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeCrosshairLockedOnData(boolean)
      */
     public boolean isRangeCrosshairLockedOnData() {
-        return this.rangeCrosshairLockedOnData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3097,10 +2615,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #isRangeCrosshairLockedOnData()
      */
     public void setRangeCrosshairLockedOnData(boolean flag) {
-        if (this.rangeCrosshairLockedOnData != flag) {
-            this.rangeCrosshairLockedOnData = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3111,7 +2626,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeCrosshairValue(double)
      */
     public double getRangeCrosshairValue() {
-        return this.rangeCrosshairValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3123,7 +2638,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeCrosshairValue()
      */
     public void setRangeCrosshairValue(double value) {
-        setRangeCrosshairValue(value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3138,10 +2653,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeCrosshairValue()
      */
     public void setRangeCrosshairValue(double value, boolean notify) {
-        this.rangeCrosshairValue = value;
-        if (isRangeCrosshairVisible() && notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3155,7 +2667,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeCrosshairPaint()
      */
     public Stroke getRangeCrosshairStroke() {
-        return this.rangeCrosshairStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3169,9 +2681,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeCrosshairStroke()
      */
     public void setRangeCrosshairStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeCrosshairStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3184,7 +2694,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeCrosshairStroke()
      */
     public Paint getRangeCrosshairPaint() {
-        return this.rangeCrosshairPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3196,9 +2706,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeCrosshairPaint()
      */
     public void setRangeCrosshairPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeCrosshairPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3210,7 +2718,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #clearAnnotations()
      */
     public List<CategoryAnnotation> getAnnotations() {
-        return this.annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3222,7 +2730,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #removeAnnotation(CategoryAnnotation)
      */
     public void addAnnotation(CategoryAnnotation annotation) {
-        addAnnotation(annotation, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3235,12 +2743,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.10
      */
     public void addAnnotation(CategoryAnnotation annotation, boolean notify) {
-        ParamChecks.nullNotPermitted(annotation, "annotation");
-        this.annotations.add(annotation);
-        annotation.addChangeListener(this);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3254,7 +2757,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #addAnnotation(CategoryAnnotation)
      */
     public boolean removeAnnotation(CategoryAnnotation annotation) {
-        return removeAnnotation(annotation, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3268,15 +2771,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @since 1.0.10
      */
-    public boolean removeAnnotation(CategoryAnnotation annotation,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(annotation, "annotation");
-        boolean removed = this.annotations.remove(annotation);
-        annotation.removeChangeListener(this);
-        if (removed && notify) {
-            fireChangeEvent();
-        }
-        return removed;
+    public boolean removeAnnotation(CategoryAnnotation annotation, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3284,11 +2780,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * registered listeners.
      */
     public void clearAnnotations() {
-        for (CategoryAnnotation annotation : this.annotations) {
-            annotation.removeChangeListener(this);
-        }
-        this.annotations.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3299,7 +2791,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.14
      */
     public ShadowGenerator getShadowGenerator() {
-        return this.shadowGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3311,8 +2803,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.14
      */
     public void setShadowGenerator(ShadowGenerator generator) {
-        this.shadowGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3324,48 +2815,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @return The required space.
      */
-    protected AxisSpace calculateDomainAxisSpace(Graphics2D g2,
-            Rectangle2D plotArea, AxisSpace space) {
-
-        if (space == null) {
-            space = new AxisSpace();
-        }
-
-        // reserve some space for the domain axis...
-        if (this.fixedDomainAxisSpace != null) {
-            if (this.orientation == PlotOrientation.HORIZONTAL) {
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getLeft(), 
-                        RectangleEdge.LEFT);
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getRight(),
-                        RectangleEdge.RIGHT);
-            }
-            else if (this.orientation == PlotOrientation.VERTICAL) {
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getTop(),
-                        RectangleEdge.TOP);
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getBottom(),
-                        RectangleEdge.BOTTOM);
-            }
-        } else {
-            // reserve space for the primary domain axis...
-            RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                    getDomainAxisLocation(), this.orientation);
-            if (this.drawSharedDomainAxis) {
-                space = getDomainAxis().reserveSpace(g2, this, plotArea,
-                        domainEdge, space);
-            }
-
-            // reserve space for any domain axes...
-            for (CategoryAxis xAxis : this.domainAxes.values()) {
-                if (xAxis != null) {
-                    int i = getDomainAxisIndex(xAxis);
-                    RectangleEdge edge = getDomainAxisEdge(i);
-                    space = xAxis.reserveSpace(g2, this, plotArea, edge, space);
-                }
-            }
-        }
-
-        return space;
-
+    protected AxisSpace calculateDomainAxisSpace(Graphics2D g2, Rectangle2D plotArea, AxisSpace space) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3377,39 +2828,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @return The required space.
      */
-    protected AxisSpace calculateRangeAxisSpace(Graphics2D g2,
-            Rectangle2D plotArea, AxisSpace space) {
-
-        if (space == null) {
-            space = new AxisSpace();
-        }
-
-        // reserve some space for the range axis...
-        if (this.fixedRangeAxisSpace != null) {
-            if (this.orientation == PlotOrientation.HORIZONTAL) {
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getTop(),
-                        RectangleEdge.TOP);
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getBottom(),
-                        RectangleEdge.BOTTOM);
-            }
-            else if (this.orientation == PlotOrientation.VERTICAL) {
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getLeft(),
-                        RectangleEdge.LEFT);
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getRight(),
-                        RectangleEdge.RIGHT);
-            }
-        } else {
-            // reserve space for the range axes (if any)...
-            for (ValueAxis yAxis : this.rangeAxes.values()) {
-                if (yAxis != null) {
-                    int i = findRangeAxisIndex(yAxis);
-                    RectangleEdge edge = getRangeAxisEdge(i);
-                    space = yAxis.reserveSpace(g2, this, plotArea, edge, space);
-                }
-            }
-        }
-        return space;
-
+    protected AxisSpace calculateRangeAxisSpace(Graphics2D g2, Rectangle2D plotArea, AxisSpace space) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3435,12 +2855,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @return The space required for the axes.
      */
-    protected AxisSpace calculateAxisSpace(Graphics2D g2,
-                                           Rectangle2D plotArea) {
-        AxisSpace space = new AxisSpace();
-        space = calculateRangeAxisSpace(g2, plotArea, space);
-        space = calculateDomainAxisSpace(g2, plotArea, space);
-        return space;
+    protected AxisSpace calculateAxisSpace(Graphics2D g2, Rectangle2D plotArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3460,223 +2876,20 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *               <code>null</code>).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo state) {
-
-        // if the plot area is too small, just return...
-        boolean b1 = (area.getWidth() <= MINIMUM_WIDTH_TO_DRAW);
-        boolean b2 = (area.getHeight() <= MINIMUM_HEIGHT_TO_DRAW);
-        if (b1 || b2) {
-            return;
-        }
-
-        // record the plot area...
-        if (state == null) {
-            // if the incoming state is null, no information will be passed
-            // back to the caller - but we create a temporary state to record
-            // the plot area, since that is used later by the axes
-            state = new PlotRenderingInfo(null);
-        }
-        state.setPlotArea(area);
-
-        // adjust the drawing area for the plot insets (if any)...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        // calculate the data area...
-        AxisSpace space = calculateAxisSpace(g2, area);
-        Rectangle2D dataArea = space.shrink(area, null);
-        this.axisOffset.trim(dataArea);
-        dataArea = integerise(dataArea);
-        if (dataArea.isEmpty()) {
-            return;
-        }
-        state.setDataArea(dataArea);
-        createAndAddEntity((Rectangle2D) dataArea.clone(), state, null, null);
-
-        // if there is a renderer, it draws the background, otherwise use the
-        // default background...
-        if (getRenderer() != null) {
-            getRenderer().drawBackground(g2, this, dataArea);
-        }
-        else {
-            drawBackground(g2, dataArea);
-        }
-
-        Map<Axis, AxisState> axisStateMap = drawAxes(g2, area, dataArea, state);
-
-        // the anchor point is typically the point where the mouse last
-        // clicked - the crosshairs will be driven off this point...
-        if (anchor != null && !dataArea.contains(anchor)) {
-            anchor = ShapeUtils.getPointInRectangle(anchor.getX(),
-                    anchor.getY(), dataArea);
-        }
-        CategoryCrosshairState crosshairState = new CategoryCrosshairState();
-        crosshairState.setCrosshairDistance(Double.POSITIVE_INFINITY);
-        crosshairState.setAnchor(anchor);
-
-        // specify the anchor X and Y coordinates in Java2D space, for the
-        // cases where these are not updated during rendering (i.e. no lock
-        // on data)
-        crosshairState.setAnchorX(Double.NaN);
-        crosshairState.setAnchorY(Double.NaN);
-        if (anchor != null) {
-            ValueAxis rangeAxis = getRangeAxis();
-            if (rangeAxis != null) {
-                double y;
-                if (getOrientation() == PlotOrientation.VERTICAL) {
-                    y = rangeAxis.java2DToValue(anchor.getY(), dataArea,
-                            getRangeAxisEdge());
-                }
-                else {
-                    y = rangeAxis.java2DToValue(anchor.getX(), dataArea,
-                            getRangeAxisEdge());
-                }
-                crosshairState.setAnchorY(y);
-            }
-        }
-        crosshairState.setRowKey(getDomainCrosshairRowKey());
-        crosshairState.setColumnKey(getDomainCrosshairColumnKey());
-        crosshairState.setCrosshairY(getRangeCrosshairValue());
-
-        // don't let anyone draw outside the data area
-        Shape savedClip = g2.getClip();
-        g2.clip(dataArea);
-
-        drawDomainGridlines(g2, dataArea);
-
-        AxisState rangeAxisState = axisStateMap.get(getRangeAxis());
-        if (rangeAxisState == null) {
-            if (parentState != null) {
-                rangeAxisState = parentState.getSharedAxisStates()
-                        .get(getRangeAxis());
-            }
-        }
-        if (rangeAxisState != null) {
-            drawRangeGridlines(g2, dataArea, rangeAxisState.getTicks());
-            drawZeroRangeBaseline(g2, dataArea);
-        }
-
-        Graphics2D savedG2 = g2;
-        BufferedImage dataImage = null;
-        boolean suppressShadow = Boolean.TRUE.equals(g2.getRenderingHint(
-                JFreeChart.KEY_SUPPRESS_SHADOW_GENERATION));
-        if (this.shadowGenerator != null && !suppressShadow) {
-            dataImage = new BufferedImage((int) dataArea.getWidth(),
-                    (int)dataArea.getHeight(), BufferedImage.TYPE_INT_ARGB);
-            g2 = dataImage.createGraphics();
-            g2.translate(-dataArea.getX(), -dataArea.getY());
-            g2.setRenderingHints(savedG2.getRenderingHints());
-        }
-
-        // draw the markers...
-        for (CategoryItemRenderer renderer : this.renderers.values()) {
-            int i = findRendererIndex(renderer);
-            drawDomainMarkers(g2, dataArea, i, Layer.BACKGROUND);
-        }
-        for (CategoryItemRenderer renderer : this.renderers.values()) {
-            int i = findRendererIndex(renderer);
-            drawRangeMarkers(g2, dataArea, i, Layer.BACKGROUND);
-        }
-
-        // now render data items...
-        boolean foundData = false;
-
-        // set up the alpha-transparency...
-        Composite originalComposite = g2.getComposite();
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 
-                getForegroundAlpha()));
-
-        DatasetRenderingOrder order = getDatasetRenderingOrder();
-        List<Integer> indices = this.getDatasetIndices(order);
-        for (int i : indices) {
-            foundData = render(g2, dataArea, i, state, crosshairState) 
-                    || foundData;
-        }
-
-        // draw the foreground markers...
-        List<Integer> rendererIndices = getRendererIndices(order);
-        for (int i : rendererIndices) {
-            drawDomainMarkers(g2, dataArea, i, Layer.FOREGROUND);
-        }
-        for (int i : rendererIndices) {
-            drawRangeMarkers(g2, dataArea, i, Layer.FOREGROUND);
-        }
-
-        // draw the annotations (if any)...
-        drawAnnotations(g2, dataArea);
-
-        if (this.shadowGenerator != null && !suppressShadow) {
-            BufferedImage shadowImage = this.shadowGenerator.createDropShadow(
-                    dataImage);
-            g2 = savedG2;
-            g2.drawImage(shadowImage, (int) dataArea.getX()
-                    + this.shadowGenerator.calculateOffsetX(),
-                    (int) dataArea.getY()
-                    + this.shadowGenerator.calculateOffsetY(), null);
-            g2.drawImage(dataImage, (int) dataArea.getX(),
-                    (int) dataArea.getY(), null);
-        }
-        g2.setClip(savedClip);
-        g2.setComposite(originalComposite);
-
-        if (!foundData) {
-            drawNoDataMessage(g2, dataArea);
-        }
-
-        int datasetIndex = crosshairState.getDatasetIndex();
-        setCrosshairDatasetIndex(datasetIndex, false);
-
-        // draw domain crosshair if required...
-        Comparable rowKey = crosshairState.getRowKey();
-        Comparable columnKey = crosshairState.getColumnKey();
-        setDomainCrosshairRowKey(rowKey, false);
-        setDomainCrosshairColumnKey(columnKey, false);
-        if (isDomainCrosshairVisible() && columnKey != null) {
-            Paint paint = getDomainCrosshairPaint();
-            Stroke stroke = getDomainCrosshairStroke();
-            drawDomainCrosshair(g2, dataArea, this.orientation,
-                    datasetIndex, rowKey, columnKey, stroke, paint);
-        }
-
-        // draw range crosshair if required...
-        ValueAxis yAxis = getRangeAxisForDataset(datasetIndex);
-        RectangleEdge yAxisEdge = getRangeAxisEdge();
-        if (!this.rangeCrosshairLockedOnData && anchor != null) {
-            double yy;
-            if (getOrientation() == PlotOrientation.VERTICAL) {
-                yy = yAxis.java2DToValue(anchor.getY(), dataArea, yAxisEdge);
-            }
-            else {
-                yy = yAxis.java2DToValue(anchor.getX(), dataArea, yAxisEdge);
-            }
-            crosshairState.setCrosshairY(yy);
-        }
-        setRangeCrosshairValue(crosshairState.getCrosshairY(), false);
-        if (isRangeCrosshairVisible()) {
-            double y = getRangeCrosshairValue();
-            Paint paint = getRangeCrosshairPaint();
-            Stroke stroke = getRangeCrosshairStroke();
-            drawRangeCrosshair(g2, dataArea, getOrientation(), y, yAxis,
-                    stroke, paint);
-        }
-
-        // draw the border around the chart
-        drawOutline(g2, dataArea);
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the indices of the non-null datasets in the specified order.
-     * 
+     *
      * @param order  the order ({@code null} not permitted).
-     * 
-     * @return The list of indices. 
+     *
+     * @return The list of indices.
      */
     private List<Integer> getDatasetIndices(DatasetRenderingOrder order) {
         List<Integer> result = new ArrayList<Integer>();
-        for (Map.Entry<Integer, CategoryDataset> entry : 
-                this.datasets.entrySet()) {
+        for (Map.Entry<Integer, CategoryDataset> entry : this.datasets.entrySet()) {
             if (entry.getValue() != null) {
                 result.add(entry.getKey());
             }
@@ -3687,19 +2900,18 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
         }
         return result;
     }
-    
+
     /**
-     * Returns the indices of the non-null renderers for the plot, in the 
+     * Returns the indices of the non-null renderers for the plot, in the
      * specified order.
-     * 
+     *
      * @param order  the rendering order {@code null} not permitted).
-     * 
+     *
      * @return A list of indices.
      */
     private List<Integer> getRendererIndices(DatasetRenderingOrder order) {
         List<Integer> result = new ArrayList<Integer>();
-        for (Map.Entry<Integer, CategoryItemRenderer> entry: 
-                this.renderers.entrySet()) {
+        for (Map.Entry<Integer, CategoryItemRenderer> entry : this.renderers.entrySet()) {
             if (entry.getValue() != null) {
                 result.add(entry.getKey());
             }
@@ -3708,7 +2920,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
         if (order == DatasetRenderingOrder.REVERSE) {
             Collections.reverse(result);
         }
-        return result;        
+        return result;
     }
 
     /**
@@ -3723,10 +2935,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public void drawBackground(Graphics2D g2, Rectangle2D area) {
-        if (getBackgroundPainter() != null) {
-            getBackgroundPainter().draw(g2, area);
-        }
-        drawBackgroundImage(g2, area);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3740,79 +2949,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @return A map containing the axis states.
      */
-    protected Map<Axis, AxisState> drawAxes(Graphics2D g2, Rectangle2D plotArea,
-            Rectangle2D dataArea, PlotRenderingInfo plotState) {
-
-        AxisCollection axisCollection = new AxisCollection();
-
-        // add domain axes to lists...
-        for (CategoryAxis xAxis : this.domainAxes.values()) {
-            if (xAxis != null) {
-                int index = getDomainAxisIndex(xAxis);
-                axisCollection.add(xAxis, getDomainAxisEdge(index));
-            }
-        }
-
-        // add range axes to lists...
-        for (ValueAxis yAxis : this.rangeAxes.values()) {
-            if (yAxis != null) {
-                int index = findRangeAxisIndex(yAxis);
-                axisCollection.add(yAxis, getRangeAxisEdge(index));
-            }
-        }
-
-        Map<Axis, AxisState> axisStateMap = new HashMap<Axis, AxisState>();
-
-        // draw the top axes
-        double cursor = dataArea.getMinY() - this.axisOffset.calculateTopOutset(
-                dataArea.getHeight());
-        for (Axis axis : axisCollection.getAxesAtTop()) {
-            if (axis != null) {
-                AxisState axisState = axis.draw(g2, cursor, plotArea, dataArea,
-                        RectangleEdge.TOP, plotState);
-                cursor = axisState.getCursor();
-                axisStateMap.put(axis, axisState);
-            }
-        }
-
-        // draw the bottom axes
-        cursor = dataArea.getMaxY()
-                 + this.axisOffset.calculateBottomOutset(dataArea.getHeight());
-        for (Axis axis : axisCollection.getAxesAtBottom()) {
-            if (axis != null) {
-                AxisState axisState = axis.draw(g2, cursor, plotArea, dataArea,
-                        RectangleEdge.BOTTOM, plotState);
-                cursor = axisState.getCursor();
-                axisStateMap.put(axis, axisState);
-            }
-        }
-
-        // draw the left axes
-        cursor = dataArea.getMinX()
-                 - this.axisOffset.calculateLeftOutset(dataArea.getWidth());
-        for (Axis axis : axisCollection.getAxesAtLeft()) {
-            if (axis != null) {
-                AxisState axisState = axis.draw(g2, cursor, plotArea, dataArea,
-                        RectangleEdge.LEFT, plotState);
-                cursor = axisState.getCursor();
-                axisStateMap.put(axis, axisState);
-            }
-        }
-
-        // draw the right axes
-        cursor = dataArea.getMaxX()
-                 + this.axisOffset.calculateRightOutset(dataArea.getWidth());
-        for (Axis axis : axisCollection.getAxesAtRight()) {
-            if (axis != null) {
-                AxisState axisState = axis.draw(g2, cursor, plotArea, dataArea,
-                        RectangleEdge.RIGHT, plotState);
-                cursor = axisState.getCursor();
-                axisStateMap.put(axis, axisState);
-            }
-        }
-
-        return axisStateMap;
-
+    protected Map<Axis, AxisState> drawAxes(Graphics2D g2, Rectangle2D plotArea, Rectangle2D dataArea, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3830,65 +2968,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @since 1.0.11
      */
-    public boolean render(Graphics2D g2, Rectangle2D dataArea, int index,
-            PlotRenderingInfo info, CategoryCrosshairState crosshairState) {
-
-        boolean foundData = false;
-        CategoryDataset currentDataset = getDataset(index);
-        CategoryItemRenderer renderer = getRenderer(index);
-        CategoryAxis domainAxis = getDomainAxisForDataset(index);
-        ValueAxis rangeAxis = getRangeAxisForDataset(index);
-        boolean hasData = !DatasetUtilities.isEmptyOrNull(currentDataset);
-        if (hasData && renderer != null) {
-
-            foundData = true;
-            CategoryItemRendererState state = renderer.initialise(g2, dataArea,
-                    this, index, info);
-            state.setCrosshairState(crosshairState);
-            int columnCount = currentDataset.getColumnCount();
-            int rowCount = currentDataset.getRowCount();
-            int passCount = renderer.getPassCount();
-            for (int pass = 0; pass < passCount; pass++) {
-                if (this.columnRenderingOrder == SortOrder.ASCENDING) {
-                    for (int column = 0; column < columnCount; column++) {
-                        if (this.rowRenderingOrder == SortOrder.ASCENDING) {
-                            for (int row = 0; row < rowCount; row++) {
-                                renderer.drawItem(g2, state, dataArea, this,
-                                        domainAxis, rangeAxis, currentDataset,
-                                        row, column, pass);
-                            }
-                        }
-                        else {
-                            for (int row = rowCount - 1; row >= 0; row--) {
-                                renderer.drawItem(g2, state, dataArea, this,
-                                        domainAxis, rangeAxis, currentDataset,
-                                        row, column, pass);
-                            }
-                        }
-                    }
-                }
-                else {
-                    for (int column = columnCount - 1; column >= 0; column--) {
-                        if (this.rowRenderingOrder == SortOrder.ASCENDING) {
-                            for (int row = 0; row < rowCount; row++) {
-                                renderer.drawItem(g2, state, dataArea, this,
-                                        domainAxis, rangeAxis, currentDataset,
-                                        row, column, pass);
-                            }
-                        }
-                        else {
-                            for (int row = rowCount - 1; row >= 0; row--) {
-                                renderer.drawItem(g2, state, dataArea, this,
-                                        domainAxis, rangeAxis, currentDataset,
-                                        row, column, pass);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return foundData;
-
+    public boolean render(Graphics2D g2, Rectangle2D dataArea, int index, PlotRenderingInfo info, CategoryCrosshairState crosshairState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3900,28 +2981,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #drawRangeGridlines(Graphics2D, Rectangle2D, List)
      */
     protected void drawDomainGridlines(Graphics2D g2, Rectangle2D dataArea) {
-
-        if (!isDomainGridlinesVisible()) {
-            return;
-        }
-        CategoryAnchor anchor = getDomainGridlinePosition();
-        RectangleEdge domainAxisEdge = getDomainAxisEdge();
-        CategoryDataset dataset = getDataset();
-        if (dataset == null) {
-            return;
-        }
-        CategoryAxis axis = getDomainAxis();
-        if (axis != null) {
-            int columnCount = dataset.getColumnCount();
-            for (int c = 0; c < columnCount; c++) {
-                double xx = axis.getCategoryJava2DCoordinate(anchor, c,
-                        columnCount, dataArea, domainAxisEdge);
-                CategoryItemRenderer renderer1 = getRenderer();
-                if (renderer1 != null) {
-                    renderer1.drawDomainGridline(g2, this, dataArea, xx);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3933,56 +2993,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @see #drawDomainGridlines(Graphics2D, Rectangle2D)
      */
-    protected void drawRangeGridlines(Graphics2D g2, Rectangle2D dataArea,
-                                      List<ValueTick> ticks) {
-        // draw the range grid lines, if any...
-        if (!isRangeGridlinesVisible() && !isRangeMinorGridlinesVisible()) {
-            return;
-        }
-        // no axis, no gridlines...
-        ValueAxis axis = getRangeAxis();
-        if (axis == null) {
-            return;
-        }
-        // no renderer, no gridlines...
-        CategoryItemRenderer r = getRenderer();
-        if (r == null) {
-            return;
-        }
-
-        Stroke gridStroke = null;
-        Paint gridPaint = null;
-        boolean paintLine;
-        for (ValueTick tick : ticks) {
-            paintLine = false;
-            if ((tick.getTickType() == TickType.MINOR)
-                    && isRangeMinorGridlinesVisible()) {
-                gridStroke = getRangeMinorGridlineStroke();
-                gridPaint = getRangeMinorGridlinePaint();
-                paintLine = true;
-            } else if ((tick.getTickType() == TickType.MAJOR)
-                    && isRangeGridlinesVisible()) {
-                gridStroke = getRangeGridlineStroke();
-                gridPaint = getRangeGridlinePaint();
-                paintLine = true;
-            }
-            if (((tick.getValue() != 0.0)
-                    || !isRangeZeroBaselineVisible()) && paintLine) {
-                // the method we want isn't in the CategoryItemRenderer
-                // interface...
-                if (r instanceof AbstractCategoryItemRenderer) {
-                    AbstractCategoryItemRenderer aci
-                            = (AbstractCategoryItemRenderer) r;
-                    aci.drawRangeGridline(g2, this, axis, dataArea,
-                            tick.getValue(), gridPaint, gridStroke);
-                } else {
-                    // we'll have to use the method in the interface, but
-                    // this doesn't have the paint and stroke settings...
-                    r.drawRangeGridline(g2, this, axis, dataArea,
-                            tick.getValue());
-                }
-            }
-        }
+    protected void drawRangeGridlines(Graphics2D g2, Rectangle2D dataArea, List<ValueTick> ticks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3996,18 +3008,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     protected void drawZeroRangeBaseline(Graphics2D g2, Rectangle2D area) {
-        if (!isRangeZeroBaselineVisible()) {
-            return;
-        }
-        CategoryItemRenderer r = getRenderer();
-        if (r instanceof AbstractCategoryItemRenderer) {
-            AbstractCategoryItemRenderer aci = (AbstractCategoryItemRenderer) r;
-            aci.drawRangeGridline(g2, this, getRangeAxis(), area, 0.0,
-                    this.rangeZeroBaselinePaint, this.rangeZeroBaselineStroke);
-        }
-        else {
-            r.drawRangeGridline(g2, this, getRangeAxis(), area, 0.0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4017,14 +3018,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param dataArea  the data area.
      */
     protected void drawAnnotations(Graphics2D g2, Rectangle2D dataArea) {
-
-        if (getAnnotations() != null) {
-            for (CategoryAnnotation annotation : getAnnotations()) {
-                annotation.draw(g2, this, dataArea, getDomainAxis(),
-                        getRangeAxis());
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4038,23 +3032,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @see #drawRangeMarkers(Graphics2D, Rectangle2D, int, Layer)
      */
-    protected void drawDomainMarkers(Graphics2D g2, Rectangle2D dataArea,
-                                     int index, Layer layer) {
-
-        CategoryItemRenderer r = getRenderer(index);
-        if (r == null) {
-            return;
-        }
-
-        Collection<Marker> markers = getDomainMarkers(index, layer);
-        CategoryAxis axis = getDomainAxisForDataset(index);
-        if (markers != null && axis != null) {
-            for (Marker marker1 : markers) {
-                CategoryMarker marker = (CategoryMarker) marker1;
-                r.drawDomainMarker(g2, this, axis, marker, dataArea);
-            }
-        }
-
+    protected void drawDomainMarkers(Graphics2D g2, Rectangle2D dataArea, int index, Layer layer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4068,22 +3047,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @see #drawDomainMarkers(Graphics2D, Rectangle2D, int, Layer)
      */
-    protected void drawRangeMarkers(Graphics2D g2, Rectangle2D dataArea,
-                                    int index, Layer layer) {
-
-        CategoryItemRenderer r = getRenderer(index);
-        if (r == null) {
-            return;
-        }
-
-        Collection<Marker> markers = getRangeMarkers(index, layer);
-        ValueAxis axis = getRangeAxisForDataset(index);
-        if (markers != null && axis != null) {
-            for (Marker marker : markers) {
-                r.drawRangeMarker(g2, this, axis, marker, dataArea);
-            }
-        }
-
+    protected void drawRangeMarkers(Graphics2D g2, Rectangle2D dataArea, int index, Layer layer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4096,24 +3061,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param stroke  the line stroke (<code>null</code> not permitted).
      * @param paint  the line paint (<code>null</code> not permitted).
      */
-    protected void drawRangeLine(Graphics2D g2, Rectangle2D dataArea,
-            double value, Stroke stroke, Paint paint) {
-
-        double java2D = getRangeAxis().valueToJava2D(value, dataArea,
-                getRangeAxisEdge());
-        Line2D line = null;
-        if (this.orientation == PlotOrientation.HORIZONTAL) {
-            line = new Line2D.Double(java2D, dataArea.getMinY(), java2D,
-                    dataArea.getMaxY());
-        }
-        else if (this.orientation == PlotOrientation.VERTICAL) {
-            line = new Line2D.Double(dataArea.getMinX(), java2D,
-                    dataArea.getMaxX(), java2D);
-        }
-        g2.setStroke(stroke);
-        g2.setPaint(paint);
-        g2.draw(line);
-
+    protected void drawRangeLine(Graphics2D g2, Rectangle2D dataArea, double value, Stroke stroke, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4133,31 +3082,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @since 1.0.11
      */
-    protected void drawDomainCrosshair(Graphics2D g2, Rectangle2D dataArea,
-            PlotOrientation orientation, int datasetIndex,
-            Comparable rowKey, Comparable columnKey, Stroke stroke,
-            Paint paint) {
-
-        CategoryDataset dataset = getDataset(datasetIndex);
-        CategoryAxis axis = getDomainAxisForDataset(datasetIndex);
-        CategoryItemRenderer renderer = getRenderer(datasetIndex);
-        Line2D line;
-        if (orientation == PlotOrientation.VERTICAL) {
-            double xx = renderer.getItemMiddle(rowKey, columnKey, dataset, axis,
-                    dataArea, RectangleEdge.BOTTOM);
-            line = new Line2D.Double(xx, dataArea.getMinY(), xx,
-                    dataArea.getMaxY());
-        }
-        else {
-            double yy = renderer.getItemMiddle(rowKey, columnKey, dataset, axis,
-                    dataArea, RectangleEdge.LEFT);
-            line = new Line2D.Double(dataArea.getMinX(), yy,
-                    dataArea.getMaxX(), yy);
-        }
-        g2.setStroke(stroke);
-        g2.setPaint(paint);
-        g2.draw(line);
-
+    protected void drawDomainCrosshair(Graphics2D g2, Rectangle2D dataArea, PlotOrientation orientation, int datasetIndex, Comparable rowKey, Comparable columnKey, Stroke stroke, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4176,30 +3102,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      *
      * @since 1.0.5
      */
-    protected void drawRangeCrosshair(Graphics2D g2, Rectangle2D dataArea,
-            PlotOrientation orientation, double value, ValueAxis axis,
-            Stroke stroke, Paint paint) {
-
-        if (!axis.getRange().contains(value)) {
-            return;
-        }
-        Line2D line;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            double xx = axis.valueToJava2D(value, dataArea,
-                    RectangleEdge.BOTTOM);
-            line = new Line2D.Double(xx, dataArea.getMinY(), xx,
-                    dataArea.getMaxY());
-        }
-        else {
-            double yy = axis.valueToJava2D(value, dataArea,
-                    RectangleEdge.LEFT);
-            line = new Line2D.Double(dataArea.getMinX(), yy,
-                    dataArea.getMaxX(), yy);
-        }
-        g2.setStroke(stroke);
-        g2.setPaint(paint);
-        g2.draw(line);
-
+    protected void drawRangeCrosshair(Graphics2D g2, Rectangle2D dataArea, PlotOrientation orientation, double value, ValueAxis axis, Stroke stroke, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4213,25 +3117,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public Range getDataRange(ValueAxis axis) {
-        Range result = null;
-        List<CategoryDataset> mappedDatasets = new ArrayList<CategoryDataset>();
-        int rangeIndex = this.findRangeAxisIndex(axis);
-        if (rangeIndex >= 0) {
-            mappedDatasets.addAll(datasetsMappedToRangeAxis(rangeIndex));
-        }
-        else if (axis == getRangeAxis()) {
-            mappedDatasets.addAll(datasetsMappedToRangeAxis(0));
-        }
-
-        // iterate through the datasets that map to the axis and get the union
-        // of the ranges.
-        for (CategoryDataset d : mappedDatasets) {
-            CategoryItemRenderer r = getRendererForDataset(d);
-            if (r != null) {
-                result = Range.combine(result, r.findRangeBounds(d));
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4298,7 +3184,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setWeight(int)
      */
     public int getWeight() {
-        return this.weight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4310,8 +3196,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getWeight()
      */
     public void setWeight(int weight) {
-        this.weight = weight;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4322,7 +3207,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setFixedDomainAxisSpace(AxisSpace)
      */
     public AxisSpace getFixedDomainAxisSpace() {
-        return this.fixedDomainAxisSpace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4334,7 +3219,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getFixedDomainAxisSpace()
      */
     public void setFixedDomainAxisSpace(AxisSpace space) {
-        setFixedDomainAxisSpace(space, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4349,10 +3234,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     public void setFixedDomainAxisSpace(AxisSpace space, boolean notify) {
-        this.fixedDomainAxisSpace = space;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4363,7 +3245,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setFixedRangeAxisSpace(AxisSpace)
      */
     public AxisSpace getFixedRangeAxisSpace() {
-        return this.fixedRangeAxisSpace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4375,7 +3257,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getFixedRangeAxisSpace()
      */
     public void setFixedRangeAxisSpace(AxisSpace space) {
-        setFixedRangeAxisSpace(space, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4390,10 +3272,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     public void setFixedRangeAxisSpace(AxisSpace space, boolean notify) {
-        this.fixedRangeAxisSpace = space;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4404,11 +3283,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getCategoriesForAxis(CategoryAxis)
      */
     public List<Comparable> getCategories() {
-        List<Comparable> result = null;
-        if (getDataset() != null) {
-            result = Collections.unmodifiableList(getDataset().getColumnKeys());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4422,19 +3297,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.3
      */
     public List<Comparable> getCategoriesForAxis(CategoryAxis axis) {
-        List<Comparable> result = new ArrayList<Comparable>();
-        int axisIndex = getDomainAxisIndex(axis);
-        List<CategoryDataset> mappedDatasets = datasetsMappedToDomainAxis(axisIndex);
-        for (CategoryDataset dataset : mappedDatasets) {
-            // add the unique categories from this dataset
-            for (int i = 0; i < dataset.getColumnCount(); i++) {
-                Comparable category = dataset.getColumnKey(i);
-                if (!result.contains(category)) {
-                    result.add(category);
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4446,7 +3309,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDrawSharedDomainAxis(boolean)
      */
     public boolean getDrawSharedDomainAxis() {
-        return this.drawSharedDomainAxis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4458,8 +3321,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDrawSharedDomainAxis()
      */
     public void setDrawSharedDomainAxis(boolean draw) {
-        this.drawSharedDomainAxis = draw;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4474,7 +3336,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isDomainPannable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4490,7 +3352,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isRangePannable() {
-        return this.rangePannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4504,7 +3366,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangePannable(boolean pannable) {
-        this.rangePannable = pannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4517,9 +3379,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     @Override
-    public void panDomainAxes(double percent, PlotRenderingInfo info,
-            Point2D source) {
-        // do nothing, because the plot is not pannable along the domain axes
+    public void panDomainAxes(double percent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4532,23 +3393,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     @Override
-    public void panRangeAxes(double percent, PlotRenderingInfo info,
-            Point2D source) {
-        if (!isRangePannable()) {
-            return;
-        }
-        for (ValueAxis axis : this.rangeAxes.values()) {
-            if (axis == null) {
-                continue;
-            }
-            double length = axis.getRange().getLength();
-            double adj = percent * length;
-            if (axis.isInverted()) {
-                adj = -adj;
-            }
-            axis.setRange(axis.getLowerBound() + adj,
-                    axis.getUpperBound() + adj);
-        }
+    public void panRangeAxes(double percent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4561,7 +3407,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isDomainZoomable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4573,7 +3419,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isRangeZoomable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4585,9 +3431,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point (in Java2D space) for the zoom.
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo state,
-                               Point2D source) {
-        // can't zoom domain axis
+    public void zoomDomainAxes(double factor, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4600,9 +3445,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point (in Java2D space) for the zoom.
      */
     @Override
-    public void zoomDomainAxes(double lowerPercent, double upperPercent,
-                               PlotRenderingInfo state, Point2D source) {
-        // can't zoom domain axis
+    public void zoomDomainAxes(double lowerPercent, double upperPercent, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4619,9 +3463,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo info,
-                               Point2D source, boolean useAnchor) {
-        // can't zoom domain axis
+    public void zoomDomainAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4632,10 +3475,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point (in Java2D space) for the zoom.
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo state,
-                              Point2D source) {
-        // delegate to other method
-        zoomRangeAxes(factor, state, source, false);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4652,27 +3493,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-            Point2D source, boolean useAnchor) {
-
-        // perform the zoom on each range axis
-        for (ValueAxis yAxis : this.rangeAxes.values()) {
-            if (yAxis == null) {
-                continue;
-            }
-            if (useAnchor) {
-                // get the relevant source coordinate given the plot orientation
-                double sourceY = source.getY();
-                if (this.orientation == PlotOrientation.HORIZONTAL) {
-                    sourceY = source.getX();
-                }
-                double anchorY = yAxis.java2DToValue(sourceY, 
-                        info.getDataArea(), getRangeAxisEdge());
-                yAxis.resizeRange2(factor, anchorY);
-            } else {
-                yAxis.resizeRange(factor);
-            }
-        }
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4684,13 +3506,8 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point (in Java2D space) for the zoom.
      */
     @Override
-    public void zoomRangeAxes(double lowerPercent, double upperPercent,
-            PlotRenderingInfo state, Point2D source) {
-        for (ValueAxis yAxis : this.rangeAxes.values()) {
-            if (yAxis != null) {
-                yAxis.zoomRange(lowerPercent, upperPercent);
-            }
-        }
+    public void zoomRangeAxes(double lowerPercent, double upperPercent, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4701,7 +3518,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setAnchorValue(double)
      */
     public double getAnchorValue() {
-        return this.anchorValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4713,7 +3530,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getAnchorValue()
      */
     public void setAnchorValue(double value) {
-        setAnchorValue(value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4726,10 +3543,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getAnchorValue()
      */
     public void setAnchorValue(double value, boolean notify) {
-        this.anchorValue = value;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4741,184 +3555,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CategoryPlot)) {
-            return false;
-        }
-        CategoryPlot that = (CategoryPlot) obj;
-        if (this.orientation != that.orientation) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.axisOffset, that.axisOffset)) {
-            return false;
-        }
-        if (!this.domainAxes.equals(that.domainAxes)) {
-            return false;
-        }
-        if (!this.domainAxisLocations.equals(that.domainAxisLocations)) {
-            return false;
-        }
-        if (this.drawSharedDomainAxis != that.drawSharedDomainAxis) {
-            return false;
-        }
-        if (!this.rangeAxes.equals(that.rangeAxes)) {
-            return false;
-        }
-        if (!this.rangeAxisLocations.equals(that.rangeAxisLocations)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.datasetToDomainAxesMap,
-                that.datasetToDomainAxesMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.datasetToRangeAxesMap,
-                that.datasetToRangeAxesMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.renderers, that.renderers)) {
-            return false;
-        }
-        if (this.renderingOrder != that.renderingOrder) {
-            return false;
-        }
-        if (this.columnRenderingOrder != that.columnRenderingOrder) {
-            return false;
-        }
-        if (this.rowRenderingOrder != that.rowRenderingOrder) {
-            return false;
-        }
-        if (this.domainGridlinesVisible != that.domainGridlinesVisible) {
-            return false;
-        }
-        if (this.domainGridlinePosition != that.domainGridlinePosition) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainGridlineStroke,
-                that.domainGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainGridlinePaint,
-                that.domainGridlinePaint)) {
-            return false;
-        }
-        if (this.rangeGridlinesVisible != that.rangeGridlinesVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeGridlineStroke,
-                that.rangeGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeGridlinePaint,
-                that.rangeGridlinePaint)) {
-            return false;
-        }
-        if (this.anchorValue != that.anchorValue) {
-            return false;
-        }
-        if (this.rangeCrosshairVisible != that.rangeCrosshairVisible) {
-            return false;
-        }
-        if (this.rangeCrosshairValue != that.rangeCrosshairValue) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeCrosshairStroke,
-                that.rangeCrosshairStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeCrosshairPaint,
-                that.rangeCrosshairPaint)) {
-            return false;
-        }
-        if (this.rangeCrosshairLockedOnData
-                != that.rangeCrosshairLockedOnData) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.foregroundDomainMarkers,
-                that.foregroundDomainMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundDomainMarkers,
-                that.backgroundDomainMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.foregroundRangeMarkers,
-                that.foregroundRangeMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundRangeMarkers,
-                that.backgroundRangeMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.annotations, that.annotations)) {
-            return false;
-        }
-        if (this.weight != that.weight) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fixedDomainAxisSpace,
-                that.fixedDomainAxisSpace)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fixedRangeAxisSpace,
-                that.fixedRangeAxisSpace)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fixedLegendItems,
-                that.fixedLegendItems)) {
-            return false;
-        }
-        if (this.domainCrosshairVisible != that.domainCrosshairVisible) {
-            return false;
-        }
-        if (this.crosshairDatasetIndex != that.crosshairDatasetIndex) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainCrosshairColumnKey,
-                that.domainCrosshairColumnKey)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainCrosshairRowKey,
-                that.domainCrosshairRowKey)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainCrosshairPaint,
-                that.domainCrosshairPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainCrosshairStroke,
-                that.domainCrosshairStroke)) {
-            return false;
-        }
-        if (this.rangeMinorGridlinesVisible
-                != that.rangeMinorGridlinesVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeMinorGridlinePaint,
-                that.rangeMinorGridlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeMinorGridlineStroke,
-                that.rangeMinorGridlineStroke)) {
-            return false;
-        }
-        if (this.rangeZeroBaselineVisible != that.rangeZeroBaselineVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeZeroBaselinePaint,
-                that.rangeZeroBaselinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeZeroBaselineStroke,
-                that.rangeZeroBaselineStroke)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.shadowGenerator,
-                that.shadowGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4930,70 +3567,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        CategoryPlot clone = (CategoryPlot) super.clone();
-        clone.domainAxes = CloneUtils.cloneMapValues(this.domainAxes);
-        for (CategoryAxis axis : clone.domainAxes.values()) {
-            if (axis != null) {
-                axis.setPlot(clone);
-                axis.addChangeListener(clone);
-            }
-        }
-        clone.rangeAxes = CloneUtils.cloneMapValues(this.rangeAxes);
-        for (ValueAxis axis : clone.rangeAxes.values()) {
-            if (axis != null) {
-                axis.setPlot(clone);
-                axis.addChangeListener(clone);
-            }
-        }
-
-        // AxisLocation is immutable, so we can just copy the maps
-        clone.domainAxisLocations = new HashMap<Integer, AxisLocation>(
-                this.domainAxisLocations);
-        clone.rangeAxisLocations = new HashMap<Integer, AxisLocation>(
-                this.rangeAxisLocations);
-
-        // we don't clone the datasets
-        clone.datasets = new HashMap<Integer, CategoryDataset>(this.datasets);
-        for (CategoryDataset dataset : clone.datasets.values()) {
-            if (dataset != null) {
-                dataset.addChangeListener(clone);
-            }
-        }
-        clone.datasetToDomainAxesMap = new TreeMap<Integer, List<Integer>>();
-        clone.datasetToDomainAxesMap.putAll(this.datasetToDomainAxesMap);
-        clone.datasetToRangeAxesMap = new TreeMap<Integer, List<Integer>>();
-        clone.datasetToRangeAxesMap.putAll(this.datasetToRangeAxesMap);
-
-        clone.renderers = CloneUtils.cloneMapValues(this.renderers);
-        for (CategoryItemRenderer renderer : clone.renderers.values()) {
-            if (renderer != null) {
-                renderer.setPlot(clone);
-                renderer.addChangeListener(clone);
-            }
-        }
-        if (this.fixedDomainAxisSpace != null) {
-            clone.fixedDomainAxisSpace = ObjectUtils.clone(
-                    this.fixedDomainAxisSpace);
-        }
-        if (this.fixedRangeAxisSpace != null) {
-            clone.fixedRangeAxisSpace = ObjectUtils.clone(
-                    this.fixedRangeAxisSpace);
-        }
-
-        clone.annotations = ObjectUtils.deepClone(this.annotations);
-        clone.foregroundDomainMarkers = cloneMarkerMap(
-                this.foregroundDomainMarkers);
-        clone.backgroundDomainMarkers = cloneMarkerMap(
-                this.backgroundDomainMarkers);
-        clone.foregroundRangeMarkers = cloneMarkerMap(
-                this.foregroundRangeMarkers);
-        clone.backgroundRangeMarkers = cloneMarkerMap(
-                this.backgroundRangeMarkers);
-        if (this.fixedLegendItems != null) {
-            clone.fixedLegendItems
-                    = ObjectUtils.deepClone(this.fixedLegendItems);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5048,9 +3622,7 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
-
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.domainGridlineStroke = SerialUtils.readStroke(stream);
         this.domainGridlinePaint = SerialUtils.readPaint(stream);
@@ -5064,30 +3636,27 @@ public class CategoryPlot extends Plot implements ValueAxisPlot, Pannable,
         this.rangeMinorGridlinePaint = SerialUtils.readPaint(stream);
         this.rangeZeroBaselineStroke = SerialUtils.readStroke(stream);
         this.rangeZeroBaselinePaint = SerialUtils.readPaint(stream);
-
-        for (CategoryAxis xAxis: this.domainAxes.values()) {
+        for (CategoryAxis xAxis : this.domainAxes.values()) {
             if (xAxis != null) {
                 xAxis.setPlot(this);
                 xAxis.addChangeListener(this);
             }
         }
-        for (ValueAxis yAxis: this.rangeAxes.values()) {
+        for (ValueAxis yAxis : this.rangeAxes.values()) {
             if (yAxis != null) {
                 yAxis.setPlot(this);
                 yAxis.addChangeListener(this);
             }
         }
-        for (CategoryDataset dataset: this.datasets.values()) {
+        for (CategoryDataset dataset : this.datasets.values()) {
             if (dataset != null) {
                 dataset.addChangeListener(this);
             }
         }
-        for (CategoryItemRenderer renderer: this.renderers.values()) {
+        for (CategoryItemRenderer renderer : this.renderers.values()) {
             if (renderer != null) {
                 renderer.addChangeListener(this);
             }
         }
-
     }
-
 }

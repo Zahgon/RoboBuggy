@@ -1,7 +1,6 @@
 package junit.framework;
 
 import java.util.List;
-
 import org.junit.Ignore;
 import org.junit.runner.Describable;
 import org.junit.runner.Description;
@@ -14,6 +13,7 @@ import org.junit.runner.manipulation.Sortable;
 import org.junit.runner.manipulation.Sorter;
 
 public class JUnit4TestAdapter implements Test, Filterable, Sortable, Describable {
+
     private final Class<?> fNewTestClass;
 
     private final Runner fRunner;
@@ -31,26 +31,25 @@ public class JUnit4TestAdapter implements Test, Filterable, Sortable, Describabl
     }
 
     public int countTestCases() {
-        return fRunner.testCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void run(TestResult result) {
-        fRunner.run(fCache.getNotifier(result, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // reflective interface for Eclipse
     public List<Test> getTests() {
-        return fCache.asTestList(getDescription());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // reflective interface for Eclipse
     public Class<?> getTestClass() {
-        return fNewTestClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Description getDescription() {
-        Description description = fRunner.getDescription();
-        return removeIgnored(description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Description removeIgnored(Description description) {
@@ -73,14 +72,14 @@ public class JUnit4TestAdapter implements Test, Filterable, Sortable, Describabl
 
     @Override
     public String toString() {
-        return fNewTestClass.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void filter(Filter filter) throws NoTestsRemainException {
-        filter.apply(fRunner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void sort(Sorter sorter) {
-        sorter.apply(fRunner);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

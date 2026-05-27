@@ -5,39 +5,30 @@ import java.util.Collection;
 import java.util.Iterator;
 
 public class ParameterizedAssertionError extends AssertionError {
+
     private static final long serialVersionUID = 1L;
 
-    public ParameterizedAssertionError(Throwable targetException,
-            String methodName, Object... params) {
+    public ParameterizedAssertionError(Throwable targetException, String methodName, Object... params) {
         super(String.format("%s(%s)", methodName, join(", ", params)));
         this.initCause(targetException);
     }
 
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof ParameterizedAssertionError && toString().equals(obj.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return toString().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String join(String delimiter, Object... params) {
-        return join(delimiter, Arrays.asList(params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String join(String delimiter, Collection<Object> values) {
-        StringBuilder sb = new StringBuilder();
-        Iterator<Object> iter = values.iterator();
-        while (iter.hasNext()) {
-            Object next = iter.next();
-            sb.append(stringValueOf(next));
-            if (iter.hasNext()) {
-                sb.append(delimiter);
-            }
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String stringValueOf(Object next) {

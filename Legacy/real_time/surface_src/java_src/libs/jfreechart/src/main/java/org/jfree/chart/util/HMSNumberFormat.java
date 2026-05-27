@@ -37,7 +37,6 @@
  * 28-Sep-2013 : Version 1 (RW);
  *
  */
-
 package org.jfree.chart.util;
 
 import java.text.DecimalFormat;
@@ -48,15 +47,15 @@ import java.text.ParsePosition;
 /**
  * A custom number formatter that formats numbers (in seconds) as HH:MM:SS.
  * Created in response to:
- * 
+ *
  * http://stackoverflow.com/questions/19028908/jfreechart-need-to-customize-y-axis-just-for-printing
- * 
+ *
  * @since 1.0.17
  */
 public class HMSNumberFormat extends NumberFormat {
 
     private NumberFormat formatter = new DecimalFormat("00");
-    
+
     /**
      * Creates a new instance.
      */
@@ -65,7 +64,7 @@ public class HMSNumberFormat extends NumberFormat {
     }
 
     /**
-     * Formats the specified number as a string of the form HH:MM:SS.  The 
+     * Formats the specified number as a string of the form HH:MM:SS.  The
      * decimal fraction is ignored.
      *
      * @param number  the number to format.
@@ -75,9 +74,8 @@ public class HMSNumberFormat extends NumberFormat {
      * @return The string buffer.
      */
     @Override
-    public StringBuffer format(double number, StringBuffer toAppendTo,
-            FieldPosition pos) {
-        return format((long) number, toAppendTo, pos);
+    public StringBuffer format(double number, StringBuffer toAppendTo, FieldPosition pos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,17 +88,8 @@ public class HMSNumberFormat extends NumberFormat {
      * @return The string buffer.
      */
     @Override
-    public StringBuffer format(long number, StringBuffer toAppendTo,
-            FieldPosition pos) {
-        StringBuffer sb = new StringBuffer();
-        long hours = number / 3600;
-        sb.append(this.formatter.format(hours)).append(":");
-        long remaining = number - (hours * 3600);
-        long minutes = remaining / 60;
-        sb.append(this.formatter.format(minutes)).append(":");
-        long seconds = remaining - (minutes * 60);
-        sb.append(this.formatter.format(seconds));
-        return sb;
+    public StringBuffer format(long number, StringBuffer toAppendTo, FieldPosition pos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,8 +102,7 @@ public class HMSNumberFormat extends NumberFormat {
      * @return Always <code>null</code>.
      */
     @Override
-    public Number parse (String source, ParsePosition parsePosition) {
-        return null; // don't bother with parsing
+    public Number parse(String source, ParsePosition parsePosition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

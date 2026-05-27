@@ -46,7 +46,6 @@
  * 15-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import java.awt.Graphics2D;
@@ -55,7 +54,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.ui.Size2D;
 import org.jfree.chart.util.ObjectUtils;
@@ -71,19 +69,29 @@ import org.jfree.data.Range;
  */
 public class AbstractBlock implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7689852412141274563L;
 
-    /** The id for the block. */
+    /**
+     * The id for the block.
+     */
     private String id;
 
-    /** The margin around the outside of the block. */
+    /**
+     * The margin around the outside of the block.
+     */
     private RectangleInsets margin;
 
-    /** The frame (or border) for the block. */
+    /**
+     * The frame (or border) for the block.
+     */
     private BlockFrame frame;
 
-    /** The padding between the block content and the border. */
+    /**
+     * The padding between the block content and the border.
+     */
     private RectangleInsets padding;
 
     /**
@@ -124,7 +132,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #setID(String)
      */
     public String getID() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +143,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getID()
      */
     public void setID(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +156,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #setWidth(double)
      */
     public double getWidth() {
-        return this.width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +167,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getWidth()
      */
     public void setWidth(double width) {
-        this.width = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,7 +180,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #setHeight(double)
      */
     public double getHeight() {
-        return this.height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,7 +191,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getHeight()
      */
     public void setHeight(double height) {
-        this.height = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +202,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getMargin()
      */
     public RectangleInsets getMargin() {
-        return this.margin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,8 +214,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getMargin()
      */
     public void setMargin(RectangleInsets margin) {
-        ParamChecks.nullNotPermitted(margin, "margin");
-        this.margin = margin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,9 +227,8 @@ public class AbstractBlock implements Cloneable, Serializable {
      *
      * @see #getMargin()
      */
-    public void setMargin(double top, double left, double bottom, 
-            double right) {
-        setMargin(new RectangleInsets(top, left, bottom, right));
+    public void setMargin(double top, double left, double bottom, double right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,9 +239,8 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @param bottom  the bottom border line width.
      * @param right  the right border line width.
      */
-    public void setBorder(double top, double left, double bottom,
-            double right) {
-        setFrame(new BlockBorder(top, left, bottom, right));
+    public void setBorder(double top, double left, double bottom, double right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +252,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #setFrame(BlockFrame)
      */
     public BlockFrame getFrame() {
-        return this.frame;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,8 +264,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getFrame()
      */
     public void setFrame(BlockFrame frame) {
-        ParamChecks.nullNotPermitted(frame, "frame");
-        this.frame = frame;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,7 +275,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #setPadding(RectangleInsets)
      */
     public RectangleInsets getPadding() {
-        return this.padding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,8 +287,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getPadding()
      */
     public void setPadding(RectangleInsets padding) {
-        ParamChecks.nullNotPermitted(padding, "padding");
-        this.padding = padding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,9 +298,8 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @param bottom  the bottom padding.
      * @param right  the right padding.
      */
-    public void setPadding(double top, double left, double bottom,
-            double right) {
-        setPadding(new RectangleInsets(top, left, bottom, right));
+    public void setPadding(double top, double left, double bottom, double right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,8 +310,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getContentYOffset()
      */
     public double getContentXOffset() {
-        return this.margin.getLeft() + this.frame.getInsets().getLeft()
-            + this.padding.getLeft();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,8 +321,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getContentXOffset()
      */
     public double getContentYOffset() {
-        return this.margin.getTop() + this.frame.getInsets().getTop()
-            + this.padding.getTop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,7 +333,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The block size (in Java2D units, never <code>null</code>).
      */
     public Size2D arrange(Graphics2D g2) {
-        return arrange(g2, RectangleConstraint.NONE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -346,8 +346,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The block size (in Java2D units, never <code>null</code>).
      */
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        Size2D base = new Size2D(getWidth(), getHeight());
-        return constraint.calculateConstrainedSize(base);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,7 +357,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #setBounds(Rectangle2D)
      */
     public Rectangle2D getBounds() {
-        return this.bounds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,8 +368,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #getBounds()
      */
     public void setBounds(Rectangle2D bounds) {
-        ParamChecks.nullNotPermitted(bounds, "bounds");
-        this.bounds = bounds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,10 +383,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #trimToContentHeight(double)
      */
     protected double trimToContentWidth(double fixedWidth) {
-        double result = this.margin.trimWidth(fixedWidth);
-        result = this.frame.getInsets().trimWidth(result);
-        result = this.padding.trimWidth(result);
-        return Math.max(result, 0.0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -403,10 +398,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @see #trimToContentWidth(double)
      */
     protected double trimToContentHeight(double fixedHeight) {
-        double result = this.margin.trimHeight(fixedHeight);
-        result = this.frame.getInsets().trimHeight(result);
-        result = this.padding.trimHeight(result);
-        return Math.max(result, 0.0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,20 +410,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The content constraint.
      */
     protected RectangleConstraint toContentConstraint(RectangleConstraint c) {
-        ParamChecks.nullNotPermitted(c, "c");
-        if (c.equals(RectangleConstraint.NONE)) {
-            return c;
-        }
-        double w = c.getWidth();
-        Range wr = c.getWidthRange();
-        double h = c.getHeight();
-        Range hr = c.getHeightRange();
-        double ww = trimToContentWidth(w);
-        double hh = trimToContentHeight(h);
-        Range wwr = trimToContentWidth(wr);
-        Range hhr = trimToContentHeight(hr);
-        return new RectangleConstraint(ww, wwr, c.getWidthConstraintType(),
-                hh, hhr, c.getHeightConstraintType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Range trimToContentWidth(Range r) {
@@ -472,11 +451,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The adjusted width.
      */
     protected double calculateTotalWidth(double contentWidth) {
-        double result = contentWidth;
-        result = this.padding.extendWidth(result);
-        result = this.frame.getInsets().extendWidth(result);
-        result = this.margin.extendWidth(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -487,11 +462,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The adjusted height.
      */
     protected double calculateTotalHeight(double contentHeight) {
-        double result = contentHeight;
-        result = this.padding.extendHeight(result);
-        result = this.frame.getInsets().extendHeight(result);
-        result = this.margin.extendHeight(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -503,9 +474,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The trimmed area.
      */
     protected Rectangle2D trimMargin(Rectangle2D area) {
-        // defer argument checking...
-        this.margin.trim(area);
-        return area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -517,9 +486,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The trimmed area.
      */
     protected Rectangle2D trimBorder(Rectangle2D area) {
-        // defer argument checking...
-        this.frame.getInsets().trim(area);
-        return area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -531,9 +498,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @return The trimmed area.
      */
     protected Rectangle2D trimPadding(Rectangle2D area) {
-        // defer argument checking...
-        this.padding.trim(area);
-        return area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -543,7 +508,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @param area  the area.
      */
     protected void drawBorder(Graphics2D g2, Rectangle2D area) {
-        this.frame.draw(g2, area);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -555,35 +520,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractBlock)) {
-            return false;
-        }
-        AbstractBlock that = (AbstractBlock) obj;
-        if (!ObjectUtils.equal(this.id, that.id)) {
-            return false;
-        }
-        if (!this.frame.equals(that.frame)) {
-            return false;
-        }
-        if (!this.bounds.equals(that.bounds)) {
-            return false;
-        }
-        if (!this.margin.equals(that.margin)) {
-            return false;
-        }
-        if (!this.padding.equals(that.padding)) {
-            return false;
-        }
-        if (this.height != that.height) {
-            return false;
-        }
-        if (this.width != that.width) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -596,13 +533,7 @@ public class AbstractBlock implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractBlock clone = (AbstractBlock) super.clone();
-        clone.bounds = (Rectangle2D) ShapeUtils.clone(this.bounds);
-        if (this.frame instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.frame;
-            clone.frame = (BlockFrame) pc.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -625,10 +556,8 @@ public class AbstractBlock implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.bounds = (Rectangle2D) SerialUtils.readShape(stream);
     }
-
 }

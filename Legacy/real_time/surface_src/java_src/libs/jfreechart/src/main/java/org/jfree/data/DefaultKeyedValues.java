@@ -57,7 +57,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data;
 
 import java.io.Serializable;
@@ -67,7 +66,6 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.chart.util.SortOrder;
@@ -76,16 +74,21 @@ import org.jfree.chart.util.SortOrder;
  * An ordered list of (key, value) items.  This class provides a default
  * implementation of the {@link KeyedValues} interface.
  */
-public class DefaultKeyedValues implements KeyedValues, Cloneable,
-        PublicCloneable, Serializable {
+public class DefaultKeyedValues implements KeyedValues, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8468154364608194797L;
 
-    /** Storage for the keys. */
+    /**
+     * Storage for the keys.
+     */
     private List<Comparable> keys;
 
-    /** Storage for the values. */
+    /**
+     * Storage for the values.
+     */
     private List<Number> values;
 
     /**
@@ -94,7 +97,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     private Map<Comparable, Integer> indexMap;
 
-  /**
+    /**
      * Creates a new collection (initially empty).
      */
     public DefaultKeyedValues() {
@@ -110,7 +113,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public int getItemCount() {
-        return this.indexMap.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +127,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public Number getValue(int item) {
-        return this.values.get(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +141,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public Comparable getKey(int index) {
-        return this.keys.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,14 +156,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public int getIndex(Comparable key) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        final Integer i = this.indexMap.get(key);
-        if (i == null) {
-            return -1;  // key not found
-        }
-        return i;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +166,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public List<Comparable> getKeys() {
-        return new ArrayList<Comparable>(this.keys);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,11 +182,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public Number getValue(Comparable key) {
-        int index = getIndex(key);
-        if (index < 0) {
-            throw new UnknownKeyException("Key not found: " + key);
-        }
-        return getValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +194,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @see #addValue(Comparable, Number)
      */
     public void addValue(Comparable key, double value) {
-        addValue(key, new Double(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +206,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @param value  the value (<code>null</code> permitted).
      */
     public void addValue(Comparable key, Number value) {
-        setValue(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +216,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @param value  the value.
      */
     public void setValue(Comparable key, double value) {
-        setValue(key, new Double(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,19 +226,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @param value  the value (<code>null</code> permitted).
      */
     public void setValue(Comparable key, Number value) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        int keyIndex = getIndex(key);
-        if (keyIndex >= 0) {
-            this.keys.set(keyIndex, key);
-            this.values.set(keyIndex, value);
-        }
-        else {
-            this.keys.add(key);
-            this.values.add(value);
-            this.indexMap.put(key, this.keys.size() - 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,7 +241,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @since 1.0.6
      */
     public void insertValue(int position, Comparable key, double value) {
-        insertValue(position, key, new Double(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,34 +256,14 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @since 1.0.6
      */
     public void insertValue(int position, Comparable key, Number value) {
-        if (position < 0 || position > getItemCount()) {
-            throw new IllegalArgumentException("'position' out of bounds.");
-        }
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        int pos = getIndex(key);
-        if (pos == position) {
-            this.keys.set(pos, key);
-            this.values.set(pos, value);
-        }
-        else {
-            if (pos >= 0) {
-                this.keys.remove(pos);
-                this.values.remove(pos);
-            }
-
-            this.keys.add(position, key);
-            this.values.add(position, value);
-            rebuildIndex();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Rebuilds the key to indexed-position mapping after an positioned insert
      * or a remove operation.
      */
-    private void rebuildIndex () {
+    private void rebuildIndex() {
         this.indexMap.clear();
         for (int i = 0; i < this.keys.size(); i++) {
             final Comparable key = this.keys.get(i);
@@ -321,9 +281,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      *     the specified range.
      */
     public void removeValue(int index) {
-        this.keys.remove(index);
-        this.values.remove(index);
-        rebuildIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,12 +294,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @throws UnknownKeyException if <code>key</code> is not recognised.
      */
     public void removeValue(Comparable key) {
-        int index = getIndex(key);
-        if (index < 0) {
-            throw new UnknownKeyException("The key (" + key
-                    + ") is not recognised.");
-        }
-        removeValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,9 +303,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @since 1.0.2
      */
     public void clear() {
-        this.keys.clear();
-        this.values.clear();
-        this.indexMap.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,22 +312,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @param order  the sort order (<code>null</code> not permitted).
      */
     public void sortByKeys(SortOrder order) {
-        final int size = this.keys.size();
-        final DefaultKeyedValue[] data = new DefaultKeyedValue[size];
-
-        for (int i = 0; i < size; i++) {
-            data[i] = new DefaultKeyedValue(this.keys.get(i),
-                    this.values.get(i));
-        }
-
-        Comparator<KeyedValue> comparator = new KeyedValueComparator(
-                KeyedValueComparatorType.BY_KEY, order);
-        Arrays.sort(data, comparator);
-        clear();
-
-        for (final DefaultKeyedValue value : data) {
-            addValue(value.getKey(), value.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,21 +323,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      * @param order  the sort order (<code>null</code> not permitted).
      */
     public void sortByValues(SortOrder order) {
-        final int size = this.keys.size();
-        final DefaultKeyedValue[] data = new DefaultKeyedValue[size];
-        for (int i = 0; i < size; i++) {
-            data[i] = new DefaultKeyedValue(this.keys.get(i),
-                    this.values.get(i));
-        }
-
-        Comparator<KeyedValue> comparator = new KeyedValueComparator(
-                KeyedValueComparatorType.BY_VALUE, order);
-        Arrays.sort(data, comparator);
-
-        clear();
-        for (final DefaultKeyedValue value : data) {
-            addValue(value.getKey(), value.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,40 +335,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-
-        if (!(obj instanceof KeyedValues)) {
-            return false;
-        }
-
-        KeyedValues that = (KeyedValues) obj;
-        int count = getItemCount();
-        if (count != that.getItemCount()) {
-            return false;
-        }
-
-        for (int i = 0; i < count; i++) {
-            Comparable k1 = getKey(i);
-            Comparable k2 = that.getKey(i);
-            if (!k1.equals(k2)) {
-                return false;
-            }
-            Number v1 = getValue(i);
-            Number v2 = that.getValue(i);
-            if (v1 == null) {
-                if (v2 != null) {
-                    return false;
-                }
-            }
-            else {
-                if (!v1.equals(v2)) {
-                    return false;
-                }
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -456,7 +345,7 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public int hashCode() {
-        return (this.keys != null ? this.keys.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,11 +358,6 @@ public class DefaultKeyedValues implements KeyedValues, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultKeyedValues clone = (DefaultKeyedValues) super.clone();
-        clone.keys = ObjectUtils.clone(this.keys);
-        clone.values = ObjectUtils.clone(this.values);
-        clone.indexMap = ObjectUtils.clone(this.indexMap);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

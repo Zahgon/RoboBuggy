@@ -3,7 +3,6 @@ package org.junit.internal.runners;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
-
 import org.junit.internal.AssumptionViolatedException;
 import org.junit.runner.Description;
 import org.junit.runner.notification.Failure;
@@ -17,13 +16,16 @@ import org.junit.runners.BlockJUnit4ClassRunner;
  */
 @Deprecated
 public class ClassRoadie {
+
     private RunNotifier notifier;
+
     private TestClass testClass;
+
     private Description description;
+
     private final Runnable runnable;
 
-    public ClassRoadie(RunNotifier notifier, TestClass testClass,
-            Description description, Runnable runnable) {
+    public ClassRoadie(RunNotifier notifier, TestClass testClass, Description description, Runnable runnable) {
         this.notifier = notifier;
         this.testClass = testClass;
         this.description = description;
@@ -31,21 +33,15 @@ public class ClassRoadie {
     }
 
     protected void runUnprotected() {
-        runnable.run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void addFailure(Throwable targetException) {
-        notifier.fireTestFailure(new Failure(description, targetException));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void runProtected() {
-        try {
-            runBefores();
-            runUnprotected();
-        } catch (FailedBefore e) {
-        } finally {
-            runAfters();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void runBefores() throws FailedBefore {
@@ -74,7 +70,8 @@ public class ClassRoadie {
             } catch (InvocationTargetException e) {
                 addFailure(e.getTargetException());
             } catch (Throwable e) {
-                addFailure(e); // Untested, but seems impossible
+                // Untested, but seems impossible
+                addFailure(e);
             }
         }
     }

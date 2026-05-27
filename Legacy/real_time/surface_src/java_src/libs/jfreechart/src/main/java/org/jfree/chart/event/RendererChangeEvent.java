@@ -40,7 +40,6 @@
  * 26-Mar-2009 : Added flag to signal visible series change (DG);
  *
  */
-
 package org.jfree.chart.event;
 
 /**
@@ -49,7 +48,9 @@ package org.jfree.chart.event;
  */
 public class RendererChangeEvent extends ChartChangeEvent {
 
-    /** The renderer that generated the event. */
+    /**
+     * The renderer that generated the event.
+     */
     private Object renderer;
 
     /**
@@ -77,8 +78,7 @@ public class RendererChangeEvent extends ChartChangeEvent {
      * @param seriesVisibilityChanged  a flag that indicates whether or not
      *         the event relates to a change in the series visibility flags.
      */
-    public RendererChangeEvent(Object renderer,
-            boolean seriesVisibilityChanged) {
+    public RendererChangeEvent(Object renderer, boolean seriesVisibilityChanged) {
         super(renderer);
         this.renderer = renderer;
         this.seriesVisibilityChanged = seriesVisibilityChanged;
@@ -90,7 +90,7 @@ public class RendererChangeEvent extends ChartChangeEvent {
      * @return The renderer that generated the event.
      */
     public Object getRenderer() {
-        return this.renderer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +102,6 @@ public class RendererChangeEvent extends ChartChangeEvent {
      * @since 1.0.13
      */
     public boolean getSeriesVisibilityChanged() {
-        return this.seriesVisibilityChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -30,11 +30,9 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * 
  */
-
 package org.jfree.chart.fx.demo;
 
 import static javafx.application.Application.launch;
-
 import java.awt.Color;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -72,7 +70,7 @@ public class BarChartFXDemo1 extends Application implements ChartMouseListenerFX
         dataset.addValue(21022, "Batik", "Test");
         return dataset;
     }
-    
+
     /**
      * Creates a sample chart.
      *
@@ -81,13 +79,11 @@ public class BarChartFXDemo1 extends Application implements ChartMouseListenerFX
      * @return The chart.
      */
     private static JFreeChart createChart(CategoryDataset dataset) {
-        JFreeChart chart = ChartFactory.createBarChart(
-            "Performance: JFreeSVG vs Batik", null /* x-axis label*/, 
-                "Milliseconds" /* y-axis label */, dataset);
-        chart.addSubtitle(new TextTitle("Time to generate 1000 charts in SVG " 
-                + "format (lower bars = better performance)"));
+        JFreeChart chart = ChartFactory.createBarChart("Performance: JFreeSVG vs Batik", null, /* x-axis label*/
+        "Milliseconds", /* y-axis label */
+        dataset);
+        chart.addSubtitle(new TextTitle("Time to generate 1000 charts in SVG " + "format (lower bars = better performance)"));
         CategoryPlot plot = (CategoryPlot) chart.getPlot();
-
         NumberAxis rangeAxis = (NumberAxis) plot.getRangeAxis();
         rangeAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
         BarRenderer renderer = (BarRenderer) plot.getRenderer();
@@ -98,50 +94,41 @@ public class BarChartFXDemo1 extends Application implements ChartMouseListenerFX
 
     /**
      * Adds a chart viewer to the stage and displays it.
-     * 
+     *
      * @param stage  the stage.
      * @throws Exception if something goes wrong.
      */
-    @Override 
+    @Override
     public void start(Stage stage) throws Exception {
-        CategoryDataset dataset = createDataset();
-        JFreeChart chart = createChart(dataset); 
-        ChartViewer viewer = new ChartViewer(chart);
-        viewer.addChartMouseListener(this);
-        stage.setScene(new Scene(viewer)); 
-        stage.setTitle("JFreeChart: BarChartFXDemo1.java"); 
-        stage.setWidth(700);
-        stage.setHeight(390);
-        stage.show(); 
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Entry point.
-     * 
+     *
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        launch(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Write the event to the console, just to illustrate.
-     * 
-     * @param event  event info. 
+     *
+     * @param event  event info.
      */
     @Override
     public void chartMouseClicked(ChartMouseEventFX event) {
-        System.out.println(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Write the event to the console, just to illustrate.
-     * 
-     * @param event  event info. 
+     *
+     * @param event  event info.
      */
     @Override
     public void chartMouseMoved(ChartMouseEventFX event) {
-        System.out.println(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
 }

@@ -37,23 +37,23 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.chart.renderer.item;
 
 import org.jfree.chart.renderer.AbstractRenderer;
 
 /**
- * Implements a per series default item rendering strategy for the item 
+ * Implements a per series default item rendering strategy for the item
  * visibility. {@link DefaultItemRenderingStrategy}
  */
-public class DefaultVisibilityIRS extends DefaultItemRenderingStrategy 
-        implements VisibilityIRS {
+public class DefaultVisibilityIRS extends DefaultItemRenderingStrategy implements VisibilityIRS {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = 559211600589929630L;
 
     /**
-     * creates a new rendering strategy for the submitted renderer using its 
+     * creates a new rendering strategy for the submitted renderer using its
      * per series properties
      * @param renderer  the renderer.
      */
@@ -62,11 +62,10 @@ public class DefaultVisibilityIRS extends DefaultItemRenderingStrategy
     }
 
     /**
-     * @return true if the renderer defines the series as visible 
+     * @return true if the renderer defines the series as visible
      */
     @Override
     public boolean getItemVisible(int row, int column) {
-        return renderer.isSeriesVisible(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

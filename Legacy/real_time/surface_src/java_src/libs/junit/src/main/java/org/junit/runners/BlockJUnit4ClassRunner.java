@@ -2,11 +2,9 @@ package org.junit.runners;
 
 import static org.junit.internal.runners.rules.RuleMemberValidator.RULE_METHOD_VALIDATOR;
 import static org.junit.internal.runners.rules.RuleMemberValidator.RULE_VALIDATOR;
-
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
-
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Ignore;
@@ -55,7 +53,9 @@ import org.junit.runners.model.Statement;
  * @since 4.5
  */
 public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
+
     private final ConcurrentHashMap<FrameworkMethod, Description> methodDescriptions = new ConcurrentHashMap<FrameworkMethod, Description>();
+
     /**
      * Creates a BlockJUnit4ClassRunner to run {@code klass}
      *
@@ -68,74 +68,49 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
     //
     // Implementation of ParentRunner
     //
-
     @Override
     protected void runChild(final FrameworkMethod method, RunNotifier notifier) {
-        Description description = describeChild(method);
-        if (isIgnored(method)) {
-            notifier.fireTestIgnored(description);
-        } else {
-            runLeaf(methodBlock(method), description, notifier);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Evaluates whether {@link FrameworkMethod}s are ignored based on the
      * {@link Ignore} annotation.
      */
     @Override
     protected boolean isIgnored(FrameworkMethod child) {
-        return child.getAnnotation(Ignore.class) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Description describeChild(FrameworkMethod method) {
-        Description description = methodDescriptions.get(method);
-
-        if (description == null) {
-            description = Description.createTestDescription(getTestClass().getJavaClass(),
-                    testName(method), method.getAnnotations());
-            methodDescriptions.putIfAbsent(method, description);
-        }
-
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<FrameworkMethod> getChildren() {
-        return computeTestMethods();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Override in subclasses
     //
-
     /**
      * Returns the methods that run tests. Default implementation returns all
      * methods annotated with {@code @Test} on this class and superclasses that
      * are not overridden.
      */
     protected List<FrameworkMethod> computeTestMethods() {
-        return getTestClass().getAnnotatedMethods(Test.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void collectInitializationErrors(List<Throwable> errors) {
-        super.collectInitializationErrors(errors);
-
-        validateNoNonStaticInnerClass(errors);
-        validateConstructor(errors);
-        validateInstanceMethods(errors);
-        validateFields(errors);
-        validateMethods(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void validateNoNonStaticInnerClass(List<Throwable> errors) {
-        if (getTestClass().isANonStaticInnerClass()) {
-            String gripe = "The inner class " + getTestClass().getName()
-                    + " is not static.";
-            errors.add(new Exception(gripe));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,8 +119,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * different validation rules.
      */
     protected void validateConstructor(List<Throwable> errors) {
-        validateOnlyOneConstructor(errors);
-        validateZeroArgConstructor(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,10 +127,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * (do not override)
      */
     protected void validateOnlyOneConstructor(List<Throwable> errors) {
-        if (!hasOneConstructor()) {
-            String gripe = "Test class should have exactly one public constructor";
-            errors.add(new Exception(gripe));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,12 +135,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * parameters (do not override)
      */
     protected void validateZeroArgConstructor(List<Throwable> errors) {
-        if (!getTestClass().isANonStaticInnerClass()
-                && hasOneConstructor()
-                && (getTestClass().getOnlyConstructor().getParameterTypes().length != 0)) {
-            String gripe = "Test class should have exactly one public zero-argument constructor";
-            errors.add(new Exception(gripe));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasOneConstructor() {
@@ -186,14 +152,13 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
         validatePublicVoidNoArgMethods(After.class, false, errors);
         validatePublicVoidNoArgMethods(Before.class, false, errors);
         validateTestMethods(errors);
-
         if (computeTestMethods().size() == 0) {
             errors.add(new Exception("No runnable methods"));
         }
     }
 
     protected void validateFields(List<Throwable> errors) {
-        RULE_VALIDATOR.validate(getTestClass(), errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateMethods(List<Throwable> errors) {
@@ -205,7 +170,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * is not a public, void instance method with no arguments.
      */
     protected void validateTestMethods(List<Throwable> errors) {
-        validatePublicVoidNoArgMethods(Test.class, false, errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +179,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * one exists).
      */
     protected Object createTest() throws Exception {
-        return getTestClass().getOnlyConstructor().newInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,7 +187,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * Default implementation is the method's name
      */
     protected String testName(FrameworkMethod method) {
-        return method.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,36 +223,17 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * or the implementations creating each sub-statement.
      */
     protected Statement methodBlock(FrameworkMethod method) {
-        Object test;
-        try {
-            test = new ReflectiveCallable() {
-                @Override
-                protected Object runReflectiveCall() throws Throwable {
-                    return createTest();
-                }
-            }.run();
-        } catch (Throwable e) {
-            return new Fail(e);
-        }
-
-        Statement statement = methodInvoker(method, test);
-        statement = possiblyExpectingExceptions(method, test, statement);
-        statement = withPotentialTimeout(method, test, statement);
-        statement = withBefores(method, test, statement);
-        statement = withAfters(method, test, statement);
-        statement = withRules(method, test, statement);
-        return statement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Statement builders
     //
-
     /**
      * Returns a {@link Statement} that invokes {@code method} on {@code test}
      */
     protected Statement methodInvoker(FrameworkMethod method, Object test) {
-        return new InvokeMethod(method, test);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,11 +242,8 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * throws an exception of the correct type, and throw an exception
      * otherwise.
      */
-    protected Statement possiblyExpectingExceptions(FrameworkMethod method,
-            Object test, Statement next) {
-        Test annotation = method.getAnnotation(Test.class);
-        return expectsException(annotation) ? new ExpectException(next,
-                getExpectedException(annotation)) : next;
+    protected Statement possiblyExpectingExceptions(FrameworkMethod method, Object test, Statement next) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,15 +252,12 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * takes more than the specified number of milliseconds.
      */
     @Deprecated
-    protected Statement withPotentialTimeout(FrameworkMethod method,
-            Object test, Statement next) {
+    protected Statement withPotentialTimeout(FrameworkMethod method, Object test, Statement next) {
         long timeout = getTimeout(method.getAnnotation(Test.class));
         if (timeout <= 0) {
             return next;
         }
-        return FailOnTimeout.builder()
-               .withTimeout(timeout, TimeUnit.MILLISECONDS)
-               .build(next);
+        return FailOnTimeout.builder().withTimeout(timeout, TimeUnit.MILLISECONDS).build(next);
     }
 
     /**
@@ -325,12 +265,8 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * methods on this class and superclasses before running {@code next}; if
      * any throws an Exception, stop execution and pass the exception on.
      */
-    protected Statement withBefores(FrameworkMethod method, Object target,
-            Statement statement) {
-        List<FrameworkMethod> befores = getTestClass().getAnnotatedMethods(
-                Before.class);
-        return befores.isEmpty() ? statement : new RunBefores(statement,
-                befores, target);
+    protected Statement withBefores(FrameworkMethod method, Object target, Statement statement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,26 +276,19 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * are combined, if necessary, with exceptions from After methods into a
      * {@link MultipleFailureException}.
      */
-    protected Statement withAfters(FrameworkMethod method, Object target,
-            Statement statement) {
-        List<FrameworkMethod> afters = getTestClass().getAnnotatedMethods(
-                After.class);
-        return afters.isEmpty() ? statement : new RunAfters(statement, afters,
-                target);
+    protected Statement withAfters(FrameworkMethod method, Object target, Statement statement) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Statement withRules(FrameworkMethod method, Object target,
-            Statement statement) {
+    private Statement withRules(FrameworkMethod method, Object target, Statement statement) {
         List<TestRule> testRules = getTestRules(target);
         Statement result = statement;
         result = withMethodRules(method, testRules, target, result);
         result = withTestRules(method, testRules, result);
-
         return result;
     }
 
-    private Statement withMethodRules(FrameworkMethod method, List<TestRule> testRules,
-            Object target, Statement result) {
+    private Statement withMethodRules(FrameworkMethod method, List<TestRule> testRules, Object target, Statement result) {
         for (org.junit.rules.MethodRule each : getMethodRules(target)) {
             if (!testRules.contains(each)) {
                 result = each.apply(result, method, target);
@@ -378,13 +307,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      *         test
      */
     protected List<MethodRule> rules(Object target) {
-        List<MethodRule> rules = getTestClass().getAnnotatedMethodValues(target, 
-                Rule.class, MethodRule.class);
-        
-        rules.addAll(getTestClass().getAnnotatedFieldValues(target,
-                Rule.class, MethodRule.class));
-        
-        return rules;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -395,10 +318,8 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      * @return a RunRules statement if any class-level {@link Rule}s are
      *         found, or the base statement
      */
-    private Statement withTestRules(FrameworkMethod method, List<TestRule> testRules,
-            Statement statement) {
-        return testRules.isEmpty() ? statement :
-                new RunRules(statement, testRules, describeChild(method));
+    private Statement withTestRules(FrameworkMethod method, List<TestRule> testRules, Statement statement) {
+        return testRules.isEmpty() ? statement : new RunRules(statement, testRules, describeChild(method));
     }
 
     /**
@@ -407,13 +328,7 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
      *         test
      */
     protected List<TestRule> getTestRules(Object target) {
-        List<TestRule> result = getTestClass().getAnnotatedMethodValues(target,
-                Rule.class, TestRule.class);
-
-        result.addAll(getTestClass().getAnnotatedFieldValues(target,
-                Rule.class, TestRule.class));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Class<? extends Throwable> getExpectedException(Test annotation) {

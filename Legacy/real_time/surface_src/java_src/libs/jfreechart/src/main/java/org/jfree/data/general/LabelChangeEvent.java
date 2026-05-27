@@ -37,11 +37,9 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.data.general;
 
 import java.util.EventObject;
-
 import org.jfree.data.extension.DatasetCursor;
 import org.jfree.data.extension.DatasetLabelExtension;
 import org.jfree.data.extension.DatasetSelectionExtension;
@@ -51,32 +49,28 @@ import org.jfree.data.extension.DatasetSelectionExtension;
  *
  * @author zinsmaie
  */
-public class LabelChangeEvent<CURSOR extends DatasetCursor> 
-        extends EventObject {
+public class LabelChangeEvent<CURSOR extends DatasetCursor> extends EventObject {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = 2289987249349231381L;
 
     /**
-     * Constructs a new event. 
+     * Constructs a new event.
      *
-     * @param source the source of the event aka the label extension that 
-     *     changed (the object has to be of type DatasetLabelExtension and 
+     * @param source the source of the event aka the label extension that
+     *     changed (the object has to be of type DatasetLabelExtension and
      * must not be null!)
      */
-     public LabelChangeEvent(Object source) {
-          super(source);
-     }
+    public LabelChangeEvent(Object source) {
+        super(source);
+    }
 
     /**
      * @return the label selection extension that triggered the event.
      */
     public DatasetSelectionExtension<CURSOR> getLabelExtension() {
-         if (getSource() instanceof DatasetLabelExtension) {
-              return (DatasetSelectionExtension<CURSOR>) this.getSource();
-         }
-         //implementation error
-         return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

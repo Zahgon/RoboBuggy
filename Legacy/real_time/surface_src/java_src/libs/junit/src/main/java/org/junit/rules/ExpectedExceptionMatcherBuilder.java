@@ -2,10 +2,8 @@ package org.junit.rules;
 
 import static org.hamcrest.CoreMatchers.allOf;
 import static org.junit.matchers.JUnitMatchers.isThrowable;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.hamcrest.Matcher;
 
 /**
@@ -16,15 +14,15 @@ class ExpectedExceptionMatcherBuilder {
     private final List<Matcher<?>> matchers = new ArrayList<Matcher<?>>();
 
     void add(Matcher<?> matcher) {
-        matchers.add(matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean expectsThrowable() {
-        return !matchers.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Matcher<Throwable> build() {
-        return isThrowable(allOfTheMatchers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Matcher<Throwable> allOfTheMatchers() {
@@ -34,7 +32,7 @@ class ExpectedExceptionMatcherBuilder {
         return allOf(castedMatchers());
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     private List<Matcher<? super Throwable>> castedMatchers() {
         return new ArrayList<Matcher<? super Throwable>>((List) matchers);
     }

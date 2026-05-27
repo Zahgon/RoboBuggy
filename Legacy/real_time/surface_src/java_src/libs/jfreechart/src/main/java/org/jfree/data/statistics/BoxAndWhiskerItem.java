@@ -42,13 +42,11 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 
 /**
@@ -57,34 +55,54 @@ import org.jfree.chart.util.ObjectUtils;
  */
 public class BoxAndWhiskerItem implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7329649623148167423L;
 
-    /** The mean. */
+    /**
+     * The mean.
+     */
     private Number mean;
 
-    /** The median. */
+    /**
+     * The median.
+     */
     private Number median;
 
-    /** The first quarter. */
+    /**
+     * The first quarter.
+     */
     private Number q1;
 
-    /** The third quarter. */
+    /**
+     * The third quarter.
+     */
     private Number q3;
 
-    /** The minimum regular value. */
+    /**
+     * The minimum regular value.
+     */
     private Number minRegularValue;
 
-    /** The maximum regular value. */
+    /**
+     * The maximum regular value.
+     */
     private Number maxRegularValue;
 
-    /** The minimum outlier. */
+    /**
+     * The minimum outlier.
+     */
     private Number minOutlier;
 
-    /** The maximum outlier. */
+    /**
+     * The maximum outlier.
+     */
     private Number maxOutlier;
 
-    /** The outliers. */
+    /**
+     * The outliers.
+     */
     private List<Number> outliers;
 
     /**
@@ -102,16 +120,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @param maxOutlier  the maximum outlier (<code>null</code> permitted).
      * @param outliers  the outliers (<code>null</code> permitted).
      */
-    public BoxAndWhiskerItem(Number mean,
-                             Number median,
-                             Number q1,
-                             Number q3,
-                             Number minRegularValue,
-                             Number maxRegularValue,
-                             Number minOutlier,
-                             Number maxOutlier,
-                             List<Number> outliers) {
-
+    public BoxAndWhiskerItem(Number mean, Number median, Number q1, Number q3, Number minRegularValue, Number maxRegularValue, Number minOutlier, Number maxOutlier, List<Number> outliers) {
         this.mean = mean;
         this.median = median;
         this.q1 = q1;
@@ -121,7 +130,6 @@ public class BoxAndWhiskerItem implements Serializable {
         this.minOutlier = minOutlier;
         this.maxOutlier = maxOutlier;
         this.outliers = outliers;
-
     }
 
     /**
@@ -139,16 +147,9 @@ public class BoxAndWhiskerItem implements Serializable {
      *
      * @since 1.0.7
      */
-    public BoxAndWhiskerItem(double mean, double median, double q1, double q3,
-            double minRegularValue, double maxRegularValue, double minOutlier,
-            double maxOutlier, List<Number> outliers) {
-
+    public BoxAndWhiskerItem(double mean, double median, double q1, double q3, double minRegularValue, double maxRegularValue, double minOutlier, double maxOutlier, List<Number> outliers) {
         // pass values to other constructor
-        this(new Double(mean), new Double(median), new Double(q1),
-                new Double(q3), new Double(minRegularValue),
-                new Double(maxRegularValue), new Double(minOutlier),
-                new Double(maxOutlier), outliers);
-
+        this(new Double(mean), new Double(median), new Double(q1), new Double(q3), new Double(minRegularValue), new Double(maxRegularValue), new Double(minOutlier), new Double(maxOutlier), outliers);
     }
 
     /**
@@ -157,7 +158,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The mean (possibly <code>null</code>).
      */
     public Number getMean() {
-        return this.mean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +167,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The median (possibly <code>null</code>).
      */
     public Number getMedian() {
-        return this.median;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,7 +176,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The first quartile (possibly <code>null</code>).
      */
     public Number getQ1() {
-        return this.q1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +185,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The third quartile (possibly <code>null</code>).
      */
     public Number getQ3() {
-        return this.q3;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,7 +194,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The minimum regular value (possibly <code>null</code>).
      */
     public Number getMinRegularValue() {
-        return this.minRegularValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +203,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The maximum regular value (possibly <code>null</code>).
      */
     public Number getMaxRegularValue() {
-        return this.maxRegularValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,7 +212,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The minimum outlier (possibly <code>null</code>).
      */
     public Number getMinOutlier() {
-        return this.minOutlier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,7 +221,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return The maximum outlier (possibly <code>null</code>).
      */
     public Number getMaxOutlier() {
-        return this.maxOutlier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,10 +230,7 @@ public class BoxAndWhiskerItem implements Serializable {
      * @return A list of outliers (possibly <code>null</code>).
      */
     public List<Number> getOutliers() {
-        if (this.outliers == null) {
-            return null;
-        }
-        return Collections.unmodifiableList(this.outliers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,8 +241,7 @@ public class BoxAndWhiskerItem implements Serializable {
      */
     @Override
     public String toString() {
-        return super.toString() + "[mean=" + this.mean + ",median="
-                + this.median + ",q1=" + this.q1 + ",q3=" + this.q3 + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,44 +253,6 @@ public class BoxAndWhiskerItem implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof BoxAndWhiskerItem)) {
-            return false;
-        }
-        BoxAndWhiskerItem that = (BoxAndWhiskerItem) obj;
-        if (!ObjectUtils.equal(this.mean, that.mean)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.median, that.median)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.q1, that.q1)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.q3, that.q3)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.minRegularValue,
-                that.minRegularValue)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.maxRegularValue,
-                that.maxRegularValue)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.minOutlier, that.minOutlier)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.maxOutlier, that.maxOutlier)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.outliers, that.outliers)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

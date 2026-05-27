@@ -38,7 +38,6 @@
  * 15-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.geom.Rectangle2D;
@@ -48,19 +47,26 @@ import java.awt.geom.Rectangle2D;
  */
 public enum RectangleEdge {
 
-    /** Top. */
+    /**
+     * Top.
+     */
     TOP("RectangleEdge.TOP"),
-
-    /** Bottom. */
+    /**
+     * Bottom.
+     */
     BOTTOM("RectangleEdge.BOTTOM"),
-
-    /** Left. */
+    /**
+     * Left.
+     */
     LEFT("RectangleEdge.LEFT"),
-
-    /** Right. */
+    /**
+     * Right.
+     */
     RIGHT("RectangleEdge.RIGHT");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -79,7 +85,7 @@ public enum RectangleEdge {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +97,7 @@ public enum RectangleEdge {
      * @return A boolean.
      */
     public static boolean isTopOrBottom(final RectangleEdge edge) {
-        return (edge == RectangleEdge.TOP || edge == RectangleEdge.BOTTOM);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +109,7 @@ public enum RectangleEdge {
      * @return A boolean.
      */
     public static boolean isLeftOrRight(final RectangleEdge edge) {
-        return (edge == RectangleEdge.LEFT || edge == RectangleEdge.RIGHT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,20 +120,7 @@ public enum RectangleEdge {
      * @return The opposite edge.
      */
     public static RectangleEdge opposite(final RectangleEdge edge) {
-        RectangleEdge result = null;
-        if (edge == RectangleEdge.TOP) {
-            result = RectangleEdge.BOTTOM;
-        }
-        else if (edge == RectangleEdge.BOTTOM) {
-            result = RectangleEdge.TOP;
-        }
-        else if (edge == RectangleEdge.LEFT) {
-            result = RectangleEdge.RIGHT;
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            result = RectangleEdge.LEFT;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,22 +131,7 @@ public enum RectangleEdge {
      *
      * @return The coordinate.
      */
-    public static double coordinate(final Rectangle2D rectangle,
-                                    final RectangleEdge edge) {
-        double result = 0.0;
-        if (edge == RectangleEdge.TOP) {
-            result = rectangle.getMinY();
-        }
-        else if (edge == RectangleEdge.BOTTOM) {
-            result = rectangle.getMaxY();
-        }
-        else if (edge == RectangleEdge.LEFT) {
-            result = rectangle.getMinX();
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            result = rectangle.getMaxX();
-        }
-        return result;
+    public static double coordinate(final Rectangle2D rectangle, final RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

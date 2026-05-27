@@ -37,7 +37,6 @@
  * 29-Sep-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
@@ -47,13 +46,16 @@ import java.io.Serializable;
  * A chart entity that represents an annotation on an
  * {@link org.jfree.chart.plot.XYPlot}.
  */
-public class XYAnnotationEntity extends ChartEntity
-                                implements Serializable {
+public class XYAnnotationEntity extends ChartEntity implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2340334068383660799L;
 
-    /** The renderer index. */
+    /**
+     * The renderer index.
+     */
     private int rendererIndex;
 
     /**
@@ -64,8 +66,7 @@ public class XYAnnotationEntity extends ChartEntity
      * @param toolTipText  the tool tip text.
      * @param urlText  the URL text for HTML image maps.
      */
-    public XYAnnotationEntity(Shape hotspot, int rendererIndex,
-                              String toolTipText, String urlText) {
+    public XYAnnotationEntity(Shape hotspot, int rendererIndex, String toolTipText, String urlText) {
         super(hotspot, toolTipText, urlText);
         this.rendererIndex = rendererIndex;
     }
@@ -76,7 +77,7 @@ public class XYAnnotationEntity extends ChartEntity
      * @return The renderer index.
      */
     public int getRendererIndex() {
-        return this.rendererIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +86,7 @@ public class XYAnnotationEntity extends ChartEntity
      * @param index  the item index (zero-based).
      */
     public void setRendererIndex(int index) {
-        this.rendererIndex = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,20 +98,6 @@ public class XYAnnotationEntity extends ChartEntity
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof XYAnnotationEntity)) {
-            return false;
-        }
-        XYAnnotationEntity that = (XYAnnotationEntity) obj;
-        if (this.rendererIndex != that.rendererIndex) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

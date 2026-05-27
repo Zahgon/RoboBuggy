@@ -37,7 +37,6 @@
  * 29-Jul-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.data;
 
 /**
@@ -45,16 +44,22 @@ package org.jfree.data;
  */
 public enum DomainOrder {
 
-    /** No order. */
+    /**
+     * No order.
+     */
     NONE("DomainOrder.NONE"),
-
-    /** Ascending order. */
+    /**
+     * Ascending order.
+     */
     ASCENDING("DomainOrder.ASCENDING"),
-
-    /** Descending order. */
+    /**
+     * Descending order.
+     */
     DESCENDING("DomainOrder.DESCENDING");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -73,7 +78,6 @@ public enum DomainOrder {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

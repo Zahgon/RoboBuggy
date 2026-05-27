@@ -19,31 +19,25 @@ public class PoseGraphsPanel extends RobobuggyGUIContainer {
 
             @Override
             public double getY(Message m) {
-                EncoderMeasurement encM = (EncoderMeasurement) m;
-                return encM.getDistance();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public double getX(Message m) {
-                EncoderMeasurement encM = (EncoderMeasurement) m;
-                return encM.getTimestamp().getTime();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }), 0.5, 0.0, 0.5, 0.5);
         this.addComponent(new RoboBuggyGraph("Steering", NodeChannel.STEERING.getMsgPath(), new RoboBuggyGraph.GetGraphValues() {
 
             @Override
             public double getY(Message m) {
-                SteeringMeasurement strM = (SteeringMeasurement) m;
-                return strM.getAngle();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public double getX(Message m) {
-                SteeringMeasurement strM = (SteeringMeasurement) m;
-                return strM.getTimestamp().getTime();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }), 0.5, 0.0, 0.5, 0.5);
-
-
     }
 }

@@ -43,11 +43,9 @@
  *               in the list (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import org.jfree.chart.axis.NumberComparator;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -70,9 +68,8 @@ public abstract class BoxAndWhiskerCalculator {
      *
      * @return A box-and-whisker item.
      */
-    public static BoxAndWhiskerItem calculateBoxAndWhiskerStatistics(
-                                        List<Number> values) {
-        return calculateBoxAndWhiskerStatistics(values, true);
+    public static BoxAndWhiskerItem calculateBoxAndWhiskerStatistics(List<Number> values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,72 +87,8 @@ public abstract class BoxAndWhiskerCalculator {
      *
      * @since 1.0.3
      */
-    public static BoxAndWhiskerItem calculateBoxAndWhiskerStatistics(
-            List<Number> values, boolean stripNullAndNaNItems) {
-
-        if (values == null) {
-            throw new IllegalArgumentException("Null 'values' argument.");
-        }
-
-        List<Number> vlist;
-        if (stripNullAndNaNItems) {
-            vlist = new ArrayList<Number>(values.size());
-            for (Number n : values) {
-                double v = n.doubleValue();
-                if (!Double.isNaN(v)) {
-                    vlist.add(n);
-                }
-            }
-        }
-        else {
-            vlist = values;
-        }
-        Collections.sort(vlist, new NumberComparator());
-
-        double mean = Statistics.calculateMean(vlist, false);
-        double median = Statistics.calculateMedian(vlist, false);
-        double q1 = calculateQ1(vlist);
-        double q3 = calculateQ3(vlist);
-
-        double interQuartileRange = q3 - q1;
-
-        double upperOutlierThreshold = q3 + (interQuartileRange * 1.5);
-        double lowerOutlierThreshold = q1 - (interQuartileRange * 1.5);
-
-        double upperFaroutThreshold = q3 + (interQuartileRange * 2.0);
-        double lowerFaroutThreshold = q1 - (interQuartileRange * 2.0);
-
-        double minRegularValue = Double.POSITIVE_INFINITY;
-        double maxRegularValue = Double.NEGATIVE_INFINITY;
-        double minOutlier = Double.POSITIVE_INFINITY;
-        double maxOutlier = Double.NEGATIVE_INFINITY;
-        List<Number> outliers = new ArrayList<Number>();
-
-        for (Number number : vlist) {
-            double value = number.doubleValue();
-            if (value > upperOutlierThreshold) {
-                outliers.add(number);
-                if (value > maxOutlier && value <= upperFaroutThreshold) {
-                    maxOutlier = value;
-                }
-            } else if (value < lowerOutlierThreshold) {
-                outliers.add(number);
-                if (value < minOutlier && value >= lowerFaroutThreshold) {
-                    minOutlier = value;
-                }
-            } else {
-                minRegularValue = Math.min(minRegularValue, value);
-                maxRegularValue = Math.max(maxRegularValue, value);
-            }
-            minOutlier = Math.min(minOutlier, minRegularValue);
-            maxOutlier = Math.max(maxOutlier, maxRegularValue);
-        }
-
-        return new BoxAndWhiskerItem(mean, median,
-                q1, q3, minRegularValue,
-                maxRegularValue, minOutlier,
-                maxOutlier, outliers);
-
+    public static BoxAndWhiskerItem calculateBoxAndWhiskerStatistics(List<Number> values, boolean stripNullAndNaNItems) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,27 +104,7 @@ public abstract class BoxAndWhiskerCalculator {
      * @return The first quartile.
      */
     public static double calculateQ1(List<Number> values) {
-        if (values == null) {
-            throw new IllegalArgumentException("Null 'values' argument.");
-        }
-
-        double result = Double.NaN;
-        int count = values.size();
-        if (count > 0) {
-            if (count % 2 == 1) {
-                if (count > 1) {
-                    result = Statistics.calculateMedian(values, 0, count / 2);
-                }
-                else {
-                    result = Statistics.calculateMedian(values, 0, 0);
-                }
-            }
-            else {
-                result = Statistics.calculateMedian(values, 0, count / 2 - 1);
-            }
-
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,27 +119,6 @@ public abstract class BoxAndWhiskerCalculator {
      * @return The third quartile.
      */
     public static double calculateQ3(List<Number> values) {
-        if (values == null) {
-            throw new IllegalArgumentException("Null 'values' argument.");
-        }
-        double result = Double.NaN;
-        int count = values.size();
-        if (count > 0) {
-            if (count % 2 == 1) {
-                if (count > 1) {
-                    result = Statistics.calculateMedian(values, count / 2,
-                            count - 1);
-                }
-                else {
-                    result = Statistics.calculateMedian(values, 0, 0);
-                }
-            }
-            else {
-                result = Statistics.calculateMedian(values, count / 2,
-                        count - 1);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

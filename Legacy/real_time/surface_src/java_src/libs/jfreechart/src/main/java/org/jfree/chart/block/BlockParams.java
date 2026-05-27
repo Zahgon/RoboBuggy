@@ -37,7 +37,6 @@
  * 19-Apr-2005 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 /**
@@ -83,7 +82,7 @@ public class BlockParams implements EntityBlockParams {
      */
     @Override
     public boolean getGenerateEntities() {
-        return this.generateEntities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +91,7 @@ public class BlockParams implements EntityBlockParams {
      * @param generate  the flag.
      */
     public void setGenerateEntities(boolean generate) {
-        this.generateEntities = generate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +101,7 @@ public class BlockParams implements EntityBlockParams {
      * @return The x-translation amount.
      */
     public double getTranslateX() {
-        return this.translateX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +111,7 @@ public class BlockParams implements EntityBlockParams {
      * @param x  the x-translation amount.
      */
     public void setTranslateX(double x) {
-        this.translateX = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +121,7 @@ public class BlockParams implements EntityBlockParams {
      * @return The y-translation amount.
      */
     public double getTranslateY() {
-        return this.translateY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +131,6 @@ public class BlockParams implements EntityBlockParams {
      * @param y  the y-translation amount.
      */
     public void setTranslateY(double y) {
-        this.translateY = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

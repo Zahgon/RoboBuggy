@@ -21,8 +21,9 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 
 public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
-    private static final class OldTestClassAdaptingListener implements
-            TestListener {
+
+    private static final class OldTestClassAdaptingListener implements TestListener {
+
         private final RunNotifier notifier;
 
         private OldTestClassAdaptingListener(RunNotifier notifier) {
@@ -30,17 +31,16 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
         }
 
         public void endTest(Test test) {
-            notifier.fireTestFinished(asDescription(test));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void startTest(Test test) {
-            notifier.fireTestStarted(asDescription(test));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         // Implement junit.framework.TestListener
         public void addError(Test test, Throwable e) {
-            Failure failure = new Failure(asDescription(test), e);
-            notifier.fireTestFailure(failure);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Description asDescription(Test test) {
@@ -64,7 +64,7 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
         }
 
         public void addFailure(Test test, AssertionFailedError t) {
-            addError(test, t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -81,25 +81,22 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
 
     @Override
     public void run(RunNotifier notifier) {
-        TestResult result = new TestResult();
-        result.addListener(createAdaptingListener(notifier));
-        getTest().run(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TestListener createAdaptingListener(final RunNotifier notifier) {
-        return new OldTestClassAdaptingListener(notifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Description getDescription() {
-        return makeDescription(getTest());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Description makeDescription(Test test) {
         if (test instanceof TestCase) {
             TestCase tc = (TestCase) test;
-            return Description.createTestDescription(tc.getClass(), tc.getName(),
-                    getAnnotations(tc));
+            return Description.createTestDescription(tc.getClass(), tc.getName(), getAnnotations(tc));
         } else if (test instanceof TestSuite) {
             TestSuite ts = (TestSuite) test;
             String name = ts.getName() == null ? createSuiteDescription(ts) : ts.getName();
@@ -143,31 +140,11 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
     }
 
     public void filter(Filter filter) throws NoTestsRemainException {
-        if (getTest() instanceof Filterable) {
-            Filterable adapter = (Filterable) getTest();
-            adapter.filter(filter);
-        } else if (getTest() instanceof TestSuite) {
-            TestSuite suite = (TestSuite) getTest();
-            TestSuite filtered = new TestSuite(suite.getName());
-            int n = suite.testCount();
-            for (int i = 0; i < n; i++) {
-                Test test = suite.testAt(i);
-                if (filter.shouldRun(makeDescription(test))) {
-                    filtered.addTest(test);
-                }
-            }
-            setTest(filtered);
-            if (filtered.testCount() == 0) {
-                throw new NoTestsRemainException();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void sort(Sorter sorter) {
-        if (getTest() instanceof Sortable) {
-            Sortable adapter = (Sortable) getTest();
-            adapter.sort(sorter);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setTest(Test test) {

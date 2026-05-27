@@ -74,6 +74,7 @@ import java.lang.reflect.Modifier;
  * @see TestSuite
  */
 public abstract class TestCase extends Assert implements Test {
+
     /**
      * the name of the test case
      */
@@ -98,7 +99,7 @@ public abstract class TestCase extends Assert implements Test {
      * Counts the number of test cases executed by run(TestResult result).
      */
     public int countTestCases() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +108,7 @@ public abstract class TestCase extends Assert implements Test {
      * @see TestResult
      */
     protected TestResult createResult() {
-        return new TestResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,16 +118,14 @@ public abstract class TestCase extends Assert implements Test {
      * @see TestResult
      */
     public TestResult run() {
-        TestResult result = createResult();
-        run(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Runs the test case and collects the results in TestResult.
      */
     public void run(TestResult result) {
-        result.run(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,20 +134,7 @@ public abstract class TestCase extends Assert implements Test {
      * @throws Throwable if any exception is thrown
      */
     public void runBare() throws Throwable {
-        Throwable exception = null;
-        setUp();
-        try {
-            runTest();
-        } catch (Throwable running) {
-            exception = running;
-        } finally {
-            try {
-                tearDown();
-            } catch (Throwable tearingDown) {
-                if (exception == null) exception = tearingDown;
-            }
-        }
-        if (exception != null) throw exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,30 +143,7 @@ public abstract class TestCase extends Assert implements Test {
      * @throws Throwable if any exception is thrown
      */
     protected void runTest() throws Throwable {
-        assertNotNull("TestCase.fName cannot be null", fName); // Some VMs crash when calling getMethod(null,null);
-        Method runMethod = null;
-        try {
-            // use getMethod to get all public inherited
-            // methods. getDeclaredMethods returns all
-            // methods of this class but excludes the
-            // inherited ones.
-            runMethod = getClass().getMethod(fName, (Class[]) null);
-        } catch (NoSuchMethodException e) {
-            fail("Method \"" + fName + "\" not found");
-        }
-        if (!Modifier.isPublic(runMethod.getModifiers())) {
-            fail("Method \"" + fName + "\" should be public");
-        }
-
-        try {
-            runMethod.invoke(this);
-        } catch (InvocationTargetException e) {
-            e.fillInStackTrace();
-            throw e.getTargetException();
-        } catch (IllegalAccessException e) {
-            e.fillInStackTrace();
-            throw e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +152,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertTrue(String message, boolean condition) {
-        Assert.assertTrue(message, condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +161,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertTrue(boolean condition) {
-        Assert.assertTrue(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +170,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertFalse(String message, boolean condition) {
-        Assert.assertFalse(message, condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,7 +179,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertFalse(boolean condition) {
-        Assert.assertFalse(condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +187,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void fail(String message) {
-        Assert.fail(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +195,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void fail() {
-        Assert.fail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,7 +204,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, Object expected, Object actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,7 +213,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(Object expected, Object actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,7 +221,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, String expected, String actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,7 +229,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String expected, String actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,7 +239,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, double expected, double actual, double delta) {
-        Assert.assertEquals(message, expected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,7 +248,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(double expected, double actual, double delta) {
-        Assert.assertEquals(expected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,7 +258,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, float expected, float actual, float delta) {
-        Assert.assertEquals(message, expected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,7 +267,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(float expected, float actual, float delta) {
-        Assert.assertEquals(expected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,7 +276,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, long expected, long actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,7 +284,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(long expected, long actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,7 +293,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, boolean expected, boolean actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,7 +301,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(boolean expected, boolean actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,7 +310,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, byte expected, byte actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,7 +318,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(byte expected, byte actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,7 +327,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, char expected, char actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,7 +335,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(char expected, char actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,7 +344,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, short expected, short actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,7 +352,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(short expected, short actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -398,7 +361,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(String message, int expected, int actual) {
-        Assert.assertEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -406,7 +369,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertEquals(int expected, int actual) {
-        Assert.assertEquals(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,7 +377,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertNotNull(Object object) {
-        Assert.assertNotNull(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +386,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertNotNull(String message, Object object) {
-        Assert.assertNotNull(message, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,7 +398,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertNull(Object object) {
-        Assert.assertNull(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -444,7 +407,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertNull(String message, Object object) {
-        Assert.assertNull(message, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -453,7 +416,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertSame(String message, Object expected, Object actual) {
-        Assert.assertSame(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -462,7 +425,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertSame(Object expected, Object actual) {
-        Assert.assertSame(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -472,7 +435,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertNotSame(String message, Object expected, Object actual) {
-        Assert.assertNotSame(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -481,27 +444,27 @@ public abstract class TestCase extends Assert implements Test {
      */
     @SuppressWarnings("deprecation")
     public static void assertNotSame(Object expected, Object actual) {
-        Assert.assertNotSame(expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("deprecation")
     public static void failSame(String message) {
-        Assert.failSame(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("deprecation")
     public static void failNotSame(String message, Object expected, Object actual) {
-        Assert.failNotSame(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("deprecation")
     public static void failNotEquals(String message, Object expected, Object actual) {
-        Assert.failNotEquals(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("deprecation")
     public static String format(String message, Object expected, Object actual) {
-        return Assert.format(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -509,6 +472,7 @@ public abstract class TestCase extends Assert implements Test {
      * This method is called before a test is executed.
      */
     protected void setUp() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -516,6 +480,7 @@ public abstract class TestCase extends Assert implements Test {
      * This method is called after a test is executed.
      */
     protected void tearDown() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -523,7 +488,7 @@ public abstract class TestCase extends Assert implements Test {
      */
     @Override
     public String toString() {
-        return getName() + "(" + getClass().getName() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -532,7 +497,7 @@ public abstract class TestCase extends Assert implements Test {
      * @return the name of the TestCase
      */
     public String getName() {
-        return fName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -541,6 +506,6 @@ public abstract class TestCase extends Assert implements Test {
      * @param name the name to set
      */
     public void setName(String name) {
-        fName = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

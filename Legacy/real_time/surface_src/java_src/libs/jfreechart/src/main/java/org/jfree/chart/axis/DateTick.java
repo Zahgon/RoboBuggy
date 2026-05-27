@@ -41,11 +41,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.util.Date;
-
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
@@ -55,7 +53,9 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class DateTick extends ValueTick {
 
-    /** The date. */
+    /**
+     * The date.
+     */
     private Date date;
 
     /**
@@ -68,9 +68,7 @@ public class DateTick extends ValueTick {
      * @param rotationAnchor  defines the rotation point relative to the text.
      * @param angle  the rotation angle (in radians).
      */
-    public DateTick(Date date, String label,
-                    TextAnchor textAnchor, TextAnchor rotationAnchor,
-                    double angle) {
+    public DateTick(Date date, String label, TextAnchor textAnchor, TextAnchor rotationAnchor, double angle) {
         this(TickType.MAJOR, date, label, textAnchor, rotationAnchor, angle);
     }
 
@@ -87,11 +85,8 @@ public class DateTick extends ValueTick {
      *
      * @since 1.0.12
      */
-    public DateTick(TickType tickType, Date date, String label,
-                    TextAnchor textAnchor, TextAnchor rotationAnchor,
-                    double angle) {
-        super(tickType, date.getTime(), label, textAnchor, rotationAnchor,
-                angle);
+    public DateTick(TickType tickType, Date date, String label, TextAnchor textAnchor, TextAnchor rotationAnchor, double angle) {
+        super(tickType, date.getTime(), label, textAnchor, rotationAnchor, angle);
         ParamChecks.nullNotPermitted(tickType, "tickType");
         this.date = date;
     }
@@ -102,7 +97,7 @@ public class DateTick extends ValueTick {
      * @return The date.
      */
     public Date getDate() {
-        return this.date;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,17 +109,7 @@ public class DateTick extends ValueTick {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DateTick)) {
-            return false;
-        }
-        DateTick that = (DateTick) obj;
-        if (!ObjectUtils.equal(this.date, that.date)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +119,6 @@ public class DateTick extends ValueTick {
      */
     @Override
     public int hashCode() {
-        return this.date.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

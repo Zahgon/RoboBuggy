@@ -42,7 +42,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.Graphics2D;
@@ -55,7 +54,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.PublicCloneable;
@@ -75,10 +73,11 @@ import org.jfree.data.xy.XYDataset;
  *
  * @since 1.0.13
  */
-public class SamplingXYLineRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
+public class SamplingXYLineRenderer extends AbstractXYItemRenderer implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
 
-    /** The shape that is used to represent a line in the legend. */
+    /**
+     * The shape that is used to represent a line in the legend.
+     */
     private transient Shape legendLine;
 
     /**
@@ -99,7 +98,7 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
      */
     @Override
     public int getPassCount() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,7 +108,9 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
      */
     public static class State extends XYItemRendererState {
 
-        /** The path for the current series. */
+        /**
+         * The path for the current series.
+         */
         GeneralPath seriesPath;
 
         /**
@@ -124,19 +125,29 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
          */
         double dX = 1.0;
 
-        /** The last x-coordinate visited by the seriesPath. */
+        /**
+         * The last x-coordinate visited by the seriesPath.
+         */
         double lastX;
 
-        /** The initial y-coordinate for the current x-coordinate. */
+        /**
+         * The initial y-coordinate for the current x-coordinate.
+         */
         double openY = 0.0;
 
-        /** The highest y-coordinate for the current x-coordinate. */
+        /**
+         * The highest y-coordinate for the current x-coordinate.
+         */
         double highY = 0.0;
 
-        /** The lowest y-coordinate for the current x-coordinate. */
+        /**
+         * The lowest y-coordinate for the current x-coordinate.
+         */
         double lowY = 0.0;
 
-        /** The final y-coordinate for the current x-coordinate. */
+        /**
+         * The final y-coordinate for the current x-coordinate.
+         */
         double closeY = 0.0;
 
         /**
@@ -166,15 +177,9 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
          * @param passCount  the number of passes.
          */
         @Override
-        public void startSeriesPass(XYDataset dataset, int series,
-                int firstItem, int lastItem, int pass, int passCount) {
-            this.seriesPath.reset();
-            this.intervalPath.reset();
-            this.lastPointGood = false;
-            super.startSeriesPass(dataset, series, firstItem, lastItem, pass,
-                    passCount);
+        public void startSeriesPass(XYDataset dataset, int series, int firstItem, int lastItem, int pass, int passCount) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -194,20 +199,8 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
      * @return The renderer state.
      */
     @Override
-    public XYItemRendererState initialise(Graphics2D g2,
-            Rectangle2D dataArea, XYPlot plot, XYDataset data,
-            PlotRenderingInfo info) {
-
-        double dpi = 72;
-    //        Integer dpiVal = (Integer) g2.getRenderingHint(HintKey.DPI);
-    //        if (dpiVal != null) {
-    //            dpi = dpiVal.intValue();
-    //        }
-        State state = new State(info);
-        state.seriesPath = new GeneralPath();
-        state.intervalPath = new GeneralPath();
-        state.dX = 72.0 / dpi;
-        return state;
+    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, XYPlot plot, XYDataset data, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,80 +222,8 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state, 
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, 
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        // do nothing if item is not visible
-        if (!getItemVisible(series, item)) {
-            return;
-        }
-        RectangleEdge xAxisLocation = plot.getDomainAxisEdge();
-        RectangleEdge yAxisLocation = plot.getRangeAxisEdge();
-
-        // get the data point...
-        double x1 = dataset.getXValue(series, item);
-        double y1 = dataset.getYValue(series, item);
-        double transX1 = domainAxis.valueToJava2D(x1, dataArea, xAxisLocation);
-        double transY1 = rangeAxis.valueToJava2D(y1, dataArea, yAxisLocation);
-
-        State s = (State) state;
-        // update path to reflect latest point
-        if (!Double.isNaN(transX1) && !Double.isNaN(transY1)) {
-            float x = (float) transX1;
-            float y = (float) transY1;
-            PlotOrientation orientation = plot.getOrientation();
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                x = (float) transY1;
-                y = (float) transX1;
-            }
-            if (s.lastPointGood) {
-                if ((Math.abs(x - s.lastX) > s.dX)) {
-                    s.seriesPath.lineTo(x, y);
-                    if (s.lowY < s.highY) {
-                        s.intervalPath.moveTo((float) s.lastX, (float) s.lowY);
-                        s.intervalPath.lineTo((float) s.lastX, (float) s.highY);
-                    }
-                    s.lastX = x;
-                    s.openY = y;
-                    s.highY = y;
-                    s.lowY = y;
-                    s.closeY = y;
-                }
-                else {
-                    s.highY = Math.max(s.highY, y);
-                    s.lowY = Math.min(s.lowY, y);
-                    s.closeY = y;
-                }
-            }
-            else {
-                s.seriesPath.moveTo(x, y);
-                s.lastX = x;
-                s.openY = y;
-                s.highY = y;
-                s.lowY = y;
-                s.closeY = y;
-            }
-            s.lastPointGood = true;
-        }
-        else {
-            s.lastPointGood = false;
-        }
-        // if this is the last item, draw the path ...
-        if (item == s.getLastItemIndex()) {
-            // draw path
-            PathIterator pi = s.seriesPath.getPathIterator(null);
-            int count = 0;
-            while (!pi.isDone()) {
-                count++;
-                pi.next();
-            }
-            g2.setStroke(getItemStroke(series, item));
-            g2.setPaint(getItemPaint(series, item));
-            g2.draw(s.seriesPath);
-            g2.draw(s.intervalPath);
-        }
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,11 +235,7 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        SamplingXYLineRenderer clone = (SamplingXYLineRenderer) super.clone();
-        if (this.legendLine != null) {
-            clone.legendLine = ShapeUtils.clone(this.legendLine);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,20 +247,7 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof SamplingXYLineRenderer)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        SamplingXYLineRenderer that = (SamplingXYLineRenderer) obj;
-        if (!ShapeUtils.equal(this.legendLine, that.legendLine)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,8 +258,7 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.legendLine = SerialUtils.readShape(stream);
     }
@@ -371,5 +274,4 @@ public class SamplingXYLineRenderer extends AbstractXYItemRenderer
         stream.defaultWriteObject();
         SerialUtils.writeShape(this.legendLine, stream);
     }
-
 }

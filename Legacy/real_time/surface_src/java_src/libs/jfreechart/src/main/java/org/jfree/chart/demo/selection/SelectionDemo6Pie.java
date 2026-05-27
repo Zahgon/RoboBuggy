@@ -4,13 +4,11 @@
  * (C) Copyright 2013, by Object Refinery Limited.
  *
  */
-
 package org.jfree.chart.demo.selection;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.InputEvent;
-
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -20,7 +18,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
-
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -47,32 +44,27 @@ import org.jfree.data.general.SelectionChangeListener;
 /*
  * based on PieChartDemo2
  */
-public class SelectionDemo6Pie extends ApplicationFrame 
-        implements SelectionChangeListener<PieCursor<String>> {
+public class SelectionDemo6Pie extends ApplicationFrame implements SelectionChangeListener<PieCursor<String>> {
 
     private JTable table;
 
     private DefaultTableModel model;
 
     private PieDataset dataset;
-    
+
     public SelectionDemo6Pie(String title) {
         super(title);
         JPanel chartPanel = createDemoPanel();
         chartPanel.setPreferredSize(new java.awt.Dimension(700, 500));
-
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT);
         split.add(chartPanel);
-
-        this.model = new DefaultTableModel(new String[] { "section", "value:"}, 
-                0);
+        this.model = new DefaultTableModel(new String[] { "section", "value:" }, 0);
         this.table = new JTable(this.model);
         TableColumnModel tcm = this.table.getColumnModel();
         JPanel p = new JPanel(new BorderLayout());
         JScrollPane scroller = new JScrollPane(this.table);
         p.add(scroller);
-        p.setBorder(BorderFactory.createCompoundBorder(new TitledBorder(
-                    "Selected Items: "), new EmptyBorder(4, 4, 4, 4)));
+        p.setBorder(BorderFactory.createCompoundBorder(new TitledBorder("Selected Items: "), new EmptyBorder(4, 4, 4, 4)));
         split.add(p);
         setContentPane(split);
     }
@@ -89,9 +81,7 @@ public class SelectionDemo6Pie extends ApplicationFrame
     }
 
     private static JFreeChart createChart(final PieDataset dataset, DatasetSelectionExtension<PieCursor<String>> ext) {
-        JFreeChart chart = ChartFactory.createPieChart("Pie Chart Demo 2",
-                dataset);
-          
+        JFreeChart chart = ChartFactory.createPieChart("Pie Chart Demo 2", dataset);
         final PiePlot plot = (PiePlot) chart.getPlot();
         plot.setSectionPaint("One", new Color(160, 160, 255));
         plot.setSectionPaint("Two", new Color(128, 128, 255 - 32));
@@ -99,92 +89,32 @@ public class SelectionDemo6Pie extends ApplicationFrame
         plot.setSectionPaint("Four", new Color(64, 64, 255 - 96));
         plot.setSectionPaint("Five", new Color(32, 32, 255 - 128));
         plot.setSectionPaint("Six", new Color(0, 0, 255 - 144));
-
         plot.setNoDataMessage("No data available");
-
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator(
-                  "{0} ({2} percent)"));
+        plot.setLabelGenerator(new StandardPieSectionLabelGenerator("{0} ({2} percent)"));
         plot.setLabelBackgroundPaint(new Color(220, 220, 220));
-
-        plot.setLegendLabelToolTipGenerator(new StandardPieSectionLabelGenerator(
-                  "Tooltip for legend item {0}"));
+        plot.setLegendLabelToolTipGenerator(new StandardPieSectionLabelGenerator("Tooltip for legend item {0}"));
         plot.setSimpleLabels(true);
         plot.setInteriorGap(0.1);
-                    
         //pie plots done use abstract renderers need to react to selection on our own
         final PieCursor<String> cursor = new PieCursor<String>();
-
         ext.addChangeListener(new SelectionChangeListener<PieCursor<String>>() {
-            public void selectionChanged(SelectionChangeEvent<PieCursor<String>> event) {                    
-                for (int i = 0; i < dataset.getItemCount(); i++) {
-                    cursor.setPosition((String)dataset.getKey(i));
-                    if (event.getSelectionExtension().isSelected(cursor)) {
-                        plot.setExplodePercent(cursor.key, 0.15);
-                    } else {
-                        plot.setExplodePercent(cursor.key, 0.0);
-                    }
-                }
+
+            public void selectionChanged(SelectionChangeEvent<PieCursor<String>> event) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
         return chart;
     }
 
     public final JPanel createDemoPanel() {
-        this.dataset = createDataset();
-        //extend dataset and add selection change listener for the demo
-        DatasetSelectionExtension<PieCursor<String>> datasetExtension 
-                = new PieDatasetSelectionExtension<String>(this.dataset);
-        datasetExtension.addChangeListener(this);
-          
-        //standard setup
-        JFreeChart chart = createChart(this.dataset, datasetExtension);
-        ChartPanel panel = new ChartPanel(chart);
-        panel.setMouseWheelEnabled(true);
-
-        //add a selection handler with shift modifier for clicking
-        RegionSelectionHandler selectionHandler 
-                = new FreeRegionSelectionHandler();
-        AbstractMouseHandler clickHandler = new MouseClickSelectionHandler(
-                InputEvent.SHIFT_MASK);
-        panel.addMouseHandler(selectionHandler);
-        panel.addMouseHandler(clickHandler);
-        panel.removeMouseHandler(panel.getZoomHandler());
-
-        // add a selection manager
-        DatasetExtensionManager dExManager = new DatasetExtensionManager();
-        dExManager.registerDatasetExtension(datasetExtension);          
-        panel.setSelectionManager(new EntitySelectionManager(panel, 
-                new Dataset[] { dataset }, dExManager));
-          
-        return panel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-     
-    public void selectionChanged(SelectionChangeEvent<PieCursor<String>> 
-            event) {
-        while (this.model.getRowCount() > 0) {
-            this.model.removeRow(0);
-        }
 
-        PieDatasetSelectionExtension<String> ext 
-                = (PieDatasetSelectionExtension<String>) 
-                event.getSelectionExtension(); 
-        DatasetIterator<PieCursor<String>> iter = ext.getSelectionIterator(
-                true);
-         
-        while (iter.hasNext()) {
-            PieCursor<String> dc = iter.next();
-            this.model.addRow(new Object[] {dc.key, this.dataset.getValue(
-                    dc.key)});
-        }
+    public void selectionChanged(SelectionChangeEvent<PieCursor<String>> event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) {
-        SelectionDemo6Pie demo = new SelectionDemo6Pie(
-                "JFreeChart: SelectionDemo6Pie.java");
-        demo.pack();
-        WindowUtils.centerFrameOnScreen(demo);
-        demo.setVisible(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

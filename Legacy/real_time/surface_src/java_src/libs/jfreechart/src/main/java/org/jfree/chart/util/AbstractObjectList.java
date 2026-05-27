@@ -41,7 +41,6 @@
  * 15-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  * 
  */
-
 package org.jfree.chart.util;
 
 import java.io.IOException;
@@ -55,19 +54,29 @@ import java.util.Arrays;
  */
 public class AbstractObjectList<T> implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7789833772597351595L;
-    
-    /** The default initial capacity of the list. */
+
+    /**
+     * The default initial capacity of the list.
+     */
     public static final int DEFAULT_INITIAL_CAPACITY = 8;
 
-    /** Storage for the objects. */
+    /**
+     * Storage for the objects.
+     */
     private transient Object[] objects;
 
-    /** The current list size. */
+    /**
+     * The current list size.
+     */
     private int size = 0;
 
-    /** The default increment. */
+    /**
+     * The default increment.
+     */
     private int increment = DEFAULT_INITIAL_CAPACITY;
 
     /**
@@ -83,12 +92,12 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      * @param initialCapacity  the initial capacity.
      */
     protected AbstractObjectList(final int initialCapacity) {
-        this (initialCapacity, initialCapacity);
+        this(initialCapacity, initialCapacity);
     }
 
     /**
      * Creates a new list.
-     * 
+     *
      * @param initialCapacity  the initial capacity.
      * @param increment  the increment.
      */
@@ -98,7 +107,7 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
     }
 
     /**
-     * Returns the object at the specified index, if there is one, or 
+     * Returns the object at the specified index, if there is one, or
      * <code>null</code>.
      *
      * @param index  the object index.
@@ -106,11 +115,7 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      * @return The object or <code>null</code>.
      */
     protected T get(final int index) {
-        T result = null;
-        if (index >= 0 && index < this.size) {
-            result = (T)this.objects[index];
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,24 +125,14 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      * @param object  the object (<code>null</code> permitted).
      */
     protected void set(int index, T object) {
-        if (index < 0) {
-            throw new IllegalArgumentException("Requires index >= 0.");
-        }
-        if (index >= this.objects.length) {
-            Object[] enlarged = new Object[index + this.increment];
-            System.arraycopy(this.objects, 0, enlarged, 0, this.objects.length);
-            this.objects = enlarged;
-        }
-        this.objects[index] = object;
-        this.size = Math.max(this.size, index + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears the list.
      */
     public void clear() {
-        Arrays.fill(this.objects, null);
-        this.size = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +141,7 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      * @return The size of the list.
      */
     public int size() {
-        return this.size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,37 +153,19 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      * @return The index or -1.
      */
     protected int indexOf(T object) {
-        for (int index = 0; index < this.size; index++) {
-            if (this.objects[index] == object) {
-                return (index);
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tests this list for equality with another object.
      *
      * @param obj  the object to test.
-     * 
+     *
      * @return A boolean.
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractObjectList)) {
-            return false;
-        }
-        AbstractObjectList<?> other = (AbstractObjectList<?>) obj;
-        int listSize = size();
-        for (int i = 0; i < listSize; i++) {
-           if (!ObjectUtils.equal(get(i), other.get(i))) {
-               return false;
-           }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,27 +175,21 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Clones the list of objects.  The objects in the list are not cloned, so 
+     * Clones the list of objects.  The objects in the list are not cloned, so
      * this is method makes a 'shallow' copy of the list.
      *
      * @return A clone.
-     * 
-     * @throws CloneNotSupportedException if an item in the list does not 
+     *
+     * @throws CloneNotSupportedException if an item in the list does not
      *         support cloning.
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractObjectList<?> clone = (AbstractObjectList<?>) super.clone();
-        if (this.objects != null) {
-            clone.objects = new Object[this.objects.length];
-            System.arraycopy(this.objects, 0, clone.objects, 
-                    0, this.objects.length);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,9 +199,7 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      *
      * @throws IOException  if there is an I/O error.
      */
-    private void writeObject(ObjectOutputStream stream) 
-        throws IOException {
-
+    private void writeObject(ObjectOutputStream stream) throws IOException {
         stream.defaultWriteObject();
         int count = size();
         stream.writeInt(count);
@@ -244,7 +213,7 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
             }
         }
     }
-    
+
     /**
      * Provides serialization support.
      *
@@ -253,17 +222,15 @@ public class AbstractObjectList<T> implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream) 
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.objects = new Object[this.size];
         int count = stream.readInt();
         for (int i = 0; i < count; i++) {
             int index = stream.readInt();
             if (index != -1) {
-                set(index, (T)stream.readObject());
+                set(index, (T) stream.readObject());
             }
         }
     }
-  
 }

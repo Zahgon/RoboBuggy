@@ -14,6 +14,7 @@ import java.util.Date;
 public class BrakeMessage extends BaseMessage {
 
     public static final String VERSION_ID = "brakeV0.1";
+
     private boolean down;
 
     /**
@@ -22,7 +23,7 @@ public class BrakeMessage extends BaseMessage {
      * @param brakeValue the current value of the brakes
      */
     public BrakeMessage(int brakeValue) {
-        switch (brakeValue) {
+        switch(brakeValue) {
             case 0:
                 down = false;
                 break;
@@ -50,13 +51,13 @@ public class BrakeMessage extends BaseMessage {
      * @return whether the brakes are down
      */
     public boolean isDown() {
-        return down;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param down the state to set the brakes to
      */
     public void setDown(boolean down) {
-        this.down = down;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

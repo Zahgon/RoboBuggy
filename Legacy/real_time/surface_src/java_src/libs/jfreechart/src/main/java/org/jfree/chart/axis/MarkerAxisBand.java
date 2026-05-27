@@ -45,7 +45,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.AlphaComposite;
@@ -58,7 +57,6 @@ import java.awt.font.LineMetrics;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.plot.IntervalMarker;
@@ -69,28 +67,44 @@ import org.jfree.chart.text.TextUtilities;
  */
 public class MarkerAxisBand implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -1729482413886398919L;
 
-    /** The axis that the band belongs to. */
+    /**
+     * The axis that the band belongs to.
+     */
     private NumberAxis axis;
 
-    /** The top outer gap. */
+    /**
+     * The top outer gap.
+     */
     private double topOuterGap;
 
-    /** The top inner gap. */
+    /**
+     * The top inner gap.
+     */
     private double topInnerGap;
 
-    /** The bottom outer gap. */
+    /**
+     * The bottom outer gap.
+     */
     private double bottomOuterGap;
 
-    /** The bottom inner gap. */
+    /**
+     * The bottom inner gap.
+     */
     private double bottomInnerGap;
 
-    /** The font. */
+    /**
+     * The font.
+     */
     private Font font;
 
-    /** Storage for the markers. */
+    /**
+     * Storage for the markers.
+     */
     private List<IntervalMarker> markers;
 
     /**
@@ -103,10 +117,7 @@ public class MarkerAxisBand implements Serializable {
      * @param bottomInnerGap  the bottom inner gap.
      * @param font  the font.
      */
-    public MarkerAxisBand(NumberAxis axis,
-                          double topOuterGap, double topInnerGap,
-                          double bottomOuterGap, double bottomInnerGap,
-                          Font font) {
+    public MarkerAxisBand(NumberAxis axis, double topOuterGap, double topInnerGap, double bottomOuterGap, double bottomInnerGap, Font font) {
         this.axis = axis;
         this.topOuterGap = topOuterGap;
         this.topInnerGap = topInnerGap;
@@ -122,7 +133,7 @@ public class MarkerAxisBand implements Serializable {
      * @param marker  the marker.
      */
     public void addMarker(IntervalMarker marker) {
-        this.markers.add(marker);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,17 +144,7 @@ public class MarkerAxisBand implements Serializable {
      * @return The height of the band.
      */
     public double getHeight(Graphics2D g2) {
-
-        double result = 0.0;
-        if (this.markers.size() > 0) {
-            LineMetrics metrics = this.font.getLineMetrics(
-                "123g", g2.getFontRenderContext()
-            );
-            result = this.topOuterGap + this.topInnerGap + metrics.getHeight()
-                     + this.bottomInnerGap + this.bottomOuterGap;
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,9 +155,7 @@ public class MarkerAxisBand implements Serializable {
      * @param font  the font.
      * @param text  the text.
      */
-    private void drawStringInRect(Graphics2D g2, Rectangle2D bounds, Font font,
-                                  String text) {
-
+    private void drawStringInRect(Graphics2D g2, Rectangle2D bounds, Font font, String text) {
         g2.setFont(font);
         FontMetrics fm = g2.getFontMetrics(font);
         Rectangle2D r = TextUtilities.getTextBounds(text, g2, fm);
@@ -164,13 +163,8 @@ public class MarkerAxisBand implements Serializable {
         if (r.getWidth() < bounds.getWidth()) {
             x = x + (bounds.getWidth() - r.getWidth()) / 2;
         }
-        LineMetrics metrics = font.getLineMetrics(
-            text, g2.getFontRenderContext()
-        );
-        g2.drawString(
-            text, (float) x, (float) (bounds.getMaxY()
-                - this.bottomInnerGap - metrics.getDescent())
-        );
+        LineMetrics metrics = font.getLineMetrics(text, g2.getFontRenderContext());
+        g2.drawString(text, (float) x, (float) (bounds.getMaxY() - this.bottomInnerGap - metrics.getDescent()));
     }
 
     /**
@@ -182,42 +176,8 @@ public class MarkerAxisBand implements Serializable {
      * @param x  the x-coordinate.
      * @param y  the y-coordinate.
      */
-    public void draw(Graphics2D g2, Rectangle2D plotArea, Rectangle2D dataArea,
-                     double x, double y) {
-
-        double h = getHeight(g2);
-        for (IntervalMarker marker : this.markers) {
-            double start = Math.max(
-                    marker.getStartValue(), this.axis.getRange().getLowerBound()
-            );
-            double end = Math.min(
-                    marker.getEndValue(), this.axis.getRange().getUpperBound()
-            );
-            double s = this.axis.valueToJava2D(
-                    start, dataArea, RectangleEdge.BOTTOM
-            );
-            double e = this.axis.valueToJava2D(
-                    end, dataArea, RectangleEdge.BOTTOM
-            );
-            Rectangle2D r = new Rectangle2D.Double(
-                    s, y + this.topOuterGap, e - s,
-                    h - this.topOuterGap - this.bottomOuterGap
-            );
-
-            Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, marker.getAlpha())
-            );
-            g2.setPaint(marker.getPaint());
-            g2.fill(r);
-            g2.setPaint(marker.getOutlinePaint());
-            g2.draw(r);
-            g2.setComposite(originalComposite);
-
-            g2.setPaint(Color.BLACK);
-            drawStringInRect(g2, r, this.font, marker.getLabel());
-        }
-
+    public void draw(Graphics2D g2, Rectangle2D plotArea, Rectangle2D dataArea, double x, double y) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,32 +190,7 @@ public class MarkerAxisBand implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MarkerAxisBand)) {
-            return false;
-        }
-        MarkerAxisBand that = (MarkerAxisBand) obj;
-        if (this.topOuterGap != that.topOuterGap) {
-            return false;
-        }
-        if (this.topInnerGap != that.topInnerGap) {
-            return false;
-        }
-        if (this.bottomInnerGap != that.bottomInnerGap) {
-            return false;
-        }
-        if (this.bottomOuterGap != that.bottomOuterGap) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.font, that.font)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.markers, that.markers)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,10 +200,6 @@ public class MarkerAxisBand implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 37;
-        result = 19 * result + this.font.hashCode();
-        result = 19 * result + this.markers.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

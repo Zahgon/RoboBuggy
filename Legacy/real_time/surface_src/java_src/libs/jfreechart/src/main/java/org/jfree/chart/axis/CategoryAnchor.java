@@ -37,7 +37,6 @@
  * 04-Jul-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 /**
@@ -46,16 +45,22 @@ package org.jfree.chart.axis;
  */
 public enum CategoryAnchor {
 
-    /** Start of period. */
+    /**
+     * Start of period.
+     */
     START("CategoryAnchor.START"),
-
-    /** Middle of period. */
+    /**
+     * Middle of period.
+     */
     MIDDLE("CategoryAnchor.MIDDLE"),
-
-    /** End of period. */
+    /**
+     * End of period.
+     */
     END("CategoryAnchor.END");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -74,7 +79,6 @@ public enum CategoryAnchor {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

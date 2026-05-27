@@ -22,15 +22,11 @@ public final class ConfigRobot extends AbstractRobot {
      * @return a reference to the one instance of the {@link Robot} object
      */
     public static AbstractRobot getInstance() {
-        if (instance == null) {
-            instance = new ConfigRobot();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ConfigRobot() {
         super();
-
         RobobuggyJFrame mainWindow = new RobobuggyJFrame("MainWindow", 1.0, 1.0);
         Gui.getInstance().addWindow(mainWindow);
         RobobuggyGUITabs tabs = new RobobuggyGUITabs();
@@ -39,5 +35,4 @@ public final class ConfigRobot extends AbstractRobot {
         mainWindow.addComponent(tabs, 0.0, 0.0, 1.0, 1.0);
         Gui.getInstance().fixPaint();
     }
-}	
-
+}

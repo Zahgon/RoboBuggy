@@ -7,17 +7,16 @@ import com.roboclub.robobuggy.nodes.sensors.RBSMConfigReader;
  */
 public class RBSerialMessage {
 
-
     private int headerNumber;
-    private int dataBytes;
 
+    private int dataBytes;
 
     /**
      * @param headerName the name of the header as it appears in the text file
      * @return the byte for that header name
      */
     public static synchronized byte getHeaderByte(String headerName) {
-        return RBSMConfigReader.getInstance().getHeaders().get(headerName).getAsByte();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +48,7 @@ public class RBSerialMessage {
      * @return the header int of the {@link RBSerialMessage}
      */
     public int getHeaderNumber() {
-        return headerNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,8 +57,6 @@ public class RBSerialMessage {
      * @return the payload bytes of the {@link RBSerialMessage}
      */
     public int getDataWord() {
-        return dataBytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

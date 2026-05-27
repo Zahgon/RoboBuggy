@@ -4,14 +4,15 @@ import java.util.Date;
 
 /**
  * Message for passing IMU linear acceleration measurements within BuggyROS
- *
  */
 public class IMULinearAccelerationMessage extends BaseMessage {
 
     public static final String VERSION_ID = "LinearAccelerationV0.0";
 
     private double x;
+
     private double y;
+
     private double z;
 
     /**
@@ -34,7 +35,7 @@ public class IMULinearAccelerationMessage extends BaseMessage {
      * @return the x value of the {@link IMULinearAccelerationMessage}
      */
     public double getX() {
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,7 +44,7 @@ public class IMULinearAccelerationMessage extends BaseMessage {
      * @return the y value of the {@link IMULinearAccelerationMessage}
      */
     public double getY() {
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +53,6 @@ public class IMULinearAccelerationMessage extends BaseMessage {
      * @return the z value of the {@link IMULinearAccelerationMessage}
      */
     public double getZ() {
-        return z;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

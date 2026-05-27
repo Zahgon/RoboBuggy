@@ -43,11 +43,9 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.PublicCloneable;
 
 /**
@@ -58,13 +56,19 @@ import org.jfree.chart.util.PublicCloneable;
  */
 public class Size2D implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2558191683786418168L;
 
-    /** The width. */
+    /**
+     * The width.
+     */
     public double width;
 
-    /** The height. */
+    /**
+     * The height.
+     */
     public double height;
 
     /**
@@ -91,7 +95,7 @@ public class Size2D implements Cloneable, PublicCloneable, Serializable {
      * @return The width.
      */
     public double getWidth() {
-        return this.width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +104,7 @@ public class Size2D implements Cloneable, PublicCloneable, Serializable {
      * @param width  the width.
      */
     public void setWidth(final double width) {
-        this.width = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,7 +113,7 @@ public class Size2D implements Cloneable, PublicCloneable, Serializable {
      * @return The height.
      */
     public double getHeight() {
-        return this.height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +122,7 @@ public class Size2D implements Cloneable, PublicCloneable, Serializable {
      * @param height  the height.
      */
     public void setHeight(final double height) {
-        this.height = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +133,7 @@ public class Size2D implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public String toString() {
-        return "Size2D[width=" + this.width + ", height=" + this.height + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,20 +145,7 @@ public class Size2D implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof Size2D)) {
-            return false;
-        }
-        final Size2D that = (Size2D) obj;
-        if (this.width != that.width) {
-            return false;
-        }
-        if (this.height != that.height) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +157,6 @@ public class Size2D implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

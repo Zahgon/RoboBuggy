@@ -41,14 +41,12 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.gantt;
 
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.time.SimpleTimePeriod;
 import org.jfree.data.time.TimePeriod;
-
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
@@ -59,19 +57,29 @@ import java.util.List;
  */
 public class Task implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1094303785346988894L;
 
-    /** The task description. */
+    /**
+     * The task description.
+     */
     private String description;
 
-    /** The time period for the task (estimated or actual). */
+    /**
+     * The time period for the task (estimated or actual).
+     */
     private TimePeriod duration;
 
-    /** The percent complete (<code>null</code> is permitted). */
+    /**
+     * The percent complete (<code>null</code> is permitted).
+     */
     private Double percentComplete;
 
-    /** Storage for the sub-tasks (if any). */
+    /**
+     * Storage for the sub-tasks (if any).
+     */
     private List<Task> subtasks;
 
     /**
@@ -109,7 +117,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @return The task description (never <code>null</code>).
      */
     public String getDescription() {
-        return this.description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,10 +126,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @param description  the description (<code>null</code> not permitted).
      */
     public void setDescription(String description) {
-        if (description == null) {
-            throw new IllegalArgumentException("Null 'description' argument.");
-        }
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +135,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @return The task duration (possibly <code>null</code>).
      */
     public TimePeriod getDuration() {
-        return this.duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +144,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @param duration  the duration (<code>null</code> permitted).
      */
     public void setDuration(TimePeriod duration) {
-        this.duration = duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +153,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @return The percentage complete (possibly <code>null</code>).
      */
     public Double getPercentComplete() {
-        return this.percentComplete;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +162,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @param percent  the percentage (<code>null</code> permitted).
      */
     public void setPercentComplete(Double percent) {
-        this.percentComplete = percent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +171,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @param percent  the percentage.
      */
     public void setPercentComplete(double percent) {
-        setPercentComplete(new Double(percent));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,10 +180,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @param subtask  the subtask (<code>null</code> not permitted).
      */
     public void addSubtask(Task subtask) {
-        if (subtask == null) {
-            throw new IllegalArgumentException("Null 'subtask' argument.");
-        }
-        this.subtasks.add(subtask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +189,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @param subtask  the subtask.
      */
     public void removeSubtask(Task subtask) {
-        this.subtasks.remove(subtask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +198,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @return The sub-task count.
      */
     public int getSubtaskCount() {
-        return this.subtasks.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +209,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      * @return The sub-task.
      */
     public Task getSubtask(int index) {
-        return this.subtasks.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,27 +221,7 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public boolean equals(Object object) {
-        if (object == this) {
-            return true;
-        }
-        if (!(object instanceof Task)) {
-            return false;
-        }
-        Task that = (Task) object;
-        if (!ObjectUtils.equal(this.description, that.description)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.duration, that.duration)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.percentComplete,
-                that.percentComplete)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.subtasks, that.subtasks)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,8 +234,6 @@ public class Task implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        Task clone = (Task) super.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

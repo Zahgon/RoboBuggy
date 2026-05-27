@@ -42,7 +42,6 @@
  * 08-Jan-2004 : Renamed AbstractTitle --> Title and moved to new package (DG);
  *
  */
-
 package org.jfree.chart.event;
 
 import org.jfree.chart.title.Title;
@@ -52,7 +51,9 @@ import org.jfree.chart.title.Title;
  */
 public class TitleChangeEvent extends ChartChangeEvent {
 
-    /** The chart title that generated the event. */
+    /**
+     * The chart title that generated the event.
+     */
     private Title title;
 
     /**
@@ -71,7 +72,6 @@ public class TitleChangeEvent extends ChartChangeEvent {
      * @return The title that generated the event.
      */
     public Title getTitle() {
-        return this.title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -37,7 +37,6 @@
  * 23-Jan-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xml;
 
 import org.xml.sax.Attributes;
@@ -49,18 +48,25 @@ import org.xml.sax.helpers.DefaultHandler;
  */
 public class KeyHandler extends DefaultHandler implements DatasetTags {
 
-    /** The root handler. */
+    /**
+     * The root handler.
+     */
     private RootHandler rootHandler;
 
-    /** The item handler. */
+    /**
+     * The item handler.
+     */
     private ItemHandler itemHandler;
 
-    /** Storage for the current CDATA */
+    /**
+     * Storage for the current CDATA
+     */
     private StringBuffer currentText;
 
-    /** The key. */
+    /**
+     * The key.
+     */
     //private Comparable key;
-
     /**
      * Creates a new handler.
      *
@@ -85,18 +91,8 @@ public class KeyHandler extends DefaultHandler implements DatasetTags {
      * @throws SAXException for errors.
      */
     @Override
-    public void startElement(String namespaceURI,
-                             String localName,
-                             String qName,
-                             Attributes atts) throws SAXException {
-
-        if (qName.equals(KEY_TAG)) {
-            clearCurrentText();
-        }
-        else {
-            throw new SAXException("Expecting <Key> but found " + qName);
-        }
-
+    public void startElement(String namespaceURI, String localName, String qName, Attributes atts) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,21 +105,8 @@ public class KeyHandler extends DefaultHandler implements DatasetTags {
      * @throws SAXException for errors.
      */
     @Override
-    public void endElement(String namespaceURI,
-                           String localName,
-                           String qName) throws SAXException {
-
-        if (qName.equals(KEY_TAG)) {
-            this.itemHandler.setKey(getCurrentText());
-            this.rootHandler.popSubHandler();
-            this.rootHandler.pushSubHandler(
-                new ValueHandler(this.rootHandler, this.itemHandler)
-            );
-        }
-        else {
-            throw new SAXException("Expecting </Key> but found " + qName);
-        }
-
+    public void endElement(String namespaceURI, String localName, String qName) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,9 +118,7 @@ public class KeyHandler extends DefaultHandler implements DatasetTags {
      */
     @Override
     public void characters(char[] ch, int start, int length) {
-        if (this.currentText != null) {
-            this.currentText.append(String.copyValueOf(ch, start, length));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,14 +127,13 @@ public class KeyHandler extends DefaultHandler implements DatasetTags {
      * @return The current text.
      */
     protected String getCurrentText() {
-        return this.currentText.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Removes all text from the textbuffer at the end of a CDATA section.
      */
     protected void clearCurrentText() {
-        this.currentText.delete(0, this.currentText.length());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

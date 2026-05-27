@@ -43,7 +43,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.text;
 
 import java.awt.BasicStroke;
@@ -57,7 +56,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.RectangleAnchor;
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.ui.Size2D;
@@ -69,31 +67,49 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class TextBox implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3360220213180203706L;
 
-    /** The outline paint. */
+    /**
+     * The outline paint.
+     */
     private transient Paint outlinePaint;
 
-    /** The outline stroke. */
+    /**
+     * The outline stroke.
+     */
     private transient Stroke outlineStroke;
 
-    /** The interior space. */
+    /**
+     * The interior space.
+     */
     private RectangleInsets interiorGap;
 
-    /** The background paint. */
+    /**
+     * The background paint.
+     */
     private transient Paint backgroundPaint;
 
-    /** The shadow paint. */
+    /**
+     * The shadow paint.
+     */
     private transient Paint shadowPaint;
 
-    /** The shadow x-offset. */
+    /**
+     * The shadow x-offset.
+     */
     private double shadowXOffset = 2.0;
 
-    /** The shadow y-offset. */
+    /**
+     * The shadow y-offset.
+     */
     private double shadowYOffset = 2.0;
 
-    /** The text block. */
+    /**
+     * The text block.
+     */
     private TextBlock textBlock;
 
     /**
@@ -112,8 +128,7 @@ public class TextBox implements Serializable {
         this((TextBlock) null);
         if (text != null) {
             this.textBlock = new TextBlock();
-            this.textBlock.addLine(text, new Font("SansSerif", Font.PLAIN, 10),
-                    Color.BLACK);
+            this.textBlock.addLine(text, new Font("SansSerif", Font.PLAIN, 10), Color.BLACK);
         }
     }
 
@@ -139,7 +154,7 @@ public class TextBox implements Serializable {
      * @return The outline paint.
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +163,7 @@ public class TextBox implements Serializable {
      * @param paint  the paint.
      */
     public void setOutlinePaint(Paint paint) {
-        this.outlinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +172,7 @@ public class TextBox implements Serializable {
      * @return The outline stroke.
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +181,7 @@ public class TextBox implements Serializable {
      * @param stroke  the stroke.
      */
     public void setOutlineStroke(Stroke stroke) {
-        this.outlineStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,7 +190,7 @@ public class TextBox implements Serializable {
      * @return The interior gap.
      */
     public RectangleInsets getInteriorGap() {
-        return this.interiorGap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +199,7 @@ public class TextBox implements Serializable {
      * @param gap  the gap.
      */
     public void setInteriorGap(RectangleInsets gap) {
-        this.interiorGap = gap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,7 +208,7 @@ public class TextBox implements Serializable {
      * @return The background paint.
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +217,7 @@ public class TextBox implements Serializable {
      * @param paint  the paint.
      */
     public void setBackgroundPaint(Paint paint) {
-        this.backgroundPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,7 +226,7 @@ public class TextBox implements Serializable {
      * @return The shadow paint.
      */
     public Paint getShadowPaint() {
-        return this.shadowPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,7 +235,7 @@ public class TextBox implements Serializable {
      * @param paint  the paint.
      */
     public void setShadowPaint(Paint paint) {
-        this.shadowPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,7 +244,7 @@ public class TextBox implements Serializable {
      * @return The offset.
      */
     public double getShadowXOffset() {
-        return this.shadowXOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,7 +253,7 @@ public class TextBox implements Serializable {
      * @param offset  the offset (in Java2D units).
      */
     public void setShadowXOffset(double offset) {
-        this.shadowXOffset = offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +262,7 @@ public class TextBox implements Serializable {
      * @return The offset.
      */
     public double getShadowYOffset() {
-        return this.shadowYOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,7 +271,7 @@ public class TextBox implements Serializable {
      * @param offset  the offset (in Java2D units).
      */
     public void setShadowYOffset(double offset) {
-        this.shadowYOffset = offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,7 +280,7 @@ public class TextBox implements Serializable {
      * @return The text block.
      */
     public TextBlock getTextBlock() {
-        return this.textBlock;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,7 +289,7 @@ public class TextBox implements Serializable {
      * @param block  the block.
      */
     public void setTextBlock(TextBlock block) {
-        this.textBlock = block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,37 +301,7 @@ public class TextBox implements Serializable {
      * @param anchor  the anchor point.
      */
     public void draw(Graphics2D g2, float x, float y, RectangleAnchor anchor) {
-        Size2D d1 = this.textBlock.calculateDimensions(g2);
-        double w = this.interiorGap.extendWidth(d1.getWidth());
-        double h = this.interiorGap.extendHeight(d1.getHeight());
-        Size2D d2 = new Size2D(w, h);
-        Rectangle2D bounds = RectangleAnchor.createRectangle(d2, x, y, anchor);
-        double xx = bounds.getX();
-        double yy = bounds.getY();
-
-        if (this.shadowPaint != null) {
-            Rectangle2D shadow = new Rectangle2D.Double(xx + this.shadowXOffset,
-                    yy + this.shadowYOffset, bounds.getWidth(), 
-                    bounds.getHeight());
-            g2.setPaint(this.shadowPaint);
-            g2.fill(shadow);
-        }
-        if (this.backgroundPaint != null) {
-            g2.setPaint(this.backgroundPaint);
-            g2.fill(bounds);
-        }
-
-        if (this.outlinePaint != null && this.outlineStroke != null) {
-            g2.setPaint(this.outlinePaint);
-            g2.setStroke(this.outlineStroke);
-            g2.draw(bounds);
-        }
-
-        this.textBlock.draw(g2,
-                (float) (xx + this.interiorGap.calculateLeftInset(w)),
-                (float) (yy + this.interiorGap.calculateTopInset(h)),
-                TextBlockAnchor.TOP_LEFT);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,8 +312,7 @@ public class TextBox implements Serializable {
      * @return The height (in Java2D units).
      */
     public double getHeight(Graphics2D g2) {
-        Size2D d = this.textBlock.calculateDimensions(g2);
-        return this.interiorGap.extendHeight(d.getHeight());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,40 +324,7 @@ public class TextBox implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TextBox)) {
-            return false;
-        }
-        TextBox that = (TextBox) obj;
-        if (!ObjectUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.outlineStroke, that.outlineStroke)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.interiorGap, that.interiorGap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundPaint,
-                that.backgroundPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.shadowPaint, that.shadowPaint)) {
-            return false;
-        }
-        if (this.shadowXOffset != that.shadowXOffset) {
-            return false;
-        }
-        if (this.shadowYOffset != that.shadowYOffset) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.textBlock, that.textBlock)) {
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,26 +334,7 @@ public class TextBox implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result;
-        long temp;
-        result = (this.outlinePaint != null ? this.outlinePaint.hashCode() : 0);
-        result = 29 * result + (this.outlineStroke != null
-                ? this.outlineStroke.hashCode() : 0);
-        result = 29 * result + (this.interiorGap != null
-                ? this.interiorGap.hashCode() : 0);
-        result = 29 * result + (this.backgroundPaint != null
-                ? this.backgroundPaint.hashCode() : 0);
-        result = 29 * result + (this.shadowPaint != null
-                ? this.shadowPaint.hashCode() : 0);
-        temp = this.shadowXOffset != +0.0d
-                ? Double.doubleToLongBits(this.shadowXOffset) : 0L;
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = this.shadowYOffset != +0.0d
-                ? Double.doubleToLongBits(this.shadowYOffset) : 0L;
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        result = 29 * result + (this.textBlock != null
-                ? this.textBlock.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -428,13 +360,11 @@ public class TextBox implements Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream) throws IOException, 
-            ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.outlineStroke = SerialUtils.readStroke(stream);
         this.backgroundPaint = SerialUtils.readPaint(stream);
         this.shadowPaint = SerialUtils.readPaint(stream);
     }
-
 }

@@ -97,7 +97,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies, deprecated method (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.Font;
@@ -116,7 +115,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.jfree.chart.ui.RectangleAnchor;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.ui.RectangleInsets;
@@ -143,7 +141,9 @@ import org.jfree.data.category.CategoryDataset;
  */
 public class CategoryAxis extends Axis implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 5886554608114265863L;
 
     /**
@@ -157,16 +157,24 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      */
     public static final double DEFAULT_CATEGORY_MARGIN = 0.20;
 
-    /** The amount of space reserved at the start of the axis. */
+    /**
+     * The amount of space reserved at the start of the axis.
+     */
     private double lowerMargin;
 
-    /** The amount of space reserved at the end of the axis. */
+    /**
+     * The amount of space reserved at the end of the axis.
+     */
     private double upperMargin;
 
-    /** The amount of space reserved between categories. */
+    /**
+     * The amount of space reserved between categories.
+     */
     private double categoryMargin;
 
-    /** The maximum number of lines for category labels. */
+    /**
+     * The maximum number of lines for category labels.
+     */
     private int maximumCategoryLabelLines;
 
     /**
@@ -175,7 +183,9 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      */
     private float maximumCategoryLabelWidthRatio;
 
-    /** The category label offset. */
+    /**
+     * The category label offset.
+     */
     private int categoryLabelPositionOffset;
 
     /**
@@ -184,18 +194,26 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      */
     private CategoryLabelPositions categoryLabelPositions;
 
-    /** Storage for tick label font overrides (if any). */
+    /**
+     * Storage for tick label font overrides (if any).
+     */
     private Map<Comparable, Font> tickLabelFontMap;
 
-    /** Storage for tick label paint overrides (if any). */
+    /**
+     * Storage for tick label paint overrides (if any).
+     */
     private transient Map<Comparable, Paint> tickLabelPaintMap;
 
-    /** Storage for the category label tooltips (if any). */
+    /**
+     * Storage for the category label tooltips (if any).
+     */
     private Map<Comparable, String> categoryLabelToolTips;
 
-    /** Storage for the category label URLs (if any). */
+    /**
+     * Storage for the category label URLs (if any).
+     */
     private Map<Comparable, String> categoryLabelURLs;
-    
+
     /**
      * Creates a new category axis with no label.
      */
@@ -232,7 +250,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setLowerMargin(double)
      */
     public double getLowerMargin() {
-        return this.lowerMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,8 +263,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getLowerMargin()
      */
     public void setLowerMargin(double margin) {
-        this.lowerMargin = margin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,7 +275,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setUpperMargin(double)
      */
     public double getUpperMargin() {
-        return this.upperMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,8 +288,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getUpperMargin()
      */
     public void setUpperMargin(double margin) {
-        this.upperMargin = margin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,7 +299,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setCategoryMargin(double)
      */
     public double getCategoryMargin() {
-        return this.categoryMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,8 +313,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getCategoryMargin()
      */
     public void setCategoryMargin(double margin) {
-        this.categoryMargin = margin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,7 +324,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setMaximumCategoryLabelLines(int)
      */
     public int getMaximumCategoryLabelLines() {
-        return this.maximumCategoryLabelLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,8 +336,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getMaximumCategoryLabelLines()
      */
     public void setMaximumCategoryLabelLines(int lines) {
-        this.maximumCategoryLabelLines = lines;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,7 +347,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setMaximumCategoryLabelWidthRatio(float)
      */
     public float getMaximumCategoryLabelWidthRatio() {
-        return this.maximumCategoryLabelWidthRatio;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,8 +359,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getMaximumCategoryLabelWidthRatio()
      */
     public void setMaximumCategoryLabelWidthRatio(float ratio) {
-        this.maximumCategoryLabelWidthRatio = ratio;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,12 +371,12 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setCategoryLabelPositionOffset(int)
      */
     public int getCategoryLabelPositionOffset() {
-        return this.categoryLabelPositionOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the offset between the axis and the category labels (before label
-     * positioning is taken into account) and sends a change event to all 
+     * positioning is taken into account) and sends a change event to all
      * registered listeners.
      *
      * @param offset  the offset (in Java2D units).
@@ -371,8 +384,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getCategoryLabelPositionOffset()
      */
     public void setCategoryLabelPositionOffset(int offset) {
-        this.categoryLabelPositionOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -384,7 +396,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setCategoryLabelPositions(CategoryLabelPositions)
      */
     public CategoryLabelPositions getCategoryLabelPositions() {
-        return this.categoryLabelPositions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,9 +408,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getCategoryLabelPositions()
      */
     public void setCategoryLabelPositions(CategoryLabelPositions positions) {
-        ParamChecks.nullNotPermitted(positions, "positions");
-        this.categoryLabelPositions = positions;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -411,13 +421,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setTickLabelFont(Comparable, Font)
      */
     public Font getTickLabelFont(Comparable category) {
-        ParamChecks.nullNotPermitted(category, "category");
-        Font result = this.tickLabelFontMap.get(category);
-        // if there is no specific font, use the general one...
-        if (result == null) {
-            result = getTickLabelFont();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -430,14 +434,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getTickLabelFont(Comparable)
      */
     public void setTickLabelFont(Comparable category, Font font) {
-        ParamChecks.nullNotPermitted(category, "category");
-        if (font == null) {
-            this.tickLabelFontMap.remove(category);
-        }
-        else {
-            this.tickLabelFontMap.put(category, font);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -450,13 +447,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #setTickLabelPaint(Paint)
      */
     public Paint getTickLabelPaint(Comparable category) {
-        ParamChecks.nullNotPermitted(category, "category");
-        Paint result = this.tickLabelPaintMap.get(category);
-        // if there is no specific paint, use the general one...
-        if (result == null) {
-            result = getTickLabelPaint();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,14 +460,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getTickLabelPaint(Comparable)
      */
     public void setTickLabelPaint(Comparable category, Paint paint) {
-        ParamChecks.nullNotPermitted(category, "category");
-        if (paint == null) {
-            this.tickLabelPaintMap.remove(category);
-        }
-        else {
-            this.tickLabelPaintMap.put(category, paint);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -489,9 +473,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #removeCategoryLabelToolTip(Comparable)
      */
     public void addCategoryLabelToolTip(Comparable category, String tooltip) {
-        ParamChecks.nullNotPermitted(category, "category");
-        this.categoryLabelToolTips.put(category, tooltip);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -506,13 +488,12 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #removeCategoryLabelToolTip(Comparable)
      */
     public String getCategoryLabelToolTip(Comparable category) {
-        ParamChecks.nullNotPermitted(category, "category");
-        return this.categoryLabelToolTips.get(category);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Removes the tooltip for the specified category and, if there was a value
-     * associated with that category, sends an {@link AxisChangeEvent} to all 
+     * associated with that category, sends an {@link AxisChangeEvent} to all
      * registered listeners.
      *
      * @param category  the category (<code>null</code> not permitted).
@@ -521,10 +502,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #clearCategoryLabelToolTips()
      */
     public void removeCategoryLabelToolTip(Comparable category) {
-        ParamChecks.nullNotPermitted(category, "category");
-        if (this.categoryLabelToolTips.remove(category) != null) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -535,25 +513,22 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #removeCategoryLabelToolTip(Comparable)
      */
     public void clearCategoryLabelToolTips() {
-        this.categoryLabelToolTips.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Adds a URL (to be used in image maps) to the specified category and 
+     * Adds a URL (to be used in image maps) to the specified category and
      * sends an {@link AxisChangeEvent} to all registered listeners.
      *
      * @param category  the category (<code>null</code> not permitted).
      * @param url  the URL text (<code>null</code> permitted).
      *
      * @see #removeCategoryLabelURL(Comparable)
-     * 
+     *
      * @since 1.0.16
      */
     public void addCategoryLabelURL(Comparable category, String url) {
-        ParamChecks.nullNotPermitted(category, "category");
-        this.categoryLabelURLs.put(category, url);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -562,34 +537,30 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @param category  the category (<code>null</code> not permitted).
      *
      * @return The URL text (possibly <code>null</code>).
-     * 
+     *
      * @see #addCategoryLabelURL(Comparable, String)
      * @see #removeCategoryLabelURL(Comparable)
-     * 
+     *
      * @since 1.0.16
      */
     public String getCategoryLabelURL(Comparable category) {
-        ParamChecks.nullNotPermitted(category, "category");
-        return this.categoryLabelURLs.get(category);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Removes the URL for the specified category and, if there was a URL 
-     * associated with that category, sends an {@link AxisChangeEvent} to all 
+     * Removes the URL for the specified category and, if there was a URL
+     * associated with that category, sends an {@link AxisChangeEvent} to all
      * registered listeners.
      *
      * @param category  the category (<code>null</code> not permitted).
      *
      * @see #addCategoryLabelURL(Comparable, String)
      * @see #clearCategoryLabelURLs()
-     * 
+     *
      * @since 1.0.16
      */
     public void removeCategoryLabelURL(Comparable category) {
-        ParamChecks.nullNotPermitted(category, "category");
-        if (this.categoryLabelURLs.remove(category) != null) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,14 +569,13 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @see #addCategoryLabelURL(Comparable, String)
      * @see #removeCategoryLabelURL(Comparable)
-     * 
+     *
      * @since 1.0.16
      */
     public void clearCategoryLabelURLs() {
-        this.categoryLabelURLs.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the Java 2D coordinate for a category.
      *
@@ -617,22 +587,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @return The coordinate.
      */
-    public double getCategoryJava2DCoordinate(CategoryAnchor anchor,
-           int category, int categoryCount, Rectangle2D area,
-           RectangleEdge edge) {
-
-        double result = 0.0;
-        if (anchor == CategoryAnchor.START) {
-            result = getCategoryStart(category, categoryCount, area, edge);
-        }
-        else if (anchor == CategoryAnchor.MIDDLE) {
-            result = getCategoryMiddle(category, categoryCount, area, edge);
-        }
-        else if (anchor == CategoryAnchor.END) {
-            result = getCategoryEnd(category, categoryCount, area, edge);
-        }
-        return result;
-
+    public double getCategoryJava2DCoordinate(CategoryAnchor anchor, int category, int categoryCount, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -648,25 +604,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getCategoryMiddle(int, int, Rectangle2D, RectangleEdge)
      * @see #getCategoryEnd(int, int, Rectangle2D, RectangleEdge)
      */
-    public double getCategoryStart(int category, int categoryCount,
-            Rectangle2D area, RectangleEdge edge) {
-
-        double result = 0.0;
-        if ((edge == RectangleEdge.TOP) || (edge == RectangleEdge.BOTTOM)) {
-            result = area.getX() + area.getWidth() * getLowerMargin();
-        }
-        else if ((edge == RectangleEdge.LEFT)
-                || (edge == RectangleEdge.RIGHT)) {
-            result = area.getMinY() + area.getHeight() * getLowerMargin();
-        }
-
-        double categorySize = calculateCategorySize(categoryCount, area, edge);
-        double categoryGapWidth = calculateCategoryGapSize(categoryCount, area,
-                edge);
-
-        result = result + category * (categorySize + categoryGapWidth);
-        return result;
-
+    public double getCategoryStart(int category, int categoryCount, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -682,16 +621,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getCategoryStart(int, int, Rectangle2D, RectangleEdge)
      * @see #getCategoryEnd(int, int, Rectangle2D, RectangleEdge)
      */
-    public double getCategoryMiddle(int category, int categoryCount,
-            Rectangle2D area, RectangleEdge edge) {
-
-        if (category < 0 || category >= categoryCount) {
-            throw new IllegalArgumentException("Invalid category index: "
-                    + category);
-        }
-        return getCategoryStart(category, categoryCount, area, edge)
-               + calculateCategorySize(categoryCount, area, edge) / 2;
-
+    public double getCategoryMiddle(int category, int categoryCount, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -707,10 +638,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getCategoryStart(int, int, Rectangle2D, RectangleEdge)
      * @see #getCategoryMiddle(int, int, Rectangle2D, RectangleEdge)
      */
-    public double getCategoryEnd(int category, int categoryCount,
-            Rectangle2D area, RectangleEdge edge) {
-        return getCategoryStart(category, categoryCount, area, edge)
-               + calculateCategorySize(categoryCount, area, edge);
+    public double getCategoryEnd(int category, int categoryCount, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -730,12 +659,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @see #getCategorySeriesMiddle(Comparable, Comparable, CategoryDataset,
      *     double, Rectangle2D, RectangleEdge)
      */
-    public double getCategoryMiddle(Comparable category,
-            List<Comparable> categories, Rectangle2D area, RectangleEdge edge) {
-        ParamChecks.nullNotPermitted(categories, "categories");
-        int categoryIndex = categories.indexOf(category);
-        int categoryCount = categories.size();
-        return getCategoryMiddle(categoryIndex, categoryCount, area, edge);
+    public double getCategoryMiddle(Comparable category, List<Comparable> categories, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -753,24 +678,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @since 1.0.7
      */
-    public double getCategorySeriesMiddle(Comparable category,
-            Comparable seriesKey, CategoryDataset dataset, double itemMargin,
-            Rectangle2D area, RectangleEdge edge) {
-
-        int categoryIndex = dataset.getColumnIndex(category);
-        int categoryCount = dataset.getColumnCount();
-        int seriesIndex = dataset.getRowIndex(seriesKey);
-        int seriesCount = dataset.getRowCount();
-        double start = getCategoryStart(categoryIndex, categoryCount, area,
-                edge);
-        double end = getCategoryEnd(categoryIndex, categoryCount, area, edge);
-        double width = end - start;
-        if (seriesCount == 1) {
-            return start + width / 2.0;
-        }
-        double gap = (width * itemMargin) / (seriesCount - 1);
-        double ww = (width * (1 - itemMargin)) / seriesCount;
-        return start + (seriesIndex * (ww + gap)) + ww / 2.0;
+    public double getCategorySeriesMiddle(Comparable category, Comparable seriesKey, CategoryDataset dataset, double itemMargin, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -789,20 +698,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @since 1.0.13
      */
-    public double getCategorySeriesMiddle(int categoryIndex, int categoryCount,
-            int seriesIndex, int seriesCount, double itemMargin,
-            Rectangle2D area, RectangleEdge edge) {
-
-        double start = getCategoryStart(categoryIndex, categoryCount, area,
-                edge);
-        double end = getCategoryEnd(categoryIndex, categoryCount, area, edge);
-        double width = end - start;
-        if (seriesCount == 1) {
-            return start + width / 2.0;
-        }
-        double gap = (width * itemMargin) / (seriesCount - 1);
-        double ww = (width * (1 - itemMargin)) / seriesCount;
-        return start + (seriesIndex * (ww + gap)) + ww / 2.0;
+    public double getCategorySeriesMiddle(int categoryIndex, int categoryCount, int seriesIndex, int seriesCount, double itemMargin, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -815,27 +712,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @return The category size.
      */
-    protected double calculateCategorySize(int categoryCount, Rectangle2D area,
-            RectangleEdge edge) {
-        double result;
-        double available = 0.0;
-
-        if ((edge == RectangleEdge.TOP) || (edge == RectangleEdge.BOTTOM)) {
-            available = area.getWidth();
-        }
-        else if ((edge == RectangleEdge.LEFT)
-                || (edge == RectangleEdge.RIGHT)) {
-            available = area.getHeight();
-        }
-        if (categoryCount > 1) {
-            result = available * (1 - getLowerMargin() - getUpperMargin()
-                     - getCategoryMargin());
-            result = result / categoryCount;
-        }
-        else {
-            result = available * (1 - getLowerMargin() - getUpperMargin());
-        }
-        return result;
+    protected double calculateCategorySize(int categoryCount, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -848,24 +726,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @return The category gap width.
      */
-    protected double calculateCategoryGapSize(int categoryCount,
-            Rectangle2D area, RectangleEdge edge) {
-
-        double result = 0.0;
-        double available = 0.0;
-
-        if ((edge == RectangleEdge.TOP) || (edge == RectangleEdge.BOTTOM)) {
-            available = area.getWidth();
-        }
-        else if ((edge == RectangleEdge.LEFT)
-                || (edge == RectangleEdge.RIGHT)) {
-            available = area.getHeight();
-        }
-
-        if (categoryCount > 1) {
-            result = available * getCategoryMargin() / (categoryCount - 1);
-        }
-        return result;
+    protected double calculateCategoryGapSize(int categoryCount, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -880,55 +742,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @return The space required to draw the axis.
      */
     @Override
-    public AxisSpace reserveSpace(Graphics2D g2, Plot plot,
-            Rectangle2D plotArea, RectangleEdge edge, AxisSpace space) {
-
-        // create a new space object if one wasn't supplied...
-        if (space == null) {
-            space = new AxisSpace();
-        }
-
-        // if the axis is not visible, no additional space is required...
-        if (!isVisible()) {
-            return space;
-        }
-
-        // calculate the max size of the tick labels (if visible)...
-        double tickLabelHeight = 0.0;
-        double tickLabelWidth = 0.0;
-        if (isTickLabelsVisible()) {
-            g2.setFont(getTickLabelFont());
-            AxisState state = new AxisState();
-            // we call refresh ticks just to get the maximum width or height
-            refreshTicks(g2, state, plotArea, edge);
-            if (edge == RectangleEdge.TOP) {
-                tickLabelHeight = state.getMax();
-            }
-            else if (edge == RectangleEdge.BOTTOM) {
-                tickLabelHeight = state.getMax();
-            }
-            else if (edge == RectangleEdge.LEFT) {
-                tickLabelWidth = state.getMax();
-            }
-            else if (edge == RectangleEdge.RIGHT) {
-                tickLabelWidth = state.getMax();
-            }
-        }
-
-        // get the axis label size and update the space object...
-        Rectangle2D labelEnclosure = getLabelEnclosure(g2, edge);
-        double labelHeight, labelWidth;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            labelHeight = labelEnclosure.getHeight();
-            space.add(labelHeight + tickLabelHeight
-                    + this.categoryLabelPositionOffset, edge);
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            labelWidth = labelEnclosure.getWidth();
-            space.add(labelWidth + tickLabelWidth
-                    + this.categoryLabelPositionOffset, edge);
-        }
-        return space;
+    public AxisSpace reserveSpace(Graphics2D g2, Plot plot, Rectangle2D plotArea, RectangleEdge edge, AxisSpace space) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -936,7 +751,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      */
     @Override
     public void configure() {
-        // nothing required
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -956,31 +771,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @return The axis state (never <code>null</code>).
      */
     @Override
-    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea,
-            Rectangle2D dataArea, RectangleEdge edge,
-            PlotRenderingInfo plotState) {
-
-        // if the axis is not visible, don't draw it...
-        if (!isVisible()) {
-            return new AxisState(cursor);
-        }
-
-        if (isAxisLineVisible()) {
-            drawAxisLine(g2, cursor, dataArea, edge);
-        }
-        AxisState state = new AxisState(cursor);
-        if (isTickMarksVisible()) {
-            drawTickMarks(g2, cursor, dataArea, edge, state);
-        }
-
-        createAndAddEntity(cursor, state, dataArea, edge, plotState);
-
-        // draw the category labels and axis label
-        state = drawCategoryLabels(g2, plotArea, dataArea, edge, state,
-                plotState);
-        state = drawLabel(getLabel(), g2, plotArea, dataArea, edge, state);
-        return state;
-
+    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -997,103 +789,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @return The updated axis state (never <code>null</code>).
      */
-    protected AxisState drawCategoryLabels(Graphics2D g2, Rectangle2D plotArea,
-            Rectangle2D dataArea, RectangleEdge edge, AxisState state,
-            PlotRenderingInfo plotState) {
-
-        ParamChecks.nullNotPermitted(state, "state");
-        if (!isTickLabelsVisible()) {
-            return state;
-        }
-        List<CategoryTick> ticks = refreshTicks(g2, state, plotArea, edge);
-        //state.setTicks(ticks);        
-        //FIXME MMC had to remove this as the types don't match
-
-        int categoryIndex = 0;
-        for (CategoryTick tick : ticks) {
-
-            g2.setFont(getTickLabelFont(tick.getCategory()));
-            g2.setPaint(getTickLabelPaint(tick.getCategory()));
-
-            CategoryLabelPosition position
-                    = this.categoryLabelPositions.getLabelPosition(edge);
-            double x0 = 0.0;
-            double x1 = 0.0;
-            double y0 = 0.0;
-            double y1 = 0.0;
-            if (edge == RectangleEdge.TOP) {
-                x0 = getCategoryStart(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                x1 = getCategoryEnd(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                y1 = state.getCursor() - this.categoryLabelPositionOffset;
-                y0 = y1 - state.getMax();
-            } else if (edge == RectangleEdge.BOTTOM) {
-                x0 = getCategoryStart(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                x1 = getCategoryEnd(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                y0 = state.getCursor() + this.categoryLabelPositionOffset;
-                y1 = y0 + state.getMax();
-            } else if (edge == RectangleEdge.LEFT) {
-                y0 = getCategoryStart(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                y1 = getCategoryEnd(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                x1 = state.getCursor() - this.categoryLabelPositionOffset;
-                x0 = x1 - state.getMax();
-            } else if (edge == RectangleEdge.RIGHT) {
-                y0 = getCategoryStart(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                y1 = getCategoryEnd(categoryIndex, ticks.size(), dataArea,
-                        edge);
-                x0 = state.getCursor() + this.categoryLabelPositionOffset;
-                x1 = x0 - state.getMax();
-            }
-            Rectangle2D area = new Rectangle2D.Double(x0, y0, (x1 - x0),
-                    (y1 - y0));
-            Point2D anchorPoint = RectangleAnchor.coordinates(area,
-                    position.getCategoryAnchor());
-            TextBlock block = tick.getLabel();
-            block.draw(g2, (float) anchorPoint.getX(),
-                    (float) anchorPoint.getY(), position.getLabelAnchor(),
-                    (float) anchorPoint.getX(), (float) anchorPoint.getY(),
-                    position.getAngle());
-            Shape bounds = block.calculateBounds(g2,
-                    (float) anchorPoint.getX(), (float) anchorPoint.getY(),
-                    position.getLabelAnchor(), (float) anchorPoint.getX(),
-                    (float) anchorPoint.getY(), position.getAngle());
-            if (plotState != null && plotState.getOwner() != null) {
-                EntityCollection entities
-                        = plotState.getOwner().getEntityCollection();
-                if (entities != null) {
-                    String tooltip = getCategoryLabelToolTip(
-                            tick.getCategory());
-                    String url = getCategoryLabelURL(tick.getCategory());
-                    entities.add(new CategoryLabelEntity(tick.getCategory(),
-                            bounds, tooltip, url));
-                }
-            }
-            categoryIndex++;
-        }
-
-        if (edge.equals(RectangleEdge.TOP)) {
-            double h = state.getMax() + this.categoryLabelPositionOffset;
-            state.cursorUp(h);
-        }
-        else if (edge.equals(RectangleEdge.BOTTOM)) {
-            double h = state.getMax() + this.categoryLabelPositionOffset;
-            state.cursorDown(h);
-        }
-        else if (edge == RectangleEdge.LEFT) {
-            double w = state.getMax() + this.categoryLabelPositionOffset;
-            state.cursorLeft(w);
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            double w = state.getMax() + this.categoryLabelPositionOffset;
-            state.cursorRight(w);
-        }
-        return state;
+    protected AxisState drawCategoryLabels(Graphics2D g2, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge, AxisState state, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1107,62 +804,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @return A list of ticks.
      */
     @Override
-    public List<CategoryTick> refreshTicks(Graphics2D g2, AxisState state,
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        List<CategoryTick> ticks = new java.util.ArrayList<CategoryTick>();
-
-        // sanity check for data area...
-        if (dataArea.getHeight() <= 0.0 || dataArea.getWidth() < 0.0) {
-            return ticks;
-        }
-
-        CategoryPlot plot = (CategoryPlot) getPlot();
-        List<Comparable> categories = plot.getCategoriesForAxis(this);
-        double max = 0.0;
-
-        if (categories != null) {
-            CategoryLabelPosition position
-                    = this.categoryLabelPositions.getLabelPosition(edge);
-            float r = this.maximumCategoryLabelWidthRatio;
-            if (r <= 0.0) {
-                r = position.getWidthRatio();
-            }
-
-            float l;
-            if (position.getWidthType() == CategoryLabelWidthType.CATEGORY) {
-                l = (float) calculateCategorySize(categories.size(), dataArea,
-                        edge);
-            }
-            else {
-                if (RectangleEdge.isLeftOrRight(edge)) {
-                    l = (float) dataArea.getWidth();
-                }
-                else {
-                    l = (float) dataArea.getHeight();
-                }
-            }
-            int categoryIndex = 0;
-            for (Comparable category : categories) {
-                g2.setFont(getTickLabelFont(category));
-                TextBlock label = createLabel(category, l * r, edge, g2);
-                if (edge == RectangleEdge.TOP || edge == RectangleEdge.BOTTOM) {
-                    max = Math.max(max, calculateTextBlockHeight(label,
-                            position, g2));
-                } else if (edge == RectangleEdge.LEFT
-                        || edge == RectangleEdge.RIGHT) {
-                    max = Math.max(max, calculateTextBlockWidth(label,
-                            position, g2));
-                }
-                ticks.add(new CategoryTick(category, label,
-                        position.getLabelAnchor(),
-                        position.getRotationAnchor(), position.getAngle()));
-                categoryIndex = categoryIndex + 1;
-            }
-        }
-        state.setMax(max);
-        return ticks;
-
+    public List<CategoryTick> refreshTicks(Graphics2D g2, AxisState state, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1178,64 +821,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @since 1.0.13
      */
-    public void drawTickMarks(Graphics2D g2, double cursor,
-            Rectangle2D dataArea, RectangleEdge edge, AxisState state) {
-
-        Plot p = getPlot();
-        if (p == null) {
-            return;
-        }
-        CategoryPlot plot = (CategoryPlot) p;
-        double il = getTickMarkInsideLength();
-        double ol = getTickMarkOutsideLength();
-        Line2D line = new Line2D.Double();
-        List<Comparable> categories = plot.getCategoriesForAxis(this);
-        g2.setPaint(getTickMarkPaint());
-        g2.setStroke(getTickMarkStroke());
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        if (edge.equals(RectangleEdge.TOP)) {
-            for (Comparable key : categories) {
-                double x = getCategoryMiddle(key, categories, dataArea, edge);
-                line.setLine(x, cursor, x, cursor + il);
-                g2.draw(line);
-                line.setLine(x, cursor, x, cursor - ol);
-                g2.draw(line);
-            }
-            state.cursorUp(ol);
-        }
-        else if (edge.equals(RectangleEdge.BOTTOM)) {
-            for (Comparable key : categories) {
-                double x = getCategoryMiddle(key, categories, dataArea, edge);
-                line.setLine(x, cursor, x, cursor - il);
-                g2.draw(line);
-                line.setLine(x, cursor, x, cursor + ol);
-                g2.draw(line);
-            }
-            state.cursorDown(ol);
-        }
-        else if (edge.equals(RectangleEdge.LEFT)) {
-            for (Comparable key : categories) {
-                double y = getCategoryMiddle(key, categories, dataArea, edge);
-                line.setLine(cursor, y, cursor + il, y);
-                g2.draw(line);
-                line.setLine(cursor, y, cursor - ol, y);
-                g2.draw(line);
-            }
-            state.cursorLeft(ol);
-        }
-        else if (edge.equals(RectangleEdge.RIGHT)) {
-            for (Comparable key : categories) {
-                double y = getCategoryMiddle(key, categories, dataArea, edge);
-                line.setLine(cursor, y, cursor - il, y);
-                g2.draw(line);
-                line.setLine(cursor, y, cursor + ol, y);
-                g2.draw(line);
-            }
-            state.cursorRight(ol);
-        }
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    public void drawTickMarks(Graphics2D g2, double cursor, Rectangle2D dataArea, RectangleEdge edge, AxisState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1248,12 +835,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @return A label.
      */
-    protected TextBlock createLabel(Comparable category, float width,
-            RectangleEdge edge, Graphics2D g2) {
-        TextBlock label = TextUtilities.createTextBlock(category.toString(),
-                getTickLabelFont(category), getTickLabelPaint(category), width,
-                this.maximumCategoryLabelLines, new G2TextMeasurer(g2));
-        return label;
+    protected TextBlock createLabel(Comparable category, float width, RectangleEdge edge, Graphics2D g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1265,17 +848,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @return The width.
      */
-    protected double calculateTextBlockWidth(TextBlock block,
-            CategoryLabelPosition position, Graphics2D g2) {
-        RectangleInsets insets = getTickLabelInsets();
-        Size2D size = block.calculateDimensions(g2);
-        Rectangle2D box = new Rectangle2D.Double(0.0, 0.0, size.getWidth(),
-                size.getHeight());
-        Shape rotatedBox = ShapeUtils.rotateShape(box, position.getAngle(),
-                0.0f, 0.0f);
-        double w = rotatedBox.getBounds2D().getWidth() + insets.getLeft()
-                + insets.getRight();
-        return w;
+    protected double calculateTextBlockWidth(TextBlock block, CategoryLabelPosition position, Graphics2D g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1287,17 +861,8 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @return The height.
      */
-    protected double calculateTextBlockHeight(TextBlock block,
-            CategoryLabelPosition position, Graphics2D g2) {
-        RectangleInsets insets = getTickLabelInsets();
-        Size2D size = block.calculateDimensions(g2);
-        Rectangle2D box = new Rectangle2D.Double(0.0, 0.0, size.getWidth(),
-                size.getHeight());
-        Shape rotatedBox = ShapeUtils.rotateShape(box, position.getAngle(),
-                0.0f, 0.0f);
-        double h = rotatedBox.getBounds2D().getHeight()
-                   + insets.getTop() + insets.getBottom();
-        return h;
+    protected double calculateTextBlockHeight(TextBlock block, CategoryLabelPosition position, Graphics2D g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1310,12 +875,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        CategoryAxis clone = (CategoryAxis) super.clone();
-        clone.tickLabelFontMap = new HashMap<Comparable, Font>(this.tickLabelFontMap);
-        clone.tickLabelPaintMap = new HashMap<Comparable, Paint>(this.tickLabelPaintMap);
-        clone.categoryLabelToolTips = new HashMap<Comparable, String>(this.categoryLabelToolTips);
-        clone.categoryLabelURLs = new HashMap<Comparable, String>(this.categoryLabelToolTips);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1327,53 +887,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CategoryAxis)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        CategoryAxis that = (CategoryAxis) obj;
-        if (that.lowerMargin != this.lowerMargin) {
-            return false;
-        }
-        if (that.upperMargin != this.upperMargin) {
-            return false;
-        }
-        if (that.categoryMargin != this.categoryMargin) {
-            return false;
-        }
-        if (that.maximumCategoryLabelWidthRatio
-                != this.maximumCategoryLabelWidthRatio) {
-            return false;
-        }
-        if (that.categoryLabelPositionOffset
-                != this.categoryLabelPositionOffset) {
-            return false;
-        }
-        if (!ObjectUtils.equal(that.categoryLabelPositions,
-                this.categoryLabelPositions)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(that.categoryLabelToolTips,
-                this.categoryLabelToolTips)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.categoryLabelURLs, 
-                that.categoryLabelURLs)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.tickLabelFontMap,
-                that.tickLabelFontMap)) {
-            return false;
-        }
-        if (!equalPaintMaps(this.tickLabelPaintMap, that.tickLabelPaintMap)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1383,9 +897,9 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
-    }    
-    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
      * Provides serialization support.
      *
@@ -1406,8 +920,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.tickLabelPaintMap = readPaintMap(stream);
     }
@@ -1425,8 +938,7 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @see #writePaintMap(Map, ObjectOutputStream)
      */
-    private Map<Comparable, Paint> readPaintMap(ObjectInputStream in)
-            throws IOException, ClassNotFoundException {
+    private Map<Comparable, Paint> readPaintMap(ObjectInputStream in) throws IOException, ClassNotFoundException {
         boolean isNull = in.readBoolean();
         if (isNull) {
             return null;
@@ -1452,12 +964,10 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
      *
      * @see #readPaintMap(ObjectInputStream)
      */
-    private void writePaintMap(Map<Comparable, Paint> map, ObjectOutputStream out)
-            throws IOException {
+    private void writePaintMap(Map<Comparable, Paint> map, ObjectOutputStream out) throws IOException {
         if (map == null) {
             out.writeBoolean(true);
-        }
-        else {
+        } else {
             out.writeBoolean(false);
             Set<Comparable> keys = map.keySet();
             int count = keys.size();
@@ -1491,5 +1001,4 @@ public class CategoryAxis extends Axis implements Cloneable, Serializable {
         }
         return true;
     }
-
 }

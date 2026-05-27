@@ -39,11 +39,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.general;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.DefaultKeyedValue;
 import org.jfree.data.KeyedValue;
@@ -51,13 +49,16 @@ import org.jfree.data.KeyedValue;
 /**
  * A default implementation of the {@link KeyedValueDataset} interface.
  */
-public class DefaultKeyedValueDataset extends AbstractDataset
-        implements KeyedValueDataset, Serializable {
+public class DefaultKeyedValueDataset extends AbstractDataset implements KeyedValueDataset, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -8149484339560406750L;
 
-    /** Storage for the data. */
+    /**
+     * Storage for the data.
+     */
     private KeyedValue data;
 
     /**
@@ -95,11 +96,7 @@ public class DefaultKeyedValueDataset extends AbstractDataset
      */
     @Override
     public Comparable getKey() {
-        Comparable result = null;
-        if (this.data != null) {
-            result = this.data.getKey();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,11 +106,7 @@ public class DefaultKeyedValueDataset extends AbstractDataset
      */
     @Override
     public Number getValue() {
-        Number result = null;
-        if (this.data != null) {
-            result = this.data.getValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,10 +115,7 @@ public class DefaultKeyedValueDataset extends AbstractDataset
      * @param value  the new value (<code>null</code> permitted).
      */
     public void updateValue(Number value) {
-        if (this.data == null) {
-            throw new RuntimeException("updateValue: can't update null.");
-        }
-        setValue(this.data.getKey(), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,8 +126,7 @@ public class DefaultKeyedValueDataset extends AbstractDataset
      * @param value  the value (<code>null</code> permitted).
      */
     public void setValue(Comparable key, Number value) {
-        this.data = new DefaultKeyedValue(key, value);
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,26 +138,7 @@ public class DefaultKeyedValueDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof KeyedValueDataset)) {
-            return false;
-        }
-        KeyedValueDataset that = (KeyedValueDataset) obj;
-        if (this.data == null) {
-            if (that.getKey() != null || that.getValue() != null) {
-                return false;
-            }
-            return true;
-        }
-        if (!ObjectUtils.equal(this.data.getKey(), that.getKey())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.data.getValue(), that.getValue())) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +148,7 @@ public class DefaultKeyedValueDataset extends AbstractDataset
      */
     @Override
     public int hashCode() {
-        return (this.data != null ? this.data.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,9 +161,6 @@ public class DefaultKeyedValueDataset extends AbstractDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultKeyedValueDataset clone
-                = (DefaultKeyedValueDataset) super.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

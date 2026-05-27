@@ -37,7 +37,6 @@
  * 23-Jan-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xml;
 
 import org.jfree.data.general.DefaultPieDataset;
@@ -51,7 +50,9 @@ import org.xml.sax.helpers.DefaultHandler;
  */
 public class PieDatasetHandler extends RootHandler implements DatasetTags {
 
-    /** The pie dataset under construction. */
+    /**
+     * The pie dataset under construction.
+     */
     private DefaultPieDataset dataset;
 
     /**
@@ -67,7 +68,7 @@ public class PieDatasetHandler extends RootHandler implements DatasetTags {
      * @return The dataset.
      */
     public PieDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +78,7 @@ public class PieDatasetHandler extends RootHandler implements DatasetTags {
      * @param value  the value.
      */
     public void addItem(Comparable key, Number value) {
-        this.dataset.setValue(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,24 +92,8 @@ public class PieDatasetHandler extends RootHandler implements DatasetTags {
      * @throws SAXException for errors.
      */
     @Override
-    public void startElement(String namespaceURI,
-                             String localName,
-                             String qName,
-                             Attributes atts) throws SAXException {
-
-        DefaultHandler current = getCurrentHandler();
-        if (current != this) {
-            current.startElement(namespaceURI, localName, qName, atts);
-        }
-        else if (qName.equals(PIEDATASET_TAG)) {
-            this.dataset = new DefaultPieDataset();
-        }
-        else if (qName.equals(ITEM_TAG)) {
-            ItemHandler subhandler = new ItemHandler(this, this);
-            getSubHandlers().push(subhandler);
-            subhandler.startElement(namespaceURI, localName, qName, atts);
-        }
-
+    public void startElement(String namespaceURI, String localName, String qName, Attributes atts) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,15 +106,7 @@ public class PieDatasetHandler extends RootHandler implements DatasetTags {
      * @throws SAXException for errors.
      */
     @Override
-    public void endElement(String namespaceURI,
-                           String localName,
-                           String qName) throws SAXException {
-
-        DefaultHandler current = getCurrentHandler();
-        if (current != this) {
-            current.endElement(namespaceURI, localName, qName);
-        }
-
+    public void endElement(String namespaceURI, String localName, String qName) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

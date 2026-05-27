@@ -8,7 +8,9 @@ public class IMUInclinationMessage extends BaseMessage {
     public static final String VERSION_ID = "imu_inclinationV0.1";
 
     private double xInclination;
+
     private double yInclination;
+
     private double zInclination;
 
     /**
@@ -27,20 +29,20 @@ public class IMUInclinationMessage extends BaseMessage {
      * @return x inclination
      */
     public double getXInclination() {
-        return xInclination;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return y inclination
      */
     public double getYInclination() {
-        return yInclination;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return z inclination
      */
     public double getZInclination() {
-        return zInclination;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

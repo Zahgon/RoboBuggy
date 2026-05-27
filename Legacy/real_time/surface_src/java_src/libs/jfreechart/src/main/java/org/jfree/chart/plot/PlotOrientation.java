@@ -39,7 +39,6 @@
  * 21-Nov-2007 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 /**
@@ -47,13 +46,18 @@ package org.jfree.chart.plot;
  */
 public enum PlotOrientation {
 
-   /** For a plot where the range axis is horizontal. */
+    /**
+     * For a plot where the range axis is horizontal.
+     */
     HORIZONTAL("PlotOrientation.HORIZONTAL"),
-
-    /** For a plot where the range axis is vertical. */
+    /**
+     * For a plot where the range axis is vertical.
+     */
     VERTICAL("PlotOrientation.VERTICAL");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -66,27 +70,27 @@ public enum PlotOrientation {
     }
 
     /**
-     * Returns {@code true} if the orientation is {@code HORIZONTAL} and 
+     * Returns {@code true} if the orientation is {@code HORIZONTAL} and
      * {@code false} otherwise.  This method isn't strictly required but using
      * it can improve code readability in some cases.
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     public boolean isHorizontal() {
-        return this.name.equals("PlotOrientation.HORIZONTAL");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns {@code true} if the orientation is {@code VERTICAL} and 
+     * Returns {@code true} if the orientation is {@code VERTICAL} and
      * {@code false} otherwise.  This method isn't strictly required but using
      * it can improve code readability in some cases.
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     public boolean isVertical() {
-        return this.name.equals("PlotOrientation.VERTICAL");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns a string representing the object.
      *
@@ -94,7 +98,6 @@ public enum PlotOrientation {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

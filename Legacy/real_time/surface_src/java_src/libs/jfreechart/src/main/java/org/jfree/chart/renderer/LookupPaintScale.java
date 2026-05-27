@@ -41,7 +41,6 @@
  * 28-Mar-2009 : Made PaintItem inner class static (DG);
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  */
-
 package org.jfree.chart.renderer;
 
 import java.awt.Color;
@@ -52,7 +51,6 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.chart.util.PublicCloneable;
@@ -64,21 +62,26 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.4
  */
-public class LookupPaintScale implements PaintScale, PublicCloneable,
-        Serializable {
+public class LookupPaintScale implements PaintScale, PublicCloneable, Serializable {
 
     /**
      * Stores the paint for a value.
      */
     static class PaintItem implements Comparable<PaintItem>, Serializable {
 
-        /** For serialization. */
+        /**
+         * For serialization.
+         */
         static final long serialVersionUID = 698920578512361570L;
 
-        /** The value. */
+        /**
+         * The value.
+         */
         double value;
 
-        /** The paint. */
+        /**
+         * The paint.
+         */
         transient Paint paint;
 
         /**
@@ -101,15 +104,7 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
          */
         @Override
         public int compareTo(PaintItem that) {
-            double d1 = this.value;
-            double d2 = that.value;
-            if (d1 > d2) {
-                return 1;
-            }
-            if (d1 < d2) {
-                return -1;
-            }
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -121,29 +116,12 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
          */
         @Override
         public boolean equals(Object obj) {
-            if (obj == this) {
-                return true;
-            }
-            if (!(obj instanceof PaintItem)) {
-                return false;
-            }
-            PaintItem that = (PaintItem) obj;
-            if (this.value != that.value) {
-                return false;
-            }
-            if (!PaintUtils.equal(this.paint, that.paint)) {
-                return false;
-            }
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int hash = 7;
-            hash = 37 * hash + (int) (Double.doubleToLongBits(this.value)
-                    ^ (Double.doubleToLongBits(this.value) >>> 32));
-            hash = 37 * hash + (this.paint != null ? this.paint.hashCode() : 0);
-            return hash;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -166,27 +144,35 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
          * @throws IOException  if there is an I/O error.
          * @throws ClassNotFoundException  if there is a classpath problem.
          */
-        private void readObject(ObjectInputStream stream)
-                throws IOException, ClassNotFoundException {
+        private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
             stream.defaultReadObject();
             this.paint = SerialUtils.readPaint(stream);
         }
-
     }
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -5239384246251042006L;
 
-    /** The lower bound. */
+    /**
+     * The lower bound.
+     */
     private double lowerBound;
 
-    /** The upper bound. */
+    /**
+     * The upper bound.
+     */
     private double upperBound;
 
-    /** The default paint. */
+    /**
+     * The default paint.
+     */
     private transient Paint defaultPaint;
 
-    /** The lookup table. */
+    /**
+     * The lookup table.
+     */
     private List<PaintItem> lookupTable;
 
     /**
@@ -204,11 +190,9 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      * @param defaultPaint  the default paint (<code>null</code> not
      *     permitted).
      */
-    public LookupPaintScale(double lowerBound, double upperBound,
-            Paint defaultPaint) {
+    public LookupPaintScale(double lowerBound, double upperBound, Paint defaultPaint) {
         if (lowerBound >= upperBound) {
-            throw new IllegalArgumentException(
-                    "Requires lowerBound < upperBound.");
+            throw new IllegalArgumentException("Requires lowerBound < upperBound.");
         }
         ParamChecks.nullNotPermitted(defaultPaint, "defaultPaint");
         this.lowerBound = lowerBound;
@@ -223,7 +207,7 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      * @return The default paint.
      */
     public Paint getDefaultPaint() {
-        return this.defaultPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,7 +219,7 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public double getLowerBound() {
-        return this.lowerBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +231,7 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public double getUpperBound() {
-        return this.upperBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,17 +245,7 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      * @since 1.0.6
      */
     public void add(double value, Paint paint) {
-        ParamChecks.requireInRange(value, "value", lowerBound, upperBound);
-        ParamChecks.nullNotPermitted(paint, "paint");
-
-        PaintItem item = new PaintItem(value, paint);
-        int index = Collections.binarySearch(this.lookupTable, item);
-        if (index >= 0) {
-            this.lookupTable.set(index, item);
-        }
-        else {
-            this.lookupTable.add(-(index + 1), item);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,46 +259,8 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public Paint getPaint(double value) {
-
-        // handle value outside bounds...
-        if (value < this.lowerBound || value > this.upperBound
-                || Double.isNaN(value)) {
-            return this.defaultPaint;
-        }
-
-        int count = this.lookupTable.size();
-        if (count == 0) {
-            return this.defaultPaint;
-        }
-
-        // handle special case where value is less that item zero
-        PaintItem item = this.lookupTable.get(0);
-        if (value < item.value) {
-            return this.defaultPaint;
-        }
-
-        // for value in bounds, do the lookup...
-        int low = 0;
-        int high = this.lookupTable.size() - 1;
-        while (high - low > 1) {
-            int current = (low + high) / 2;
-            item = this.lookupTable.get(current);
-            if (value >= item.value) {
-                low = current;
-            }
-            else {
-                high = current;
-            }
-        }
-        if (high > low) {
-            item = this.lookupTable.get(high);
-            if (value < item.value) {
-                item = this.lookupTable.get(low);
-            }
-        }
-        return (item != null ? item.paint : this.defaultPaint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Tests this instance for equality with an arbitrary object.
@@ -335,40 +271,12 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LookupPaintScale)) {
-            return false;
-        }
-        LookupPaintScale that = (LookupPaintScale) obj;
-        if (this.lowerBound != that.lowerBound) {
-            return false;
-        }
-        if (this.upperBound != that.upperBound) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.defaultPaint, that.defaultPaint)) {
-            return false;
-        }
-        if (!this.lookupTable.equals(that.lookupTable)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 59 * hash + (int) (Double.doubleToLongBits(this.lowerBound)
-                ^ (Double.doubleToLongBits(this.lowerBound) >>> 32));
-        hash = 59 * hash + (int) (Double.doubleToLongBits(this.upperBound)
-                ^ (Double.doubleToLongBits(this.upperBound) >>> 32));
-        hash = 59 * hash + (this.defaultPaint != null
-                ? this.defaultPaint.hashCode() : 0);
-        hash = 59 * hash + (this.lookupTable != null
-                ? this.lookupTable.hashCode() : 0);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,9 +289,7 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        LookupPaintScale clone = (LookupPaintScale) super.clone();
-        clone.lookupTable = new java.util.ArrayList<PaintItem>(this.lookupTable);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -406,10 +312,8 @@ public class LookupPaintScale implements PaintScale, PublicCloneable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.defaultPaint = SerialUtils.readPaint(stream);
     }
-
 }

@@ -43,7 +43,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.Graphics2D;
@@ -54,7 +53,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.List;
-
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.util.ObjectList;
 import org.jfree.chart.util.ObjectUtils;
@@ -103,7 +101,9 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      */
     private ObjectList<DialScale> scales;
 
-    /** Storage for keys that map datasets to scales. */
+    /**
+     * Storage for keys that map datasets to scales.
+     */
     private ObjectList<Integer> datasetToScaleMap;
 
     /**
@@ -174,7 +174,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #setBackground(DialLayer)
      */
     public DialLayer getBackground() {
-        return this.background;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,14 +186,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #getBackground()
      */
     public void setBackground(DialLayer background) {
-        if (this.background != null) {
-            this.background.removeChangeListener(this);
-        }
-        this.background = background;
-        if (background != null) {
-            background.addChangeListener(this);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,7 +197,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #setCap(DialLayer)
      */
     public DialLayer getCap() {
-        return this.cap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,14 +209,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #getCap()
      */
     public void setCap(DialLayer cap) {
-        if (this.cap != null) {
-            this.cap.removeChangeListener(this);
-        }
-        this.cap = cap;
-        if (cap != null) {
-            cap.addChangeListener(this);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,7 +220,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #setDialFrame(DialFrame)
      */
     public DialFrame getDialFrame() {
-        return this.dialFrame;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,13 +232,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #getDialFrame()
      */
     public void setDialFrame(DialFrame frame) {
-        if (frame == null) {
-            throw new IllegalArgumentException("Null 'frame' argument.");
-        }
-        this.dialFrame.removeChangeListener(this);
-        this.dialFrame = frame;
-        frame.addChangeListener(this);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +244,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #setView(double, double, double, double)
      */
     public double getViewX() {
-        return this.viewX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,7 +256,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #setView(double, double, double, double)
      */
     public double getViewY() {
-        return this.viewY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,7 +268,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #setView(double, double, double, double)
      */
     public double getViewWidth() {
-        return this.viewW;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,7 +280,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #setView(double, double, double, double)
      */
     public double getViewHeight() {
-        return this.viewH;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,11 +298,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @see #getViewHeight()
      */
     public void setView(double x, double y, double w, double h) {
-        this.viewX = x;
-        this.viewY = y;
-        this.viewW = w;
-        this.viewH = h;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,12 +308,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param layer  the layer ({@code null} not permitted).
      */
     public void addLayer(DialLayer layer) {
-        if (layer == null) {
-            throw new IllegalArgumentException("Null 'layer' argument.");
-        }
-        this.layers.add(layer);
-        layer.addChangeListener(this);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,10 +319,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The layer index.
      */
     public int getLayerIndex(DialLayer layer) {
-        if (layer == null) {
-            throw new IllegalArgumentException("Null 'layer' argument.");
-        }
-        return this.layers.indexOf(layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,12 +329,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param index  the index.
      */
     public void removeLayer(int index) {
-        DialLayer layer = this.layers.get(index);
-        if (layer != null) {
-            layer.removeChangeListener(this);
-        }
-        this.layers.remove(index);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,8 +339,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param layer  the layer ({@code null} not permitted).
      */
     public void removeLayer(DialLayer layer) {
-        // defer argument checking
-        removeLayer(getLayerIndex(layer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,12 +349,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param pointer  the pointer ({@code null} not permitted).
      */
     public void addPointer(DialPointer pointer) {
-        if (pointer == null) {
-            throw new IllegalArgumentException("Null 'pointer' argument.");
-        }
-        this.pointers.add(pointer);
-        pointer.addChangeListener(this);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -403,10 +360,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The pointer index.
      */
     public int getPointerIndex(DialPointer pointer) {
-        if (pointer == null) {
-            throw new IllegalArgumentException("Null 'pointer' argument.");
-        }
-        return this.pointers.indexOf(pointer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -416,12 +370,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param index  the index.
      */
     public void removePointer(int index) {
-        DialPointer pointer = this.pointers.get(index);
-        if (pointer != null) {
-            pointer.removeChangeListener(this);
-        }
-        this.pointers.remove(index);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,8 +380,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param pointer  the pointer ({@code null} not permitted).
      */
     public void removePointer(DialPointer pointer) {
-        // defer argument checking
-        removeLayer(getPointerIndex(pointer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -444,12 +392,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The pointer.
      */
     public DialPointer getPointerForDataset(int datasetIndex) {
-        for (DialPointer p : this.pointers) {
-            if (p.getDatasetIndex() == datasetIndex) {
-                return p;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,7 +401,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The primary dataset (possibly {@code null}).
      */
     public ValueDataset getDataset() {
-        return getDataset(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,11 +412,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The dataset (possibly {@code null}).
      */
     public ValueDataset getDataset(int index) {
-        ValueDataset result = null;
-        if (this.datasets.size() > index) {
-            result = (ValueDataset) this.datasets.get(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -484,7 +423,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param dataset  the dataset ({@code null} permitted).
      */
     public void setDataset(ValueDataset dataset) {
-        setDataset(0, dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,20 +433,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param dataset  the dataset ({@code null} permitted).
      */
     public void setDataset(int index, ValueDataset dataset) {
-
-        ValueDataset existing = (ValueDataset) this.datasets.get(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.datasets.set(index, dataset);
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self...
-        DatasetChangeEvent event = new DatasetChangeEvent(this, dataset);
-        datasetChanged(event);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -516,7 +442,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The number of datasets.
      */
     public int getDatasetCount() {
-        return this.datasets.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -532,74 +458,8 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      *     permitted).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        Shape origClip = g2.getClip();
-        g2.setClip(area);
-
-        // first, expand the viewing area into a drawing frame
-        Rectangle2D frame = viewToFrame(area);
-
-        // draw the background if there is one...
-        if (this.background != null && this.background.isVisible()) {
-            if (this.background.isClippedToWindow()) {
-                Shape savedClip = g2.getClip();
-                g2.clip(this.dialFrame.getWindow(frame));
-                this.background.draw(g2, this, frame, area);
-                g2.setClip(savedClip);
-            }
-            else {
-                this.background.draw(g2, this, frame, area);
-            }
-        }
-
-        for (DialLayer current : this.layers) {
-            if (current.isVisible()) {
-                if (current.isClippedToWindow()) {
-                    Shape savedClip = g2.getClip();
-                    g2.clip(this.dialFrame.getWindow(frame));
-                    current.draw(g2, this, frame, area);
-                    g2.setClip(savedClip);
-                } else {
-                    current.draw(g2, this, frame, area);
-                }
-            }
-        }
-
-        // draw the pointers
-        for (DialPointer current : this.pointers) {
-            if (current.isVisible()) {
-                if (current.isClippedToWindow()) {
-                    Shape savedClip = g2.getClip();
-                    g2.clip(this.dialFrame.getWindow(frame));
-                    current.draw(g2, this, frame, area);
-                    g2.setClip(savedClip);
-                } else {
-                    current.draw(g2, this, frame, area);
-                }
-            }
-        }
-
-        // draw the cap if there is one...
-        if (this.cap != null && this.cap.isVisible()) {
-            if (this.cap.isClippedToWindow()) {
-                Shape savedClip = g2.getClip();
-                g2.clip(this.dialFrame.getWindow(frame));
-                this.cap.draw(g2, this, frame, area);
-                g2.setClip(savedClip);
-            }
-            else {
-                this.cap.draw(g2, this, frame, area);
-            }
-        }
-
-        if (this.dialFrame.isVisible()) {
-            this.dialFrame.draw(g2, this, frame, area);
-        }
-
-        g2.setClip(origClip);
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -625,15 +485,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The data value.
      */
     public double getValue(int datasetIndex) {
-        double result = Double.NaN;
-        ValueDataset dataset = getDataset(datasetIndex);
-        if (dataset != null) {
-            Number n = dataset.getValue();
-            if (n != null) {
-                result = n.doubleValue();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -644,17 +496,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param scale  the scale ({@code null} not permitted).
      */
     public void addScale(int index, DialScale scale) {
-        if (scale == null) {
-            throw new IllegalArgumentException("Null 'scale' argument.");
-        }
-        DialScale existing = this.scales.get(index);
-        if (existing != null) {
-            removeLayer(existing);
-        }
-        this.layers.add(scale);
-        this.scales.set(index, scale);
-        scale.addChangeListener(this);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -665,11 +507,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The scale (possibly {@code null}).
      */
     public DialScale getScale(int index) {
-        DialScale result = null;
-        if (this.scales.size() > index) {
-            result = this.scales.get(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -679,8 +517,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @param scaleIndex  the scale index (zero-based).
      */
     public void mapDatasetToScale(int index, int scaleIndex) {
-        this.datasetToScaleMap.set(index, scaleIndex);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -691,12 +528,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @return The dial scale.
      */
     public DialScale getScaleForDataset(int datasetIndex) {
-        DialScale result = this.scales.get(0);
-        Integer scaleIndex = this.datasetToScaleMap.get(datasetIndex);
-        if (scaleIndex != null) {
-            result = getScale(scaleIndex);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -708,16 +540,8 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      *
      * @return A new rectangle.
      */
-    public static Rectangle2D rectangleByRadius(Rectangle2D rect,
-            double radiusW, double radiusH) {
-        if (rect == null) {
-            throw new IllegalArgumentException("Null 'rect' argument.");
-        }
-        double x = rect.getCenterX();
-        double y = rect.getCenterY();
-        double w = rect.getWidth() * radiusW;
-        double h = rect.getHeight() * radiusH;
-        return new Rectangle2D.Double(x - w / 2.0, y - h / 2.0, w, h);
+    public static Rectangle2D rectangleByRadius(Rectangle2D rect, double radiusW, double radiusH) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -728,7 +552,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      */
     @Override
     public void dialLayerChanged(DialLayerChangeEvent event) {
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -742,41 +566,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DialPlot)) {
-            return false;
-        }
-        DialPlot that = (DialPlot) obj;
-        if (!ObjectUtils.equal(this.background, that.background)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.cap, that.cap)) {
-            return false;
-        }
-        if (!this.dialFrame.equals(that.dialFrame)) {
-            return false;
-        }
-        if (this.viewX != that.viewX) {
-            return false;
-        }
-        if (this.viewY != that.viewY) {
-            return false;
-        }
-        if (this.viewW != that.viewW) {
-            return false;
-        }
-        if (this.viewH != that.viewH) {
-            return false;
-        }
-        if (!this.layers.equals(that.layers)) {
-            return false;
-        }
-        if (!this.pointers.equals(that.pointers)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -786,19 +576,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + ObjectUtils.hashCode(this.background);
-        result = 37 * result + ObjectUtils.hashCode(this.cap);
-        result = 37 * result + this.dialFrame.hashCode();
-        long temp = Double.doubleToLongBits(this.viewX);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.viewY);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.viewW);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.viewH);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -808,7 +586,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      */
     @Override
     public String getPlotType() {
-        return "DialPlot";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -830,10 +608,7 @@ public class DialPlot extends Plot implements DialLayerChangeListener {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
     }
-
-
 }

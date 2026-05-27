@@ -41,11 +41,9 @@
  * 18-Feb-2005 : Changed the type from int to ChartChangeEventType (DG);
  *
  */
-
 package org.jfree.chart.event;
 
 import java.util.EventObject;
-
 import org.jfree.chart.JFreeChart;
 
 /**
@@ -53,10 +51,14 @@ import org.jfree.chart.JFreeChart;
  */
 public class ChartChangeEvent extends EventObject {
 
-    /** The type of event. */
+    /**
+     * The type of event.
+     */
     private ChartChangeEventType type;
 
-    /** The chart that generated the event. */
+    /**
+     * The chart that generated the event.
+     */
     private JFreeChart chart;
 
     /**
@@ -84,12 +86,11 @@ public class ChartChangeEvent extends EventObject {
      * Creates a new chart change event.
      *
      * @param source  the source of the event (could be the chart, a title, an
-                      axis etc.)
+     *                      axis etc.)
      * @param chart  the chart that generated the event.
      * @param type  the type of event.
      */
-    public ChartChangeEvent(Object source, JFreeChart chart,
-                            ChartChangeEventType type) {
+    public ChartChangeEvent(Object source, JFreeChart chart, ChartChangeEventType type) {
         super(source);
         this.chart = chart;
         this.type = type;
@@ -101,7 +102,7 @@ public class ChartChangeEvent extends EventObject {
      * @return The chart that generated the change event.
      */
     public JFreeChart getChart() {
-        return this.chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +111,7 @@ public class ChartChangeEvent extends EventObject {
      * @param chart  the chart that generated the event.
      */
     public void setChart(JFreeChart chart) {
-        this.chart = chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +120,7 @@ public class ChartChangeEvent extends EventObject {
      * @return The event type.
      */
     public ChartChangeEventType getType() {
-        return this.type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +129,6 @@ public class ChartChangeEvent extends EventObject {
      * @param type  the event type.
      */
     public void setType(ChartChangeEventType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

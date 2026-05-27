@@ -43,14 +43,12 @@
  * 24-Jun-2009 : Fire change events (see patch 2809117 by PK) (DG);
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.AxisLocation;
 import org.jfree.chart.axis.ValueAxis;
@@ -77,28 +75,41 @@ import org.jfree.data.Range;
  *
  * @since 1.0.11
  */
-public class XYTitleAnnotation extends AbstractXYAnnotation
-        implements Cloneable, PublicCloneable, Serializable {
+public class XYTitleAnnotation extends AbstractXYAnnotation implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4364694501921559958L;
 
-    /** The coordinate type. */
+    /**
+     * The coordinate type.
+     */
     private XYCoordinateType coordinateType;
 
-    /** The x-coordinate (in data space). */
+    /**
+     * The x-coordinate (in data space).
+     */
     private double x;
 
-    /** The y-coordinate (in data space). */
+    /**
+     * The y-coordinate (in data space).
+     */
     private double y;
 
-    /** The maximum width. */
+    /**
+     * The maximum width.
+     */
     private double maxWidth;
 
-    /** The maximum height. */
+    /**
+     * The maximum height.
+     */
     private double maxHeight;
 
-    /** The title. */
+    /**
+     * The title.
+     */
     private Title title;
 
     /**
@@ -127,8 +138,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @param title  the title (<code>null</code> not permitted).
      * @param anchor  the title anchor (<code>null</code> not permitted).
      */
-    public XYTitleAnnotation(double x, double y, Title title,
-            RectangleAnchor anchor) {
+    public XYTitleAnnotation(double x, double y, Title title, RectangleAnchor anchor) {
         super();
         if (title == null) {
             throw new IllegalArgumentException("Null 'title' argument.");
@@ -151,7 +161,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @return The coordinate type (never <code>null</code>).
      */
     public XYCoordinateType getCoordinateType() {
-        return this.coordinateType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +170,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @return The x-coordinate.
      */
     public double getX() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +179,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @return The y-coordinate.
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +188,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @return The title.
      */
     public Title getTitle() {
-        return this.title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +197,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @return The title anchor.
      */
     public RectangleAnchor getTitleAnchor() {
-        return this.anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +206,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @return The maximum width.
      */
     public double getMaxWidth() {
-        return this.maxWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,8 +216,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @param max  the maximum width (0.0 or less means no maximum).
      */
     public void setMaxWidth(double max) {
-        this.maxWidth = max;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,7 +225,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @return The maximum height.
      */
     public double getMaxHeight() {
-        return this.maxHeight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,8 +235,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      * @param max  the maximum height.
      */
     public void setMaxHeight(double max) {
-        this.maxHeight = max;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,92 +253,8 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      *              entity information.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex,
-                     PlotRenderingInfo info) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        AxisLocation domainAxisLocation = plot.getDomainAxisLocation();
-        AxisLocation rangeAxisLocation = plot.getRangeAxisLocation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                domainAxisLocation, orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-                rangeAxisLocation, orientation);
-        Range xRange = domainAxis.getRange();
-        Range yRange = rangeAxis.getRange();
-        double anchorX = 0.0;
-        double anchorY = 0.0;
-        if (this.coordinateType == XYCoordinateType.RELATIVE) {
-            anchorX = xRange.getLowerBound() + (this.x * xRange.getLength());
-            anchorY = yRange.getLowerBound() + (this.y * yRange.getLength());
-        }
-        else {
-            anchorX = domainAxis.valueToJava2D(this.x, dataArea, domainEdge);
-            anchorY = rangeAxis.valueToJava2D(this.y, dataArea, rangeEdge);
-        }
-
-        float j2DX = (float) domainAxis.valueToJava2D(anchorX, dataArea,
-                domainEdge);
-        float j2DY = (float) rangeAxis.valueToJava2D(anchorY, dataArea,
-                rangeEdge);
-        float xx = 0.0f;
-        float yy = 0.0f;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            xx = j2DY;
-            yy = j2DX;
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            xx = j2DX;
-            yy = j2DY;
-        }
-
-        double maxW = dataArea.getWidth();
-        double maxH = dataArea.getHeight();
-        if (this.coordinateType == XYCoordinateType.RELATIVE) {
-            if (this.maxWidth > 0.0) {
-                maxW = maxW * this.maxWidth;
-            }
-            if (this.maxHeight > 0.0) {
-                maxH = maxH * this.maxHeight;
-            }
-        }
-        if (this.coordinateType == XYCoordinateType.DATA) {
-            maxW = this.maxWidth;
-            maxH = this.maxHeight;
-        }
-        RectangleConstraint rc = new RectangleConstraint(
-                new Range(0, maxW), new Range(0, maxH));
-
-        Size2D size = this.title.arrange(g2, rc);
-        Rectangle2D titleRect = new Rectangle2D.Double(0, 0, size.width,
-                size.height);
-        Point2D anchorPoint = RectangleAnchor.coordinates(titleRect,
-                this.anchor);
-        xx = xx - (float) anchorPoint.getX();
-        yy = yy - (float) anchorPoint.getY();
-        titleRect.setRect(xx, yy, titleRect.getWidth(), titleRect.getHeight());
-        BlockParams p = new BlockParams();
-        if (info != null) {
-            if (info.getOwner().getEntityCollection() != null) {
-                p.setGenerateEntities(true);
-            }
-        }
-        Object result = this.title.draw(g2, titleRect, p);
-        if (info != null) {
-            if (result instanceof EntityBlockResult) {
-                EntityBlockResult ebr = (EntityBlockResult) result;
-                info.getOwner().getEntityCollection().addAll(
-                        ebr.getEntityCollection());
-            }
-            String toolTip = getToolTipText();
-            String url = getURL();
-            if (toolTip != null || url != null) {
-                addEntity(info, new Rectangle2D.Float(xx, yy,
-                        (float) size.width, (float) size.height),
-                        rendererIndex, toolTip, url);
-            }
-        }
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,35 +266,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYTitleAnnotation)) {
-            return false;
-        }
-        XYTitleAnnotation that = (XYTitleAnnotation) obj;
-        if (this.coordinateType != that.coordinateType) {
-            return false;
-        }
-        if (this.x != that.x) {
-            return false;
-        }
-        if (this.y != that.y) {
-            return false;
-        }
-        if (this.maxWidth != that.maxWidth) {
-            return false;
-        }
-        if (this.maxHeight != that.maxHeight) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.title, that.title)) {
-            return false;
-        }
-        if (!this.anchor.equals(that.anchor)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,15 +276,7 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = HashUtils.hashCode(result, this.anchor);
-        result = HashUtils.hashCode(result, this.coordinateType);
-        result = HashUtils.hashCode(result, this.x);
-        result = HashUtils.hashCode(result, this.y);
-        result = HashUtils.hashCode(result, this.maxWidth);
-        result = HashUtils.hashCode(result, this.maxHeight);
-        result = HashUtils.hashCode(result, this.title);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -400,7 +288,6 @@ public class XYTitleAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Vector;
-
 import org.junit.internal.MethodSorter;
 
 /**
@@ -48,30 +47,7 @@ public class TestSuite implements Test {
      * mountains, our intrepid adventurers type...
      */
     static public Test createTest(Class<?> theClass, String name) {
-        Constructor<?> constructor;
-        try {
-            constructor = getTestConstructor(theClass);
-        } catch (NoSuchMethodException e) {
-            return warning("Class " + theClass.getName() + " has no public constructor TestCase(String name) or TestCase()");
-        }
-        Object test;
-        try {
-            if (constructor.getParameterTypes().length == 0) {
-                test = constructor.newInstance(new Object[0]);
-                if (test instanceof TestCase) {
-                    ((TestCase) test).setName(name);
-                }
-            } else {
-                test = constructor.newInstance(new Object[]{name});
-            }
-        } catch (InstantiationException e) {
-            return (warning("Cannot instantiate test case: " + name + " (" + exceptionToString(e) + ")"));
-        } catch (InvocationTargetException e) {
-            return (warning("Exception in constructor: " + name + " (" + exceptionToString(e.getTargetException()) + ")"));
-        } catch (IllegalAccessException e) {
-            return (warning("Cannot access test case: " + name + " (" + exceptionToString(e) + ")"));
-        }
-        return (Test) test;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,24 +55,14 @@ public class TestSuite implements Test {
      * its argument or a no arg constructor.
      */
     public static Constructor<?> getTestConstructor(Class<?> theClass) throws NoSuchMethodException {
-        try {
-            return theClass.getConstructor(String.class);
-        } catch (NoSuchMethodException e) {
-            // fall through
-        }
-        return theClass.getConstructor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a test which will fail and log a warning message.
      */
     public static Test warning(final String message) {
-        return new TestCase("warning") {
-            @Override
-            protected void runTest() {
-                fail(message);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +77,8 @@ public class TestSuite implements Test {
 
     private String fName;
 
-    private Vector<Test> fTests = new Vector<Test>(10); // Cannot convert this to List because it is used directly by some test runners
+    // Cannot convert this to List because it is used directly by some test runners
+    private Vector<Test> fTests = new Vector<Test>(10);
 
     /**
      * Constructs an empty TestSuite.
@@ -132,17 +99,16 @@ public class TestSuite implements Test {
     private void addTestsFromTestCase(final Class<?> theClass) {
         fName = theClass.getName();
         try {
-            getTestConstructor(theClass); // Avoid generating multiple error messages
+            // Avoid generating multiple error messages
+            getTestConstructor(theClass);
         } catch (NoSuchMethodException e) {
             addTest(warning("Class " + theClass.getName() + " has no public constructor TestCase(String name) or TestCase()"));
             return;
         }
-
         if (!Modifier.isPublic(theClass.getModifiers())) {
             addTest(warning("Class " + theClass.getName() + " is not public"));
             return;
         }
-
         Class<?> superClass = theClass;
         List<String> names = new ArrayList<String>();
         while (Test.class.isAssignableFrom(superClass)) {
@@ -206,25 +172,21 @@ public class TestSuite implements Test {
      * Adds a test to the suite.
      */
     public void addTest(Test test) {
-        fTests.add(test);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds the tests from the given class to the suite
      */
     public void addTestSuite(Class<? extends TestCase> testClass) {
-        addTest(new TestSuite(testClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Counts the number of test cases that will be run by this test.
      */
     public int countTestCases() {
-        int count = 0;
-        for (Test each : fTests) {
-            count += each.countTestCases();
-        }
-        return count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,23 +195,18 @@ public class TestSuite implements Test {
      * can return null.
      */
     public String getName() {
-        return fName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Runs the tests and collects their result in a TestResult.
      */
     public void run(TestResult result) {
-        for (Test each : fTests) {
-            if (result.shouldStop()) {
-                break;
-            }
-            runTest(each, result);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void runTest(Test test, TestResult result) {
-        test.run(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,38 +215,35 @@ public class TestSuite implements Test {
      * @param name the name to set
      */
     public void setName(String name) {
-        fName = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the test at the given index
      */
     public Test testAt(int index) {
-        return fTests.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the number of tests in this suite
      */
     public int testCount() {
-        return fTests.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the tests as an enumeration
      */
     public Enumeration<Test> tests() {
-        return fTests.elements();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      */
     @Override
     public String toString() {
-        if (getName() != null) {
-            return getName();
-        }
-        return super.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addTestMethod(Method m, List<String> names, Class<?> theClass) {
@@ -312,8 +266,6 @@ public class TestSuite implements Test {
     }
 
     private boolean isTestMethod(Method m) {
-        return m.getParameterTypes().length == 0 &&
-                m.getName().startsWith("test") &&
-                m.getReturnType().equals(Void.TYPE);
+        return m.getParameterTypes().length == 0 && m.getName().startsWith("test") && m.getReturnType().equals(Void.TYPE);
     }
 }

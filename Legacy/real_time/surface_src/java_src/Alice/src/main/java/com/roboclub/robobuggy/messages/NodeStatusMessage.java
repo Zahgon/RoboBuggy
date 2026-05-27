@@ -11,9 +11,10 @@ public class NodeStatusMessage extends BaseMessage {
     public static final String VERSION_ID = "buggynode_state_v0.0";
 
     private Class node;
-    private INodeStatus message;
-    private JsonObject params;
 
+    private INodeStatus message;
+
+    private JsonObject params;
 
     /**
      * @param node    the node reporting the status
@@ -30,21 +31,20 @@ public class NodeStatusMessage extends BaseMessage {
      * @return the node reporting status
      */
     public Class getNode() {
-        return node;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the status of the node
      */
     public INodeStatus getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the paramters of the status
      */
     public JsonObject getParams() {
-        return params;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

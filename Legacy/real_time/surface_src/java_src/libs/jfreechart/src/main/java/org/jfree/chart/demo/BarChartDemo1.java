@@ -37,11 +37,9 @@
  * 09-Mar-2005 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.demo;
 
 import java.awt.Dimension;
-
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -71,7 +69,6 @@ public class BarChartDemo1 extends ApplicationFrame {
         chartPanel.setFillZoomRectangle(true);
         chartPanel.setMouseWheelEnabled(true);
         chartPanel.setPreferredSize(new Dimension(500, 270));
-        
         setContentPane(chartPanel);
     }
 
@@ -81,42 +78,34 @@ public class BarChartDemo1 extends ApplicationFrame {
      * @return The dataset.
      */
     private static CategoryDataset createDataset() {
-
         // row keys...
         String series1 = "First";
         String series2 = "Second";
         String series3 = "Third";
-
         // column keys...
         String category1 = "Category 1";
         String category2 = "Category 2";
         String category3 = "Category 3";
         String category4 = "Category 4";
         String category5 = "Category 5";
-
         // create the dataset...
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-
         dataset.addValue(1.0, series1, category1);
         dataset.addValue(4.0, series1, category2);
         dataset.addValue(3.0, series1, category3);
         dataset.addValue(5.0, series1, category4);
         dataset.addValue(5.0, series1, category5);
-
         dataset.addValue(5.0, series2, category1);
         dataset.addValue(7.0, series2, category2);
         dataset.addValue(6.0, series2, category3);
         dataset.addValue(8.0, series2, category4);
         dataset.addValue(4.0, series2, category5);
-
         dataset.addValue(4.0, series3, category1);
         dataset.addValue(3.0, series3, category2);
         dataset.addValue(2.0, series3, category3);
         dataset.addValue(3.0, series3, category4);
         dataset.addValue(6.0, series3, category5);
-
         return dataset;
-
     }
 
     /**
@@ -127,10 +116,8 @@ public class BarChartDemo1 extends ApplicationFrame {
      * @return The chart.
      */
     private static JFreeChart createChart(CategoryDataset dataset) {
-        JFreeChart chart = ChartFactory.createBarChart("Bar Chart Demo 1",
-                "Category", "Value", dataset);
+        JFreeChart chart = ChartFactory.createBarChart("Bar Chart Demo 1", "Category", "Value", dataset);
         CategoryPlot plot = (CategoryPlot) chart.getPlot();
-
         // ******************************************************************
         //  More than 150 demo applications are included with the JFreeChart
         //  Developer Guide...for more information, see:
@@ -138,7 +125,6 @@ public class BarChartDemo1 extends ApplicationFrame {
         //  >   http://www.object-refinery.com/jfreechart/guide.html
         //
         // ******************************************************************
-
         // set the range axis to display integers only...
         NumberAxis rangeAxis = (NumberAxis) plot.getRangeAxis();
         rangeAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
@@ -151,11 +137,6 @@ public class BarChartDemo1 extends ApplicationFrame {
      * @param args  ignored.
      */
     public static void main(String[] args) {
-        BarChartDemo1 demo = new BarChartDemo1(
-                "JFreeChart 2: BarChartDemo1.java");
-        demo.pack();
-        WindowUtils.centerFrameOnScreen(demo);
-        demo.setVisible(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

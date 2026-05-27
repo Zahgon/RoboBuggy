@@ -232,7 +232,6 @@
  * 10-Mar-2014 : Updated Javadocs for issue #1123 (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -264,7 +263,6 @@ import java.util.Map.Entry;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.TreeMap;
-
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.annotations.Annotation;
@@ -314,57 +312,81 @@ import org.jfree.data.xy.XYDataset;
  * The {@link org.jfree.chart.ChartFactory} class contains static methods for
  * creating pre-configured charts.
  */
-public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
-        RendererChangeListener, Cloneable, PublicCloneable, Serializable {
+public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable, RendererChangeListener, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7044148245716569264L;
 
-    /** The default grid line stroke. */
-    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(0.5f,
-            BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0.0f,
-            new float[] {2.0f, 2.0f}, 0.0f);
+    /**
+     * The default grid line stroke.
+     */
+    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(0.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0.0f, new float[] { 2.0f, 2.0f }, 0.0f);
 
-    /** The default grid line paint. */
+    /**
+     * The default grid line paint.
+     */
     public static final Paint DEFAULT_GRIDLINE_PAINT = Color.LIGHT_GRAY;
 
-    /** The default crosshair visibility. */
+    /**
+     * The default crosshair visibility.
+     */
     public static final boolean DEFAULT_CROSSHAIR_VISIBLE = false;
 
-    /** The default crosshair stroke. */
-    public static final Stroke DEFAULT_CROSSHAIR_STROKE
-            = DEFAULT_GRIDLINE_STROKE;
+    /**
+     * The default crosshair stroke.
+     */
+    public static final Stroke DEFAULT_CROSSHAIR_STROKE = DEFAULT_GRIDLINE_STROKE;
 
-    /** The default crosshair paint. */
+    /**
+     * The default crosshair paint.
+     */
     public static final Paint DEFAULT_CROSSHAIR_PAINT = Color.BLUE;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
-    /** The plot orientation. */
+    /**
+     * The plot orientation.
+     */
     private PlotOrientation orientation;
 
-    /** The offset between the data area and the axes. */
+    /**
+     * The offset between the data area and the axes.
+     */
     private RectangleInsets axisOffset;
 
-    /** The domain axis / axes (used for the x-values). */
+    /**
+     * The domain axis / axes (used for the x-values).
+     */
     private Map<Integer, ValueAxis> domainAxes;
 
-    /** The domain axis locations. */
+    /**
+     * The domain axis locations.
+     */
     private Map<Integer, AxisLocation> domainAxisLocations;
 
-    /** The range axis (used for the y-values). */
+    /**
+     * The range axis (used for the y-values).
+     */
     private Map<Integer, ValueAxis> rangeAxes;
 
-    /** The range axis location. */
+    /**
+     * The range axis location.
+     */
     private Map<Integer, AxisLocation> rangeAxisLocations;
 
-    /** Storage for the datasets. */
+    /**
+     * Storage for the datasets.
+     */
     private Map<Integer, XYDataset> datasets;
 
-    /** Storage for the renderers. */
+    /**
+     * Storage for the renderers.
+     */
     private Map<Integer, XYItemRenderer> renderers;
 
     /**
@@ -387,29 +409,44 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     private Map<Integer, List<Integer>> datasetToRangeAxesMap;
 
-    /** The origin point for the quadrants (if drawn). */
+    /**
+     * The origin point for the quadrants (if drawn).
+     */
     private transient Point2D quadrantOrigin = new Point2D.Double(0.0, 0.0);
 
-    /** The paint used for each quadrant. */
-    private transient Paint[] quadrantPaint
-            = new Paint[] {null, null, null, null};
+    /**
+     * The paint used for each quadrant.
+     */
+    private transient Paint[] quadrantPaint = new Paint[] { null, null, null, null };
 
-    /** A flag that controls whether the domain grid-lines are visible. */
+    /**
+     * A flag that controls whether the domain grid-lines are visible.
+     */
     private boolean domainGridlinesVisible;
 
-    /** The stroke used to draw the domain grid-lines. */
+    /**
+     * The stroke used to draw the domain grid-lines.
+     */
     private transient Stroke domainGridlineStroke;
 
-    /** The paint used to draw the domain grid-lines. */
+    /**
+     * The paint used to draw the domain grid-lines.
+     */
     private transient Paint domainGridlinePaint;
 
-    /** A flag that controls whether the range grid-lines are visible. */
+    /**
+     * A flag that controls whether the range grid-lines are visible.
+     */
     private boolean rangeGridlinesVisible;
 
-    /** The stroke used to draw the range grid-lines. */
+    /**
+     * The stroke used to draw the range grid-lines.
+     */
     private transient Stroke rangeGridlineStroke;
 
-    /** The paint used to draw the range grid-lines. */
+    /**
+     * The paint used to draw the range grid-lines.
+     */
     private transient Paint rangeGridlinePaint;
 
     /**
@@ -482,22 +519,34 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     private boolean rangeZeroBaselineVisible;
 
-    /** The stroke used for the zero baseline against the range axis. */
+    /**
+     * The stroke used for the zero baseline against the range axis.
+     */
     private transient Stroke rangeZeroBaselineStroke;
 
-    /** The paint used for the zero baseline against the range axis. */
+    /**
+     * The paint used for the zero baseline against the range axis.
+     */
     private transient Paint rangeZeroBaselinePaint;
 
-    /** A flag that controls whether or not a domain crosshair is drawn..*/
+    /**
+     * A flag that controls whether or not a domain crosshair is drawn..
+     */
     private boolean domainCrosshairVisible;
 
-    /** The domain crosshair value. */
+    /**
+     * The domain crosshair value.
+     */
     private double domainCrosshairValue;
 
-    /** The pen/brush used to draw the crosshair (if any). */
+    /**
+     * The pen/brush used to draw the crosshair (if any).
+     */
     private transient Stroke domainCrosshairStroke;
 
-    /** The color used to draw the crosshair (if any). */
+    /**
+     * The color used to draw the crosshair (if any).
+     */
     private transient Paint domainCrosshairPaint;
 
     /**
@@ -506,16 +555,24 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     private boolean domainCrosshairLockedOnData = true;
 
-    /** A flag that controls whether or not a range crosshair is drawn..*/
+    /**
+     * A flag that controls whether or not a range crosshair is drawn..
+     */
     private boolean rangeCrosshairVisible;
 
-    /** The range crosshair value. */
+    /**
+     * The range crosshair value.
+     */
     private double rangeCrosshairValue;
 
-    /** The pen/brush used to draw the crosshair (if any). */
+    /**
+     * The pen/brush used to draw the crosshair (if any).
+     */
     private transient Stroke rangeCrosshairStroke;
 
-    /** The color used to draw the crosshair (if any). */
+    /**
+     * The color used to draw the crosshair (if any).
+     */
     private transient Paint rangeCrosshairPaint;
 
     /**
@@ -524,16 +581,24 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     private boolean rangeCrosshairLockedOnData = true;
 
-    /** A map of lists of foreground markers (optional) for the domain axes. */
+    /**
+     * A map of lists of foreground markers (optional) for the domain axes.
+     */
     private Map<Integer, Collection<Marker>> foregroundDomainMarkers;
 
-    /** A map of lists of background markers (optional) for the domain axes. */
+    /**
+     * A map of lists of background markers (optional) for the domain axes.
+     */
     private Map<Integer, Collection<Marker>> backgroundDomainMarkers;
 
-    /** A map of lists of foreground markers (optional) for the range axes. */
+    /**
+     * A map of lists of foreground markers (optional) for the range axes.
+     */
     private Map<Integer, Collection<Marker>> foregroundRangeMarkers;
 
-    /** A map of lists of background markers (optional) for the range axes. */
+    /**
+     * A map of lists of background markers (optional) for the range axes.
+     */
     private Map<Integer, Collection<Marker>> backgroundRangeMarkers;
 
     /**
@@ -543,31 +608,37 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     private List<XYAnnotation> annotations;
 
-    /** The paint used for the domain tick bands (if any). */
+    /**
+     * The paint used for the domain tick bands (if any).
+     */
     private transient Paint domainTickBandPaint;
 
-    /** The paint used for the range tick bands (if any). */
+    /**
+     * The paint used for the range tick bands (if any).
+     */
     private transient Paint rangeTickBandPaint;
 
-    /** The fixed domain axis space. */
+    /**
+     * The fixed domain axis space.
+     */
     private AxisSpace fixedDomainAxisSpace;
 
-    /** The fixed range axis space. */
+    /**
+     * The fixed range axis space.
+     */
     private AxisSpace fixedRangeAxisSpace;
 
     /**
      * The order of the dataset rendering (REVERSE draws the primary dataset
      * last so that it appears to be on top).
      */
-    private DatasetRenderingOrder datasetRenderingOrder
-            = DatasetRenderingOrder.REVERSE;
+    private DatasetRenderingOrder datasetRenderingOrder = DatasetRenderingOrder.REVERSE;
 
     /**
      * The order of the series rendering (REVERSE draws the primary series
      * last so that it appears to be on top).
      */
-    private SeriesRenderingOrder seriesRenderingOrder
-            = SeriesRenderingOrder.REVERSE;
+    private SeriesRenderingOrder seriesRenderingOrder = SeriesRenderingOrder.REVERSE;
 
     /**
      * The weight for this plot (only relevant if this is a subplot in a
@@ -623,47 +694,35 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param rangeAxis  the range axis (<code>null</code> permitted).
      * @param renderer  the renderer (<code>null</code> permitted).
      */
-    public XYPlot(XYDataset dataset, ValueAxis domainAxis, ValueAxis rangeAxis,
-            XYItemRenderer renderer) {
+    public XYPlot(XYDataset dataset, ValueAxis domainAxis, ValueAxis rangeAxis, XYItemRenderer renderer) {
         super();
         this.orientation = PlotOrientation.VERTICAL;
-        this.weight = 1;  // only relevant when this is a subplot
+        // only relevant when this is a subplot
+        this.weight = 1;
         this.axisOffset = RectangleInsets.ZERO_INSETS;
-
         // allocate storage for datasets, axes and renderers (all optional)
         this.domainAxes = new HashMap<Integer, ValueAxis>();
         this.domainAxisLocations = new HashMap<Integer, AxisLocation>();
-        this.foregroundDomainMarkers = new HashMap<Integer, 
-                Collection<Marker>>();
-        this.backgroundDomainMarkers = new HashMap<Integer, 
-                Collection<Marker>>();
-
+        this.foregroundDomainMarkers = new HashMap<Integer, Collection<Marker>>();
+        this.backgroundDomainMarkers = new HashMap<Integer, Collection<Marker>>();
         this.rangeAxes = new HashMap<Integer, ValueAxis>();
         this.rangeAxisLocations = new HashMap<Integer, AxisLocation>();
-        this.foregroundRangeMarkers = new HashMap<Integer, 
-                Collection<Marker>>();
-        this.backgroundRangeMarkers = new HashMap<Integer, 
-                Collection<Marker>>();
-
+        this.foregroundRangeMarkers = new HashMap<Integer, Collection<Marker>>();
+        this.backgroundRangeMarkers = new HashMap<Integer, Collection<Marker>>();
         this.datasets = new HashMap<Integer, XYDataset>();
         this.renderers = new HashMap<Integer, XYItemRenderer>();
-
         this.datasetToDomainAxesMap = new TreeMap<Integer, List<Integer>>();
         this.datasetToRangeAxesMap = new TreeMap<Integer, List<Integer>>();
-
         this.annotations = new java.util.ArrayList<XYAnnotation>();
-
         this.datasets.put(0, dataset);
         if (dataset != null) {
             dataset.addChangeListener(this);
         }
-
         this.renderers.put(0, renderer);
         if (renderer != null) {
             renderer.setPlot(this);
             renderer.addChangeListener(this);
         }
-
         this.domainAxes.put(0, domainAxis);
         mapDatasetToDomainAxis(0, 0);
         if (domainAxis != null) {
@@ -671,7 +730,6 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
             domainAxis.addChangeListener(this);
         }
         this.domainAxisLocations.put(0, AxisLocation.BOTTOM_OR_LEFT);
-
         this.rangeAxes.put(0, rangeAxis);
         mapDatasetToRangeAxis(0, 0);
         if (rangeAxis != null) {
@@ -679,39 +737,30 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
             rangeAxis.addChangeListener(this);
         }
         this.rangeAxisLocations.put(0, AxisLocation.BOTTOM_OR_LEFT);
-
         configureDomainAxes();
         configureRangeAxes();
-
         this.domainGridlinesVisible = true;
         this.domainGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.domainGridlinePaint = DEFAULT_GRIDLINE_PAINT;
-
         this.domainMinorGridlinesVisible = false;
         this.domainMinorGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.domainMinorGridlinePaint = Color.WHITE;
-
         this.domainZeroBaselineVisible = false;
         this.domainZeroBaselinePaint = Color.BLACK;
         this.domainZeroBaselineStroke = new BasicStroke(0.5f);
-
         this.rangeGridlinesVisible = true;
         this.rangeGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.rangeGridlinePaint = DEFAULT_GRIDLINE_PAINT;
-
         this.rangeMinorGridlinesVisible = false;
         this.rangeMinorGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.rangeMinorGridlinePaint = Color.WHITE;
-
         this.rangeZeroBaselineVisible = false;
         this.rangeZeroBaselinePaint = Color.BLACK;
         this.rangeZeroBaselineStroke = new BasicStroke(0.5f);
-
         this.domainCrosshairVisible = false;
         this.domainCrosshairValue = 0.0;
         this.domainCrosshairStroke = DEFAULT_CROSSHAIR_STROKE;
         this.domainCrosshairPaint = DEFAULT_CROSSHAIR_PAINT;
-
         this.rangeCrosshairVisible = false;
         this.rangeCrosshairValue = 0.0;
         this.rangeCrosshairStroke = DEFAULT_CROSSHAIR_STROKE;
@@ -726,7 +775,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public String getPlotType() {
-        return localizationResources.getString("XY_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -738,7 +787,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public PlotOrientation getOrientation() {
-        return this.orientation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -750,11 +799,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getOrientation()
      */
     public void setOrientation(PlotOrientation orientation) {
-        ParamChecks.nullNotPermitted(orientation, "orientation");
-        if (orientation != this.orientation) {
-            this.orientation = orientation;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -765,7 +810,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setAxisOffset(RectangleInsets)
      */
     public RectangleInsets getAxisOffset() {
-        return this.axisOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -777,9 +822,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getAxisOffset()
      */
     public void setAxisOffset(RectangleInsets offset) {
-        ParamChecks.nullNotPermitted(offset, "offset");
-        this.axisOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -793,11 +836,11 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainAxis(ValueAxis)
      */
     public ValueAxis getDomainAxis() {
-        return getDomainAxis(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the domain axis with the specified index, or {@code null} if 
+     * Returns the domain axis with the specified index, or {@code null} if
      * there is no axis with that index.
      *
      * @param index  the axis index.
@@ -807,15 +850,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainAxis(int, ValueAxis)
      */
     public ValueAxis getDomainAxis(int index) {
-        ValueAxis result = this.domainAxes.get(index);
-        if (result == null) {
-            Plot parent = getParent();
-            if (parent instanceof XYPlot) {
-                XYPlot xy = (XYPlot) parent;
-                result = xy.getDomainAxis(index);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -828,7 +863,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainAxis(int, ValueAxis)
      */
     public void setDomainAxis(ValueAxis axis) {
-        setDomainAxis(0, axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -842,7 +877,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeAxis(int, ValueAxis)
      */
     public void setDomainAxis(int index, ValueAxis axis) {
-        setDomainAxis(index, axis, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -856,21 +891,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainAxis(int)
      */
     public void setDomainAxis(int index, ValueAxis axis, boolean notify) {
-        ValueAxis existing = getDomainAxis(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        if (axis != null) {
-            axis.setPlot(this);
-        }
-        this.domainAxes.put(index, axis);
-        if (axis != null) {
-            axis.configure();
-            axis.addChangeListener(this);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -882,10 +903,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeAxes(ValueAxis[])
      */
     public void setDomainAxes(ValueAxis[] axes) {
-        for (int i = 0; i < axes.length; i++) {
-            setDomainAxis(i, axes[i], false);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -896,7 +914,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainAxisLocation(AxisLocation)
      */
     public AxisLocation getDomainAxisLocation() {
-        return this.domainAxisLocations.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -908,8 +926,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainAxisLocation()
      */
     public void setDomainAxisLocation(AxisLocation location) {
-        // delegate...
-        setDomainAxisLocation(0, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -922,8 +939,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainAxisLocation()
      */
     public void setDomainAxisLocation(AxisLocation location, boolean notify) {
-        // delegate...
-        setDomainAxisLocation(0, location, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -936,8 +952,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getOrientation()
      */
     public RectangleEdge getDomainAxisEdge() {
-        return Plot.resolveDomainAxisLocation(getDomainAxisLocation(),
-                this.orientation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -948,7 +963,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxisCount()
      */
     public int getDomainAxisCount() {
-        return this.domainAxes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -958,24 +973,14 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #clearRangeAxes()
      */
     public void clearDomainAxes() {
-        for (ValueAxis axis: this.domainAxes.values()) {
-            if (axis != null) {
-                axis.removeChangeListener(this);
-            }
-        }
-        this.domainAxes.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Configures the domain axes.
      */
     public void configureDomainAxes() {
-        for (ValueAxis axis: this.domainAxes.values()) {
-            if (axis != null) {
-                axis.configure();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -990,11 +995,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainAxisLocation(int, AxisLocation)
      */
     public AxisLocation getDomainAxisLocation(int index) {
-        AxisLocation result = this.domainAxisLocations.get(index);
-        if (result == null) {
-            result = AxisLocation.getOpposite(getDomainAxisLocation());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1008,8 +1009,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainAxisLocation(int)
      */
     public void setDomainAxisLocation(int index, AxisLocation location) {
-        // delegate...
-        setDomainAxisLocation(index, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1026,16 +1026,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainAxisLocation(int)
      * @see #setRangeAxisLocation(int, AxisLocation, boolean)
      */
-    public void setDomainAxisLocation(int index, AxisLocation location,
-            boolean notify) {
-        if (index == 0 && location == null) {
-            throw new IllegalArgumentException(
-                    "Null 'location' for index 0 not permitted.");
-        }
-        this.domainAxisLocations.put(index, location);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDomainAxisLocation(int index, AxisLocation location, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1048,8 +1040,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxisEdge(int)
      */
     public RectangleEdge getDomainAxisEdge(int index) {
-        AxisLocation location = getDomainAxisLocation(index);
-        return Plot.resolveDomainAxisLocation(location, this.orientation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1063,7 +1054,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeAxis(ValueAxis)
      */
     public ValueAxis getRangeAxis() {
-        return getRangeAxis(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1075,21 +1066,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxis()
      * @see #setRangeAxis(int, ValueAxis)
      */
-    public void setRangeAxis(ValueAxis axis)  {
-        if (axis != null) {
-            axis.setPlot(this);
-        }
-        // plot is likely registered as a listener with the existing axis...
-        ValueAxis existing = getRangeAxis();
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.rangeAxes.put(0, axis);
-        if (axis != null) {
-            axis.configure();
-            axis.addChangeListener(this);
-        }
-        fireChangeEvent();
+    public void setRangeAxis(ValueAxis axis) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1100,7 +1078,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeAxisLocation(AxisLocation)
      */
     public AxisLocation getRangeAxisLocation() {
-        return this.rangeAxisLocations.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1112,8 +1090,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxisLocation()
      */
     public void setRangeAxisLocation(AxisLocation location) {
-        // delegate...
-        setRangeAxisLocation(0, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1126,8 +1103,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxisLocation()
      */
     public void setRangeAxisLocation(AxisLocation location, boolean notify) {
-        // delegate...
-        setRangeAxisLocation(0, location, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1139,12 +1115,11 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getOrientation()
      */
     public RectangleEdge getRangeAxisEdge() {
-        return Plot.resolveRangeAxisLocation(getRangeAxisLocation(),
-                this.orientation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the range axis with the specified index, or {@code null} if 
+     * Returns the range axis with the specified index, or {@code null} if
      * there is no axis with that index.
      *
      * @param index  the axis index (must be &gt;= 0).
@@ -1154,15 +1129,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeAxis(int, ValueAxis)
      */
     public ValueAxis getRangeAxis(int index) {
-        ValueAxis result = this.rangeAxes.get(index);
-        if (result == null) {
-            Plot parent = getParent();
-            if (parent instanceof XYPlot) {
-                XYPlot xy = (XYPlot) parent;
-                result = xy.getRangeAxis(index);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1175,7 +1142,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxis(int)
      */
     public void setRangeAxis(int index, ValueAxis axis) {
-        setRangeAxis(index, axis, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1189,21 +1156,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxis(int)
      */
     public void setRangeAxis(int index, ValueAxis axis, boolean notify) {
-        ValueAxis existing = getRangeAxis(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        if (axis != null) {
-            axis.setPlot(this);
-        }
-        this.rangeAxes.put(index, axis);
-        if (axis != null) {
-            axis.configure();
-            axis.addChangeListener(this);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1215,10 +1168,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainAxes(ValueAxis[])
      */
     public void setRangeAxes(ValueAxis[] axes) {
-        for (int i = 0; i < axes.length; i++) {
-            setRangeAxis(i, axes[i], false);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1229,7 +1179,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainAxisCount()
      */
     public int getRangeAxisCount() {
-        return this.rangeAxes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1239,13 +1189,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #clearDomainAxes()
      */
     public void clearRangeAxes() {
-        for (ValueAxis axis: this.rangeAxes.values()) {
-            if (axis != null) {
-                axis.removeChangeListener(this);
-            }
-        }
-        this.rangeAxes.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1254,11 +1198,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #configureDomainAxes()
      */
     public void configureRangeAxes() {
-        for (ValueAxis axis: this.rangeAxes.values()) {
-            if (axis != null) {
-                axis.configure();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1273,11 +1213,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeAxisLocation(int, AxisLocation)
      */
     public AxisLocation getRangeAxisLocation(int index) {
-        AxisLocation result = this.rangeAxisLocations.get(index);
-        if (result == null) {
-            result = AxisLocation.getOpposite(getRangeAxisLocation());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1290,8 +1226,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxisLocation(int)
      */
     public void setRangeAxisLocation(int index, AxisLocation location) {
-        // delegate...
-        setRangeAxisLocation(index, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1308,16 +1243,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxisLocation(int)
      * @see #setDomainAxisLocation(int, AxisLocation, boolean)
      */
-    public void setRangeAxisLocation(int index, AxisLocation location,
-            boolean notify) {
-        if (index == 0 && location == null) {
-            throw new IllegalArgumentException(
-                    "Null 'location' for index 0 not permitted.");
-        }
-        this.rangeAxisLocations.put(index, location);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setRangeAxisLocation(int index, AxisLocation location, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1331,8 +1258,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getOrientation()
      */
     public RectangleEdge getRangeAxisEdge(int index) {
-        AxisLocation location = getRangeAxisLocation(index);
-        return Plot.resolveRangeAxisLocation(location, this.orientation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1344,7 +1270,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDataset(XYDataset)
      */
     public XYDataset getDataset() {
-        return getDataset(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1358,7 +1284,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDataset(int, XYDataset)
      */
     public XYDataset getDataset(int index) {
-        return this.datasets.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1371,7 +1297,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDataset(int, XYDataset)
      */
     public void setDataset(XYDataset dataset) {
-        setDataset(0, dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1384,18 +1310,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDataset(int)
      */
     public void setDataset(int index, XYDataset dataset) {
-        XYDataset existing = getDataset(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.datasets.put(index, dataset);
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self...
-        DatasetChangeEvent event = new DatasetChangeEvent(this, dataset);
-        datasetChanged(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1404,7 +1319,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @return The number of datasets.
      */
     public int getDatasetCount() {
-        return this.datasets.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1415,13 +1330,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @return The index or -1.
      */
-    public int indexOf(XYDataset dataset) { // FIXME: rename this findDatasetIndex()
-        for (Entry<Integer, XYDataset> entry: this.datasets.entrySet()) {
-            if (dataset == entry.getValue()) {
-                return entry.getKey();
-            }
-        }
-        return -1;
+    public int indexOf(XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1434,9 +1344,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #mapDatasetToRangeAxis(int, int)
      */
     public void mapDatasetToDomainAxis(int index, int axisIndex) {
-        List<Integer> axisIndices = new java.util.ArrayList<Integer>(1);
-        axisIndices.add(axisIndex);
-        mapDatasetToDomainAxes(index, axisIndices);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1450,13 +1358,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void mapDatasetToDomainAxes(int index, List<Integer> axisIndices) {
-        ParamChecks.requireNonNegative(index, "index");
-        checkAxisIndices(axisIndices);
-        Integer key = index;
-        this.datasetToDomainAxesMap.put(key,
-                new ArrayList<Integer>(axisIndices));
-        // fake a dataset change event to update axes...
-        datasetChanged(new DatasetChangeEvent(this, getDataset(index)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1469,9 +1371,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #mapDatasetToDomainAxis(int, int)
      */
     public void mapDatasetToRangeAxis(int index, int axisIndex) {
-        List<Integer> axisIndices = new java.util.ArrayList<Integer>(1);
-        axisIndices.add(axisIndex);
-        mapDatasetToRangeAxes(index, axisIndices);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1485,13 +1385,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void mapDatasetToRangeAxes(int index, List<Integer> axisIndices) {
-        ParamChecks.requireNonNegative(index, "index");
-        checkAxisIndices(axisIndices);
-        Integer key = index;
-        this.datasetToRangeAxesMap.put(key,
-                new ArrayList<Integer>(axisIndices));
-        // fake a dataset change event to update axes...
-        datasetChanged(new DatasetChangeEvent(this, getDataset(index)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1506,7 +1400,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
         // 1.  null;
         // 2.  non-empty, containing only Integer objects that are unique.
         if (indices == null) {
-            return;  // OK
+            // OK
+            return;
         }
         int count = indices.size();
         if (count == 0) {
@@ -1529,7 +1424,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.11
      */
     public int getRendererCount() {
-        return this.renderers.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1540,7 +1435,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRenderer(XYItemRenderer)
      */
     public XYItemRenderer getRenderer() {
-        return getRenderer(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1553,12 +1448,12 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRenderer(int, XYItemRenderer)
      */
     public XYItemRenderer getRenderer(int index) {
-        return this.renderers.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the renderer for the primary dataset and sends a change event to 
-     * all registered listeners.  If the renderer is set to <code>null</code>, 
+     * Sets the renderer for the primary dataset and sends a change event to
+     * all registered listeners.  If the renderer is set to <code>null</code>,
      * no data will be displayed.
      *
      * @param renderer  the renderer ({@code null} permitted).
@@ -1566,13 +1461,13 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRenderer()
      */
     public void setRenderer(XYItemRenderer renderer) {
-        setRenderer(0, renderer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the renderer for the dataset with the specified index and sends a 
-     * change event to all registered listeners.  Note that each dataset should 
-     * have its own renderer, you should not use one renderer for multiple 
+     * Sets the renderer for the dataset with the specified index and sends a
+     * change event to all registered listeners.  Note that each dataset should
+     * have its own renderer, you should not use one renderer for multiple
      * datasets.
      *
      * @param index  the index (must be &gt;= 0).
@@ -1581,13 +1476,13 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRenderer(int)
      */
     public void setRenderer(int index, XYItemRenderer renderer) {
-        setRenderer(index, renderer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the renderer for the dataset with the specified index and, if 
-     * requested, sends a change event to all registered listeners.  Note that 
-     * each dataset should have its own renderer, you should not use one 
+     * Sets the renderer for the dataset with the specified index and, if
+     * requested, sends a change event to all registered listeners.  Note that
+     * each dataset should have its own renderer, you should not use one
      * renderer for multiple datasets.
      *
      * @param index  the index (must be &gt;= 0).
@@ -1596,22 +1491,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @see #getRenderer(int)
      */
-    public void setRenderer(int index, XYItemRenderer renderer, 
-            boolean notify) {
-        XYItemRenderer existing = getRenderer(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.renderers.put(index, renderer);
-        if (renderer != null) {
-            renderer.setPlot(this);
-            renderer.addChangeListener(this);
-        }
-        configureDomainAxes();
-        configureRangeAxes();
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setRenderer(int index, XYItemRenderer renderer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1621,10 +1502,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param renderers  the renderers (<code>null</code> not permitted).
      */
     public void setRenderers(XYItemRenderer[] renderers) {
-        for (int i = 0; i < renderers.length; i++) {
-            setRenderer(i, renderers[i], false);
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1635,7 +1513,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDatasetRenderingOrder(DatasetRenderingOrder)
      */
     public DatasetRenderingOrder getDatasetRenderingOrder() {
-        return this.datasetRenderingOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1649,9 +1527,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDatasetRenderingOrder()
      */
     public void setDatasetRenderingOrder(DatasetRenderingOrder order) {
-        ParamChecks.nullNotPermitted(order, "order");
-        this.datasetRenderingOrder = order;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1662,7 +1538,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setSeriesRenderingOrder(SeriesRenderingOrder)
      */
     public SeriesRenderingOrder getSeriesRenderingOrder() {
-        return this.seriesRenderingOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1676,9 +1552,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getSeriesRenderingOrder()
      */
     public void setSeriesRenderingOrder(SeriesRenderingOrder order) {
-        ParamChecks.nullNotPermitted(order, "order");
-        this.seriesRenderingOrder = order;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1689,19 +1563,13 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @return The renderer index.
      */
-    public int getIndexOf(XYItemRenderer renderer) { // FIXME : rename findRendererIndex()
-        for (Map.Entry<Integer, XYItemRenderer> entry 
-                : this.renderers.entrySet()) {
-            if (entry.getValue() == renderer) {
-                return entry.getKey();
-            }
-        }
-        return -1;
+    public int getIndexOf(XYItemRenderer renderer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the renderer for the specified dataset (this is either the
-     * renderer with the same index as the dataset or, if there isn't a 
+     * renderer with the same index as the dataset or, if there isn't a
      * renderer with the same index, the default renderer).  If the dataset
      * does not belong to the plot, this method will return {@code null}.
      *
@@ -1710,15 +1578,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @return The renderer (possibly {@code null}).
      */
     public XYItemRenderer getRendererForDataset(XYDataset dataset) {
-        int datasetIndex = indexOf(dataset);
-        if (datasetIndex < 0) {
-            return null;
-        } 
-        XYItemRenderer result = this.renderers.get(datasetIndex);
-        if (result == null) {
-            result = getRenderer();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1730,7 +1590,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setWeight(int)
      */
     public int getWeight() {
-        return this.weight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1742,8 +1602,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getWeight()
      */
     public void setWeight(int weight) {
-        this.weight = weight;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1755,7 +1614,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainGridlinesVisible(boolean)
      */
     public boolean isDomainGridlinesVisible() {
-        return this.domainGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1770,10 +1629,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isDomainGridlinesVisible()
      */
     public void setDomainGridlinesVisible(boolean visible) {
-        if (this.domainGridlinesVisible != visible) {
-            this.domainGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1787,7 +1643,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public boolean isDomainMinorGridlinesVisible() {
-        return this.domainMinorGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1804,10 +1660,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void setDomainMinorGridlinesVisible(boolean visible) {
-        if (this.domainMinorGridlinesVisible != visible) {
-            this.domainMinorGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1819,7 +1672,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainGridlineStroke(Stroke)
      */
     public Stroke getDomainGridlineStroke() {
-        return this.domainGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1834,9 +1687,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainGridlineStroke()
      */
     public void setDomainGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.domainGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1849,9 +1700,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @since 1.0.12
      */
-
     public Stroke getDomainMinorGridlineStroke() {
-        return this.domainMinorGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1868,9 +1718,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void setDomainMinorGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.domainMinorGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1882,7 +1730,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainGridlinePaint(Paint)
      */
     public Paint getDomainGridlinePaint() {
-        return this.domainGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1897,9 +1745,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainGridlinePaint()
      */
     public void setDomainGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.domainGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1913,7 +1759,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public Paint getDomainMinorGridlinePaint() {
-        return this.domainMinorGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1930,9 +1776,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void setDomainMinorGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.domainMinorGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1944,7 +1788,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeGridlinesVisible(boolean)
      */
     public boolean isRangeGridlinesVisible() {
-        return this.rangeGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1959,10 +1803,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isRangeGridlinesVisible()
      */
     public void setRangeGridlinesVisible(boolean visible) {
-        if (this.rangeGridlinesVisible != visible) {
-            this.rangeGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1974,7 +1815,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeGridlineStroke(Stroke)
      */
     public Stroke getRangeGridlineStroke() {
-        return this.rangeGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1986,9 +1827,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeGridlineStroke()
      */
     public void setRangeGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2000,7 +1839,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeGridlinePaint(Paint)
      */
     public Paint getRangeGridlinePaint() {
-        return this.rangeGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2012,9 +1851,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeGridlinePaint()
      */
     public void setRangeGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2028,7 +1865,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public boolean isRangeMinorGridlinesVisible() {
-        return this.rangeMinorGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2045,10 +1882,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void setRangeMinorGridlinesVisible(boolean visible) {
-        if (this.rangeMinorGridlinesVisible != visible) {
-            this.rangeMinorGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2062,7 +1896,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public Stroke getRangeMinorGridlineStroke() {
-        return this.rangeMinorGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2076,9 +1910,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void setRangeMinorGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeMinorGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2092,7 +1924,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public Paint getRangeMinorGridlinePaint() {
-        return this.rangeMinorGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2106,9 +1938,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.12
      */
     public void setRangeMinorGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeMinorGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2122,7 +1952,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainZeroBaselineVisible(boolean)
      */
     public boolean isDomainZeroBaselineVisible() {
-        return this.domainZeroBaselineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2137,8 +1967,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isDomainZeroBaselineVisible()
      */
     public void setDomainZeroBaselineVisible(boolean visible) {
-        this.domainZeroBaselineVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2151,7 +1980,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainZeroBaselineStroke(Stroke)
      */
     public Stroke getDomainZeroBaselineStroke() {
-        return this.domainZeroBaselineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2165,9 +1994,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeZeroBaselineStroke()
      */
     public void setDomainZeroBaselineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.domainZeroBaselineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2181,7 +2008,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainZeroBaselinePaint(Paint)
      */
     public Paint getDomainZeroBaselinePaint() {
-        return this.domainZeroBaselinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2195,9 +2022,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainZeroBaselinePaint()
      */
     public void setDomainZeroBaselinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.domainZeroBaselinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2209,7 +2034,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeZeroBaselineVisible(boolean)
      */
     public boolean isRangeZeroBaselineVisible() {
-        return this.rangeZeroBaselineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2222,8 +2047,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isRangeZeroBaselineVisible()
      */
     public void setRangeZeroBaselineVisible(boolean visible) {
-        this.rangeZeroBaselineVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2234,7 +2058,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeZeroBaselineStroke(Stroke)
      */
     public Stroke getRangeZeroBaselineStroke() {
-        return this.rangeZeroBaselineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2246,9 +2070,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeZeroBaselineStroke()
      */
     public void setRangeZeroBaselineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeZeroBaselineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2260,7 +2082,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeZeroBaselinePaint(Paint)
      */
     public Paint getRangeZeroBaselinePaint() {
-        return this.rangeZeroBaselinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2272,9 +2094,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeZeroBaselinePaint()
      */
     public void setRangeZeroBaselinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeZeroBaselinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2286,7 +2106,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainTickBandPaint(Paint)
      */
     public Paint getDomainTickBandPaint() {
-        return this.domainTickBandPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2297,8 +2117,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainTickBandPaint()
      */
     public void setDomainTickBandPaint(Paint paint) {
-        this.domainTickBandPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2310,7 +2129,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeTickBandPaint(Paint)
      */
     public Paint getRangeTickBandPaint() {
-        return this.rangeTickBandPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2321,8 +2140,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeTickBandPaint()
      */
     public void setRangeTickBandPaint(Paint paint) {
-        this.rangeTickBandPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2334,7 +2152,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setQuadrantOrigin(Point2D)
      */
     public Point2D getQuadrantOrigin() {
-        return this.quadrantOrigin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2346,9 +2164,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getQuadrantOrigin()
      */
     public void setQuadrantOrigin(Point2D origin) {
-        ParamChecks.nullNotPermitted(origin, "origin");
-        this.quadrantOrigin = origin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2361,11 +2177,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setQuadrantPaint(int, Paint)
      */
     public Paint getQuadrantPaint(int index) {
-        if (index < 0 || index > 3) {
-            throw new IllegalArgumentException("The index value (" + index
-                    + ") should be in the range 0 to 3.");
-        }
-        return this.quadrantPaint[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2378,12 +2190,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getQuadrantPaint(int)
      */
     public void setQuadrantPaint(int index, Paint paint) {
-        if (index < 0 || index > 3) {
-            throw new IllegalArgumentException("The index value (" + index
-                    + ") should be in the range 0 to 3.");
-        }
-        this.quadrantPaint[index] = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2399,8 +2206,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #clearDomainMarkers()
      */
     public void addDomainMarker(Marker marker) {
-        // defer argument checking...
-        addDomainMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2416,7 +2222,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addDomainMarker(int, Marker, Layer)
      */
     public void addDomainMarker(Marker marker, Layer layer) {
-        addDomainMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2426,21 +2232,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addDomainMarker(int, Marker, Layer)
      */
     public void clearDomainMarkers() {
-        if (this.backgroundDomainMarkers != null) {
-            Set<Integer> keys = this.backgroundDomainMarkers.keySet();
-            for (Integer key : keys) {
-                clearDomainMarkers(key);
-            }
-            this.backgroundDomainMarkers.clear();
-        }
-        if (this.foregroundDomainMarkers != null) {
-            Set<Integer> keys = this.foregroundDomainMarkers.keySet();
-            for (Integer key : keys) {
-                clearDomainMarkers(key);
-            }
-            this.foregroundDomainMarkers.clear();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2452,25 +2244,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #clearRangeMarkers(int)
      */
     public void clearDomainMarkers(int key) {
-        if (this.backgroundDomainMarkers != null) {
-            Collection<Marker> markers = this.backgroundDomainMarkers.get(key);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        if (this.foregroundRangeMarkers != null) {
-            Collection<Marker> markers = this.foregroundDomainMarkers.get(key);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2489,7 +2263,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addRangeMarker(int, Marker, Layer)
      */
     public void addDomainMarker(int index, Marker marker, Layer layer) {
-        addDomainMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2507,31 +2281,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @since 1.0.10
      */
-    public void addDomainMarker(int index, Marker marker, Layer layer,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(marker, "marker");
-        ParamChecks.nullNotPermitted(layer, "layer");
-        Collection<Marker> markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = this.foregroundDomainMarkers.get(index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.foregroundDomainMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            markers = this.backgroundDomainMarkers.get(index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.backgroundDomainMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        marker.addChangeListener(this);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void addDomainMarker(int index, Marker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2546,7 +2297,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     public boolean removeDomainMarker(Marker marker) {
-        return removeDomainMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2562,7 +2313,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     public boolean removeDomainMarker(Marker marker, Layer layer) {
-        return removeDomainMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2579,7 +2330,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     public boolean removeDomainMarker(int index, Marker marker, Layer layer) {
-        return removeDomainMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2596,23 +2347,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @since 1.0.10
      */
-    public boolean removeDomainMarker(int index, Marker marker, Layer layer,
-            boolean notify) {
-        ArrayList markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = (ArrayList) this.foregroundDomainMarkers.get(index);
-        }
-        else {
-            markers = (ArrayList) this.backgroundDomainMarkers.get(index);
-        }
-        if (markers == null) {
-            return false;
-        }
-        boolean removed = markers.remove(marker);
-        if (removed && notify) {
-            fireChangeEvent();
-        }
-        return removed;
+    public boolean removeDomainMarker(int index, Marker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2627,7 +2363,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addRangeMarker(Marker, Layer)
      */
     public void addRangeMarker(Marker marker) {
-        addRangeMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2643,7 +2379,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addRangeMarker(int, Marker, Layer)
      */
     public void addRangeMarker(Marker marker, Layer layer) {
-        addRangeMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2653,21 +2389,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #clearRangeMarkers()
      */
     public void clearRangeMarkers() {
-        if (this.backgroundRangeMarkers != null) {
-            Set<Integer> keys = this.backgroundRangeMarkers.keySet();
-            for (Integer key : keys) {
-                clearRangeMarkers(key);
-            }
-            this.backgroundRangeMarkers.clear();
-        }
-        if (this.foregroundRangeMarkers != null) {
-            Set<Integer> keys = this.foregroundRangeMarkers.keySet();
-            for (Integer key : keys) {
-                clearRangeMarkers(key);
-            }
-            this.foregroundRangeMarkers.clear();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2685,7 +2407,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addDomainMarker(int, Marker, Layer)
      */
     public void addRangeMarker(int index, Marker marker, Layer layer) {
-        addRangeMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2702,29 +2424,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @since 1.0.10
      */
-    public void addRangeMarker(int index, Marker marker, Layer layer,
-            boolean notify) {
-        Collection<Marker> markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = this.foregroundRangeMarkers.get(index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.foregroundRangeMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            markers = this.backgroundRangeMarkers.get(index);
-            if (markers == null) {
-                markers = new java.util.ArrayList<Marker>();
-                this.backgroundRangeMarkers.put(index, markers);
-            }
-            markers.add(marker);
-        }
-        marker.addChangeListener(this);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void addRangeMarker(int index, Marker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2734,25 +2435,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param key  the renderer index.
      */
     public void clearRangeMarkers(int key) {
-        if (this.backgroundRangeMarkers != null) {
-            Collection<Marker> markers = this.backgroundRangeMarkers.get(key);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        if (this.foregroundRangeMarkers != null) {
-            Collection<Marker> markers =  this.foregroundRangeMarkers.get(key);
-            if (markers != null) {
-                for (Marker m : markers) {
-                    m.removeChangeListener(this);
-                }
-                markers.clear();
-            }
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2767,7 +2450,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     public boolean removeRangeMarker(Marker marker) {
-        return removeRangeMarker(marker, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2783,7 +2466,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     public boolean removeRangeMarker(Marker marker, Layer layer) {
-        return removeRangeMarker(0, marker, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2800,7 +2483,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     public boolean removeRangeMarker(int index, Marker marker, Layer layer) {
-        return removeRangeMarker(index, marker, layer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2817,25 +2500,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @since 1.0.10
      */
-    public boolean removeRangeMarker(int index, Marker marker, Layer layer,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(marker, "marker");
-        ParamChecks.nullNotPermitted(layer, "layer");
-        List markers;
-        if (layer == Layer.FOREGROUND) {
-            markers = (List) this.foregroundRangeMarkers.get(index);
-        }
-        else {
-            markers = (List) this.backgroundRangeMarkers.get(index);
-        }
-        if (markers == null) {
-            return false;
-        }
-        boolean removed = markers.remove(marker);
-        if (removed && notify) {
-            fireChangeEvent();
-        }
-        return removed;
+    public boolean removeRangeMarker(int index, Marker marker, Layer layer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2848,7 +2514,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #removeAnnotation(XYAnnotation)
      */
     public void addAnnotation(XYAnnotation annotation) {
-        addAnnotation(annotation, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2861,12 +2527,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.10
      */
     public void addAnnotation(XYAnnotation annotation, boolean notify) {
-        ParamChecks.nullNotPermitted(annotation, "annotation");
-        this.annotations.add(annotation);
-        annotation.addChangeListener(this);
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2881,7 +2542,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getAnnotations()
      */
     public boolean removeAnnotation(XYAnnotation annotation) {
-        return removeAnnotation(annotation, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2896,13 +2557,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.10
      */
     public boolean removeAnnotation(XYAnnotation annotation, boolean notify) {
-        ParamChecks.nullNotPermitted(annotation, "annotation");
-        boolean removed = this.annotations.remove(annotation);
-        annotation.removeChangeListener(this);
-        if (removed && notify) {
-            fireChangeEvent();
-        }
-        return removed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2915,7 +2570,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addAnnotation(XYAnnotation)
      */
     public List<XYAnnotation> getAnnotations() {
-        return new ArrayList<XYAnnotation>(this.annotations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2925,11 +2580,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #addAnnotation(XYAnnotation)
      */
     public void clearAnnotations() {
-        for (XYAnnotation annotation : this.annotations) {
-            annotation.removeChangeListener(this);
-        }
-        this.annotations.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2940,7 +2591,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.14
      */
     public ShadowGenerator getShadowGenerator() {
-        return this.shadowGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2952,8 +2603,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.14
      */
     public void setShadowGenerator(ShadowGenerator generator) {
-        this.shadowGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2964,13 +2614,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @return The required space.
      */
-    protected AxisSpace calculateAxisSpace(Graphics2D g2, 
-            Rectangle2D plotArea) {
-        AxisSpace space = new AxisSpace();
-        space = calculateRangeAxisSpace(g2, plotArea, space);
-        Rectangle2D revPlotArea = space.shrink(plotArea, null);
-        space = calculateDomainAxisSpace(g2, revPlotArea, space);
-        return space;
+    protected AxisSpace calculateAxisSpace(Graphics2D g2, Rectangle2D plotArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2982,41 +2627,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @return The required space.
      */
-    protected AxisSpace calculateDomainAxisSpace(Graphics2D g2,
-            Rectangle2D plotArea, AxisSpace space) {
-
-        if (space == null) {
-            space = new AxisSpace();
-        }
-
-        // reserve some space for the domain axis...
-        if (this.fixedDomainAxisSpace != null) {
-            if (this.orientation == PlotOrientation.HORIZONTAL) {
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getLeft(),
-                        RectangleEdge.LEFT);
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getRight(),
-                        RectangleEdge.RIGHT);
-            }
-            else if (this.orientation == PlotOrientation.VERTICAL) {
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getTop(),
-                        RectangleEdge.TOP);
-                space.ensureAtLeast(this.fixedDomainAxisSpace.getBottom(),
-                        RectangleEdge.BOTTOM);
-            }
-        }
-        else {
-            // reserve space for the domain axes...
-            for (ValueAxis axis: this.domainAxes.values()) {
-                if (axis != null) {
-                    RectangleEdge edge = getDomainAxisEdge(
-                            findDomainAxisIndex(axis));
-                    space = axis.reserveSpace(g2, this, plotArea, edge, space);
-                }
-            }
-        }
-
-        return space;
-
+    protected AxisSpace calculateDomainAxisSpace(Graphics2D g2, Rectangle2D plotArea, AxisSpace space) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3028,40 +2640,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @return The required space.
      */
-    protected AxisSpace calculateRangeAxisSpace(Graphics2D g2,
-            Rectangle2D plotArea, AxisSpace space) {
-
-        if (space == null) {
-            space = new AxisSpace();
-        }
-
-        // reserve some space for the range axis...
-        if (this.fixedRangeAxisSpace != null) {
-            if (this.orientation == PlotOrientation.HORIZONTAL) {
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getTop(),
-                        RectangleEdge.TOP);
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getBottom(),
-                        RectangleEdge.BOTTOM);
-            }
-            else if (this.orientation == PlotOrientation.VERTICAL) {
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getLeft(),
-                        RectangleEdge.LEFT);
-                space.ensureAtLeast(this.fixedRangeAxisSpace.getRight(),
-                        RectangleEdge.RIGHT);
-            }
-        }
-        else {
-            // reserve space for the range axes...
-            for (ValueAxis axis: this.rangeAxes.values()) {
-                if (axis != null) {
-                    RectangleEdge edge = getRangeAxisEdge(
-                            findRangeAxisIndex(axis));
-                    space = axis.reserveSpace(g2, this, plotArea, edge, space);
-                }
-            }
-        }
-        return space;
-
+    protected AxisSpace calculateRangeAxisSpace(Graphics2D g2, Rectangle2D plotArea, AxisSpace space) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3092,257 +2672,16 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *              permitted).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        // if the plot area is too small, just return...
-        boolean b1 = (area.getWidth() <= MINIMUM_WIDTH_TO_DRAW);
-        boolean b2 = (area.getHeight() <= MINIMUM_HEIGHT_TO_DRAW);
-        if (b1 || b2) {
-            return;
-        }
-
-        // record the plot area...
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust the drawing area for the plot insets (if any)...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        AxisSpace space = calculateAxisSpace(g2, area);
-        Rectangle2D dataArea = space.shrink(area, null);
-        this.axisOffset.trim(dataArea);
-
-        dataArea = integerise(dataArea);
-        if (dataArea.isEmpty()) {
-            return;
-        }
-        createAndAddEntity((Rectangle2D) dataArea.clone(), info, null, null);
-        if (info != null) {
-            info.setDataArea(dataArea);
-        }
-
-        // draw the plot background and axes...
-        drawBackground(g2, dataArea);
-        Map<Axis, AxisState> axisStateMap = drawAxes(g2, area, dataArea, info);
-
-        PlotOrientation orient = getOrientation();
-
-        // the anchor point is typically the point where the mouse last
-        // clicked - the crosshairs will be driven off this point...
-        if (anchor != null && !dataArea.contains(anchor)) {
-            anchor = null;
-        }
-        CrosshairState crosshairState = new CrosshairState();
-        crosshairState.setCrosshairDistance(Double.POSITIVE_INFINITY);
-        crosshairState.setAnchor(anchor);
-
-        crosshairState.setAnchorX(Double.NaN);
-        crosshairState.setAnchorY(Double.NaN);
-        if (anchor != null) {
-            ValueAxis domainAxis = getDomainAxis();
-            if (domainAxis != null) {
-                double x;
-                if (orient == PlotOrientation.VERTICAL) {
-                    x = domainAxis.java2DToValue(anchor.getX(), dataArea,
-                            getDomainAxisEdge());
-                }
-                else {
-                    x = domainAxis.java2DToValue(anchor.getY(), dataArea,
-                            getDomainAxisEdge());
-                }
-                crosshairState.setAnchorX(x);
-            }
-            ValueAxis rangeAxis = getRangeAxis();
-            if (rangeAxis != null) {
-                double y;
-                if (orient == PlotOrientation.VERTICAL) {
-                    y = rangeAxis.java2DToValue(anchor.getY(), dataArea,
-                            getRangeAxisEdge());
-                }
-                else {
-                    y = rangeAxis.java2DToValue(anchor.getX(), dataArea,
-                            getRangeAxisEdge());
-                }
-                crosshairState.setAnchorY(y);
-            }
-        }
-        crosshairState.setCrosshairX(getDomainCrosshairValue());
-        crosshairState.setCrosshairY(getRangeCrosshairValue());
-        Shape originalClip = g2.getClip();
-        Composite originalComposite = g2.getComposite();
-
-        g2.clip(dataArea);
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                getForegroundAlpha()));
-
-        AxisState domainAxisState = axisStateMap.get(
-                getDomainAxis());
-        if (domainAxisState == null) {
-            if (parentState != null) {
-                domainAxisState = parentState.getSharedAxisStates()
-                        .get(getDomainAxis());
-            }
-        }
-
-        AxisState rangeAxisState = axisStateMap.get(getRangeAxis());
-        if (rangeAxisState == null) {
-            if (parentState != null) {
-                rangeAxisState = parentState.getSharedAxisStates()
-                        .get(getRangeAxis());
-            }
-        }
-        if (domainAxisState != null) {
-            drawDomainTickBands(g2, dataArea, domainAxisState.getTicks());
-        }
-        if (rangeAxisState != null) {
-            drawRangeTickBands(g2, dataArea, rangeAxisState.getTicks());
-        }
-        if (domainAxisState != null) {
-            drawDomainGridlines(g2, dataArea, domainAxisState.getTicks());
-            drawZeroDomainBaseline(g2, dataArea);
-        }
-        if (rangeAxisState != null) {
-            drawRangeGridlines(g2, dataArea, rangeAxisState.getTicks());
-            drawZeroRangeBaseline(g2, dataArea);
-        }
-
-        Graphics2D savedG2 = g2;
-        BufferedImage dataImage = null;
-        boolean suppressShadow = Boolean.TRUE.equals(g2.getRenderingHint(
-                JFreeChart.KEY_SUPPRESS_SHADOW_GENERATION));
-        if (this.shadowGenerator != null && !suppressShadow) {
-            dataImage = new BufferedImage((int) dataArea.getWidth(),
-                    (int)dataArea.getHeight(), BufferedImage.TYPE_INT_ARGB);
-            g2 = dataImage.createGraphics();
-            g2.translate(-dataArea.getX(), -dataArea.getY());
-            g2.setRenderingHints(savedG2.getRenderingHints());
-        }
-
-        // draw the markers that are associated with a specific dataset...
-        for (XYDataset dataset: this.datasets.values()) {
-            int datasetIndex = indexOf(dataset);
-            drawDomainMarkers(g2, dataArea, datasetIndex, Layer.BACKGROUND);
-        }
-        for (XYDataset dataset: this.datasets.values()) {
-            int datasetIndex = indexOf(dataset);
-            drawRangeMarkers(g2, dataArea, datasetIndex, Layer.BACKGROUND);
-        }
-
-        // now draw annotations and render data items...
-        boolean foundData = false;
-        DatasetRenderingOrder order = getDatasetRenderingOrder();
-        List<Integer> rendererIndices = getRendererIndices(order);
-        List<Integer> datasetIndices = getDatasetIndices(order);
-        // draw background annotations
-        for (int i : rendererIndices) {
-            XYItemRenderer renderer = getRenderer(i);
-            if (renderer != null) {
-                ValueAxis domainAxis = getDomainAxisForDataset(i);
-                ValueAxis rangeAxis = getRangeAxisForDataset(i);
-                renderer.drawAnnotations(g2, dataArea, domainAxis, rangeAxis, 
-                        Layer.BACKGROUND, info);
-            }
-        }
-
-        // render data items...
-        for (int datasetIndex : datasetIndices) {
-            XYDataset dataset = this.getDataset(datasetIndex);
-            foundData = render(g2, dataArea, datasetIndex, info, 
-                    crosshairState) || foundData;
-        }
-
-        // draw foreground annotations
-        for (int i : rendererIndices) {
-            XYItemRenderer renderer = getRenderer(i);
-            if (renderer != null) {
-                ValueAxis domainAxis = getDomainAxisForDataset(i);
-                ValueAxis rangeAxis = getRangeAxisForDataset(i);
-                renderer.drawAnnotations(g2, dataArea, domainAxis, rangeAxis, 
-                        Layer.FOREGROUND, info);
-            }
-        }
-
-        // draw domain crosshair if required...
-        int datasetIndex = crosshairState.getDatasetIndex();
-        ValueAxis xAxis = this.getDomainAxisForDataset(datasetIndex);
-        RectangleEdge xAxisEdge = getDomainAxisEdge(getDomainAxisIndex(xAxis));
-        if (!this.domainCrosshairLockedOnData && anchor != null) {
-            double xx;
-            if (orient == PlotOrientation.VERTICAL) {
-                xx = xAxis.java2DToValue(anchor.getX(), dataArea, xAxisEdge);
-            }
-            else {
-                xx = xAxis.java2DToValue(anchor.getY(), dataArea, xAxisEdge);
-            }
-            crosshairState.setCrosshairX(xx);
-        }
-        setDomainCrosshairValue(crosshairState.getCrosshairX(), false);
-        if (isDomainCrosshairVisible()) {
-            double x = getDomainCrosshairValue();
-            Paint paint = getDomainCrosshairPaint();
-            Stroke stroke = getDomainCrosshairStroke();
-            drawDomainCrosshair(g2, dataArea, orient, x, xAxis, stroke, paint);
-        }
-
-        // draw range crosshair if required...
-        ValueAxis yAxis = getRangeAxisForDataset(datasetIndex);
-        RectangleEdge yAxisEdge = getRangeAxisEdge(getRangeAxisIndex(yAxis));
-        if (!this.rangeCrosshairLockedOnData && anchor != null) {
-            double yy;
-            if (orient == PlotOrientation.VERTICAL) {
-                yy = yAxis.java2DToValue(anchor.getY(), dataArea, yAxisEdge);
-            } else {
-                yy = yAxis.java2DToValue(anchor.getX(), dataArea, yAxisEdge);
-            }
-            crosshairState.setCrosshairY(yy);
-        }
-        setRangeCrosshairValue(crosshairState.getCrosshairY(), false);
-        if (isRangeCrosshairVisible()) {
-            double y = getRangeCrosshairValue();
-            Paint paint = getRangeCrosshairPaint();
-            Stroke stroke = getRangeCrosshairStroke();
-            drawRangeCrosshair(g2, dataArea, orient, y, yAxis, stroke, paint);
-        }
-
-        if (!foundData) {
-            drawNoDataMessage(g2, dataArea);
-        }
-
-        for (int i : rendererIndices) { 
-            drawDomainMarkers(g2, dataArea, i, Layer.FOREGROUND);
-        }
-        for (int i : rendererIndices) {
-            drawRangeMarkers(g2, dataArea, i, Layer.FOREGROUND);
-        }
-
-        drawAnnotations(g2, dataArea, info);
-        if (this.shadowGenerator != null && !suppressShadow) {
-            BufferedImage shadowImage
-                    = this.shadowGenerator.createDropShadow(dataImage);
-            g2 = savedG2;
-            g2.drawImage(shadowImage, (int) dataArea.getX()
-                    + this.shadowGenerator.calculateOffsetX(),
-                    (int) dataArea.getY()
-                    + this.shadowGenerator.calculateOffsetY(), null);
-            g2.drawImage(dataImage, (int) dataArea.getX(),
-                    (int) dataArea.getY(), null);
-        }
-        g2.setClip(originalClip);
-        g2.setComposite(originalComposite);
-
-        drawOutline(g2, dataArea);
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the indices of the non-null datasets in the specified order.
-     * 
+     *
      * @param order  the order (<code>null</code> not permitted).
-     * 
-     * @return The list of indices. 
+     *
+     * @return The list of indices.
      */
     private List<Integer> getDatasetIndices(DatasetRenderingOrder order) {
         List<Integer> result = new ArrayList<Integer>();
@@ -3357,7 +2696,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
         }
         return result;
     }
-    
+
     private List<Integer> getRendererIndices(DatasetRenderingOrder order) {
         List<Integer> result = new ArrayList<Integer>();
         for (Entry<Integer, XYItemRenderer> entry : this.renderers.entrySet()) {
@@ -3369,9 +2708,9 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
         if (order == DatasetRenderingOrder.REVERSE) {
             Collections.reverse(result);
         }
-        return result;        
+        return result;
     }
-    
+
     /**
      * Draws the background for the plot.
      *
@@ -3380,11 +2719,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public void drawBackground(Graphics2D g2, Rectangle2D area) {
-        if (getBackgroundPainter() != null) {
-            getBackgroundPainter().draw(g2, area);
-        }
-        drawQuadrants(g2, area);
-        drawBackgroundImage(g2, area);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3397,110 +2732,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setQuadrantPaint(int, Paint)
      */
     protected void drawQuadrants(Graphics2D g2, Rectangle2D area) {
-        //  0 | 1
-        //  --+--
-        //  2 | 3
-        boolean somethingToDraw = false;
-
-        ValueAxis xAxis = getDomainAxis();
-        if (xAxis == null) {  // we can't draw quadrants without a valid x-axis
-            return;
-        }
-        double x = xAxis.getRange().constrain(this.quadrantOrigin.getX());
-        double xx = xAxis.valueToJava2D(x, area, getDomainAxisEdge());
-
-        ValueAxis yAxis = getRangeAxis();
-        if (yAxis == null) {  // we can't draw quadrants without a valid y-axis
-            return;
-        }
-        double y = yAxis.getRange().constrain(this.quadrantOrigin.getY());
-        double yy = yAxis.valueToJava2D(y, area, getRangeAxisEdge());
-
-        double xmin = xAxis.getLowerBound();
-        double xxmin = xAxis.valueToJava2D(xmin, area, getDomainAxisEdge());
-
-        double xmax = xAxis.getUpperBound();
-        double xxmax = xAxis.valueToJava2D(xmax, area, getDomainAxisEdge());
-
-        double ymin = yAxis.getLowerBound();
-        double yymin = yAxis.valueToJava2D(ymin, area, getRangeAxisEdge());
-
-        double ymax = yAxis.getUpperBound();
-        double yymax = yAxis.valueToJava2D(ymax, area, getRangeAxisEdge());
-
-        Rectangle2D[] r = new Rectangle2D[] {null, null, null, null};
-        if (this.quadrantPaint[0] != null) {
-            if (x > xmin && y < ymax) {
-                if (this.orientation == PlotOrientation.HORIZONTAL) {
-                    r[0] = new Rectangle2D.Double(Math.min(yymax, yy),
-                            Math.min(xxmin, xx), Math.abs(yy - yymax),
-                            Math.abs(xx - xxmin));
-                }
-                else {  // PlotOrientation.VERTICAL
-                    r[0] = new Rectangle2D.Double(Math.min(xxmin, xx),
-                            Math.min(yymax, yy), Math.abs(xx - xxmin),
-                            Math.abs(yy - yymax));
-                }
-                somethingToDraw = true;
-            }
-        }
-        if (this.quadrantPaint[1] != null) {
-            if (x < xmax && y < ymax) {
-                if (this.orientation == PlotOrientation.HORIZONTAL) {
-                    r[1] = new Rectangle2D.Double(Math.min(yymax, yy),
-                            Math.min(xxmax, xx), Math.abs(yy - yymax),
-                            Math.abs(xx - xxmax));
-                }
-                else {  // PlotOrientation.VERTICAL
-                    r[1] = new Rectangle2D.Double(Math.min(xx, xxmax),
-                            Math.min(yymax, yy), Math.abs(xx - xxmax),
-                            Math.abs(yy - yymax));
-                }
-                somethingToDraw = true;
-            }
-        }
-        if (this.quadrantPaint[2] != null) {
-            if (x > xmin && y > ymin) {
-                if (this.orientation == PlotOrientation.HORIZONTAL) {
-                    r[2] = new Rectangle2D.Double(Math.min(yymin, yy),
-                            Math.min(xxmin, xx), Math.abs(yy - yymin),
-                            Math.abs(xx - xxmin));
-                }
-                else {  // PlotOrientation.VERTICAL
-                    r[2] = new Rectangle2D.Double(Math.min(xxmin, xx),
-                            Math.min(yymin, yy), Math.abs(xx - xxmin),
-                            Math.abs(yy - yymin));
-                }
-                somethingToDraw = true;
-            }
-        }
-        if (this.quadrantPaint[3] != null) {
-            if (x < xmax && y > ymin) {
-                if (this.orientation == PlotOrientation.HORIZONTAL) {
-                    r[3] = new Rectangle2D.Double(Math.min(yymin, yy),
-                            Math.min(xxmax, xx), Math.abs(yy - yymin),
-                            Math.abs(xx - xxmax));
-                }
-                else {  // PlotOrientation.VERTICAL
-                    r[3] = new Rectangle2D.Double(Math.min(xx, xxmax),
-                            Math.min(yymin, yy), Math.abs(xx - xxmax),
-                            Math.abs(yy - yymin));
-                }
-                somethingToDraw = true;
-            }
-        }
-        if (somethingToDraw) {
-            Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                    getBackgroundAlpha()));
-            for (int i = 0; i < 4; i++) {
-                if (this.quadrantPaint[i] != null && r[i] != null) {
-                    g2.setPaint(this.quadrantPaint[i]);
-                    g2.fill(r[i]);
-                }
-            }
-            g2.setComposite(originalComposite);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3512,28 +2744,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @see #setDomainTickBandPaint(Paint)
      */
-    public void drawDomainTickBands(Graphics2D g2, Rectangle2D dataArea,
-                                    List<ValueTick> ticks) {
-        Paint bandPaint = getDomainTickBandPaint();
-        if (bandPaint != null) {
-            boolean fillBand = false;
-            ValueAxis xAxis = getDomainAxis();
-            double previous = xAxis.getLowerBound();
-            for (ValueTick tick : ticks) {
-                double current = tick.getValue();
-                if (fillBand) {
-                    getRenderer().fillDomainGridBand(g2, this, xAxis, dataArea,
-                            previous, current);
-                }
-                previous = current;
-                fillBand = !fillBand;
-            }
-            double end = xAxis.getUpperBound();
-            if (fillBand) {
-                getRenderer().fillDomainGridBand(g2, this, xAxis, dataArea,
-                        previous, end);
-            }
-        }
+    public void drawDomainTickBands(Graphics2D g2, Rectangle2D dataArea, List<ValueTick> ticks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3545,28 +2757,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @see #setRangeTickBandPaint(Paint)
      */
-    public void drawRangeTickBands(Graphics2D g2, Rectangle2D dataArea,
-                                   List<ValueTick> ticks) {
-        Paint bandPaint = getRangeTickBandPaint();
-        if (bandPaint != null) {
-            boolean fillBand = false;
-            ValueAxis axis = getRangeAxis();
-            double previous = axis.getLowerBound();
-            for (ValueTick tick : ticks) {
-                double current = tick.getValue();
-                if (fillBand) {
-                    getRenderer().fillRangeGridBand(g2, this, axis, dataArea,
-                            previous, current);
-                }
-                previous = current;
-                fillBand = !fillBand;
-            }
-            double end = axis.getUpperBound();
-            if (fillBand) {
-                getRenderer().fillRangeGridBand(g2, this, axis, dataArea,
-                        previous, end);
-            }
-        }
+    public void drawRangeTickBands(Graphics2D g2, Rectangle2D dataArea, List<ValueTick> ticks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3580,74 +2772,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @return A map containing the state for each axis drawn.
      */
-    protected Map<Axis, AxisState> drawAxes(Graphics2D g2, Rectangle2D plotArea,
-            Rectangle2D dataArea, PlotRenderingInfo plotState) {
-
-        AxisCollection axisCollection = new AxisCollection();
-
-        // add domain axes to lists...
-        for (ValueAxis axis : this.domainAxes.values()) {
-            if (axis != null) {
-                int axisIndex = findDomainAxisIndex(axis);
-                axisCollection.add(axis, getDomainAxisEdge(axisIndex));
-            }
-        }
-
-        // add range axes to lists...
-        for (ValueAxis axis : this.rangeAxes.values()) {
-            if (axis != null) {
-                int axisIndex = findRangeAxisIndex(axis);
-                axisCollection.add(axis, getRangeAxisEdge(axisIndex));
-            }
-        }
-
-        Map<Axis, AxisState> axisStateMap = new HashMap<Axis, AxisState>();
-
-        // draw the top axes
-        double cursor = dataArea.getMinY() - this.axisOffset.calculateTopOutset(
-                dataArea.getHeight());
-        for (Axis axis1 : axisCollection.getAxesAtTop()) {
-            ValueAxis axis = (ValueAxis) axis1;
-            AxisState info = axis.draw(g2, cursor, plotArea, dataArea,
-                    RectangleEdge.TOP, plotState);
-            cursor = info.getCursor();
-            axisStateMap.put(axis, info);
-        }
-
-        // draw the bottom axes
-        cursor = dataArea.getMaxY()
-                 + this.axisOffset.calculateBottomOutset(dataArea.getHeight());
-        for (Axis axis1 : axisCollection.getAxesAtBottom()) {
-            ValueAxis axis = (ValueAxis) axis1;
-            AxisState info = axis.draw(g2, cursor, plotArea, dataArea,
-                    RectangleEdge.BOTTOM, plotState);
-            cursor = info.getCursor();
-            axisStateMap.put(axis, info);
-        }
-
-        // draw the left axes
-        cursor = dataArea.getMinX()
-                 - this.axisOffset.calculateLeftOutset(dataArea.getWidth());
-        for (Axis axis1 : axisCollection.getAxesAtLeft()) {
-            ValueAxis axis = (ValueAxis) axis1;
-            AxisState info = axis.draw(g2, cursor, plotArea, dataArea,
-                    RectangleEdge.LEFT, plotState);
-            cursor = info.getCursor();
-            axisStateMap.put(axis, info);
-        }
-
-        // draw the right axes
-        cursor = dataArea.getMaxX()
-                 + this.axisOffset.calculateRightOutset(dataArea.getWidth());
-        for (Axis axis1 : axisCollection.getAxesAtRight()) {
-            ValueAxis axis = (ValueAxis) axis1;
-            AxisState info = axis.draw(g2, cursor, plotArea, dataArea,
-                    RectangleEdge.RIGHT, plotState);
-            cursor = info.getCursor();
-            axisStateMap.put(axis, info);
-        }
-
-        return axisStateMap;
+    protected Map<Axis, AxisState> drawAxes(Graphics2D g2, Rectangle2D plotArea, Rectangle2D dataArea, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3666,88 +2792,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @return A flag that indicates whether any data was actually rendered.
      */
-    public boolean render(Graphics2D g2, Rectangle2D dataArea, int index,
-            PlotRenderingInfo info, CrosshairState crosshairState) {
-
-        boolean foundData = false;
-        XYDataset dataset = getDataset(index);
-        if (!DatasetUtilities.isEmptyOrNull(dataset)) {
-            foundData = true;
-            ValueAxis xAxis = getDomainAxisForDataset(index);
-            ValueAxis yAxis = getRangeAxisForDataset(index);
-            if (xAxis == null || yAxis == null) {
-                return foundData;  // can't render anything without axes
-            }
-            XYItemRenderer renderer = getRenderer(index);
-            if (renderer == null) {
-                renderer = getRenderer();
-                if (renderer == null) { // no default renderer available
-                    return foundData;
-                }
-            }
-
-            XYItemRendererState state = renderer.initialise(g2, dataArea, this,
-                    dataset, info);
-            int passCount = renderer.getPassCount();
-
-            SeriesRenderingOrder seriesOrder = getSeriesRenderingOrder();
-            if (seriesOrder == SeriesRenderingOrder.REVERSE) {
-                //render series in reverse order
-                for (int pass = 0; pass < passCount; pass++) {
-                    int seriesCount = dataset.getSeriesCount();
-                    for (int series = seriesCount - 1; series >= 0; series--) {
-                        int firstItem = 0;
-                        int lastItem = dataset.getItemCount(series) - 1;
-                        if (lastItem == -1) {
-                            continue;
-                        }
-                        if (state.getProcessVisibleItemsOnly()) {
-                            int[] itemBounds = RendererUtilities.findLiveItems(
-                                    dataset, series, xAxis.getLowerBound(),
-                                    xAxis.getUpperBound());
-                            firstItem = Math.max(itemBounds[0] - 1, 0);
-                            lastItem = Math.min(itemBounds[1] + 1, lastItem);
-                        }
-                        state.startSeriesPass(dataset, series, firstItem,
-                                lastItem, pass, passCount);
-                        for (int item = firstItem; item <= lastItem; item++) {
-                            renderer.drawItem(g2, state, dataArea, info,
-                                    this, xAxis, yAxis, dataset, series, item,
-                                    crosshairState, pass);
-                        }
-                        state.endSeriesPass(dataset, series, firstItem,
-                                lastItem, pass, passCount);
-                    }
-                }
-            }
-            else {
-                //render series in forward order
-                for (int pass = 0; pass < passCount; pass++) {
-                    int seriesCount = dataset.getSeriesCount();
-                    for (int series = 0; series < seriesCount; series++) {
-                        int firstItem = 0;
-                        int lastItem = dataset.getItemCount(series) - 1;
-                        if (state.getProcessVisibleItemsOnly()) {
-                            int[] itemBounds = RendererUtilities.findLiveItems(
-                                    dataset, series, xAxis.getLowerBound(),
-                                    xAxis.getUpperBound());
-                            firstItem = Math.max(itemBounds[0] - 1, 0);
-                            lastItem = Math.min(itemBounds[1] + 1, lastItem);
-                        }
-                        state.startSeriesPass(dataset, series, firstItem,
-                                lastItem, pass, passCount);
-                        for (int item = firstItem; item <= lastItem; item++) {
-                            renderer.drawItem(g2, state, dataArea, info,
-                                    this, xAxis, yAxis, dataset, series, item,
-                                    crosshairState, pass);
-                        }
-                        state.endSeriesPass(dataset, series, firstItem,
-                                lastItem, pass, passCount);
-                    }
-                }
-            }
-        }
-        return foundData;
+    public boolean render(Graphics2D g2, Rectangle2D dataArea, int index, PlotRenderingInfo info, CrosshairState crosshairState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3758,19 +2804,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @return The axis.
      */
     public ValueAxis getDomainAxisForDataset(int index) {
-        ParamChecks.requireNonNegative(index, "index");
-        ValueAxis valueAxis;
-        List<Integer> axisIndices = this.datasetToDomainAxesMap.get(
-                index);
-        if (axisIndices != null) {
-            // the first axis in the list is used for data <--> Java2D
-            Integer axisIndex = axisIndices.get(0);
-            valueAxis = getDomainAxis(axisIndex);
-        }
-        else {
-            valueAxis = getDomainAxis(0);
-        }
-        return valueAxis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3781,18 +2815,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @return The axis.
      */
     public ValueAxis getRangeAxisForDataset(int index) {
-        ParamChecks.requireNonNegative(index, "index");
-        ValueAxis valueAxis;
-        List<Integer> axisIndices = this.datasetToRangeAxesMap.get(
-                index);
-        if (axisIndices != null) {
-            // the first axis in the list is used for data <--> Java2D
-            Integer axisIndex = axisIndices.get(0);
-            valueAxis = getRangeAxis(axisIndex);
-        } else {
-            valueAxis = getRangeAxis(0);
-        }
-        return valueAxis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3804,40 +2827,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @see #drawRangeGridlines(Graphics2D, Rectangle2D, List)
      */
-    protected void drawDomainGridlines(Graphics2D g2, Rectangle2D dataArea,
-                                       List<ValueTick> ticks) {
-
-        // no renderer, no gridlines...
-        if (getRenderer() == null) {
-            return;
-        }
-
-        // draw the domain grid lines, if any...
-        if (isDomainGridlinesVisible() || isDomainMinorGridlinesVisible()) {
-            Stroke gridStroke = null;
-            Paint gridPaint = null;
-            boolean paintLine;
-            for (ValueTick tick : ticks) {
-                paintLine = false;
-                if ((tick.getTickType() == TickType.MINOR)
-                        && isDomainMinorGridlinesVisible()) {
-                    gridStroke = getDomainMinorGridlineStroke();
-                    gridPaint = getDomainMinorGridlinePaint();
-                    paintLine = true;
-                } else if ((tick.getTickType() == TickType.MAJOR)
-                        && isDomainGridlinesVisible()) {
-                    gridStroke = getDomainGridlineStroke();
-                    gridPaint = getDomainGridlinePaint();
-                    paintLine = true;
-                }
-                XYItemRenderer r = getRenderer();
-                if ((r instanceof AbstractXYItemRenderer) && paintLine) {
-                    ((AbstractXYItemRenderer) r).drawDomainLine(g2, this,
-                            getDomainAxis(), dataArea, tick.getValue(),
-                            gridPaint, gridStroke);
-                }
-            }
-        }
+    protected void drawDomainGridlines(Graphics2D g2, Rectangle2D dataArea, List<ValueTick> ticks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3850,42 +2841,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @see #drawDomainGridlines(Graphics2D, Rectangle2D, List)
      */
-    protected void drawRangeGridlines(Graphics2D g2, Rectangle2D area,
-                                      List<ValueTick> ticks) {
-
-        // no renderer, no gridlines...
-        if (getRenderer() == null) {
-            return;
-        }
-
-        // draw the range grid lines, if any...
-        if (isRangeGridlinesVisible() || isRangeMinorGridlinesVisible()) {
-            Stroke gridStroke = null;
-            Paint gridPaint = null;
-            ValueAxis axis = getRangeAxis();
-            if (axis != null) {
-                boolean paintLine;
-                for (ValueTick tick : ticks) {
-                    paintLine = false;
-                    if ((tick.getTickType() == TickType.MINOR)
-                            && isRangeMinorGridlinesVisible()) {
-                        gridStroke = getRangeMinorGridlineStroke();
-                        gridPaint = getRangeMinorGridlinePaint();
-                        paintLine = true;
-                    } else if ((tick.getTickType() == TickType.MAJOR)
-                            && isRangeGridlinesVisible()) {
-                        gridStroke = getRangeGridlineStroke();
-                        gridPaint = getRangeGridlinePaint();
-                        paintLine = true;
-                    }
-                    if ((tick.getValue() != 0.0
-                            || !isRangeZeroBaselineVisible()) && paintLine) {
-                        getRenderer().drawRangeGridline(g2, this, axis,
-                                area, tick.getValue(), gridPaint, gridStroke);
-                    }
-                }
-            }
-        }
+    protected void drawRangeGridlines(Graphics2D g2, Rectangle2D area, List<ValueTick> ticks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3899,18 +2856,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.5
      */
     protected void drawZeroDomainBaseline(Graphics2D g2, Rectangle2D area) {
-        if (isDomainZeroBaselineVisible()) {
-            XYItemRenderer r = getRenderer();
-            // FIXME: the renderer interface doesn't have the drawDomainLine()
-            // method, so we have to rely on the renderer being a subclass of
-            // AbstractXYItemRenderer (which is lame)
-            if (r instanceof AbstractXYItemRenderer) {
-                AbstractXYItemRenderer renderer = (AbstractXYItemRenderer) r;
-                renderer.drawDomainLine(g2, this, getDomainAxis(), area, 0.0,
-                        this.domainZeroBaselinePaint,
-                        this.domainZeroBaselineStroke);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3922,10 +2868,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeZeroBaselineVisible(boolean)
      */
     protected void drawZeroRangeBaseline(Graphics2D g2, Rectangle2D area) {
-        if (isRangeZeroBaselineVisible()) {
-            getRenderer().drawRangeGridline(g2, this, getRangeAxis(), area, 0.0,
-                    this.rangeZeroBaselinePaint, this.rangeZeroBaselineStroke);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3935,13 +2878,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param dataArea  the data area.
      * @param info  the chart rendering info.
      */
-    public void drawAnnotations(Graphics2D g2, Rectangle2D dataArea,
-                                PlotRenderingInfo info) {
-        ValueAxis xAxis = getDomainAxis();
-        ValueAxis yAxis = getRangeAxis();
-        for (XYAnnotation annotation : this.annotations) {
-            annotation.draw(g2, this, dataArea, xAxis, yAxis, 0, info);
-        }
+    public void drawAnnotations(Graphics2D g2, Rectangle2D dataArea, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3953,26 +2891,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param index  the dataset/renderer index.
      * @param layer  the layer (foreground or background).
      */
-    protected void drawDomainMarkers(Graphics2D g2, Rectangle2D dataArea,
-            int index, Layer layer) {
-
-        XYItemRenderer r = getRenderer(index);
-        if (r == null) {
-            return;
-        }
-        // check that the renderer has a corresponding dataset (it doesn't
-        // matter if the dataset is null)
-        if (index >= getDatasetCount()) {
-            return;
-        }
-        Collection<Marker> markers = getDomainMarkers(index, layer);
-        ValueAxis axis = getDomainAxisForDataset(index);
-        if (markers != null && axis != null) {
-            for (Marker marker : markers) {
-                r.drawDomainMarker(g2, this, axis, marker, dataArea);
-            }
-        }
-
+    protected void drawDomainMarkers(Graphics2D g2, Rectangle2D dataArea, int index, Layer layer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3984,25 +2904,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param index  the renderer index.
      * @param layer  the layer (foreground or background).
      */
-    protected void drawRangeMarkers(Graphics2D g2, Rectangle2D dataArea,
-                                    int index, Layer layer) {
-
-        XYItemRenderer r = getRenderer(index);
-        if (r == null) {
-            return;
-        }
-        // check that the renderer has a corresponding dataset (it doesn't
-        // matter if the dataset is null)
-        if (index >= getDatasetCount()) {
-            return;
-        }
-        Collection<Marker> markers = getRangeMarkers(index, layer);
-        ValueAxis axis = getRangeAxisForDataset(index);
-        if (markers != null && axis != null) {
-            for (Marker marker : markers) {
-                r.drawRangeMarker(g2, this, axis, marker, dataArea);
-            }
-        }
+    protected void drawRangeMarkers(Graphics2D g2, Rectangle2D dataArea, int index, Layer layer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4015,7 +2918,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeMarkers(Layer)
      */
     public Collection<Marker> getDomainMarkers(Layer layer) {
-        return getDomainMarkers(0, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4028,7 +2931,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainMarkers(Layer)
      */
     public Collection<Marker> getRangeMarkers(Layer layer) {
-        return getRangeMarkers(0, layer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4043,18 +2946,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeMarkers(int, Layer)
      */
     public Collection<Marker> getDomainMarkers(int index, Layer layer) {
-        Collection<Marker> result = null;
-        Integer key = index;
-        if (layer == Layer.FOREGROUND) {
-            result = this.foregroundDomainMarkers.get(key);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            result = this.backgroundDomainMarkers.get(key);
-        }
-        if (result != null) {
-            result = Collections.unmodifiableCollection(result);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4069,18 +2961,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainMarkers(int, Layer)
      */
     public Collection<Marker> getRangeMarkers(int index, Layer layer) {
-        Collection<Marker> result = null;
-        Integer key = index;
-        if (layer == Layer.FOREGROUND) {
-            result = this.foregroundRangeMarkers.get(key);
-        }
-        else if (layer == Layer.BACKGROUND) {
-            result = this.backgroundRangeMarkers.get(key);
-        }
-        if (result != null) {
-            result = Collections.unmodifiableCollection(result);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4093,23 +2974,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param stroke  the stroke to use.
      * @param paint  the paint to use.
      */
-    protected void drawHorizontalLine(Graphics2D g2, Rectangle2D dataArea,
-                                      double value, Stroke stroke,
-                                      Paint paint) {
-
-        ValueAxis axis = getRangeAxis();
-        if (getOrientation() == PlotOrientation.HORIZONTAL) {
-            axis = getDomainAxis();
-        }
-        if (axis.getRange().contains(value)) {
-            double yy = axis.valueToJava2D(value, dataArea, RectangleEdge.LEFT);
-            Line2D line = new Line2D.Double(dataArea.getMinX(), yy,
-                    dataArea.getMaxX(), yy);
-            g2.setStroke(stroke);
-            g2.setPaint(paint);
-            g2.draw(line);
-        }
-
+    protected void drawHorizontalLine(Graphics2D g2, Rectangle2D dataArea, double value, Stroke stroke, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4125,32 +2991,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @since 1.0.4
      */
-    protected void drawDomainCrosshair(Graphics2D g2, Rectangle2D dataArea,
-            PlotOrientation orientation, double value, ValueAxis axis,
-            Stroke stroke, Paint paint) {
-
-        if (!axis.getRange().contains(value)) {
-            return;
-        }
-        Line2D line;
-        if (orientation == PlotOrientation.VERTICAL) {
-            double xx = axis.valueToJava2D(value, dataArea,
-                    RectangleEdge.BOTTOM);
-            line = new Line2D.Double(xx, dataArea.getMinY(), xx,
-                   dataArea.getMaxY());
-        } else {
-            double yy = axis.valueToJava2D(value, dataArea,
-                    RectangleEdge.LEFT);
-            line = new Line2D.Double(dataArea.getMinX(), yy,
-                    dataArea.getMaxX(), yy);
-        }
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        g2.setStroke(stroke);
-        g2.setPaint(paint);
-        g2.draw(line);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    protected void drawDomainCrosshair(Graphics2D g2, Rectangle2D dataArea, PlotOrientation orientation, double value, ValueAxis axis, Stroke stroke, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4162,23 +3004,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @param stroke  the stroke to use.
      * @param paint  the paint to use.
      */
-    protected void drawVerticalLine(Graphics2D g2, Rectangle2D dataArea,
-                                    double value, Stroke stroke, Paint paint) {
-
-        ValueAxis axis = getDomainAxis();
-        if (getOrientation() == PlotOrientation.HORIZONTAL) {
-            axis = getRangeAxis();
-        }
-        if (axis.getRange().contains(value)) {
-            double xx = axis.valueToJava2D(value, dataArea,
-                    RectangleEdge.BOTTOM);
-            Line2D line = new Line2D.Double(xx, dataArea.getMinY(), xx,
-                    dataArea.getMaxY());
-            g2.setStroke(stroke);
-            g2.setPaint(paint);
-            g2.draw(line);
-        }
-
+    protected void drawVerticalLine(Graphics2D g2, Rectangle2D dataArea, double value, Stroke stroke, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4194,32 +3021,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      *
      * @since 1.0.4
      */
-    protected void drawRangeCrosshair(Graphics2D g2, Rectangle2D dataArea,
-            PlotOrientation orientation, double value, ValueAxis axis,
-            Stroke stroke, Paint paint) {
-
-        if (!axis.getRange().contains(value)) {
-            return;
-        }
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        Line2D line;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            double xx = axis.valueToJava2D(value, dataArea,
-                    RectangleEdge.BOTTOM);
-            line = new Line2D.Double(xx, dataArea.getMinY(), xx,
-                    dataArea.getMaxY());
-        } else {
-            double yy = axis.valueToJava2D(value, dataArea,
-                    RectangleEdge.LEFT);
-            line = new Line2D.Double(dataArea.getMinX(), yy,
-                    dataArea.getMaxX(), yy);
-        }
-        g2.setStroke(stroke);
-        g2.setPaint(paint);
-        g2.draw(line);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    protected void drawRangeCrosshair(Graphics2D g2, Rectangle2D dataArea, PlotOrientation orientation, double value, ValueAxis axis, Stroke stroke, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4231,25 +3034,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public void handleClick(int x, int y, PlotRenderingInfo info) {
-
-        Rectangle2D dataArea = info.getDataArea();
-        if (dataArea.contains(x, y)) {
-            // set the anchor value for the horizontal axis...
-            ValueAxis xaxis = getDomainAxis();
-            if (xaxis != null) {
-                double hvalue = xaxis.java2DToValue(x, info.getDataArea(),
-                        getDomainAxisEdge());
-                setDomainCrosshairValue(hvalue);
-            }
-
-            // set the anchor value for the vertical axis...
-            ValueAxis yaxis = getRangeAxis();
-            if (yaxis != null) {
-                double vvalue = yaxis.java2DToValue(y, info.getDataArea(),
-                        getRangeAxisEdge());
-                setRangeCrosshairValue(vvalue);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4316,16 +3101,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeAxisIndex(ValueAxis)
      */
     public int getDomainAxisIndex(ValueAxis axis) {
-        int result = findDomainAxisIndex(axis);
-        if (result < 0) {
-            // try the parent plot
-            Plot parent = getParent();
-            if (parent instanceof XYPlot) {
-                XYPlot p = (XYPlot) parent;
-                result = p.getDomainAxisIndex(axis);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int findDomainAxisIndex(ValueAxis axis) {
@@ -4347,16 +3123,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainAxisIndex(ValueAxis)
      */
     public int getRangeAxisIndex(ValueAxis axis) {
-        int result = findRangeAxisIndex(axis);
-        if (result < 0) {
-            // try the parent plot
-            Plot parent = getParent();
-            if (parent instanceof XYPlot) {
-                XYPlot p = (XYPlot) parent;
-                result = p.getRangeAxisIndex(axis);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int findRangeAxisIndex(ValueAxis axis) {
@@ -4377,86 +3144,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public Range getDataRange(ValueAxis axis) {
-
-        Range result = null;
-        List<XYDataset> mappedDatasets = new ArrayList<XYDataset>();
-        List<XYAnnotation> includedAnnotations = new ArrayList<XYAnnotation>();
-        boolean isDomainAxis = true;
-
-        // is it a domain axis?
-        int domainIndex = getDomainAxisIndex(axis);
-        if (domainIndex >= 0) {
-            isDomainAxis = true;
-            mappedDatasets.addAll(getDatasetsMappedToDomainAxis(
-                    domainIndex));
-            if (domainIndex == 0) {
-                // grab the plot's annotations
-                for (XYAnnotation annotation : this.annotations) {
-                    if (annotation instanceof XYAnnotationBoundsInfo) {
-                        includedAnnotations.add(annotation);
-                    }
-                }
-            }
-        }
-
-        // or is it a range axis?
-        int rangeIndex = getRangeAxisIndex(axis);
-        if (rangeIndex >= 0) {
-            isDomainAxis = false;
-            mappedDatasets.addAll(getDatasetsMappedToRangeAxis(
-                    rangeIndex));
-            if (rangeIndex == 0) {
-                for (XYAnnotation annotation : this.annotations) {
-                    if (annotation instanceof XYAnnotationBoundsInfo) {
-                        includedAnnotations.add(annotation);
-                    }
-                }
-            }
-        }
-
-        // iterate through the datasets that map to the axis and get the union
-        // of the ranges.
-        for (XYDataset d : mappedDatasets) {
-            if (d != null) {
-                XYItemRenderer r = getRendererForDataset(d);
-                if (r != null) {
-                    if (isDomainAxis) {
-                        result = Range.combine(result, r.findDomainBounds(d));
-                    } else {
-                        result = Range.combine(result, r.findRangeBounds(d));
-                    }
-                    Collection<XYAnnotation> c = r.getAnnotations();
-                    for (XYAnnotation a : c) {
-                        if (a instanceof XYAnnotationBoundsInfo) {
-                            includedAnnotations.add(a);
-                        }
-                    }
-                } else { // renderer is null
-                    if (isDomainAxis) {
-                        result = Range.combine(result,
-                                DatasetUtilities.findDomainBounds(d));
-                    } else {
-                        result = Range.combine(result,
-                                DatasetUtilities.findRangeBounds(d));
-                    }
-
-                }
-            }
-        }
-
-        for (XYAnnotation includedAnnotation : includedAnnotations) {
-            XYAnnotationBoundsInfo xyabi = (XYAnnotationBoundsInfo) includedAnnotation;
-            if (xyabi.getIncludeInDataBounds()) {
-                if (isDomainAxis) {
-                    result = Range.combine(result, xyabi.getXRange());
-                } else {
-                    result = Range.combine(result, xyabi.getYRange());
-                }
-            }
-        }
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4469,13 +3157,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public void annotationChanged(AnnotationChangeEvent event) {
-        if (getParent() != null) {
-            getParent().annotationChanged(event);
-        }
-        else {
-            PlotChangeEvent e = new PlotChangeEvent(this);
-            notifyListeners(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4487,16 +3169,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        configureDomainAxes();
-        configureRangeAxes();
-        if (getParent() != null) {
-            getParent().datasetChanged(event);
-        }
-        else {
-            PlotChangeEvent e = new PlotChangeEvent(this);
-            e.setType(ChartChangeEventType.DATASET_UPDATED);
-            notifyListeners(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4506,13 +3179,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public void rendererChanged(RendererChangeEvent event) {
-        // if the event was caused by a change to series visibility, then
-        // the axis ranges might need updating...
-        if (event.getSeriesVisibilityChanged()) {
-            configureDomainAxes();
-            configureRangeAxes();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4523,7 +3190,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainCrosshairVisible(boolean)
      */
     public boolean isDomainCrosshairVisible() {
-        return this.domainCrosshairVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4536,10 +3203,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isDomainCrosshairVisible()
      */
     public void setDomainCrosshairVisible(boolean flag) {
-        if (this.domainCrosshairVisible != flag) {
-            this.domainCrosshairVisible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4551,7 +3215,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainCrosshairLockedOnData(boolean)
      */
     public boolean isDomainCrosshairLockedOnData() {
-        return this.domainCrosshairLockedOnData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4564,10 +3228,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isDomainCrosshairLockedOnData()
      */
     public void setDomainCrosshairLockedOnData(boolean flag) {
-        if (this.domainCrosshairLockedOnData != flag) {
-            this.domainCrosshairLockedOnData = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4578,7 +3239,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setDomainCrosshairValue(double)
      */
     public double getDomainCrosshairValue() {
-        return this.domainCrosshairValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4590,7 +3251,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainCrosshairValue()
      */
     public void setDomainCrosshairValue(double value) {
-        setDomainCrosshairValue(value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4604,10 +3265,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainCrosshairValue()
      */
     public void setDomainCrosshairValue(double value, boolean notify) {
-        this.domainCrosshairValue = value;
-        if (isDomainCrosshairVisible() && notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4620,7 +3278,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainCrosshairPaint()
      */
     public Stroke getDomainCrosshairStroke() {
-        return this.domainCrosshairStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4633,9 +3291,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainCrosshairStroke()
      */
     public void setDomainCrosshairStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.domainCrosshairStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4648,7 +3304,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainCrosshairStroke()
      */
     public Paint getDomainCrosshairPaint() {
-        return this.domainCrosshairPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4660,9 +3316,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getDomainCrosshairPaint()
      */
     public void setDomainCrosshairPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.domainCrosshairPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4674,7 +3328,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isDomainCrosshairVisible()
      */
     public boolean isRangeCrosshairVisible() {
-        return this.rangeCrosshairVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4687,10 +3341,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isRangeCrosshairVisible()
      */
     public void setRangeCrosshairVisible(boolean flag) {
-        if (this.rangeCrosshairVisible != flag) {
-            this.rangeCrosshairVisible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4702,7 +3353,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeCrosshairLockedOnData(boolean)
      */
     public boolean isRangeCrosshairLockedOnData() {
-        return this.rangeCrosshairLockedOnData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4715,10 +3366,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #isRangeCrosshairLockedOnData()
      */
     public void setRangeCrosshairLockedOnData(boolean flag) {
-        if (this.rangeCrosshairLockedOnData != flag) {
-            this.rangeCrosshairLockedOnData = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4729,7 +3377,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setRangeCrosshairValue(double)
      */
     public double getRangeCrosshairValue() {
-        return this.rangeCrosshairValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4743,7 +3391,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeCrosshairValue()
      */
     public void setRangeCrosshairValue(double value) {
-        setRangeCrosshairValue(value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4757,10 +3405,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeCrosshairValue()
      */
     public void setRangeCrosshairValue(double value, boolean notify) {
-        this.rangeCrosshairValue = value;
-        if (isRangeCrosshairVisible() && notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4773,7 +3418,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeCrosshairPaint()
      */
     public Stroke getRangeCrosshairStroke() {
-        return this.rangeCrosshairStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4786,9 +3431,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeCrosshairStroke()
      */
     public void setRangeCrosshairStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeCrosshairStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4801,7 +3444,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeCrosshairStroke()
      */
     public Paint getRangeCrosshairPaint() {
-        return this.rangeCrosshairPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4813,9 +3456,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getRangeCrosshairPaint()
      */
     public void setRangeCrosshairPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeCrosshairPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4826,7 +3467,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setFixedDomainAxisSpace(AxisSpace)
      */
     public AxisSpace getFixedDomainAxisSpace() {
-        return this.fixedDomainAxisSpace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4838,7 +3479,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getFixedDomainAxisSpace()
      */
     public void setFixedDomainAxisSpace(AxisSpace space) {
-        setFixedDomainAxisSpace(space, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4853,10 +3494,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.9
      */
     public void setFixedDomainAxisSpace(AxisSpace space, boolean notify) {
-        this.fixedDomainAxisSpace = space;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4867,7 +3505,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setFixedRangeAxisSpace(AxisSpace)
      */
     public AxisSpace getFixedRangeAxisSpace() {
-        return this.fixedRangeAxisSpace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4879,7 +3517,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getFixedRangeAxisSpace()
      */
     public void setFixedRangeAxisSpace(AxisSpace space) {
-        setFixedRangeAxisSpace(space, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4894,10 +3532,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.9
      */
     public void setFixedRangeAxisSpace(AxisSpace space, boolean notify) {
-        this.fixedRangeAxisSpace = space;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4910,7 +3545,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public boolean isDomainPannable() {
-        return this.domainPannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4922,7 +3557,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.13
      */
     public void setDomainPannable(boolean pannable) {
-        this.domainPannable = pannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4935,7 +3570,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public boolean isRangePannable() {
-        return this.rangePannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4947,7 +3582,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.13
      */
     public void setRangePannable(boolean pannable) {
-        this.rangePannable = pannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4960,22 +3595,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.13
      */
     @Override
-    public void panDomainAxes(double percent, PlotRenderingInfo info,
-            Point2D source) {
-        if (!isDomainPannable()) {
-            return;
-        }
-        int domainAxisCount = getDomainAxisCount();
-        for (int i = 0; i < domainAxisCount; i++) {
-            ValueAxis axis = getDomainAxis(i);
-            if (axis == null) {
-                continue;
-            }
-            if (axis.isInverted()) {
-                percent = -percent;
-            }
-            axis.pan(percent);
-        }
+    public void panDomainAxes(double percent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4988,22 +3609,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.13
      */
     @Override
-    public void panRangeAxes(double percent, PlotRenderingInfo info,
-            Point2D source) {
-        if (!isRangePannable()) {
-            return;
-        }
-        int rangeAxisCount = getRangeAxisCount();
-        for (int i = 0; i < rangeAxisCount; i++) {
-            ValueAxis axis = getRangeAxis(i);
-            if (axis == null) {
-                continue;
-            }
-            if (axis.isInverted()) {
-                percent = -percent;
-            }
-            axis.pan(percent);
-        }
+    public void panRangeAxes(double percent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5016,10 +3623,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #zoomRangeAxes(double, PlotRenderingInfo, Point2D)
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo info,
-                               Point2D source) {
-        // delegate to other method
-        zoomDomainAxes(factor, info, source, false);
+    public void zoomDomainAxes(double factor, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5035,27 +3640,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo info,
-            Point2D source, boolean useAnchor) {
-
-        // perform the zoom on each domain axis
-        for (ValueAxis xAxis : this.domainAxes.values()) {
-            if (xAxis == null) {
-                continue;
-            }
-            if (useAnchor) {
-                // get the relevant source coordinate given the plot orientation
-                double sourceX = source.getX();
-                if (this.orientation == PlotOrientation.HORIZONTAL) {
-                    sourceX = source.getY();
-                }
-                double anchorX = xAxis.java2DToValue(sourceX,
-                        info.getDataArea(), getDomainAxisEdge());
-                xAxis.resizeRange2(factor, anchorX);
-            } else {
-                xAxis.resizeRange(factor);
-            }
-        }
+    public void zoomDomainAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5073,13 +3659,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #zoomRangeAxes(double, double, PlotRenderingInfo, Point2D)
      */
     @Override
-    public void zoomDomainAxes(double lowerPercent, double upperPercent,
-            PlotRenderingInfo info, Point2D source) {
-        for (ValueAxis xAxis : this.domainAxes.values()) {
-            if (xAxis != null) {
-                xAxis.zoomRange(lowerPercent, upperPercent);
-            }
-        }
+    public void zoomDomainAxes(double lowerPercent, double upperPercent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5092,10 +3673,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #zoomDomainAxes(double, PlotRenderingInfo, Point2D, boolean)
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-            Point2D source) {
-        // delegate to other method
-        zoomRangeAxes(factor, info, source, false);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5112,27 +3691,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @since 1.0.7
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-            Point2D source, boolean useAnchor) {
-
-        // perform the zoom on each range axis
-        for (ValueAxis yAxis : this.rangeAxes.values()) {
-            if (yAxis == null) {
-                continue;
-            }
-            if (useAnchor) {
-                // get the relevant source coordinate given the plot orientation
-                double sourceY = source.getY();
-                if (this.orientation == PlotOrientation.HORIZONTAL) {
-                    sourceY = source.getX();
-                }
-                double anchorY = yAxis.java2DToValue(sourceY,
-                        info.getDataArea(), getRangeAxisEdge());
-                yAxis.resizeRange2(factor, anchorY);
-            } else {
-                yAxis.resizeRange(factor);
-            }
-        }
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5146,13 +3706,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #zoomDomainAxes(double, double, PlotRenderingInfo, Point2D)
      */
     @Override
-    public void zoomRangeAxes(double lowerPercent, double upperPercent,
-            PlotRenderingInfo info, Point2D source) {
-        for (ValueAxis yAxis : this.rangeAxes.values()) {
-            if (yAxis != null) {
-                yAxis.zoomRange(lowerPercent, upperPercent);
-            }
-        }
+    public void zoomRangeAxes(double lowerPercent, double upperPercent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5165,7 +3720,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public boolean isDomainZoomable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5178,7 +3733,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public boolean isRangeZoomable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5188,12 +3743,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @return The series count.
      */
     public int getSeriesCount() {
-        int result = 0;
-        XYDataset dataset = getDataset();
-        if (dataset != null) {
-            result = dataset.getSeriesCount();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5204,7 +3754,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #setFixedLegendItems(java.util.List)
      */
     public List<LegendItem> getFixedLegendItems() {
-        return this.fixedLegendItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5217,8 +3767,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @see #getFixedLegendItems()
      */
     public void setFixedLegendItems(List<LegendItem> items) {
-        this.fixedLegendItems = items;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5230,24 +3779,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        if (this.fixedLegendItems != null) {
-            return this.fixedLegendItems;
-        }
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        for (XYDataset dataset : this.datasets.values()) {
-            if (dataset == null) {
-                continue;
-            }
-            int datasetIndex = indexOf(dataset);
-            XYItemRenderer renderer = getRenderer(datasetIndex);
-            if (renderer == null) {
-                renderer = getRenderer(0);
-            }
-            if (renderer != null) {
-                result.addAll(renderer.getLegendItems());
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5258,211 +3790,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @return <code>true</code> or <code>false</code>.
      */
     @Override
-    public boolean equals(Object obj) { 
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYPlot)) {
-            return false;
-        }
-        XYPlot that = (XYPlot) obj;
-        if (this.weight != that.weight) {
-            return false;
-        }
-        if (this.orientation != that.orientation) {
-            return false;
-        }
-        if (!this.domainAxes.equals(that.domainAxes)) {
-            return false;
-        }
-        if (!this.domainAxisLocations.equals(that.domainAxisLocations)) {
-            return false;
-        }
-        if (this.rangeCrosshairLockedOnData
-                != that.rangeCrosshairLockedOnData) {
-            return false;
-        }
-        if (this.domainGridlinesVisible != that.domainGridlinesVisible) {
-            return false;
-        }
-        if (this.rangeGridlinesVisible != that.rangeGridlinesVisible) {
-            return false;
-        }
-        if (this.domainMinorGridlinesVisible
-                != that.domainMinorGridlinesVisible) {
-            return false;
-        }
-        if (this.rangeMinorGridlinesVisible
-                != that.rangeMinorGridlinesVisible) {
-            return false;
-        }
-        if (this.domainZeroBaselineVisible != that.domainZeroBaselineVisible) {
-            return false;
-        }
-        if (this.rangeZeroBaselineVisible != that.rangeZeroBaselineVisible) {
-            return false;
-        }
-        if (this.domainCrosshairVisible != that.domainCrosshairVisible) {
-            return false;
-        }
-        if (this.domainCrosshairValue != that.domainCrosshairValue) {
-            return false;
-        }
-        if (this.domainCrosshairLockedOnData
-                != that.domainCrosshairLockedOnData) {
-            return false;
-        }
-        if (this.rangeCrosshairVisible != that.rangeCrosshairVisible) {
-            return false;
-        }
-        if (this.rangeCrosshairValue != that.rangeCrosshairValue) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.axisOffset, that.axisOffset)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.renderers, that.renderers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeAxes, that.rangeAxes)) {
-            return false;
-        }
-        if (!this.rangeAxisLocations.equals(that.rangeAxisLocations)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.datasetToDomainAxesMap,
-                that.datasetToDomainAxesMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.datasetToRangeAxesMap,
-                that.datasetToRangeAxesMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainGridlineStroke,
-                that.domainGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainGridlinePaint,
-                that.domainGridlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeGridlineStroke,
-                that.rangeGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeGridlinePaint,
-                that.rangeGridlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainMinorGridlineStroke,
-                that.domainMinorGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainMinorGridlinePaint,
-                that.domainMinorGridlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeMinorGridlineStroke,
-                that.rangeMinorGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeMinorGridlinePaint,
-                that.rangeMinorGridlinePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainZeroBaselinePaint,
-                that.domainZeroBaselinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainZeroBaselineStroke,
-                that.domainZeroBaselineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeZeroBaselinePaint,
-                that.rangeZeroBaselinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeZeroBaselineStroke,
-                that.rangeZeroBaselineStroke)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainCrosshairStroke,
-                that.domainCrosshairStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainCrosshairPaint,
-                that.domainCrosshairPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeCrosshairStroke,
-                that.rangeCrosshairStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeCrosshairPaint,
-                that.rangeCrosshairPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.foregroundDomainMarkers,
-                that.foregroundDomainMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundDomainMarkers,
-                that.backgroundDomainMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.foregroundRangeMarkers,
-                that.foregroundRangeMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundRangeMarkers,
-                that.backgroundRangeMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.foregroundDomainMarkers,
-                that.foregroundDomainMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundDomainMarkers,
-                that.backgroundDomainMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.foregroundRangeMarkers,
-                that.foregroundRangeMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundRangeMarkers,
-                that.backgroundRangeMarkers)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.annotations, that.annotations)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fixedLegendItems,
-                that.fixedLegendItems)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainTickBandPaint,
-                that.domainTickBandPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeTickBandPaint,
-                that.rangeTickBandPaint)) {
-            return false;
-        }
-        if (!this.quadrantOrigin.equals(that.quadrantOrigin)) {
-            return false;
-        }
-        for (int i = 0; i < 4; i++) {
-            if (!PaintUtils.equal(this.quadrantPaint[i],
-                    that.quadrantPaint[i])) {
-                return false;
-            }
-        }
-        if (!ObjectUtils.equal(this.shadowGenerator,
-                that.shadowGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5475,72 +3804,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYPlot clone = (XYPlot) super.clone();
-        clone.domainAxes = CloneUtils.cloneMapValues(this.domainAxes);
-        for (ValueAxis axis : clone.domainAxes.values()) {
-            if (axis != null) {
-                axis.setPlot(clone);
-                axis.addChangeListener(clone);
-            }
-        }
-        clone.rangeAxes = CloneUtils.cloneMapValues(this.rangeAxes);
-        for (ValueAxis axis : clone.rangeAxes.values()) {
-            if (axis != null) {
-                axis.setPlot(clone);
-                axis.addChangeListener(clone);
-            }
-        }
-        clone.domainAxisLocations = new HashMap<Integer, AxisLocation>(
-                this.domainAxisLocations);
-        clone.rangeAxisLocations = new HashMap<Integer, AxisLocation>(
-                this.rangeAxisLocations);
-
-        // the datasets are not cloned, but listeners need to be added...
-        clone.datasets = new HashMap<Integer, XYDataset>(this.datasets);
-        for (XYDataset dataset : clone.datasets.values()) {
-            if (dataset != null) {
-                dataset.addChangeListener(clone);
-            }
-        }
-
-        clone.datasetToDomainAxesMap = new TreeMap<Integer, List<Integer>>();
-        clone.datasetToDomainAxesMap.putAll(this.datasetToDomainAxesMap);
-        clone.datasetToRangeAxesMap = new TreeMap<Integer, List<Integer>>();
-        clone.datasetToRangeAxesMap.putAll(this.datasetToRangeAxesMap);
-
-        clone.renderers = CloneUtils.cloneMapValues(this.renderers);
-        for (XYItemRenderer renderer : clone.renderers.values()) {
-            if (renderer != null) {
-                renderer.setPlot(clone);
-                renderer.addChangeListener(clone);
-            }
-        }
-        clone.foregroundDomainMarkers = ObjectUtils.clone(
-                this.foregroundDomainMarkers);
-        clone.backgroundDomainMarkers = ObjectUtils.clone(
-                this.backgroundDomainMarkers);
-        clone.foregroundRangeMarkers = ObjectUtils.clone(
-                this.foregroundRangeMarkers);
-        clone.backgroundRangeMarkers = ObjectUtils.clone(
-                this.backgroundRangeMarkers);
-        clone.annotations = ObjectUtils.deepClone(this.annotations);
-        if (this.fixedDomainAxisSpace != null) {
-            clone.fixedDomainAxisSpace = ObjectUtils.clone(
-                    this.fixedDomainAxisSpace);
-        }
-        if (this.fixedRangeAxisSpace != null) {
-            clone.fixedRangeAxisSpace = ObjectUtils.clone(
-                    this.fixedRangeAxisSpace);
-        }
-        if (this.fixedLegendItems != null) {
-            clone.fixedLegendItems
-                    = ObjectUtils.deepClone(this.fixedLegendItems);
-        }
-        clone.quadrantOrigin = ObjectUtils.clone(
-                this.quadrantOrigin);
-        clone.quadrantPaint = this.quadrantPaint.clone();
-        return clone;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5584,9 +3848,7 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
-
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.domainGridlineStroke = SerialUtils.readStroke(stream);
         this.domainGridlinePaint = SerialUtils.readPaint(stream);
@@ -5609,10 +3871,8 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
         for (int i = 0; i < 4; i++) {
             this.quadrantPaint[i] = SerialUtils.readPaint(stream);
         }
-
         this.domainZeroBaselineStroke = SerialUtils.readStroke(stream);
         this.domainZeroBaselinePaint = SerialUtils.readPaint(stream);
-
         // register the plot as a listener with its axes, datasets, and
         // renderers...
         for (ValueAxis axis : this.domainAxes.values()) {
@@ -5637,7 +3897,5 @@ public class XYPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable,
                 renderer.addChangeListener(this);
             }
         }
-
     }
-
 }

@@ -45,7 +45,6 @@
  * 02-Aug-2007 : Added new constructor with minorTickCount (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.io.Serializable;
@@ -56,10 +55,14 @@ import java.text.NumberFormat;
  */
 public class NumberTickUnit extends TickUnit implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3849459506627654442L;
 
-    /** A formatter for the tick unit. */
+    /**
+     * A formatter for the tick unit.
+     */
     private NumberFormat formatter;
 
     /**
@@ -96,8 +99,7 @@ public class NumberTickUnit extends TickUnit implements Serializable {
      *
      * @since 1.0.7
      */
-    public NumberTickUnit(double size, NumberFormat formatter,
-            int minorTickCount) {
+    public NumberTickUnit(double size, NumberFormat formatter, int minorTickCount) {
         super(size, minorTickCount);
         if (formatter == null) {
             throw new IllegalArgumentException("Null 'formatter' argument.");
@@ -114,7 +116,7 @@ public class NumberTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public String valueToString(double value) {
-        return this.formatter.format(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,20 +128,7 @@ public class NumberTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof NumberTickUnit)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        NumberTickUnit that = (NumberTickUnit) obj;
-        if (!this.formatter.equals(that.formatter)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +138,7 @@ public class NumberTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public String toString() {
-        return "[size=" + this.valueToString(this.getSize()) + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,10 +148,6 @@ public class NumberTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = 29 * result + (this.formatter != null
-                ? this.formatter.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

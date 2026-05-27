@@ -15,6 +15,7 @@ import java.util.Date;
 public class AutonStateMessage extends BaseMessage {
 
     public static final String VERSION_ID = "AUTONSTATEV0.1";
+
     private int state;
 
     /**
@@ -44,7 +45,6 @@ public class AutonStateMessage extends BaseMessage {
      * @return state
      */
     public int getState() {
-        return this.state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

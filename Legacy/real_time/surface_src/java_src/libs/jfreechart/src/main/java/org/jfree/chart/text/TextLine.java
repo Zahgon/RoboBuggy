@@ -47,7 +47,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.text;
 
 import java.awt.Font;
@@ -55,7 +54,6 @@ import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.ui.Size2D;
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.ParamChecks;
@@ -66,10 +64,14 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class TextLine implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7100085690160465444L;
 
-    /** Storage for the text fragments that make up the line. */
+    /**
+     * Storage for the text fragments that make up the line.
+     */
     private List<TextFragment> fragments;
 
     /**
@@ -122,7 +124,7 @@ public class TextLine implements Serializable {
      * @param fragment  the text fragment (<code>null</code> not permitted).
      */
     public void addFragment(TextFragment fragment) {
-        this.fragments.add(fragment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +133,7 @@ public class TextLine implements Serializable {
      * @param fragment  the fragment to remove.
      */
     public void removeFragment(TextFragment fragment) {
-        this.fragments.remove(fragment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,25 +148,8 @@ public class TextLine implements Serializable {
      * @param rotateY  the y-coordinate for the rotation point.
      * @param angle  the rotation angle (in radians).
      */
-    public void draw(Graphics2D g2, float anchorX, float anchorY, 
-            TextAnchor anchor, float rotateX, float rotateY, double angle) {
-        Size2D dim = calculateDimensions(g2);
-        float xAdj = 0.0f;
-        if (anchor.isHorizontalCenter()) {
-            xAdj = (float) -dim.getWidth() / 2.0f;
-        }
-        else if (anchor.isHorizontalRight()) {
-            xAdj = (float) -dim.getWidth();
-        }
-        float x = anchorX + xAdj;
-        float yOffset = calculateBaselineOffset(g2, anchor);
-        for (TextFragment fragment : this.fragments) {
-            Size2D d = fragment.calculateDimensions(g2);
-            fragment.draw(g2, x, anchorY + yOffset, TextAnchor.BASELINE_LEFT,
-                    rotateX, rotateY, angle);
-            x = x + (float) d.getWidth();
-        }
-
+    public void draw(Graphics2D g2, float anchorX, float anchorY, TextAnchor anchor, float rotateX, float rotateY, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,14 +160,7 @@ public class TextLine implements Serializable {
      * @return The width and height.
      */
     public Size2D calculateDimensions(Graphics2D g2) {
-        double width = 0.0;
-        double height = 0.0;
-        for (TextFragment fragment : this.fragments) {
-            final Size2D dimension = fragment.calculateDimensions(g2);
-            width = width + dimension.getWidth();
-            height = Math.max(height, dimension.getHeight());
-        }
-        return new Size2D(width, height);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,11 +169,7 @@ public class TextLine implements Serializable {
      * @return The first text fragment in the line.
      */
     public TextFragment getFirstTextFragment() {
-        TextFragment result = null;
-        if (this.fragments.size() > 0) {
-            result = this.fragments.get(0);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,12 +178,7 @@ public class TextLine implements Serializable {
      * @return The last text fragment in the line.
      */
     public TextFragment getLastTextFragment() {
-        TextFragment result = null;
-        if (this.fragments.size() > 0) {
-            result = this.fragments.get(this.fragments.size()
-                    - 1);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,8 +193,7 @@ public class TextLine implements Serializable {
     private float calculateBaselineOffset(Graphics2D g2, TextAnchor anchor) {
         float result = 0.0f;
         for (TextFragment fragment : this.fragments) {
-            result = Math.max(result,
-                    fragment.calculateBaselineOffset(g2, anchor));
+            result = Math.max(result, fragment.calculateBaselineOffset(g2, anchor));
         }
         return result;
     }
@@ -239,17 +207,7 @@ public class TextLine implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof TextLine) {
-            TextLine line = (TextLine) obj;
-            return this.fragments.equals(line.fragments);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,7 +217,6 @@ public class TextLine implements Serializable {
      */
     @Override
     public int hashCode() {
-        return (this.fragments != null ? this.fragments.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

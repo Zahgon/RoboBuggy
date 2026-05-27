@@ -52,7 +52,6 @@
  *               release (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.io.Serializable;
@@ -67,10 +66,14 @@ import java.util.List;
  */
 public class TickUnits implements TickUnitSource, Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1134174035901467545L;
 
-    /** Storage for the tick units. */
+    /**
+     * Storage for the tick units.
+     */
     private List<TickUnit> tickUnits;
 
     /**
@@ -87,11 +90,7 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      * @param unit  the tick unit to add (<code>null</code> not permitted).
      */
     public void add(TickUnit unit) {
-        if (unit == null) {
-            throw new NullPointerException("Null 'unit' argument.");
-        }
-        this.tickUnits.add(unit);
-        Collections.sort(this.tickUnits);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +101,7 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      * @return The number of units in this collection.
      */
     public int size() {
-        return this.tickUnits.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +114,7 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      * @return The tickunit.
      */
     public TickUnit get(int pos) {
-        return this.tickUnits.get(pos);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,18 +126,7 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      */
     @Override
     public TickUnit getLargerTickUnit(TickUnit unit) {
-
-        int index = Collections.binarySearch(this.tickUnits, unit);
-        if (index >= 0) {
-            index = index + 1;
-        }
-        else {
-            index = -index;
-        }
-
-        return this.tickUnits.get(Math.min(index,
-                this.tickUnits.size() - 1));
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,17 +139,7 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      */
     @Override
     public TickUnit getCeilingTickUnit(TickUnit unit) {
-
-        int index = Collections.binarySearch(this.tickUnits, unit);
-        if (index >= 0) {
-            return this.tickUnits.get(index);
-        }
-        else {
-            index = -(index + 1);
-            return this.tickUnits.get(Math.min(index,
-                    this.tickUnits.size() - 1));
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,8 +152,7 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      */
     @Override
     public TickUnit getCeilingTickUnit(double size) {
-        return getCeilingTickUnit(new NumberTickUnit(size,
-                NumberFormat.getInstance()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,9 +165,7 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        TickUnits clone = (TickUnits) super.clone();
-        clone.tickUnits = new java.util.ArrayList<TickUnit>(this.tickUnits);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,14 +177,6 @@ public class TickUnits implements TickUnitSource, Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TickUnits)) {
-            return false;
-        }
-        TickUnits that = (TickUnits) obj;
-        return that.tickUnits.equals(this.tickUnits);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

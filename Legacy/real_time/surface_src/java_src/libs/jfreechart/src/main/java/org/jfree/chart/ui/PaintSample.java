@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.Color;
@@ -49,7 +48,6 @@ import java.awt.Graphics2D;
 import java.awt.Insets;
 import java.awt.Paint;
 import java.awt.geom.Rectangle2D;
-
 import javax.swing.JComponent;
 
 /**
@@ -57,10 +55,14 @@ import javax.swing.JComponent;
  */
 public class PaintSample extends JComponent {
 
-    /** The paint. */
+    /**
+     * The paint.
+     */
     private Paint paint;
 
-    /** The preferred size of the component. */
+    /**
+     * The preferred size of the component.
+     */
     private Dimension preferredSize;
 
     /**
@@ -79,7 +81,7 @@ public class PaintSample extends JComponent {
      * @return the paint.
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,8 +90,7 @@ public class PaintSample extends JComponent {
      * @param paint  the paint.
      */
     public void setPaint(final Paint paint) {
-        this.paint = paint;
-        repaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +100,7 @@ public class PaintSample extends JComponent {
      */
     @Override
     public Dimension getPreferredSize() {
-        return this.preferredSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,20 +110,6 @@ public class PaintSample extends JComponent {
      */
     @Override
     public void paintComponent(final Graphics g) {
-
-        final Graphics2D g2 = (Graphics2D) g;
-        final Dimension size = getSize();
-        final Insets insets = getInsets();
-        final double xx = insets.left;
-        final double yy = insets.top;
-        final double ww = size.getWidth() - insets.left - insets.right - 1;
-        final double hh = size.getHeight() - insets.top - insets.bottom - 1;
-        final Rectangle2D area = new Rectangle2D.Double(xx, yy, ww, hh);
-        g2.setPaint(this.paint);
-        g2.fill(area);
-        g2.setPaint(Color.BLACK);
-        g2.draw(area);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

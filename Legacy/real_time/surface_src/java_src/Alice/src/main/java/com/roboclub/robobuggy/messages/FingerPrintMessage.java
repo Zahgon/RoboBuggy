@@ -6,7 +6,9 @@ import java.util.Date;
  * Class used to represent a message containing the low level code fingerprint
  */
 public class FingerPrintMessage extends BaseMessage {
+
     public static final String VERSION_ID = "fingerprint_hash";
+
     private int fpHash;
 
     /**
@@ -34,6 +36,6 @@ public class FingerPrintMessage extends BaseMessage {
      * @return the fingerprint hash
      */
     public int getFpHash() {
-        return fpHash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

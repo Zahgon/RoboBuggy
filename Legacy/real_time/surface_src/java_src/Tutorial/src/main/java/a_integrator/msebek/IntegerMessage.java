@@ -4,32 +4,31 @@ import com.roboclub.robobuggy.ros.Message;
 
 public class IntegerMessage implements Message {
 
-	int val;
-	long sequenceNumber;
-	
-	public IntegerMessage(int i) {
-		this.val = i;
-	}
+    int val;
 
-	@Override
-	public long getSequenceNumber() {
-		return sequenceNumber;
-	}
+    long sequenceNumber;
 
-	@Override
-	public void setSequenceNumber(long sequenceNumber) {
-		this.sequenceNumber = sequenceNumber;
-	}
+    public IntegerMessage(int i) {
+        this.val = i;
+    }
+
+    @Override
+    public long getSequenceNumber() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void setSequenceNumber(long sequenceNumber) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public void setTopicName(String name) {
-        // TODO Auto-generated method stub
-        
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getTopicName() {
-        // TODO Auto-generated method stub
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

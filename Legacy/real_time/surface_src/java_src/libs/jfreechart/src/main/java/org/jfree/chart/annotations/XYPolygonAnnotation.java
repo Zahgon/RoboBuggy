@@ -38,7 +38,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.BasicStroke;
@@ -53,7 +52,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.Arrays;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -70,22 +68,31 @@ import org.jfree.chart.util.SerialUtils;
  * A polygon annotation that can be placed on an {@link XYPlot}.  The
  * polygon coordinates are specified in data space.
  */
-public class XYPolygonAnnotation extends AbstractXYAnnotation
-        implements Cloneable, PublicCloneable, Serializable {
+public class XYPolygonAnnotation extends AbstractXYAnnotation implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6984203651995900036L;
 
-    /** The polygon. */
+    /**
+     * The polygon.
+     */
     private double[] polygon;
 
-    /** The stroke used to draw the box outline. */
+    /**
+     * The stroke used to draw the box outline.
+     */
     private transient Stroke stroke;
 
-    /** The paint used to draw the box outline. */
+    /**
+     * The paint used to draw the box outline.
+     */
     private transient Paint outlinePaint;
 
-    /** The paint used to fill the box. */
+    /**
+     * The paint used to fill the box.
+     */
     private transient Paint fillPaint;
 
     /**
@@ -113,8 +120,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @param stroke  the shape stroke (<code>null</code> permitted).
      * @param outlinePaint  the shape color (<code>null</code> permitted).
      */
-    public XYPolygonAnnotation(double[] polygon,
-                               Stroke stroke, Paint outlinePaint) {
+    public XYPolygonAnnotation(double[] polygon, Stroke stroke, Paint outlinePaint) {
         this(polygon, stroke, outlinePaint, null);
     }
 
@@ -131,16 +137,13 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @param fillPaint  the paint used to fill the shape (<code>null</code>
      *                   permitted).
      */
-    public XYPolygonAnnotation(double[] polygon,
-                               Stroke stroke,
-                               Paint outlinePaint, Paint fillPaint) {
+    public XYPolygonAnnotation(double[] polygon, Stroke stroke, Paint outlinePaint, Paint fillPaint) {
         super();
         if (polygon == null) {
             throw new IllegalArgumentException("Null 'polygon' argument.");
         }
         if (polygon.length % 2 != 0) {
-            throw new IllegalArgumentException("The 'polygon' array must "
-                    + "contain an even number of items.");
+            throw new IllegalArgumentException("The 'polygon' array must " + "contain an even number of items.");
         }
         this.polygon = polygon.clone();
         this.stroke = stroke;
@@ -158,7 +161,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @since 1.0.2
      */
     public double[] getPolygonCoordinates() {
-        return this.polygon.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +172,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @since 1.0.2
      */
     public Paint getFillPaint() {
-        return this.fillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +183,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @since 1.0.2
      */
     public Stroke getOutlineStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,7 +194,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @since 1.0.2
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,61 +210,8 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @param info  the plot rendering info.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex, PlotRenderingInfo info) {
-
-        // if we don't have at least 2 (x, y) coordinates, just return
-        if (this.polygon.length < 4) {
-            return;
-        }
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                plot.getDomainAxisLocation(), orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-                plot.getRangeAxisLocation(), orientation);
-
-        GeneralPath area = new GeneralPath();
-        double x = domainAxis.valueToJava2D(this.polygon[0], dataArea,
-                domainEdge);
-        double y = rangeAxis.valueToJava2D(this.polygon[1], dataArea,
-                rangeEdge);
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            area.moveTo((float) y, (float) x);
-            for (int i = 2; i < this.polygon.length; i += 2) {
-                x = domainAxis.valueToJava2D(this.polygon[i], dataArea,
-                        domainEdge);
-                y = rangeAxis.valueToJava2D(this.polygon[i + 1], dataArea,
-                        rangeEdge);
-                area.lineTo((float) y, (float) x);
-            }
-            area.closePath();
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            area.moveTo((float) x, (float) y);
-            for (int i = 2; i < this.polygon.length; i += 2) {
-                x = domainAxis.valueToJava2D(this.polygon[i], dataArea,
-                        domainEdge);
-                y = rangeAxis.valueToJava2D(this.polygon[i + 1], dataArea,
-                        rangeEdge);
-                area.lineTo((float) x, (float) y);
-            }
-            area.closePath();
-       }
-
-
-        if (this.fillPaint != null) {
-            g2.setPaint(this.fillPaint);
-            g2.fill(area);
-        }
-
-        if (this.stroke != null && this.outlinePaint != null) {
-            g2.setPaint(this.outlinePaint);
-            g2.setStroke(this.stroke);
-            g2.draw(area);
-        }
-        addEntity(info, area, rendererIndex, getToolTipText(), getURL());
-
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,31 +223,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        // now try to reject equality
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof XYPolygonAnnotation)) {
-            return false;
-        }
-        XYPolygonAnnotation that = (XYPolygonAnnotation) obj;
-        if (!Arrays.equals(this.polygon, that.polygon)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.stroke, that.stroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.fillPaint, that.fillPaint)) {
-            return false;
-        }
-        // seem to be the same
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -307,16 +233,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + HashUtils.hashCodeForDoubleArray(
-                this.polygon);
-        result = 37 * result + HashUtils.hashCodeForPaint(this.fillPaint);
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.outlinePaint);
-        if (this.stroke != null) {
-            result = 37 * result + this.stroke.hashCode();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,7 +246,7 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,12 +271,10 @@ public class XYPolygonAnnotation extends AbstractXYAnnotation
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.stroke = SerialUtils.readStroke(stream);
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.fillPaint = SerialUtils.readPaint(stream);
     }
-
 }

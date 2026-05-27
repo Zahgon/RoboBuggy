@@ -46,8 +46,7 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
- package org.jfree.chart.plot;
+package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -62,7 +61,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.Arrays;
-
 import org.jfree.chart.ChartColor;
 import org.jfree.chart.Colors;
 import org.jfree.chart.util.PublicCloneable;
@@ -74,72 +72,101 @@ import org.jfree.chart.util.SerialUtils;
  * {@link Plot} instances have a new instance of this class installed by
  * default.
  */
-public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
-        PublicCloneable, Serializable {
+public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7339847061039422538L;
 
-    /** The default fill paint sequence. */
-    public static final Paint[] DEFAULT_PAINT_SEQUENCE
-            = ChartColor.createDefaultPaintArray();
+    /**
+     * The default fill paint sequence.
+     */
+    public static final Paint[] DEFAULT_PAINT_SEQUENCE = ChartColor.createDefaultPaintArray();
 
-    /** The default outline paint sequence. */
-    public static final Paint[] DEFAULT_OUTLINE_PAINT_SEQUENCE = new Paint[] {
-            Color.LIGHT_GRAY};
+    /**
+     * The default outline paint sequence.
+     */
+    public static final Paint[] DEFAULT_OUTLINE_PAINT_SEQUENCE = new Paint[] { Color.LIGHT_GRAY };
 
-    /** The default fill paint sequence. */
-    public static final Paint[] DEFAULT_FILL_PAINT_SEQUENCE = new Paint[] {
-            Color.WHITE};
+    /**
+     * The default fill paint sequence.
+     */
+    public static final Paint[] DEFAULT_FILL_PAINT_SEQUENCE = new Paint[] { Color.WHITE };
 
-    /** The default stroke sequence. */
-    public static final Stroke[] DEFAULT_STROKE_SEQUENCE = new Stroke[] {
-            new BasicStroke(1.0f, BasicStroke.CAP_SQUARE,
-                    BasicStroke.JOIN_BEVEL)};
+    /**
+     * The default stroke sequence.
+     */
+    public static final Stroke[] DEFAULT_STROKE_SEQUENCE = new Stroke[] { new BasicStroke(1.0f, BasicStroke.CAP_SQUARE, BasicStroke.JOIN_BEVEL) };
 
-    /** The default outline stroke sequence. */
-    public static final Stroke[] DEFAULT_OUTLINE_STROKE_SEQUENCE
-            = new Stroke[] {new BasicStroke(1.0f, BasicStroke.CAP_SQUARE,
-                    BasicStroke.JOIN_BEVEL)};
+    /**
+     * The default outline stroke sequence.
+     */
+    public static final Stroke[] DEFAULT_OUTLINE_STROKE_SEQUENCE = new Stroke[] { new BasicStroke(1.0f, BasicStroke.CAP_SQUARE, BasicStroke.JOIN_BEVEL) };
 
-    /** The default shape sequence. */
-    public static final Shape[] DEFAULT_SHAPE_SEQUENCE
-            = createStandardSeriesShapes();
+    /**
+     * The default shape sequence.
+     */
+    public static final Shape[] DEFAULT_SHAPE_SEQUENCE = createStandardSeriesShapes();
 
-    /** The paint sequence. */
+    /**
+     * The paint sequence.
+     */
     private transient Paint[] paintSequence;
 
-    /** The current paint index. */
+    /**
+     * The current paint index.
+     */
     private int paintIndex;
 
-    /** The outline paint sequence. */
+    /**
+     * The outline paint sequence.
+     */
     private transient Paint[] outlinePaintSequence;
 
-    /** The current outline paint index. */
+    /**
+     * The current outline paint index.
+     */
     private int outlinePaintIndex;
 
-    /** The fill paint sequence. */
+    /**
+     * The fill paint sequence.
+     */
     private transient Paint[] fillPaintSequence;
 
-    /** The current fill paint index. */
+    /**
+     * The current fill paint index.
+     */
     private int fillPaintIndex;
 
-    /** The stroke sequence. */
+    /**
+     * The stroke sequence.
+     */
     private transient Stroke[] strokeSequence;
 
-    /** The current stroke index. */
+    /**
+     * The current stroke index.
+     */
     private int strokeIndex;
 
-    /** The outline stroke sequence. */
+    /**
+     * The outline stroke sequence.
+     */
     private transient Stroke[] outlineStrokeSequence;
 
-    /** The current outline stroke index. */
+    /**
+     * The current outline stroke index.
+     */
     private int outlineStrokeIndex;
 
-    /** The shape sequence. */
+    /**
+     * The shape sequence.
+     */
     private transient Shape[] shapeSequence;
 
-    /** The current shape index. */
+    /**
+     * The current shape index.
+     */
     private int shapeIndex;
 
     /**
@@ -147,11 +174,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      * paint, stroke and shapes.
      */
     public DefaultDrawingSupplier() {
-        this(Colors.getDefaultColors(), DEFAULT_FILL_PAINT_SEQUENCE,
-                DEFAULT_OUTLINE_PAINT_SEQUENCE,
-                DEFAULT_STROKE_SEQUENCE,
-                DEFAULT_OUTLINE_STROKE_SEQUENCE,
-                DEFAULT_SHAPE_SEQUENCE);
+        this(Colors.getDefaultColors(), DEFAULT_FILL_PAINT_SEQUENCE, DEFAULT_OUTLINE_PAINT_SEQUENCE, DEFAULT_STROKE_SEQUENCE, DEFAULT_OUTLINE_STROKE_SEQUENCE, DEFAULT_SHAPE_SEQUENCE);
     }
 
     /**
@@ -163,9 +186,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      * @param outlineStrokeSequence  the outline stroke sequence.
      * @param shapeSequence  the shape sequence.
      */
-    public DefaultDrawingSupplier(Paint[] paintSequence, 
-            Paint[] outlinePaintSequence, Stroke[] strokeSequence,
-            Stroke[] outlineStrokeSequence, Shape[] shapeSequence) {
+    public DefaultDrawingSupplier(Paint[] paintSequence, Paint[] outlinePaintSequence, Stroke[] strokeSequence, Stroke[] outlineStrokeSequence, Shape[] shapeSequence) {
         this.paintSequence = paintSequence;
         this.fillPaintSequence = DEFAULT_FILL_PAINT_SEQUENCE;
         this.outlinePaintSequence = outlinePaintSequence;
@@ -186,10 +207,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      *
      * @since 1.0.6
      */
-    public DefaultDrawingSupplier(Paint[] paintSequence,
-            Paint[] fillPaintSequence, Paint[] outlinePaintSequence,
-            Stroke[] strokeSequence, Stroke[] outlineStrokeSequence,
-            Shape[] shapeSequence) {
+    public DefaultDrawingSupplier(Paint[] paintSequence, Paint[] fillPaintSequence, Paint[] outlinePaintSequence, Stroke[] strokeSequence, Stroke[] outlineStrokeSequence, Shape[] shapeSequence) {
         this.paintSequence = paintSequence;
         this.fillPaintSequence = fillPaintSequence;
         this.outlinePaintSequence = outlinePaintSequence;
@@ -205,10 +223,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public Paint getNextPaint() {
-        Paint result = this.paintSequence[this.paintIndex 
-                % this.paintSequence.length];
-        this.paintIndex++;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,10 +233,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public Paint getNextOutlinePaint() {
-        Paint result = this.outlinePaintSequence[this.outlinePaintIndex 
-                % this.outlinePaintSequence.length];
-        this.outlinePaintIndex++;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,10 +245,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public Paint getNextFillPaint() {
-        Paint result = this.fillPaintSequence[this.fillPaintIndex
-                % this.fillPaintSequence.length];
-        this.fillPaintIndex++;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,10 +255,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public Stroke getNextStroke() {
-        Stroke result = this.strokeSequence[
-                this.strokeIndex % this.strokeSequence.length];
-        this.strokeIndex++;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,10 +265,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public Stroke getNextOutlineStroke() {
-        Stroke result = this.outlineStrokeSequence[
-                this.outlineStrokeIndex % this.outlineStrokeSequence.length];
-        this.outlineStrokeIndex++;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,10 +275,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public Shape getNextShape() {
-        Shape result = this.shapeSequence[
-                this.shapeIndex % this.shapeSequence.length];
-        this.shapeIndex++;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,51 +285,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      * @return The array of shapes.
      */
     public static Shape[] createStandardSeriesShapes() {
-        Shape[] result = new Shape[10];
-        double size = 6.0;
-        double delta = size / 2.0;
-        int[] xpoints = null;
-        int[] ypoints = null;
-
-        // square
-        result[0] = new Rectangle2D.Double(-delta, -delta, size, size);
-        // circle
-        result[1] = new Ellipse2D.Double(-delta, -delta, size, size);
-
-        // up-pointing triangle
-        xpoints = intArray(0.0, delta, -delta);
-        ypoints = intArray(-delta, delta, delta);
-        result[2] = new Polygon(xpoints, ypoints, 3);
-
-        // diamond
-        xpoints = intArray(0.0, delta, 0.0, -delta);
-        ypoints = intArray(-delta, 0.0, delta, 0.0);
-        result[3] = new Polygon(xpoints, ypoints, 4);
-
-        // horizontal rectangle
-        result[4] = new Rectangle2D.Double(-delta, -delta / 2, size, size / 2);
-
-        // down-pointing triangle
-        xpoints = intArray(-delta, +delta, 0.0);
-        ypoints = intArray(-delta, -delta, delta);
-        result[5] = new Polygon(xpoints, ypoints, 3);
-
-        // horizontal ellipse
-        result[6] = new Ellipse2D.Double(-delta, -delta / 2, size, size / 2);
-
-        // right-pointing triangle
-        xpoints = intArray(-delta, delta, -delta);
-        ypoints = intArray(-delta, 0.0, delta);
-        result[7] = new Polygon(xpoints, ypoints, 3);
-
-        // vertical rectangle
-        result[8] = new Rectangle2D.Double(-delta / 2, -delta, size / 2, size);
-
-        // left-pointing triangle
-        xpoints = intArray(-delta, delta, delta);
-        ypoints = intArray(0.0, -delta, +delta);
-        result[9] = new Polygon(xpoints, ypoints, 3);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,46 +297,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultDrawingSupplier)) {
-            return false;
-        }
-        DefaultDrawingSupplier that = (DefaultDrawingSupplier) obj;
-        if (!Arrays.equals(this.paintSequence, that.paintSequence)) {
-            return false;
-        }
-        if (this.paintIndex != that.paintIndex) {
-            return false;
-        }
-        if (!Arrays.equals(this.outlinePaintSequence,
-                that.outlinePaintSequence)) {
-            return false;
-        }
-        if (this.outlinePaintIndex != that.outlinePaintIndex) {
-            return false;
-        }
-        if (!Arrays.equals(this.strokeSequence, that.strokeSequence)) {
-            return false;
-        }
-        if (this.strokeIndex != that.strokeIndex) {
-            return false;
-        }
-        if (!Arrays.equals(this.outlineStrokeSequence,
-                that.outlineStrokeSequence)) {
-            return false;
-        }
-        if (this.outlineStrokeIndex != that.outlineStrokeIndex) {
-            return false;
-        }
-        if (!equalShapes(this.shapeSequence, that.shapeSequence)) {
-            return false;
-        }
-        if (this.shapeIndex != that.shapeIndex) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,37 +335,31 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     private void writeObject(ObjectOutputStream stream) throws IOException {
         stream.defaultWriteObject();
-
         int paintCount = this.paintSequence.length;
         stream.writeInt(paintCount);
         for (Paint aPaintSequence : this.paintSequence) {
             SerialUtils.writePaint(aPaintSequence, stream);
         }
-
         int outlinePaintCount = this.outlinePaintSequence.length;
         stream.writeInt(outlinePaintCount);
         for (Paint anOutlinePaintSequence : this.outlinePaintSequence) {
             SerialUtils.writePaint(anOutlinePaintSequence, stream);
         }
-
         int strokeCount = this.strokeSequence.length;
         stream.writeInt(strokeCount);
         for (Stroke aStrokeSequence : this.strokeSequence) {
             SerialUtils.writeStroke(aStrokeSequence, stream);
         }
-
         int outlineStrokeCount = this.outlineStrokeSequence.length;
         stream.writeInt(outlineStrokeCount);
         for (Stroke anOutlineStrokeSequence : this.outlineStrokeSequence) {
             SerialUtils.writeStroke(anOutlineStrokeSequence, stream);
         }
-
         int shapeCount = this.shapeSequence.length;
         stream.writeInt(shapeCount);
         for (Shape aShapeSequence : this.shapeSequence) {
             SerialUtils.writeShape(aShapeSequence, stream);
         }
-
     }
 
     /**
@@ -459,40 +370,33 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      * @throws IOException if there is an I/O problem.
      * @throws ClassNotFoundException if there is a problem loading a class.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
-
         int paintCount = stream.readInt();
         this.paintSequence = new Paint[paintCount];
         for (int i = 0; i < paintCount; i++) {
             this.paintSequence[i] = SerialUtils.readPaint(stream);
         }
-
         int outlinePaintCount = stream.readInt();
         this.outlinePaintSequence = new Paint[outlinePaintCount];
         for (int i = 0; i < outlinePaintCount; i++) {
             this.outlinePaintSequence[i] = SerialUtils.readPaint(stream);
         }
-
         int strokeCount = stream.readInt();
         this.strokeSequence = new Stroke[strokeCount];
         for (int i = 0; i < strokeCount; i++) {
             this.strokeSequence[i] = SerialUtils.readStroke(stream);
         }
-
         int outlineStrokeCount = stream.readInt();
         this.outlineStrokeSequence = new Stroke[outlineStrokeCount];
         for (int i = 0; i < outlineStrokeCount; i++) {
             this.outlineStrokeSequence[i] = SerialUtils.readStroke(stream);
         }
-
         int shapeCount = stream.readInt();
         this.shapeSequence = new Shape[shapeCount];
         for (int i = 0; i < shapeCount; i++) {
             this.shapeSequence[i] = SerialUtils.readShape(stream);
         }
-
     }
 
     /**
@@ -506,7 +410,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      * @return int[3] with converted params.
      */
     private static int[] intArray(double a, double b, double c) {
-        return new int[] {(int) a, (int) b, (int) c};
+        return new int[] { (int) a, (int) b, (int) c };
     }
 
     /**
@@ -521,7 +425,7 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      * @return int[4] with converted params.
      */
     private static int[] intArray(double a, double b, double c, double d) {
-        return new int[] {(int) a, (int) b, (int) c, (int) d};
+        return new int[] { (int) a, (int) b, (int) c, (int) d };
     }
 
     /**
@@ -534,7 +438,6 @@ public class DefaultDrawingSupplier implements DrawingSupplier, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultDrawingSupplier clone = (DefaultDrawingSupplier) super.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -39,7 +39,6 @@
  *               selection region (DG);
  *
  */
-
 package org.jfree.chart.panel.selectionhandler;
 
 import java.awt.Paint;
@@ -51,18 +50,19 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.ChartPanel;
 
 /**
  * A mouse handler that allows data items to be selected. The selection shape
  * is a circle that can be expanded by dragging the mouse away from the starting
- * point. Will only work together with a <code>ChartPanel</code> as the event 
+ * point. Will only work together with a <code>ChartPanel</code> as the event
  * source.
  */
 public class CircularRegionSelectionHandler extends RegionSelectionHandler {
 
-    /** A generated serial id. */
+    /**
+     * A generated serial id.
+     */
     private static final long serialVersionUID = 5627320657050195767L;
 
     /**
@@ -83,11 +83,11 @@ public class CircularRegionSelectionHandler extends RegionSelectionHandler {
         this.selectionCircle = null;
         this.startPoint = null;
     }
-    
+
     /**
      * Creates a new instance with a modifier restriction.
-     * 
-     * @param modifier  the modifier (for example, shift has to be pressed 
+     *
+     * @param modifier  the modifier (for example, shift has to be pressed
      *     InputEvents.SHIFT_MASK).
      */
     public CircularRegionSelectionHandler(int modifier) {
@@ -98,13 +98,12 @@ public class CircularRegionSelectionHandler extends RegionSelectionHandler {
 
     /**
      * Creates a new selection handler with the specified attributes.
-     * 
+     *
      * @param outlineStroke  the outline stroke.
      * @param outlinePaint  the outline paint.
      * @param fillPaint  the fill paint.
      */
-    public CircularRegionSelectionHandler(Stroke outlineStroke,
-            Paint outlinePaint, Paint fillPaint) {
+    public CircularRegionSelectionHandler(Stroke outlineStroke, Paint outlinePaint, Paint fillPaint) {
         super(outlineStroke, outlinePaint, fillPaint);
         this.selectionCircle = null;
         this.startPoint = null;
@@ -112,85 +111,33 @@ public class CircularRegionSelectionHandler extends RegionSelectionHandler {
 
     /**
      * Starts the circle selection by fixing the center of the circle.
-     * 
+     *
      * @param e the event.
      */
     @Override
     public void mousePressed(MouseEvent e) {
-        if (!(e.getSource() instanceof ChartPanel)) {
-            return;
-        }
-        ChartPanel panel = (ChartPanel) e.getSource();
-        Rectangle2D dataArea = panel.getScreenDataArea();
-        if (dataArea.contains(e.getPoint())) {
-            SelectionManager selectionManager = panel.getSelectionManager();
-            if (selectionManager != null) {
-                if (!e.isShiftDown()) {
-                    selectionManager.clearSelection();
-                }
-                Point pt = e.getPoint();
-                this.startPoint = new Point(pt);
-                this.selectionCircle = new Ellipse2D.Double(pt.x, pt.y, 1, 1);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adjusts the radius of the circle according to the actual mouse position.
-     * 
+     *
      * @param e the event.
      */
     @Override
     public void mouseDragged(MouseEvent e) {
-        ChartPanel panel = (ChartPanel) e.getSource();
-        if (this.startPoint == null) {
-            panel.clearLiveMouseHandler();
-            return; // we never started a selection
-        }
-        Point pt2 = e.getPoint();
-        double r = this.startPoint.distance(pt2);
-
-        if (r <= 0) {
-            r = 1.0;
-        }
-
-        this.selectionCircle = new Ellipse2D.Double(this.startPoint.getX() - r,
-                this.startPoint.getY() - r, 2.0 * r, 2.0 * r);
-        Area selectionArea = new Area(this.selectionCircle);
-        selectionArea.intersect(new Area(panel.getScreenDataArea()));
-        panel.setSelectionShape(selectionArea);
-        panel.setSelectionFillPaint(this.fillPaint);
-        panel.setSelectionOutlinePaint(this.outlinePaint);
-        panel.setSelectionOutlineStroke(this.outlineStroke);
-        panel.repaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Finishes the selection and calls the {@link SelectionManager} of
-     * the event source. The SelectionManager is then responsible for the 
+     * the event source. The SelectionManager is then responsible for the
      * processing of the geometric selection.
-     * 
+     *
      * @param e  the event.
      */
     @Override
     public void mouseReleased(MouseEvent e) {
-        ChartPanel panel = (ChartPanel) e.getSource();
-        if (this.startPoint == null) {
-            panel.clearLiveMouseHandler();
-            return; // we never started a selection
-        }
-        SelectionManager selectionManager = panel.getSelectionManager();
-
-        // do something with the selection shape
-        if (selectionManager != null) {
-            selectionManager.select(new GeneralPath(this.selectionCircle));
-        }
-
-        panel.setSelectionShape(null);
-        this.selectionCircle = null;
-        this.startPoint = null;
-        panel.repaint();
-        panel.clearLiveMouseHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

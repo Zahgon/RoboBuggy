@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.Graphics2D;
@@ -48,7 +47,6 @@ import java.awt.geom.Rectangle2D;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
 import org.jfree.chart.axis.AxisLocation;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -68,10 +66,11 @@ import org.jfree.data.Range;
  *
  * @since 1.0.11
  */
-public class XYDataImageAnnotation extends AbstractXYAnnotation
-        implements Cloneable, PublicCloneable, XYAnnotationBoundsInfo {
+public class XYDataImageAnnotation extends AbstractXYAnnotation implements Cloneable, PublicCloneable, XYAnnotationBoundsInfo {
 
-    /** The image. */
+    /**
+     * The image.
+     */
     private transient Image image;
 
     /**
@@ -111,8 +110,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      * @param w  the image display area width.
      * @param h  the image display area height.
      */
-    public XYDataImageAnnotation(Image image, double x, double y, double w,
-            double h) {
+    public XYDataImageAnnotation(Image image, double x, double y, double w, double h) {
         this(image, x, y, w, h, false);
     }
 
@@ -129,9 +127,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      *
      * @since 1.0.13
      */
-    public XYDataImageAnnotation(Image image, double x, double y, double w,
-            double h, boolean includeInDataBounds) {
-
+    public XYDataImageAnnotation(Image image, double x, double y, double w, double h, boolean includeInDataBounds) {
         super();
         if (image == null) {
             throw new IllegalArgumentException("Null 'image' argument.");
@@ -150,7 +146,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      * @return The image.
      */
     public Image getImage() {
-        return this.image;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +155,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      * @return The x-coordinate.
      */
     public double getX() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +164,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      * @return The y-coordinate.
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +174,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      * @return The width.
      */
     public double getWidth() {
-        return this.w;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +184,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      * @return The height.
      */
     public double getHeight() {
-        return this.h;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +197,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean getIncludeInDataBounds() {
-        return this.includeInDataBounds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +209,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Range getXRange() {
-        return new Range(this.x, this.x + this.w);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +221,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Range getYRange() {
-        return new Range(this.y, this.y + this.h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,49 +239,8 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      *              entity information.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex,
-                     PlotRenderingInfo info) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        AxisLocation xAxisLocation = plot.getDomainAxisLocation();
-        AxisLocation yAxisLocation = plot.getRangeAxisLocation();
-        RectangleEdge xEdge = Plot.resolveDomainAxisLocation(xAxisLocation,
-                orientation);
-        RectangleEdge yEdge = Plot.resolveRangeAxisLocation(yAxisLocation,
-                orientation);
-        float j2DX0 = (float) domainAxis.valueToJava2D(this.x, dataArea, xEdge);
-        float j2DY0 = (float) rangeAxis.valueToJava2D(this.y, dataArea, yEdge);
-        float j2DX1 = (float) domainAxis.valueToJava2D(this.x + this.w,
-                dataArea, xEdge);
-        float j2DY1 = (float) rangeAxis.valueToJava2D(this.y + this.h,
-                dataArea, yEdge);
-        float xx0 = 0.0f;
-        float yy0 = 0.0f;
-        float xx1 = 0.0f;
-        float yy1 = 0.0f;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            xx0 = j2DY0;
-            xx1 = j2DY1;
-            yy0 = j2DX0;
-            yy1 = j2DX1;
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            xx0 = j2DX0;
-            xx1 = j2DX1;
-            yy0 = j2DY0;
-            yy1 = j2DY1;
-        }
-        // TODO: rotate the image when drawn with horizontal orientation?
-        g2.drawImage(this.image, (int) xx0, (int) Math.min(yy0, yy1),
-                (int) (xx1 - xx0), (int) Math.abs(yy1 - yy0), null);
-        String toolTip = getToolTipText();
-        String url = getURL();
-        if (toolTip != null || url != null) {
-            addEntity(info, new Rectangle2D.Float(xx0, yy0, (xx1 - xx0),
-                    (yy1 - yy0)), rendererIndex, toolTip, url);
-        }
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,37 +252,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        // now try to reject equality...
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof XYDataImageAnnotation)) {
-            return false;
-        }
-        XYDataImageAnnotation that = (XYDataImageAnnotation) obj;
-        if (this.x != that.x) {
-            return false;
-        }
-        if (this.y != that.y) {
-            return false;
-        }
-        if (this.w != that.w) {
-            return false;
-        }
-        if (this.h != that.h) {
-            return false;
-        }
-        if (this.includeInDataBounds != that.includeInDataBounds) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.image, that.image)) {
-            return false;
-        }
-        // seems to be the same...
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,7 +262,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      */
     @Override
     public int hashCode() {
-        return this.image.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,7 +274,7 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,11 +298,9 @@ public class XYDataImageAnnotation extends AbstractXYAnnotation
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         // FIXME
         //this.image = SerialUtilities.readImage(stream);
     }
-
 }

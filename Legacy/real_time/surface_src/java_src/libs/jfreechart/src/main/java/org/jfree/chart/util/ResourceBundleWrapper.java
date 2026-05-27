@@ -37,7 +37,6 @@
  * 18-Dec-2008 : Version 1 (JT);
  *
  */
-
 package org.jfree.chart.util;
 
 import java.net.URL;
@@ -93,19 +92,8 @@ public class ResourceBundleWrapper {
      * @param codeBase  the codeBase URL.
      * @param urlClassLoader  the class loader.
      */
-    public static void removeCodeBase(URL codeBase,
-            URLClassLoader urlClassLoader) {
-        List<URL> urlsNoBase = new ArrayList<URL>();
-
-        URL[] urls = urlClassLoader.getURLs();
-        for (URL url : urls) {
-            if (!url.sameFile(codeBase)) {
-                urlsNoBase.add(url);
-            }
-        }
-        // substitute the filtered URL list
-        URL[] urlsNoBaseArray = urlsNoBase.toArray(new URL[urlsNoBase.size()]);
-        noCodeBaseClassLoader = URLClassLoader.newInstance(urlsNoBaseArray);
+    public static void removeCodeBase(URL codeBase, URLClassLoader urlClassLoader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,17 +104,7 @@ public class ResourceBundleWrapper {
      * @return The resource bundle.
      */
     public static ResourceBundle getBundle(String baseName) {
-        // the noCodeBaseClassLoader is configured by a call to the
-        // removeCodeBase() method, typically in the init() method of an
-        // applet...
-        if (noCodeBaseClassLoader != null) {
-            return ResourceBundle.getBundle(baseName, Locale.getDefault(),
-                    noCodeBaseClassLoader);
-        }
-        else {
-            // standard ResourceBundle behaviour
-            return ResourceBundle.getBundle(baseName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,18 +116,7 @@ public class ResourceBundleWrapper {
      * @return The resource bundle.
      */
     public static ResourceBundle getBundle(String baseName, Locale locale) {
-
-        // the noCodeBaseClassLoader is configured by a call to the
-        // removeCodeBase() method, typically in the init() method of an
-        // applet...
-        if (noCodeBaseClassLoader != null) {
-            return ResourceBundle.getBundle(baseName, locale,
-                    noCodeBaseClassLoader);
-        }
-        else {
-            // standard ResourceBundle behaviour
-            return ResourceBundle.getBundle(baseName, locale);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,9 +129,7 @@ public class ResourceBundleWrapper {
      *
      * @return The resource bundle.
      */
-    public static ResourceBundle getBundle(String baseName, Locale locale,
-            ClassLoader loader) {
-        return ResourceBundle.getBundle(baseName, locale, loader);
+    public static ResourceBundle getBundle(String baseName, Locale locale, ClassLoader loader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

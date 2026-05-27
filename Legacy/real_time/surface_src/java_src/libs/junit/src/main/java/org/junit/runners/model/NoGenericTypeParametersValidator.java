@@ -9,6 +9,7 @@ import java.lang.reflect.WildcardType;
 import java.util.List;
 
 class NoGenericTypeParametersValidator {
+
     private final Method method;
 
     NoGenericTypeParametersValidator(Method method) {
@@ -16,15 +17,12 @@ class NoGenericTypeParametersValidator {
     }
 
     void validate(List<Throwable> errors) {
-        for (Type each : method.getGenericParameterTypes()) {
-            validateNoTypeParameterOnType(each, errors);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateNoTypeParameterOnType(Type type, List<Throwable> errors) {
         if (type instanceof TypeVariable<?>) {
-            errors.add(new Exception("Method " + method.getName()
-                    + "() contains unresolved type variable " + type));
+            errors.add(new Exception("Method " + method.getName() + "() contains unresolved type variable " + type));
         } else if (type instanceof ParameterizedType) {
             validateNoTypeParameterOnParameterizedType((ParameterizedType) type, errors);
         } else if (type instanceof WildcardType) {
@@ -34,15 +32,13 @@ class NoGenericTypeParametersValidator {
         }
     }
 
-    private void validateNoTypeParameterOnParameterizedType(ParameterizedType parameterized,
-            List<Throwable> errors) {
+    private void validateNoTypeParameterOnParameterizedType(ParameterizedType parameterized, List<Throwable> errors) {
         for (Type each : parameterized.getActualTypeArguments()) {
             validateNoTypeParameterOnType(each, errors);
         }
     }
 
-    private void validateNoTypeParameterOnWildcardType(WildcardType wildcard,
-            List<Throwable> errors) {
+    private void validateNoTypeParameterOnWildcardType(WildcardType wildcard, List<Throwable> errors) {
         for (Type each : wildcard.getUpperBounds()) {
             validateNoTypeParameterOnType(each, errors);
         }
@@ -51,8 +47,7 @@ class NoGenericTypeParametersValidator {
         }
     }
 
-    private void validateNoTypeParameterOnGenericArrayType(
-            GenericArrayType arrayType, List<Throwable> errors) {
+    private void validateNoTypeParameterOnGenericArrayType(GenericArrayType arrayType, List<Throwable> errors) {
         validateNoTypeParameterOnType(arrayType.getGenericComponentType(), errors);
     }
 }

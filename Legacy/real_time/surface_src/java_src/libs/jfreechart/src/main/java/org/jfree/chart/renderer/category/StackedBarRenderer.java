@@ -92,13 +92,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -125,13 +123,16 @@ import org.jfree.data.general.DatasetUtilities;
  * <img src="../../../../../images/StackedBarRendererSample.png"
  * alt="StackedBarRendererSample.png">
  */
-public class StackedBarRenderer extends BarRenderer
-        implements Cloneable, PublicCloneable, Serializable {
+public class StackedBarRenderer extends BarRenderer implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 6402943811500067531L;
 
-    /** A flag that controls whether the bars display values or percentages. */
+    /**
+     * A flag that controls whether the bars display values or percentages.
+     */
     private boolean renderAsPercentages;
 
     /**
@@ -154,11 +155,9 @@ public class StackedBarRenderer extends BarRenderer
     public StackedBarRenderer(boolean renderAsPercentages) {
         super();
         this.renderAsPercentages = renderAsPercentages;
-
         // set the default item label positions, which will only be used if
         // the user requests visible item labels...
-        ItemLabelPosition p = new ItemLabelPosition(ItemLabelAnchor.CENTER,
-                TextAnchor.CENTER);
+        ItemLabelPosition p = new ItemLabelPosition(ItemLabelAnchor.CENTER, TextAnchor.CENTER);
         setDefaultPositiveItemLabelPosition(p);
         setDefaultNegativeItemLabelPosition(p);
         setPositiveItemLabelPositionFallback(null);
@@ -175,7 +174,7 @@ public class StackedBarRenderer extends BarRenderer
      * @see #setRenderAsPercentages(boolean)
      */
     public boolean getRenderAsPercentages() {
-        return this.renderAsPercentages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,8 +187,7 @@ public class StackedBarRenderer extends BarRenderer
      * @see #getRenderAsPercentages()
      */
     public void setRenderAsPercentages(boolean asPercentages) {
-        this.renderAsPercentages = asPercentages;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +200,7 @@ public class StackedBarRenderer extends BarRenderer
      */
     @Override
     public int getPassCount() {
-        return 3;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,15 +213,7 @@ public class StackedBarRenderer extends BarRenderer
      */
     @Override
     public Range findRangeBounds(CategoryDataset dataset) {
-        if (dataset == null) {
-            return null;
-        }
-        if (this.renderAsPercentages) {
-            return new Range(0.0, 1.0);
-        }
-        else {
-            return DatasetUtilities.findStackedRangeBounds(dataset, getBase());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,41 +225,8 @@ public class StackedBarRenderer extends BarRenderer
      * @param state  the renderer state.
      */
     @Override
-    protected void calculateBarWidth(CategoryPlot plot,
-                                     Rectangle2D dataArea,
-                                     int rendererIndex,
-                                     CategoryItemRendererState state) {
-
-        // calculate the bar width
-        CategoryAxis xAxis = plot.getDomainAxisForDataset(rendererIndex);
-        CategoryDataset data = plot.getDataset(rendererIndex);
-        if (data != null) {
-            PlotOrientation orientation = plot.getOrientation();
-            double space = 0.0;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                space = dataArea.getHeight();
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                space = dataArea.getWidth();
-            }
-            double maxWidth = space * getMaximumBarWidth();
-            int columns = data.getColumnCount();
-            double categoryMargin = 0.0;
-            if (columns > 1) {
-                categoryMargin = xAxis.getCategoryMargin();
-            }
-
-            double used = space * (1 - xAxis.getLowerMargin()
-                                     - xAxis.getUpperMargin()
-                                     - categoryMargin);
-            if (columns > 0) {
-                state.setBarWidth(Math.min(used / columns, maxWidth));
-            }
-            else {
-                state.setBarWidth(Math.min(used, maxWidth));
-            }
-        }
-
+    protected void calculateBarWidth(CategoryPlot plot, Rectangle2D dataArea, int rendererIndex, CategoryItemRendererState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,132 +244,8 @@ public class StackedBarRenderer extends BarRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2,
-                         CategoryItemRendererState state,
-                         Rectangle2D dataArea,
-                         CategoryPlot plot,
-                         CategoryAxis domainAxis,
-                         ValueAxis rangeAxis,
-                         CategoryDataset dataset,
-                         int row,
-                         int column,
-                         int pass) {
-
-        if (!isSeriesVisible(row)) {
-            return;
-        }
-
-        // nothing is drawn for null values...
-        Number dataValue = dataset.getValue(row, column);
-        if (dataValue == null) {
-            return;
-        }
-
-        double value = dataValue.doubleValue();
-        double total = 0.0;  // only needed if calculating percentages
-        if (this.renderAsPercentages) {
-            total = DataUtilities.calculateColumnTotal(dataset, column,
-                    state.getVisibleSeriesArray());
-            value = value / total;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        double barW0 = domainAxis.getCategoryMiddle(column, getColumnCount(),
-                dataArea, plot.getDomainAxisEdge())
-                - state.getBarWidth() / 2.0;
-
-        double positiveBase = getBase();
-        double negativeBase = positiveBase;
-
-        for (int i = 0; i < row; i++) {
-            Number v = dataset.getValue(i, column);
-            if (v != null && isSeriesVisible(i)) {
-                double d = v.doubleValue();
-                if (this.renderAsPercentages) {
-                    d = d / total;
-                }
-                if (d > 0) {
-                    positiveBase = positiveBase + d;
-                }
-                else {
-                    negativeBase = negativeBase + d;
-                }
-            }
-        }
-
-        double translatedBase;
-        double translatedValue;
-        boolean positive = (value > 0.0);
-        boolean inverted = rangeAxis.isInverted();
-        RectangleEdge barBase;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            if (positive && inverted || !positive && !inverted) {
-                barBase = RectangleEdge.RIGHT;
-            }
-            else {
-                barBase = RectangleEdge.LEFT;
-            }
-        }
-        else {
-            if (positive && !inverted || !positive && inverted) {
-                barBase = RectangleEdge.BOTTOM;
-            }
-            else {
-                barBase = RectangleEdge.TOP;
-            }
-        }
-
-        RectangleEdge location = plot.getRangeAxisEdge();
-        if (positive) {
-            translatedBase = rangeAxis.valueToJava2D(positiveBase, dataArea,
-                    location);
-            translatedValue = rangeAxis.valueToJava2D(positiveBase + value,
-                    dataArea, location);
-        }
-        else {
-            translatedBase = rangeAxis.valueToJava2D(negativeBase, dataArea,
-                    location);
-            translatedValue = rangeAxis.valueToJava2D(negativeBase + value,
-                    dataArea, location);
-        }
-        double barL0 = Math.min(translatedBase, translatedValue);
-        double barLength = Math.max(Math.abs(translatedValue - translatedBase),
-                getMinimumBarLength());
-
-        Rectangle2D bar = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            bar = new Rectangle2D.Double(barL0, barW0, barLength,
-                    state.getBarWidth());
-        }
-        else {
-            bar = new Rectangle2D.Double(barW0, barL0, state.getBarWidth(),
-                    barLength);
-        }
-        if (pass == 0) {
-            if (getShadowsVisible()) {
-                boolean pegToBase = (positive && (positiveBase == getBase()))
-                        || (!positive && (negativeBase == getBase()));
-                getBarPainter().paintBarShadow(g2, this, row, column, bar,
-                        barBase, pegToBase);
-            }
-        }
-        else if (pass == 1) {
-            getBarPainter().paintBar(g2, this, row, column, bar, barBase);
-
-            // add an item entity, if this information is being collected
-            EntityCollection entities = state.getEntityCollection();
-            if (entities != null) {
-                addItemEntity(entities, dataset, row, column, bar);
-            }
-        }
-        else if (pass == 2) {
-            CategoryItemLabelGenerator generator = getItemLabelGenerator(row,
-                    column);
-            if (generator != null && isItemLabelVisible(row, column)) {
-                drawItemLabel(g2, dataset, row, column, plot, generator, bar,
-                        (value < 0.0));
-            }
-        }
+    public void drawItem(Graphics2D g2, CategoryItemRendererState state, Rectangle2D dataArea, CategoryPlot plot, CategoryAxis domainAxis, ValueAxis rangeAxis, CategoryDataset dataset, int row, int column, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -424,17 +257,6 @@ public class StackedBarRenderer extends BarRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StackedBarRenderer)) {
-            return false;
-        }
-        StackedBarRenderer that = (StackedBarRenderer) obj;
-        if (this.renderAsPercentages != that.renderAsPercentages) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

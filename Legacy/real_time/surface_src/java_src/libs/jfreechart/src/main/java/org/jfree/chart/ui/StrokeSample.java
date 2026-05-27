@@ -40,7 +40,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.Component;
@@ -64,10 +63,14 @@ public class StrokeSample extends JComponent implements ListCellRenderer {
 
     private static final long serialVersionUID = 1L;
 
-    /** The stroke being displayed (may be null). */
+    /**
+     * The stroke being displayed (may be null).
+     */
     private Stroke stroke;
 
-    /** The preferred size of the component. */
+    /**
+     * The preferred size of the component.
+     */
     private Dimension preferredSize;
 
     /**
@@ -87,7 +90,7 @@ public class StrokeSample extends JComponent implements ListCellRenderer {
      * @return The stroke (possibly <code>null</code>).
      */
     public Stroke getStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,8 +99,7 @@ public class StrokeSample extends JComponent implements ListCellRenderer {
      * @param stroke  the stroke (<code>null</code> permitted).
      */
     public void setStroke(final Stroke stroke) {
-        this.stroke = stroke;
-        repaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +109,7 @@ public class StrokeSample extends JComponent implements ListCellRenderer {
      */
     @Override
     public Dimension getPreferredSize() {
-        return this.preferredSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,40 +119,7 @@ public class StrokeSample extends JComponent implements ListCellRenderer {
      */
     @Override
     public void paintComponent(final Graphics g) {
-
-        final Graphics2D g2 = (Graphics2D) g;
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON);
-        final Dimension size = getSize();
-        final Insets insets = getInsets();
-        final double xx = insets.left;
-        final double yy = insets.top;
-        final double ww = size.getWidth() - insets.left - insets.right;
-        final double hh = size.getHeight() - insets.top - insets.bottom;
-
-        // calculate point one
-        final Point2D one =  new Point2D.Double(xx + 6, yy + hh / 2);
-        // calculate point two
-        final Point2D two =  new Point2D.Double(xx + ww - 6, yy + hh / 2);
-        // draw a circle at point one
-        final Ellipse2D circle1 = new Ellipse2D.Double(one.getX() - 5,
-                one.getY() - 5, 10, 10);
-        final Ellipse2D circle2 = new Ellipse2D.Double(two.getX() - 6,
-                two.getY() - 5, 10, 10);
-
-        // draw a circle at point two
-        g2.draw(circle1);
-        g2.fill(circle1);
-        g2.draw(circle2);
-        g2.fill(circle2);
-
-        // draw a line connecting the points
-        final Line2D line = new Line2D.Double(one, two);
-        if (this.stroke != null) {
-            g2.setStroke(this.stroke);
-            g2.draw(line);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,15 +135,7 @@ public class StrokeSample extends JComponent implements ListCellRenderer {
      * @return the component for rendering.
      */
     @Override
-    public Component getListCellRendererComponent(JList list, Object value,
-            int index, boolean isSelected, boolean cellHasFocus) {
-        if (value instanceof Stroke) {
-            setStroke((Stroke) value);
-        }
-        else {
-            setStroke(null);
-        }
-        return this;
+    public Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

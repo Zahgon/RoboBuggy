@@ -45,7 +45,6 @@
  * 15-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.BorderLayout;
@@ -53,14 +52,12 @@ import java.awt.Font;
 import java.awt.GraphicsEnvironment;
 import java.awt.GridLayout;
 import java.util.ResourceBundle;
-
 import javax.swing.BorderFactory;
 import javax.swing.JCheckBox;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListModel;
-
 import org.jfree.chart.util.ResourceBundleWrapper;
 
 /**
@@ -71,25 +68,35 @@ public class FontChooserPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
-    /** The font sizes that can be selected. */
-    public static final String[] SIZES = {"9", "10", "11", "12", "14", "16",
-            "18", "20", "22", "24", "28", "36", "48", "72"};
+    /**
+     * The font sizes that can be selected.
+     */
+    public static final String[] SIZES = { "9", "10", "11", "12", "14", "16", "18", "20", "22", "24", "28", "36", "48", "72" };
 
-    /** The list of fonts. */
+    /**
+     * The list of fonts.
+     */
     private JList fontlist;
 
-    /** The list of sizes. */
+    /**
+     * The list of sizes.
+     */
     private JList sizelist;
 
-    /** The checkbox that indicates whether the font is bold. */
+    /**
+     * The checkbox that indicates whether the font is bold.
+     */
     private JCheckBox bold;
 
-    /** The checkbox that indicates whether or not the font is italic. */
+    /**
+     * The checkbox that indicates whether or not the font is italic.
+     */
     private JCheckBox italic;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources =
-        ResourceBundleWrapper.getBundle("org.jfree.ui.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.ui.LocalizationBundle");
 
     /**
      * Standard constructor - builds a FontChooserPanel initialised with the
@@ -98,47 +105,32 @@ public class FontChooserPanel extends JPanel {
      * @param font  the initial font to display.
      */
     public FontChooserPanel(final Font font) {
-
-        final GraphicsEnvironment g
-                = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        final GraphicsEnvironment g = GraphicsEnvironment.getLocalGraphicsEnvironment();
         final String[] fonts = g.getAvailableFontFamilyNames();
-
         setLayout(new BorderLayout());
         final JPanel right = new JPanel(new BorderLayout());
-
         final JPanel fontPanel = new JPanel(new BorderLayout());
-        fontPanel.setBorder(BorderFactory.createTitledBorder(
-                            BorderFactory.createEtchedBorder(),
-                            localizationResources.getString("Font")));
+        fontPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), localizationResources.getString("Font")));
         this.fontlist = new JList(fonts);
         final JScrollPane fontpane = new JScrollPane(this.fontlist);
         fontpane.setBorder(BorderFactory.createEtchedBorder());
         fontPanel.add(fontpane);
         add(fontPanel);
-
         final JPanel sizePanel = new JPanel(new BorderLayout());
-        sizePanel.setBorder(BorderFactory.createTitledBorder(
-                            BorderFactory.createEtchedBorder(),
-                            localizationResources.getString("Size")));
+        sizePanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), localizationResources.getString("Size")));
         this.sizelist = new JList(SIZES);
         final JScrollPane sizepane = new JScrollPane(this.sizelist);
         sizepane.setBorder(BorderFactory.createEtchedBorder());
         sizePanel.add(sizepane);
-
         final JPanel attributes = new JPanel(new GridLayout(1, 2));
         this.bold = new JCheckBox(localizationResources.getString("Bold"));
         this.italic = new JCheckBox(localizationResources.getString("Italic"));
         attributes.add(this.bold);
         attributes.add(this.italic);
-        attributes.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createEtchedBorder(),
-                localizationResources.getString("Attributes")));
-
+        attributes.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), localizationResources.getString("Attributes")));
         right.add(sizePanel, BorderLayout.CENTER);
         right.add(attributes, BorderLayout.SOUTH);
-
         add(right, BorderLayout.EAST);
-
         setSelectedFont(font);
     }
 
@@ -148,8 +140,7 @@ public class FontChooserPanel extends JPanel {
      * @return the font.
      */
     public Font getSelectedFont() {
-        return new Font(getSelectedName(), getSelectedStyle(),
-                getSelectedSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,7 +149,7 @@ public class FontChooserPanel extends JPanel {
      * @return the name.
      */
     public String getSelectedName() {
-        return (String) this.fontlist.getSelectedValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,18 +158,7 @@ public class FontChooserPanel extends JPanel {
      * @return the style.
      */
     public int getSelectedStyle() {
-        if (this.bold.isSelected() && this.italic.isSelected()) {
-            return Font.BOLD + Font.ITALIC;
-        }
-        if (this.bold.isSelected()) {
-            return Font.BOLD;
-        }
-        if (this.italic.isSelected()) {
-            return Font.ITALIC;
-        }
-        else {
-            return Font.PLAIN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,13 +167,7 @@ public class FontChooserPanel extends JPanel {
      * @return the size.
      */
     public int getSelectedSize() {
-        final String selected = (String) this.sizelist.getSelectedValue();
-        if (selected != null) {
-            return Integer.parseInt(selected);
-        }
-        else {
-            return 10;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,31 +176,7 @@ public class FontChooserPanel extends JPanel {
      *
      * @param font the font from which to read the properties.
      */
-    public void setSelectedFont (final Font font) {
-        if (font == null) {
-            throw new NullPointerException();
-        }
-        this.bold.setSelected(font.isBold());
-        this.italic.setSelected(font.isItalic());
-
-        final String fontName = font.getName();
-        ListModel model = this.fontlist.getModel();
-        this.fontlist.clearSelection();
-        for (int i = 0; i < model.getSize(); i++) {
-            if (fontName.equals(model.getElementAt(i))) {
-                this.fontlist.setSelectedIndex(i);
-                break;
-            }
-        }
-
-        final String fontSize = String.valueOf(font.getSize());
-        model = this.sizelist.getModel();
-        this.sizelist.clearSelection();
-        for (int i = 0; i < model.getSize(); i++) {
-            if (fontSize.equals(model.getElementAt(i))) {
-                this.sizelist.setSelectedIndex(i);
-                break;
-            }
-        }
+    public void setSelectedFont(final Font font) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -38,7 +38,6 @@
  * 01-Mar-2004 : Added readResolve() method (DG);
  *
  */
-
 package org.jfree.data.time;
 
 /**
@@ -47,16 +46,22 @@ package org.jfree.data.time;
  */
 public enum TimePeriodAnchor {
 
-    /** Start of period. */
+    /**
+     * Start of period.
+     */
     START("TimePeriodAnchor.START"),
-
-    /** Middle of period. */
+    /**
+     * Middle of period.
+     */
     MIDDLE("TimePeriodAnchor.MIDDLE"),
-
-    /** End of period. */
+    /**
+     * End of period.
+     */
     END("TimePeriodAnchor.END");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -75,7 +80,6 @@ public enum TimePeriodAnchor {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -6,7 +6,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -21,6 +20,7 @@ import org.junit.runners.BlockJUnit4ClassRunner;
  */
 @Deprecated
 public class TestClass {
+
     private final Class<?> klass;
 
     public TestClass(Class<?> klass) {
@@ -28,32 +28,19 @@ public class TestClass {
     }
 
     public List<Method> getTestMethods() {
-        return getAnnotatedMethods(Test.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<Method> getBefores() {
-        return getAnnotatedMethods(BeforeClass.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<Method> getAfters() {
-        return getAnnotatedMethods(AfterClass.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Method> getAnnotatedMethods(Class<? extends Annotation> annotationClass) {
-        List<Method> results = new ArrayList<Method>();
-        for (Class<?> eachClass : getSuperClasses(klass)) {
-            Method[] methods = MethodSorter.getDeclaredMethods(eachClass);
-            for (Method eachMethod : methods) {
-                Annotation annotation = eachMethod.getAnnotation(annotationClass);
-                if (annotation != null && !isShadowed(eachMethod, results)) {
-                    results.add(eachMethod);
-                }
-            }
-        }
-        if (runsTopToBottom(annotationClass)) {
-            Collections.reverse(results);
-        }
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean runsTopToBottom(Class<? extends Annotation> annotation) {
@@ -95,15 +82,14 @@ public class TestClass {
     }
 
     public Constructor<?> getConstructor() throws SecurityException, NoSuchMethodException {
-        return klass.getConstructor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getJavaClass() {
-        return klass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return klass.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

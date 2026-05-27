@@ -39,11 +39,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.util.List;
-
 import org.jfree.chart.ui.RectangleEdge;
 
 /**
@@ -55,13 +53,19 @@ import org.jfree.chart.ui.RectangleEdge;
  */
 public class AxisState {
 
-    /** The cursor position. */
+    /**
+     * The cursor position.
+     */
     private double cursor;
 
-    /** The axis ticks. */
+    /**
+     * The axis ticks.
+     */
     private List<ValueTick> ticks;
 
-    /** The maximum width/height. */
+    /**
+     * The maximum width/height.
+     */
     private double max;
 
     /**
@@ -87,7 +91,7 @@ public class AxisState {
      * @return The cursor position.
      */
     public double getCursor() {
-        return this.cursor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +100,7 @@ public class AxisState {
      * @param cursor  the cursor position.
      */
     public void setCursor(double cursor) {
-        this.cursor = cursor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,18 +110,7 @@ public class AxisState {
      * @param edge  the edge.
      */
     public void moveCursor(double units, RectangleEdge edge) {
-        if (edge == RectangleEdge.TOP) {
-            cursorUp(units);
-        }
-        else if (edge == RectangleEdge.BOTTOM) {
-            cursorDown(units);
-        }
-        else if (edge == RectangleEdge.LEFT) {
-            cursorLeft(units);
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            cursorRight(units);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +119,7 @@ public class AxisState {
      * @param units  the units.
      */
     public void cursorUp(double units) {
-        this.cursor = this.cursor - units;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +128,7 @@ public class AxisState {
      * @param units  the units.
      */
     public void cursorDown(double units) {
-        this.cursor = this.cursor + units;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +137,7 @@ public class AxisState {
      * @param units  the units.
      */
     public void cursorLeft(double units) {
-        this.cursor = this.cursor - units;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +146,7 @@ public class AxisState {
      * @param units  the units.
      */
     public void cursorRight(double units) {
-        this.cursor = this.cursor + units;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +155,7 @@ public class AxisState {
      * @return The list of ticks.
      */
     public List<ValueTick> getTicks() {
-        return this.ticks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,7 +164,7 @@ public class AxisState {
      * @param ticks  the ticks.
      */
     public void setTicks(List<ValueTick> ticks) {
-        this.ticks = ticks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +173,7 @@ public class AxisState {
      * @return The maximum width/height.
      */
     public double getMax() {
-        return this.max;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,6 +182,6 @@ public class AxisState {
      * @param max the maximum width/height.
      */
     public void setMax(double max) {
-        this.max = max;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

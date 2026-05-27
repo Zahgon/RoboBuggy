@@ -13,6 +13,7 @@ import java.util.Date;
  *          DESCRIPTION: TODO
  */
 public class WheelAngleCommandMeasurement extends BaseMessage {
+
     // V0.0 had int
     // V0.1 has float. Note that round-off is hundreths of a degree.
     public static final String VERSION_ID = "autonomous_angleV0.1";
@@ -36,8 +37,6 @@ public class WheelAngleCommandMeasurement extends BaseMessage {
      * @return the commanded angle
      */
     public float getAngle() {
-        return angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

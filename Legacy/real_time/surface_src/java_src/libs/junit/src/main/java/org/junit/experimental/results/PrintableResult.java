@@ -3,7 +3,6 @@ package org.junit.experimental.results;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.List;
-
 import org.junit.internal.TextListener;
 import org.junit.runner.JUnitCore;
 import org.junit.runner.Request;
@@ -20,20 +19,21 @@ import org.junit.runner.notification.Failure;
  * </pre>
  */
 public class PrintableResult {
+
     private Result result;
 
     /**
      * The result of running JUnit on {@code type}
      */
     public static PrintableResult testResult(Class<?> type) {
-        return testResult(Request.aClass(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The result of running JUnit on Request {@code request}
      */
     public static PrintableResult testResult(Request request) {
-        return new PrintableResult(new JUnitCore().run(request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,13 +51,11 @@ public class PrintableResult {
      * Returns the number of failures in this result.
      */
     public int failureCount() {
-        return result.getFailures().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        ByteArrayOutputStream stream = new ByteArrayOutputStream();
-        new TextListener(new PrintStream(stream)).testRunFinished(result);
-        return stream.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

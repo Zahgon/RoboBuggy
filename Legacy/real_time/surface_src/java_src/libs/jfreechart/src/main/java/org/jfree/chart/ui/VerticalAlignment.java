@@ -38,7 +38,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 /**
@@ -47,16 +46,22 @@ package org.jfree.chart.ui;
  */
 public enum VerticalAlignment {
 
-    /** Top alignment. */
+    /**
+     * Top alignment.
+     */
     TOP("VerticalAlignment.TOP"),
-
-    /** Bottom alignment. */
+    /**
+     * Bottom alignment.
+     */
     BOTTOM("VerticalAlignment.BOTTOM"),
-
-    /** Center alignment. */
+    /**
+     * Center alignment.
+     */
     CENTER("VerticalAlignment.CENTER");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -75,7 +80,6 @@ public enum VerticalAlignment {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

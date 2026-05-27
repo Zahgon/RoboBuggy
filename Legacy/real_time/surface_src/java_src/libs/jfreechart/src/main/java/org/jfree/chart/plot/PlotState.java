@@ -37,12 +37,10 @@
  * 30-Oct-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import org.jfree.chart.axis.Axis;
 import org.jfree.chart.axis.AxisState;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -51,7 +49,9 @@ import java.util.Map;
  */
 public class PlotState {
 
-    /** The shared axis states. */
+    /**
+     * The shared axis states.
+     */
     private Map<Axis, AxisState> sharedAxisStates;
 
     /**
@@ -67,7 +67,6 @@ public class PlotState {
      * @return A map.
      */
     public Map<Axis, AxisState> getSharedAxisStates() {
-        return this.sharedAxisStates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

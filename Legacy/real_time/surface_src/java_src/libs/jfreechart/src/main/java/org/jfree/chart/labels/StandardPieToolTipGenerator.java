@@ -55,13 +55,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.Locale;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.general.PieDataset;
 
@@ -74,14 +72,16 @@ import org.jfree.data.general.PieDataset;
  * section, e.g. <code>"{0} = {1} ({2})"</code> will display as
  * <code>apple = 120 (5%)</code>.
  */
-public class StandardPieToolTipGenerator extends AbstractPieItemLabelGenerator
-        implements PieToolTipGenerator, Cloneable, PublicCloneable,
-            Serializable {
+public class StandardPieToolTipGenerator extends AbstractPieItemLabelGenerator implements PieToolTipGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2995304200445733779L;
 
-    /** The default tooltip format. */
+    /**
+     * The default tooltip format.
+     */
     public static final String DEFAULT_TOOLTIP_FORMAT = "{0}: ({1}, {2})";
 
     /**
@@ -121,8 +121,7 @@ public class StandardPieToolTipGenerator extends AbstractPieItemLabelGenerator
      * @since 1.0.7
      */
     public StandardPieToolTipGenerator(String labelFormat, Locale locale) {
-        this(labelFormat, NumberFormat.getNumberInstance(locale),
-                NumberFormat.getPercentInstance(locale));
+        this(labelFormat, NumberFormat.getNumberInstance(locale), NumberFormat.getPercentInstance(locale));
     }
 
     /**
@@ -135,8 +134,7 @@ public class StandardPieToolTipGenerator extends AbstractPieItemLabelGenerator
      * @param percentFormat  the format object for the percentages
      *                       (<code>null</code> not permitted).
      */
-    public StandardPieToolTipGenerator(String labelFormat,
-            NumberFormat numberFormat, NumberFormat percentFormat) {
+    public StandardPieToolTipGenerator(String labelFormat, NumberFormat numberFormat, NumberFormat percentFormat) {
         super(labelFormat, numberFormat, percentFormat);
     }
 
@@ -150,7 +148,7 @@ public class StandardPieToolTipGenerator extends AbstractPieItemLabelGenerator
      */
     @Override
     public String generateToolTip(PieDataset dataset, Comparable key) {
-        return generateSectionLabel(dataset, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +160,6 @@ public class StandardPieToolTipGenerator extends AbstractPieItemLabelGenerator
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

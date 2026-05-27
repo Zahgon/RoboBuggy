@@ -38,7 +38,6 @@
  * 02-Feb-2007 : Removed author tags all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 /**
@@ -49,7 +48,9 @@ package org.jfree.data.xy;
  */
 public class NormalizedMatrixSeries extends MatrixSeries {
 
-    /** The default scale factor. */
+    /**
+     * The default scale factor.
+     */
     public static final double DEFAULT_SCALE_FACTOR = 1.0;
 
     /**
@@ -58,7 +59,9 @@ public class NormalizedMatrixSeries extends MatrixSeries {
      */
     private double m_scaleFactor = DEFAULT_SCALE_FACTOR;
 
-    /** The sum of all items in this matrix */
+    /**
+     * The sum of all items in this matrix
+     */
     private double m_totalSum;
 
     /**
@@ -70,7 +73,6 @@ public class NormalizedMatrixSeries extends MatrixSeries {
      */
     public NormalizedMatrixSeries(String name, int rows, int columns) {
         super(name, rows, columns);
-
         /*
          * we assum super is always initialized to all-zero matrix, so the
          * total sum should be 0 upon initialization. However, we set it to
@@ -91,13 +93,7 @@ public class NormalizedMatrixSeries extends MatrixSeries {
      */
     @Override
     public Number getItem(int itemIndex) {
-        int i = getItemRow(itemIndex);
-        int j = getItemColumn(itemIndex);
-
-        double mij = get(i, j) * this.m_scaleFactor;
-        Number n = mij / this.m_totalSum;
-
-        return n;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,10 +105,8 @@ public class NormalizedMatrixSeries extends MatrixSeries {
      * @see #DEFAULT_SCALE_FACTOR
      */
     public void setScaleFactor(double factor) {
-        this.m_scaleFactor = factor;
-        // FIXME: this should generate a series change event
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the factor that multiplies each item in this series when
@@ -121,9 +115,8 @@ public class NormalizedMatrixSeries extends MatrixSeries {
      * @return The factor
      */
     public double getScaleFactor() {
-        return this.m_scaleFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Updates the value of the specified item in this matrix series.
@@ -136,10 +129,7 @@ public class NormalizedMatrixSeries extends MatrixSeries {
      */
     @Override
     public void update(int i, int j, double mij) {
-        this.m_totalSum -= get(i, j);
-        this.m_totalSum += mij;
-
-        super.update(i, j, mij);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +137,6 @@ public class NormalizedMatrixSeries extends MatrixSeries {
      */
     @Override
     public void zeroAll() {
-        this.m_totalSum = 0;
-        super.zeroAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

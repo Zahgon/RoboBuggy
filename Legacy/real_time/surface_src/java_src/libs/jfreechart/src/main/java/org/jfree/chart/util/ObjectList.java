@@ -41,7 +41,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -71,7 +70,6 @@ public class ObjectList<T> extends AbstractObjectList<T> {
     // AbstractObjectList class, for this class only.  For other classes
     // (e.g. PaintList, ShapeList etc) we don't want the Object versions of these
     // methods to be visible in the public API.
-
     /**
      * Returns the object at the specified index, if there is one, or <code>null</code>.
      *
@@ -81,7 +79,7 @@ public class ObjectList<T> extends AbstractObjectList<T> {
      */
     @Override
     public T get(final int index) {
-        return super.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +90,7 @@ public class ObjectList<T> extends AbstractObjectList<T> {
      */
     @Override
     public void set(final int index, final T object) {
-        super.set(index, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +102,6 @@ public class ObjectList<T> extends AbstractObjectList<T> {
      */
     @Override
     public int indexOf(final T object) {
-        return super.indexOf(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

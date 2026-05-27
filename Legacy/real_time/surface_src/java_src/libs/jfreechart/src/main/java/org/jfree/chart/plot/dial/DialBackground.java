@@ -39,7 +39,6 @@
  * 15-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.Color;
@@ -51,7 +50,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.ui.GradientPaintTransformer;
 import org.jfree.chart.ui.StandardGradientPaintTransformer;
@@ -64,10 +62,11 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class DialBackground extends AbstractDialLayer implements DialLayer,
-        Cloneable, PublicCloneable, Serializable {
+public class DialBackground extends AbstractDialLayer implements DialLayer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -9019069533317612375L;
 
     /**
@@ -114,7 +113,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,11 +125,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.paint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +137,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      * @see #setGradientPaintTransformer(GradientPaintTransformer)
      */
     public GradientPaintTransformer getGradientPaintTransformer() {
-        return this.gradientPaintTransformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,11 +150,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      * @see #getGradientPaintTransformer()
      */
     public void setGradientPaintTransformer(GradientPaintTransformer t) {
-        if (t == null) {
-            throw new IllegalArgumentException("Null 't' argument.");
-        }
-        this.gradientPaintTransformer = t;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +161,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean isClippedToWindow() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,16 +175,8 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      * @param view  the view rectangle (<code>null</code> not permitted).
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        Paint p = this.paint;
-        if (p instanceof GradientPaint) {
-            p = this.gradientPaintTransformer.transform((GradientPaint) p,
-                    view);
-        }
-        g2.setPaint(p);
-        g2.fill(view);
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,21 +188,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DialBackground)) {
-            return false;
-        }
-        DialBackground that = (DialBackground) obj;
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!this.gradientPaintTransformer.equals(
-                that.gradientPaintTransformer)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,10 +198,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + HashUtils.hashCodeForPaint(this.paint);
-        result = 37 * result + this.gradientPaintTransformer.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,7 +211,7 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,10 +234,8 @@ public class DialBackground extends AbstractDialLayer implements DialLayer,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
     }
-
 }

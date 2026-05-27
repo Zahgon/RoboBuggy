@@ -87,7 +87,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -98,7 +97,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.data.Range;
@@ -115,28 +113,44 @@ import org.jfree.data.general.SeriesException;
  */
 public class TimeSeries extends Series implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -5032960206869675528L;
 
-    /** Default value for the domain description. */
+    /**
+     * Default value for the domain description.
+     */
     protected static final String DEFAULT_DOMAIN_DESCRIPTION = "Time";
 
-    /** Default value for the range description. */
+    /**
+     * Default value for the range description.
+     */
     protected static final String DEFAULT_RANGE_DESCRIPTION = "Value";
 
-    /** A description of the domain. */
+    /**
+     * A description of the domain.
+     */
     private String domain;
 
-    /** A description of the range. */
+    /**
+     * A description of the range.
+     */
     private String range;
 
-    /** The type of period for the data. */
+    /**
+     * The type of period for the data.
+     */
     protected Class<? extends TimePeriod> timePeriodClass;
 
-    /** The list of data items in the series. */
+    /**
+     * The list of data items in the series.
+     */
     protected List<TimeSeriesDataItem> data;
 
-    /** The maximum number of items for the series. */
+    /**
+     * The maximum number of items for the series.
+     */
     private int maximumItemCount;
 
     /**
@@ -203,7 +217,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #setDomainDescription(String)
      */
     public String getDomainDescription() {
-        return this.domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,9 +230,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #getDomainDescription()
      */
     public void setDomainDescription(String description) {
-        String old = this.domain;
-        this.domain = description;
-        firePropertyChange("Domain", old, description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,7 +241,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #setRangeDescription(String)
      */
     public String getRangeDescription() {
-        return this.range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,9 +253,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #getRangeDescription()
      */
     public void setRangeDescription(String description) {
-        String old = this.range;
-        this.range = description;
-        firePropertyChange("Range", old, description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,7 +263,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public int getItemCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,8 +273,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return The list of data items.
      */
     public List<TimeSeriesDataItem> getItems() {
-        // FIXME: perhaps we should clone the data list
-        return Collections.unmodifiableList(this.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,7 +285,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #setMaximumItemCount(int)
      */
     public int getMaximumItemCount() {
-        return this.maximumItemCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,14 +300,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #getMaximumItemCount()
      */
     public void setMaximumItemCount(int maximum) {
-        if (maximum < 0) {
-            throw new IllegalArgumentException("Negative 'maximum' argument.");
-        }
-        this.maximumItemCount = maximum;
-        int count = this.data.size();
-        if (count > maximum) {
-            delete(0, count - maximum - 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,7 +311,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #setMaximumItemAge(long)
      */
     public long getMaximumItemAge() {
-        return this.maximumItemAge;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,101 +327,64 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #getMaximumItemAge()
      */
     public void setMaximumItemAge(long periods) {
-        if (periods < 0) {
-            throw new IllegalArgumentException("Negative 'periods' argument.");
-        }
-        this.maximumItemAge = periods;
-        removeAgedItems(true);  // remove old items and notify if necessary
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the range of y-values in the time series.  Any {@code null} 
-     * data values in the series will be ignored (except for the special case 
-     * where all data values are {@code null}, in which case the return 
-     * value is {@code Range(Double.NaN, Double.NaN)}).  If the time 
+     * Returns the range of y-values in the time series.  Any {@code null}
+     * data values in the series will be ignored (except for the special case
+     * where all data values are {@code null}, in which case the return
+     * value is {@code Range(Double.NaN, Double.NaN)}).  If the time
      * series contains no items, this method will return {@code null}.
-     * 
+     *
      * @return The range of y-values in the time series (possibly {@code null}).
-     * 
+     *
      * @since 1.0.18
      */
     public Range findValueRange() {
-        if (this.data.isEmpty()) {
-            return null;
-        }
-        return new Range(this.minY, this.maxY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns the range of y-values in the time series that fall within 
+     * Returns the range of y-values in the time series that fall within
      * the specified range of x-values.  This is equivalent to
      * {@code findValueRange(xRange, TimePeriodAnchor.MIDDLE, timeZone)}.
-     * 
+     *
      * @param xRange  the subrange of x-values ({@code null} not permitted).
      * @param timeZone  the time zone used to convert x-values to time periods
      *     ({@code null} not permitted).
-     * 
-     * @return The range. 
-     * 
+     *
+     * @return The range.
+     *
      * @since 1.0.18
      */
     public Range findValueRange(Range xRange, TimeZone timeZone) {
-        return findValueRange(xRange, TimePeriodAnchor.MIDDLE, timeZone);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Finds the range of y-values that fall within the specified range of
      * x-values (where the x-values are interpreted as milliseconds since the
      * epoch and converted to time periods using the specified timezone).
-     * 
+     *
      * @param xRange  the subset of x-values to use ({@code null} not
      *     permitted).
      * @param xAnchor  the anchor point for the x-values ({@code null}
      *     not permitted).
      * @param zone  the time zone ({@code null} not permitted).
-     * 
+     *
      * @return The range of y-values.
-     * 
+     *
      * @since 1.0.18
      */
-    public Range findValueRange(Range xRange, TimePeriodAnchor xAnchor, 
-            TimeZone zone) {
-        ParamChecks.nullNotPermitted(xRange, "xRange");
-        ParamChecks.nullNotPermitted(xAnchor, "xAnchor");
-        ParamChecks.nullNotPermitted(zone, "zone");
-        if (this.data.isEmpty()) {
-            return null;
-        }
-        Calendar calendar = Calendar.getInstance(zone);
-        // since the items are ordered, we could be more clever here and avoid
-        // iterating over all the data
-        double lowY = Double.POSITIVE_INFINITY;
-        double highY = Double.NEGATIVE_INFINITY;
-        for (TimeSeriesDataItem item : this.data) {
-            long millis = item.getPeriod().getMillisecond(xAnchor, calendar);
-            if (xRange.contains(millis)) {
-                Number n = item.getValue();
-                if (n != null) {
-                    double v = n.doubleValue();
-                    lowY = Math.min(lowY, v);
-                    highY = Math.max(highY, v);
-                }
-            }
-        }
-        if (Double.isInfinite(lowY) && Double.isInfinite(highY)) {
-            if (lowY < highY) {
-                return new Range(lowY, highY);
-            } else {
-                return new Range(Double.NaN, Double.NaN);
-            }
-        }
-        return new Range(lowY, highY);
+    public Range findValueRange(Range xRange, TimePeriodAnchor xAnchor, TimeZone zone) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the smallest y-value in the series, ignoring any 
-     * {@code null} and {@code Double.NaN} values.  This method 
-     * returns {@code Double.NaN} if there is no smallest y-value (for 
+     * Returns the smallest y-value in the series, ignoring any
+     * {@code null} and {@code Double.NaN} values.  This method
+     * returns {@code Double.NaN} if there is no smallest y-value (for
      * example, when the series is empty).
      *
      * @return The smallest y-value.
@@ -429,12 +394,12 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public double getMinY() {
-        return this.minY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the largest y-value in the series, ignoring any 
-     * {@code null} and {@code Double.NaN} values.  This method 
+     * Returns the largest y-value in the series, ignoring any
+     * {@code null} and {@code Double.NaN} values.  This method
      * returns {@code Double.NaN} if there is no largest y-value
      * (for example, when the series is empty).
      *
@@ -445,7 +410,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public double getMaxY() {
-        return this.maxY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -459,7 +424,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      *     an empty series).
      */
     public Class getTimePeriodClass() {
-        return this.timePeriodClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -472,9 +437,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return The data item.
      */
     public TimeSeriesDataItem getDataItem(int index) {
-        ParamChecks.requireNonNegative(index, "index");
-        TimeSeriesDataItem item = this.data.get(index);
-        return (TimeSeriesDataItem) item.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,11 +453,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @see #getDataItem(int)
      */
     public TimeSeriesDataItem getDataItem(RegularTimePeriod period) {
-        int index = getIndex(period);
-        if (index >= 0) {
-            return getDataItem(index);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -511,7 +470,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     TimeSeriesDataItem getRawDataItem(int index) {
-        return this.data.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,11 +487,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     TimeSeriesDataItem getRawDataItem(RegularTimePeriod period) {
-        int index = getIndex(period);
-        if (index >= 0) {
-            return this.data.get(index);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -543,7 +498,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return The time period.
      */
     public RegularTimePeriod getTimePeriod(int index) {
-        return getRawDataItem(index).getPeriod();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -553,8 +508,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return The next time period.
      */
     public RegularTimePeriod getNextTimePeriod() {
-        RegularTimePeriod last = getTimePeriod(getItemCount() - 1);
-        return last.next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -563,12 +517,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return A collection of all the time periods.
      */
     public Collection<RegularTimePeriod> getTimePeriods() {
-        Collection<RegularTimePeriod> result 
-                = new java.util.ArrayList<RegularTimePeriod>();
-        for (int i = 0; i < getItemCount(); i++) {
-            result.add(getTimePeriod(i));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -579,18 +528,8 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      *
      * @return The unique time periods.
      */
-    public Collection<RegularTimePeriod> getTimePeriodsUniqueToOtherSeries(
-            TimeSeries series) {
-        Collection<RegularTimePeriod> result 
-                = new java.util.ArrayList<RegularTimePeriod>();
-        for (int i = 0; i < series.getItemCount(); i++) {
-            RegularTimePeriod period = series.getTimePeriod(i);
-            int index = getIndex(period);
-            if (index < 0) {
-                result.add(period);
-            }
-        }
-        return result;
+    public Collection<RegularTimePeriod> getTimePeriodsUniqueToOtherSeries(TimeSeries series) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -602,10 +541,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return The index.
      */
     public int getIndex(RegularTimePeriod period) {
-        ParamChecks.nullNotPermitted(period, "period");
-        TimeSeriesDataItem dummy = new TimeSeriesDataItem(
-              period, Integer.MIN_VALUE);
-        return Collections.binarySearch(this.data, dummy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -616,7 +552,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return The value (possibly {@code null}).
      */
     public Number getValue(int index) {
-        return getRawDataItem(index).getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -628,11 +564,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return The value (possibly {@code null}).
      */
     public Number getValue(RegularTimePeriod period) {
-        int index = getIndex(period);
-        if (index >= 0) {
-            return getValue(index);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -642,7 +574,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param item  the (timeperiod, value) pair ({@code null} not permitted).
      */
     public void add(TimeSeriesDataItem item) {
-        add(item, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -653,68 +585,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param notify  notify listeners?
      */
     public void add(TimeSeriesDataItem item, boolean notify) {
-        ParamChecks.nullNotPermitted(item, "item");
-        item = (TimeSeriesDataItem) item.clone();
-        Class<? extends TimePeriod> c = item.getPeriod().getClass();
-        if (this.timePeriodClass == null) {
-            this.timePeriodClass = c;
-        } else if (!this.timePeriodClass.equals(c)) {
-            StringBuilder b = new StringBuilder();
-            b.append("You are trying to add data where the time period class ");
-            b.append("is ");
-            b.append(item.getPeriod().getClass().getName());
-            b.append(", but the TimeSeries is expecting an instance of ");
-            b.append(this.timePeriodClass.getName());
-            b.append(".");
-            throw new SeriesException(b.toString());
-        }
-
-        // make the change (if it's not a duplicate time period)...
-        boolean added;
-        int count = getItemCount();
-        if (count == 0) {
-            this.data.add(item);
-            added = true;
-        } else {
-            RegularTimePeriod last = getTimePeriod(getItemCount() - 1);
-            if (item.getPeriod().compareTo(last) > 0) {
-                this.data.add(item);
-                added = true;
-            }
-            else {
-                int index = Collections.binarySearch(this.data, item);
-                if (index < 0) {
-                    this.data.add(-index - 1, item);
-                    added = true;
-                }
-                else {
-                    StringBuilder b = new StringBuilder();
-                    b.append("You are attempting to add an observation for ");
-                    b.append("the time period ");
-                    b.append(item.getPeriod().toString());
-                    b.append(" but the series already contains an observation");
-                    b.append(" for that time period. Duplicates are not ");
-                    b.append("permitted.  Try using the addOrUpdate() method.");
-                    throw new SeriesException(b.toString());
-                }
-            }
-        }
-        if (added) {
-            updateBoundsForAddedItem(item);
-            // check if this addition will exceed the maximum item count...
-            if (getItemCount() > this.maximumItemCount) {
-                TimeSeriesDataItem d = this.data.remove(0);
-                updateBoundsForRemovedItem(d);
-            }
-
-            removeAgedItems(false);  // remove old items if necessary, but
-                                     // don't notify anyone, because that
-                                     // happens next anyway...
-            if (notify) {
-                fireSeriesChanged();
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -725,8 +596,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param value  the value.
      */
     public void add(RegularTimePeriod period, double value) {
-        // defer argument checking...
-        add(period, value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -738,9 +608,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param notify  notify listeners?
      */
     public void add(RegularTimePeriod period, double value, boolean notify) {
-        // defer argument checking...
-        TimeSeriesDataItem item = new TimeSeriesDataItem(period, value);
-        add(item, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -752,8 +620,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param value  the value ({@code null} permitted).
      */
     public void add(RegularTimePeriod period, Number value) {
-        // defer argument checking...
-        add(period, value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -765,9 +632,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param notify  notify listeners?
      */
     public void add(RegularTimePeriod period, Number value, boolean notify) {
-        // defer argument checking...
-        TimeSeriesDataItem item = new TimeSeriesDataItem(period, value);
-        add(item, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -780,7 +645,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void update(RegularTimePeriod period, double value) {
-      update(period, new Double(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -791,13 +656,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param value  the value ({@code null} permitted).
      */
     public void update(RegularTimePeriod period, Number value) {
-        TimeSeriesDataItem temp = new TimeSeriesDataItem(period, value);
-        int index = Collections.binarySearch(this.data, temp);
-        if (index < 0) {
-            throw new SeriesException("There is no existing value for the "
-                    + "specified 'period'.");
-        }
-        update(index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -807,25 +666,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param value  the new value ({@code null} permitted).
      */
     public void update(int index, Number value) {
-        TimeSeriesDataItem item = this.data.get(index);
-        boolean iterate = false;
-        Number oldYN = item.getValue();
-        if (oldYN != null) {
-            double oldY = oldYN.doubleValue();
-            if (!Double.isNaN(oldY)) {
-                iterate = oldY <= this.minY || oldY >= this.maxY;
-            }
-        }
-        item.setValue(value);
-        if (iterate) {
-            updateMinMaxYByIteration();
-        }
-        else if (value != null) {
-            double yy = value.doubleValue();
-            this.minY = minIgnoreNaN(this.minY, yy);
-            this.maxY = maxIgnoreNaN(this.maxY, yy);
-        }
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -837,17 +678,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return A series containing the values that were overwritten.
      */
     public TimeSeries addAndOrUpdate(TimeSeries series) {
-        TimeSeries overwritten = new TimeSeries("Overwritten values from: "
-                + getKey());
-        for (int i = 0; i < series.getItemCount(); i++) {
-            TimeSeriesDataItem item = series.getRawDataItem(i);
-            TimeSeriesDataItem oldItem = addOrUpdate(item.getPeriod(),
-                    item.getValue());
-            if (oldItem != null) {
-                overwritten.add(oldItem);
-            }
-        }
-        return overwritten;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -861,9 +692,8 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return A copy of the overwritten data item, or {@code null} if no
      *         item was overwritten.
      */
-    public TimeSeriesDataItem addOrUpdate(RegularTimePeriod period,
-                                          double value) {
-        return addOrUpdate(period, new Double(value));
+    public TimeSeriesDataItem addOrUpdate(RegularTimePeriod period, double value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -877,9 +707,8 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @return A copy of the overwritten data item, or {@code null} if no
      *         item was overwritten.
      */
-    public TimeSeriesDataItem addOrUpdate(RegularTimePeriod period,
-            Number value) {
-        return addOrUpdate(new TimeSeriesDataItem(period, value));
+    public TimeSeriesDataItem addOrUpdate(RegularTimePeriod period, Number value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -894,60 +723,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public TimeSeriesDataItem addOrUpdate(TimeSeriesDataItem item) {
-
-        ParamChecks.nullNotPermitted(item, "item");
-        Class<? extends TimePeriod> periodClass = item.getPeriod().getClass();
-        if (this.timePeriodClass == null) {
-            this.timePeriodClass = periodClass;
-        }
-        else if (!this.timePeriodClass.equals(periodClass)) {
-            String msg = "You are trying to add data where the time "
-                    + "period class is " + periodClass.getName()
-                    + ", but the TimeSeries is expecting an instance of "
-                    + this.timePeriodClass.getName() + ".";
-            throw new SeriesException(msg);
-        }
-        TimeSeriesDataItem overwritten = null;
-        int index = Collections.binarySearch(this.data, item);
-        if (index >= 0) {
-            TimeSeriesDataItem existing
-                    = this.data.get(index);
-            overwritten = (TimeSeriesDataItem) existing.clone();
-            // figure out if we need to iterate through all the y-values
-            // to find the revised minY / maxY
-            boolean iterate = false;
-            Number oldYN = existing.getValue();
-            double oldY = oldYN != null ? oldYN.doubleValue() : Double.NaN;
-            if (!Double.isNaN(oldY)) {
-                iterate = oldY <= this.minY || oldY >= this.maxY;
-            }
-            existing.setValue(item.getValue());
-            if (iterate) {
-                updateMinMaxYByIteration();
-            }
-            else if (item.getValue() != null) {
-                double yy = item.getValue().doubleValue();
-                this.minY = minIgnoreNaN(this.minY, yy);
-                this.maxY = maxIgnoreNaN(this.maxY, yy);
-            }
-        }
-        else {
-            item = (TimeSeriesDataItem) item.clone();
-            this.data.add(-index - 1, item);
-            updateBoundsForAddedItem(item);
-
-            // check if this addition will exceed the maximum item count...
-            if (getItemCount() > this.maximumItemCount) {
-                TimeSeriesDataItem d = this.data.remove(0);
-                updateBoundsForRemovedItem(d);
-            }
-        }
-        removeAgedItems(false);  // remove old items if necessary, but
-                                 // don't notify anyone, because that
-                                 // happens next anyway...
-        fireSeriesChanged();
-        return overwritten;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -959,23 +735,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      *                sent to registered listeners IF any items are removed.
      */
     public void removeAgedItems(boolean notify) {
-        // check if there are any values earlier than specified by the history
-        // count...
-        if (getItemCount() > 1) {
-            long latest = getTimePeriod(getItemCount() - 1).getSerialIndex();
-            boolean removed = false;
-            while ((latest - getTimePeriod(0).getSerialIndex())
-                    > this.maximumItemAge) {
-                this.data.remove(0);
-                removed = true;
-            }
-            if (removed) {
-                updateMinMaxYByIteration();
-                if (notify) {
-                    fireSeriesChanged();
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -989,29 +749,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      *                sent to registered listeners IF any items are removed.
      */
     public void removeAgedItems(long latest, boolean notify) {
-        if (this.data.isEmpty()) {
-            return;  // nothing to do
-        }
-        // find the serial index of the period specified by 'latest'
-        RegularTimePeriod newest = RegularTimePeriod.createInstance(
-                this.timePeriodClass, new Date(latest), TimeZone.getDefault(),
-                Locale.getDefault());
-        long index = newest.getSerialIndex();
-
-        // check if there are any values earlier than specified by the history
-        // count...
-        boolean removed = false;
-        while (getItemCount() > 0 && (index
-                - getTimePeriod(0).getSerialIndex()) > this.maximumItemAge) {
-            this.data.remove(0);
-            removed = true;
-        }
-        if (removed) {
-            updateMinMaxYByIteration();
-            if (notify) {
-                fireSeriesChanged();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1019,13 +757,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * {@link SeriesChangeEvent} to all registered listeners.
      */
     public void clear() {
-        if (this.data.size() > 0) {
-            this.data.clear();
-            this.timePeriodClass = null;
-            this.minY = Double.NaN;
-            this.maxY = Double.NaN;
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1037,16 +769,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      *                permitted).
      */
     public void delete(RegularTimePeriod period) {
-        int index = getIndex(period);
-        if (index >= 0) {
-            TimeSeriesDataItem item = this.data.remove(
-                    index);
-            updateBoundsForRemovedItem(item);
-            if (this.data.isEmpty()) {
-                this.timePeriodClass = null;
-            }
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1056,7 +779,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @param end  the index of the last period to delete.
      */
     public void delete(int start, int end) {
-        delete(start, end, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1069,19 +792,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void delete(int start, int end, boolean notify) {
-        if (end < start) {
-            throw new IllegalArgumentException("Requires start <= end.");
-        }
-        for (int i = 0; i <= (end - start); i++) {
-            this.data.remove(start);
-        }
-        updateMinMaxYByIteration();
-        if (this.data.isEmpty()) {
-            this.timePeriodClass = null;
-        }
-        if (notify) {
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1101,9 +812,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        TimeSeries clone = (TimeSeries) super.clone();
-        clone.data = ObjectUtils.deepClone(this.data);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1118,33 +827,8 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      *
      * @throws CloneNotSupportedException if there is a cloning problem.
      */
-    public TimeSeries createCopy(int start, int end)
-            throws CloneNotSupportedException {
-        if (start < 0) {
-            throw new IllegalArgumentException("Requires start >= 0.");
-        }
-        if (end < start) {
-            throw new IllegalArgumentException("Requires start <= end.");
-        }
-        TimeSeries copy = (TimeSeries) super.clone();
-        copy.minY = Double.NaN;
-        copy.maxY = Double.NaN;
-        copy.data = new java.util.ArrayList<TimeSeriesDataItem>();
-        if (this.data.size() > 0) {
-            for (int index = start; index <= end; index++) {
-                TimeSeriesDataItem item
-                        = this.data.get(index);
-                TimeSeriesDataItem clone = (TimeSeriesDataItem) item.clone();
-                try {
-                    copy.add(clone);
-                }
-                catch (SeriesException e) {
-                    throw new RuntimeException(
-                            "Could not add cloned item to series", e);
-                }
-            }
-        }
-        return copy;
+    public TimeSeries createCopy(int start, int end) throws CloneNotSupportedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1160,37 +844,8 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      *
      * @throws CloneNotSupportedException if there is a cloning problem.
      */
-    public TimeSeries createCopy(RegularTimePeriod start, RegularTimePeriod end)
-        throws CloneNotSupportedException {
-
-        ParamChecks.nullNotPermitted(start, "start");
-        ParamChecks.nullNotPermitted(end, "end");
-        if (start.compareTo(end) > 0) {
-            throw new IllegalArgumentException(
-                    "Requires start on or before end.");
-        }
-        boolean emptyRange = false;
-        int startIndex = getIndex(start);
-        if (startIndex < 0) {
-            startIndex = -(startIndex + 1);
-            if (startIndex == this.data.size()) {
-                emptyRange = true;  // start is after last data item
-            }
-        }
-        int endIndex = getIndex(end);
-        if (endIndex < 0) {             // end period is not in original series
-            endIndex = -(endIndex + 1); // this is first item AFTER end period
-            endIndex = endIndex - 1;    // so this is last item BEFORE end
-        }
-        if ((endIndex < 0)  || (endIndex < startIndex)) {
-            emptyRange = true;
-        }
-        if (emptyRange) {
-            TimeSeries copy = (TimeSeries) super.clone();
-            copy.data = new java.util.ArrayList<TimeSeriesDataItem>();
-            return copy;
-        }
-        return createCopy(startIndex, endIndex);
+    public TimeSeries createCopy(RegularTimePeriod start, RegularTimePeriod end) throws CloneNotSupportedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1202,39 +857,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TimeSeries)) {
-            return false;
-        }
-        TimeSeries that = (TimeSeries) obj;
-        if (!ObjectUtils.equal(getDomainDescription(),
-                that.getDomainDescription())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(getRangeDescription(),
-                that.getRangeDescription())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.timePeriodClass,
-                that.timePeriodClass)) {
-            return false;
-        }
-        if (getMaximumItemAge() != that.getMaximumItemAge()) {
-            return false;
-        }
-        if (getMaximumItemCount() != that.getMaximumItemCount()) {
-            return false;
-        }
-        int count = getItemCount();
-        if (count != that.getItemCount()) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.data, that.data)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1244,30 +867,7 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = 29 * result + (this.domain != null ? this.domain.hashCode()
-                : 0);
-        result = 29 * result + (this.range != null ? this.range.hashCode() : 0);
-        result = 29 * result + (this.timePeriodClass != null
-                ? this.timePeriodClass.hashCode() : 0);
-        // it is too slow to look at every data item, so let's just look at
-        // the first, middle and last items...
-        int count = getItemCount();
-        if (count > 0) {
-            TimeSeriesDataItem item = getRawDataItem(0);
-            result = 29 * result + item.hashCode();
-        }
-        if (count > 1) {
-            TimeSeriesDataItem item = getRawDataItem(count - 1);
-            result = 29 * result + item.hashCode();
-        }
-        if (count > 2) {
-            TimeSeriesDataItem item = getRawDataItem(count / 2);
-            result = 29 * result + item.hashCode();
-        }
-        result = 29 * result + this.maximumItemCount;
-        result = 29 * result + (int) this.maximumItemAge;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1355,10 +955,8 @@ public class TimeSeries extends Series implements Cloneable, Serializable {
         }
         if (Double.isNaN(b)) {
             return a;
-        }
-        else {
+        } else {
             return Math.max(a, b);
         }
     }
-
 }

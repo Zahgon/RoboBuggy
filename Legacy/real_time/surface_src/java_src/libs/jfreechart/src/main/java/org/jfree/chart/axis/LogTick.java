@@ -37,7 +37,6 @@
  * 18-Mar-2014 : Version 1 (DG);
  * 
  */
-
 package org.jfree.chart.axis;
 
 import java.text.AttributedString;
@@ -47,33 +46,33 @@ import org.jfree.chart.ui.TextAnchor;
  * A tick from a {@link LogAxis}.
  */
 public class LogTick extends ValueTick {
-    
-    /** The attributed string for the tick label. */
+
+    /**
+     * The attributed string for the tick label.
+     */
     AttributedString attributedLabel;
-    
+
     /**
      * Creates a new instance.
-     * 
-     * @param type  the type (major or minor tick, <code>null</code> not 
+     *
+     * @param type  the type (major or minor tick, <code>null</code> not
      *         permitted).
      * @param value  the value.
      * @param label  the label (<code>null</code> permitted).
      * @param textAnchor  the text anchor.
      */
-    public LogTick(TickType type, double value, AttributedString label, 
-            TextAnchor textAnchor) {
+    public LogTick(TickType type, double value, AttributedString label, TextAnchor textAnchor) {
         super(type, value, null, textAnchor, textAnchor, 0.0);
         this.attributedLabel = label;
     }
-    
+
     /**
-     * Returns the attributed string for the tick label, or <code>null</code> 
+     * Returns the attributed string for the tick label, or <code>null</code>
      * if there is no label.
-     * 
-     * @return The attributed string or <code>null</code>. 
+     *
+     * @return The attributed string or <code>null</code>.
      */
     public AttributedString getAttributedLabel() {
-        return this.attributedLabel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

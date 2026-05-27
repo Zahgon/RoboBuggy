@@ -41,9 +41,7 @@
  *               release (DG);
  *
  */
-
 package org.jfree.chart.labels;
-
 
 /**
  * An enumeration of the positions that a value label can take, relative to an
@@ -51,82 +49,110 @@ package org.jfree.chart.labels;
  */
 public enum ItemLabelAnchor {
 
-    /** CENTER. */
+    /**
+     * CENTER.
+     */
     CENTER("ItemLabelAnchor.CENTER"),
-
-    /** INSIDE1. */
+    /**
+     * INSIDE1.
+     */
     INSIDE1("ItemLabelAnchor.INSIDE1"),
-
-    /** INSIDE2. */
+    /**
+     * INSIDE2.
+     */
     INSIDE2("ItemLabelAnchor.INSIDE2"),
-
-    /** INSIDE3. */
+    /**
+     * INSIDE3.
+     */
     INSIDE3("ItemLabelAnchor.INSIDE3"),
-
-    /** INSIDE4. */
+    /**
+     * INSIDE4.
+     */
     INSIDE4("ItemLabelAnchor.INSIDE4"),
-
-    /** INSIDE5. */
+    /**
+     * INSIDE5.
+     */
     INSIDE5("ItemLabelAnchor.INSIDE5"),
-
-    /** INSIDE6. */
+    /**
+     * INSIDE6.
+     */
     INSIDE6("ItemLabelAnchor.INSIDE6"),
-
-    /** INSIDE7. */
+    /**
+     * INSIDE7.
+     */
     INSIDE7("ItemLabelAnchor.INSIDE7"),
-
-    /** INSIDE8. */
+    /**
+     * INSIDE8.
+     */
     INSIDE8("ItemLabelAnchor.INSIDE8"),
-
-    /** INSIDE9. */
+    /**
+     * INSIDE9.
+     */
     INSIDE9("ItemLabelAnchor.INSIDE9"),
-
-    /** INSIDE10. */
+    /**
+     * INSIDE10.
+     */
     INSIDE10("ItemLabelAnchor.INSIDE10"),
-
-    /** INSIDE11. */
+    /**
+     * INSIDE11.
+     */
     INSIDE11("ItemLabelAnchor.INSIDE11"),
-
-    /** INSIDE12. */
+    /**
+     * INSIDE12.
+     */
     INSIDE12("ItemLabelAnchor.INSIDE12"),
-
-    /** OUTSIDE1. */
+    /**
+     * OUTSIDE1.
+     */
     OUTSIDE1("ItemLabelAnchor.OUTSIDE1"),
-
-    /** OUTSIDE2. */
+    /**
+     * OUTSIDE2.
+     */
     OUTSIDE2("ItemLabelAnchor.OUTSIDE2"),
-
-    /** OUTSIDE3. */
+    /**
+     * OUTSIDE3.
+     */
     OUTSIDE3("ItemLabelAnchor.OUTSIDE3"),
-
-    /** OUTSIDE4. */
+    /**
+     * OUTSIDE4.
+     */
     OUTSIDE4("ItemLabelAnchor.OUTSIDE4"),
-
-    /** OUTSIDE5. */
+    /**
+     * OUTSIDE5.
+     */
     OUTSIDE5("ItemLabelAnchor.OUTSIDE5"),
-
-    /** OUTSIDE6. */
+    /**
+     * OUTSIDE6.
+     */
     OUTSIDE6("ItemLabelAnchor.OUTSIDE6"),
-
-    /** OUTSIDE7. */
+    /**
+     * OUTSIDE7.
+     */
     OUTSIDE7("ItemLabelAnchor.OUTSIDE7"),
-
-    /** OUTSIDE8. */
+    /**
+     * OUTSIDE8.
+     */
     OUTSIDE8("ItemLabelAnchor.OUTSIDE8"),
-
-    /** OUTSIDE9. */
+    /**
+     * OUTSIDE9.
+     */
     OUTSIDE9("ItemLabelAnchor.OUTSIDE9"),
-
-    /** OUTSIDE10. */
+    /**
+     * OUTSIDE10.
+     */
     OUTSIDE10("ItemLabelAnchor.OUTSIDE10"),
-
-    /** OUTSIDE11. */
+    /**
+     * OUTSIDE11.
+     */
     OUTSIDE11("ItemLabelAnchor.OUTSIDE11"),
-
-    /** OUTSIDE12. */
+    /**
+     * OUTSIDE12.
+     */
     OUTSIDE12("ItemLabelAnchor.OUTSIDE12");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -145,7 +171,6 @@ public enum ItemLabelAnchor {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

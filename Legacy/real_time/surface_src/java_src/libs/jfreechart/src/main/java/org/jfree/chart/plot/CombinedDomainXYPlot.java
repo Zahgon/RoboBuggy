@@ -97,7 +97,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.Graphics2D;
@@ -107,7 +106,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import org.jfree.chart.LegendItem;
-
 import org.jfree.chart.axis.AxisSpace;
 import org.jfree.chart.axis.AxisState;
 import org.jfree.chart.axis.NumberAxis;
@@ -128,23 +126,30 @@ import org.jfree.data.xy.XYDataset;
  * An extension of {@link XYPlot} that contains multiple subplots that share a
  * common domain axis.
  */
-public class CombinedDomainXYPlot extends XYPlot
-        implements PlotChangeListener {
+public class CombinedDomainXYPlot extends XYPlot implements PlotChangeListener {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7765545541261907383L;
 
-    /** Storage for the subplot references (possibly empty but never null). */
+    /**
+     * Storage for the subplot references (possibly empty but never null).
+     */
     private List<XYPlot> subplots;
 
-    /** The gap between subplots. */
+    /**
+     * The gap between subplots.
+     */
     private double gap = 5.0;
 
-    /** Temporary storage for the subplot areas. */
+    /**
+     * Temporary storage for the subplot areas.
+     */
     private transient Rectangle2D[] subplotAreas;
+
     // TODO:  the subplot areas needs to be moved out of the plot into the plot
     //        state
-
     /**
      * Default constructor.
      */
@@ -159,10 +164,10 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param domainAxis  the shared axis.
      */
     public CombinedDomainXYPlot(ValueAxis domainAxis) {
-        super(null,        // no data in the parent plot
-            domainAxis,
-            null,          // no range axis
-            null);         // no rendereer
+        super(// no data in the parent plot
+        null, domainAxis, // no range axis
+        null, // no rendereer
+        null);
         this.subplots = new java.util.ArrayList<XYPlot>();
     }
 
@@ -173,7 +178,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public String getPlotType() {
-        return "Combined_Domain_XYPlot";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +189,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @see #setGap(double)
      */
     public double getGap() {
-        return this.gap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,8 +201,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @see #getGap()
      */
     public void setGap(double gap) {
-        this.gap = gap;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,26 +212,18 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public void setOrientation(PlotOrientation orientation) {
-        super.setOrientation(orientation);
-        for (XYPlot subplot : this.subplots) {
-            subplot.setOrientation(orientation);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the shadow generator for the plot (and all subplots) and sends
      * a {@link PlotChangeEvent} to all registered listeners.
-     * 
+     *
      * @param generator  the new generator (<code>null</code> permitted).
      */
     @Override
     public void setShadowGenerator(ShadowGenerator generator) {
-        setNotify(false);
-        super.setShadowGenerator(generator);
-        for (XYPlot plot : this.subplots) {
-            plot.setShadowGenerator(generator);
-        }
-        setNotify(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,14 +241,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public Range getDataRange(ValueAxis axis) {
-        if (this.subplots == null) {
-            return null;
-        }
-        Range result = null;
-        for (XYPlot subplot : this.subplots) {
-            result = Range.combine(result, subplot.getDataRange(axis));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,8 +254,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param subplot  the subplot (<code>null</code> not permitted).
      */
     public void add(XYPlot subplot) {
-        // defer argument checking
-        add(subplot, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,24 +270,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param weight  the weight (must be &gt;= 1).
      */
     public void add(XYPlot subplot, int weight) {
-        ParamChecks.nullNotPermitted(subplot, "subplot");
-        if (weight <= 0) {
-            throw new IllegalArgumentException("Require weight >= 1.");
-        }
-
-        // store the plot and its weight
-        subplot.setParent(this);
-        subplot.setWeight(weight);
-        subplot.setInsets(RectangleInsets.ZERO_INSETS, false);
-        subplot.setDomainAxis(null);
-        subplot.addChangeListener(this);
-        this.subplots.add(subplot);
-
-        ValueAxis axis = getDomainAxis();
-        if (axis != null) {
-            axis.configure();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,26 +280,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param subplot  the subplot (<code>null</code> not permitted).
      */
     public void remove(XYPlot subplot) {
-        ParamChecks.nullNotPermitted(subplot, "subplot");
-        int position = -1;
-        int size = this.subplots.size();
-        int i = 0;
-        while (position == -1 && i < size) {
-            if (this.subplots.get(i) == subplot) {
-                position = i;
-            }
-            i++;
-        }
-        if (position != -1) {
-            this.subplots.remove(position);
-            subplot.setParent(null);
-            subplot.removeChangeListener(this);
-            ValueAxis domain = getDomainAxis();
-            if (domain != null) {
-                domain.configure();
-            }
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,7 +290,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @return An unmodifiable list of subplots.
      */
     public List<XYPlot> getSubplots() {
-        return Collections.unmodifiableList(this.subplots);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,73 +302,8 @@ public class CombinedDomainXYPlot extends XYPlot
      * @return The space.
      */
     @Override
-    protected AxisSpace calculateAxisSpace(Graphics2D g2,
-            Rectangle2D plotArea) {
-
-        AxisSpace space = new AxisSpace();
-        PlotOrientation orientation = getOrientation();
-
-        // work out the space required by the domain axis...
-        AxisSpace fixed = getFixedDomainAxisSpace();
-        if (fixed != null) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                space.setLeft(fixed.getLeft());
-                space.setRight(fixed.getRight());
-            } else if (orientation == PlotOrientation.VERTICAL) {
-                space.setTop(fixed.getTop());
-                space.setBottom(fixed.getBottom());
-            }
-        } else {
-            ValueAxis xAxis = getDomainAxis();
-            RectangleEdge xEdge = Plot.resolveDomainAxisLocation(
-                    getDomainAxisLocation(), orientation);
-            if (xAxis != null) {
-                space = xAxis.reserveSpace(g2, this, plotArea, xEdge, space);
-            }
-        }
-
-        Rectangle2D adjustedPlotArea = space.shrink(plotArea, null);
-
-        // work out the maximum height or width of the non-shared axes...
-        int n = this.subplots.size();
-        int totalWeight = 0;
-        for (XYPlot sub : this.subplots) {
-            totalWeight += sub.getWeight();
-        }
-        this.subplotAreas = new Rectangle2D[n];
-        double x = adjustedPlotArea.getX();
-        double y = adjustedPlotArea.getY();
-        double usableSize = 0.0;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            usableSize = adjustedPlotArea.getWidth() - this.gap * (n - 1);
-        } else if (orientation == PlotOrientation.VERTICAL) {
-            usableSize = adjustedPlotArea.getHeight() - this.gap * (n - 1);
-        }
-
-        for (int i = 0; i < n; i++) {
-            XYPlot plot = this.subplots.get(i);
-
-            // calculate sub-plot area
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                double w = usableSize * plot.getWeight() / totalWeight;
-                this.subplotAreas[i] = new Rectangle2D.Double(x, y, w,
-                        adjustedPlotArea.getHeight());
-                x = x + w + this.gap;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                double h = usableSize * plot.getWeight() / totalWeight;
-                this.subplotAreas[i] = new Rectangle2D.Double(x, y,
-                        adjustedPlotArea.getWidth(), h);
-                y = y + h + this.gap;
-            }
-
-            AxisSpace subSpace = plot.calculateRangeAxisSpace(g2,
-                    this.subplotAreas[i], null);
-            space.ensureAtLeast(subSpace);
-
-        }
-
-        return space;
+    protected AxisSpace calculateAxisSpace(Graphics2D g2, Rectangle2D plotArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -432,51 +319,8 @@ public class CombinedDomainXYPlot extends XYPlot
      *              permitted).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        // set up info collection...
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust the drawing area for plot insets (if any)...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        setFixedRangeAxisSpaceForSubplots(null);
-        AxisSpace space = calculateAxisSpace(g2, area);
-        Rectangle2D dataArea = space.shrink(area, null);
-
-        // set the width and height of non-shared axis of all sub-plots
-        setFixedRangeAxisSpaceForSubplots(space);
-
-        // draw the shared axis
-        ValueAxis axis = getDomainAxis();
-        RectangleEdge edge = getDomainAxisEdge();
-        double cursor = RectangleEdge.coordinate(dataArea, edge);
-        AxisState axisState = axis.draw(g2, cursor, area, dataArea, edge, info);
-        if (parentState == null) {
-            parentState = new PlotState();
-        }
-        parentState.getSharedAxisStates().put(axis, axisState);
-
-        // draw all the subplots
-        for (int i = 0; i < this.subplots.size(); i++) {
-            XYPlot plot = this.subplots.get(i);
-            PlotRenderingInfo subplotInfo = null;
-            if (info != null) {
-                subplotInfo = new PlotRenderingInfo(info.getOwner());
-                info.addSubplotInfo(subplotInfo);
-            }
-            plot.draw(g2, this.subplotAreas[i], anchor, parentState,
-                    subplotInfo);
-        }
-
-        if (info != null) {
-            info.setDataArea(dataArea);
-        }
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -486,17 +330,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        List<LegendItem> result = getFixedLegendItems();
-        if (result == null) {
-            result = new ArrayList<LegendItem>();
-            if (this.subplots != null) {
-                for (XYPlot plot : this.subplots) {
-                    List<LegendItem> more = plot.getLegendItems();
-                    result.addAll(more);
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -507,9 +341,8 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param source  the source point (<code>null</code> not permitted).
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-                              Point2D source) {
-        zoomRangeAxes(factor, info, source, false);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -521,20 +354,8 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param useAnchor  use source point as zoom anchor?
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo state,
-                              Point2D source, boolean useAnchor) {
-        // delegate 'state' and 'source' argument checks...
-        XYPlot subplot = findSubplot(state, source);
-        if (subplot != null) {
-            subplot.zoomRangeAxes(factor, state, source, useAnchor);
-        }
-        else {
-            // if the source point doesn't fall within a subplot, we do the
-            // zoom on all subplots...
-            for (XYPlot subPlot : getSubplots()) {
-                subPlot.zoomRangeAxes(factor, state, source, useAnchor);
-            }
-        }
+    public void zoomRangeAxes(double factor, PlotRenderingInfo state, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -546,19 +367,8 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param source  the source point (<code>null</code> not permitted).
      */
     @Override
-    public void zoomRangeAxes(double lowerPercent, double upperPercent,
-                              PlotRenderingInfo info, Point2D source) {
-        // delegate 'info' and 'source' argument checks...
-        XYPlot subplot = findSubplot(info, source);
-        if (subplot != null) {
-            subplot.zoomRangeAxes(lowerPercent, upperPercent, info, source);
-        } else {
-            // if the source point doesn't fall within a subplot, we do the
-            // zoom on all subplots...
-            for (XYPlot sp : getSubplots()) {
-                sp.zoomRangeAxes(lowerPercent, upperPercent, info, source);
-            }
-        }
+    public void zoomRangeAxes(double lowerPercent, double upperPercent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -572,28 +382,8 @@ public class CombinedDomainXYPlot extends XYPlot
      * @since 1.0.15
      */
     @Override
-    public void panRangeAxes(double panRange, PlotRenderingInfo info,
-            Point2D source) {
-        // if the isRangePannable flag is set for the combined plot, we should
-        // pan for all the subplots, otherwise just the one under the mouse
-        // pointer
-        List<XYPlot> plotsToPan = new ArrayList<XYPlot>();
-        if (isRangePannable()) {
-            plotsToPan.addAll(this.subplots);
-        } else {
-            plotsToPan.add(findSubplot(info, source));
-        }
-        for (XYPlot subplot : plotsToPan) {
-            if (subplot == null) {
-                continue;
-            }
-            if (isRangePannable() || subplot.isRangePannable()) {
-                for (int i = 0; i < subplot.getRangeAxisCount(); i++) {
-                    ValueAxis rangeAxis = subplot.getRangeAxis(i);
-                    rangeAxis.pan(panRange);
-                }
-            }
-        }
+    public void panRangeAxes(double panRange, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -606,14 +396,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @return A subplot (possibly <code>null</code>).
      */
     public XYPlot findSubplot(PlotRenderingInfo info, Point2D source) {
-        ParamChecks.nullNotPermitted(info, "info");
-        ParamChecks.nullNotPermitted(source, "source");
-        XYPlot result = null;
-        int subplotIndex = info.getSubplotIndex(source);
-        if (subplotIndex >= 0) {
-            result = this.subplots.get(subplotIndex);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -627,12 +410,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public void setRenderer(XYItemRenderer renderer) {
-        super.setRenderer(renderer);  // not strictly necessary, since the
-                                      // renderer set for the
-                                      // parent plot is not used
-        for (XYPlot subplot : this.subplots) {
-            subplot.setRenderer(renderer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -643,9 +421,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public void setFixedRangeAxisSpace(AxisSpace space) {
-        super.setFixedRangeAxisSpace(space);
-        setFixedRangeAxisSpaceForSubplots(space);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -655,9 +431,7 @@ public class CombinedDomainXYPlot extends XYPlot
      * @param space  the space ({@code null} permitted).
      */
     protected void setFixedRangeAxisSpaceForSubplots(AxisSpace space) {
-        for (XYPlot subplot : this.subplots) {
-            subplot.setFixedRangeAxisSpace(space, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -669,14 +443,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public void handleClick(int x, int y, PlotRenderingInfo info) {
-        Rectangle2D dataArea = info.getDataArea();
-        if (dataArea.contains(x, y)) {
-            for (int i = 0; i < this.subplots.size(); i++) {
-                XYPlot subplot = this.subplots.get(i);
-                PlotRenderingInfo subplotInfo = info.getSubplotInfo(i);
-                subplot.handleClick(x, y, subplotInfo);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -688,19 +455,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        super.datasetChanged(event);
-        if (this.subplots == null) {
-            return;  // this can happen during plot construction
-        }
-        XYDataset dataset = null;
-        if (event.getDataset() instanceof XYDataset) {
-            dataset = (XYDataset) event.getDataset();
-        }
-        for (XYPlot subplot : this.subplots) {
-            if (subplot.indexOf(dataset) >= 0) {
-                subplot.configureRangeAxes();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -711,7 +466,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public void plotChanged(PlotChangeEvent event) {
-        notifyListeners(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,20 +478,7 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CombinedDomainXYPlot)) {
-            return false;
-        }
-        CombinedDomainXYPlot that = (CombinedDomainXYPlot) obj;
-        if (this.gap != that.gap) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.subplots, that.subplots)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -749,22 +491,6 @@ public class CombinedDomainXYPlot extends XYPlot
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-
-        CombinedDomainXYPlot result = (CombinedDomainXYPlot) super.clone();
-        result.subplots = (List<XYPlot>) ObjectUtils.deepClone(this.subplots);
-        for (XYPlot p : result.subplots) {
-            p.setParent(result);
-        }
-
-        // after setting up all the subplots, the shared domain axis may need
-        // reconfiguring
-        ValueAxis domainAxis = result.getDomainAxis();
-        if (domainAxis != null) {
-            domainAxis.configure();
-        }
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

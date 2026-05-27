@@ -42,7 +42,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import org.jfree.chart.ui.Size2D;
@@ -57,25 +56,33 @@ public class RectangleConstraint {
     /**
      * An instance representing no constraint.
      */
-    public static final RectangleConstraint NONE = new RectangleConstraint(
-            0.0, null, LengthConstraintType.NONE,
-            0.0, null, LengthConstraintType.NONE);
+    public static final RectangleConstraint NONE = new RectangleConstraint(0.0, null, LengthConstraintType.NONE, 0.0, null, LengthConstraintType.NONE);
 
-    /** The width. */
+    /**
+     * The width.
+     */
     private double width;
 
-    /** The width range. */
+    /**
+     * The width range.
+     */
     private Range widthRange;
 
-    /** The width constraint type. */
+    /**
+     * The width constraint type.
+     */
     private LengthConstraintType widthConstraintType;
 
-    /** The fixed or maximum height. */
+    /**
+     * The fixed or maximum height.
+     */
     private double height;
 
     private Range heightRange;
 
-    /** The constraint type. */
+    /**
+     * The constraint type.
+     */
     private LengthConstraintType heightConstraintType;
 
     /**
@@ -85,8 +92,7 @@ public class RectangleConstraint {
      * @param h  the fixed height.
      */
     public RectangleConstraint(double w, double h) {
-        this(w, null, LengthConstraintType.FIXED,
-                h, null, LengthConstraintType.FIXED);
+        this(w, null, LengthConstraintType.FIXED, h, null, LengthConstraintType.FIXED);
     }
 
     /**
@@ -96,8 +102,7 @@ public class RectangleConstraint {
      * @param h  the height range.
      */
     public RectangleConstraint(Range w, Range h) {
-        this(0.0, w, LengthConstraintType.RANGE,
-                0.0, h, LengthConstraintType.RANGE);
+        this(0.0, w, LengthConstraintType.RANGE, 0.0, h, LengthConstraintType.RANGE);
     }
 
     /**
@@ -108,8 +113,7 @@ public class RectangleConstraint {
      * @param h  the fixed height.
      */
     public RectangleConstraint(Range w, double h) {
-        this(0.0, w, LengthConstraintType.RANGE,
-                h, null, LengthConstraintType.FIXED);
+        this(0.0, w, LengthConstraintType.RANGE, h, null, LengthConstraintType.FIXED);
     }
 
     /**
@@ -120,8 +124,7 @@ public class RectangleConstraint {
      * @param h  the height range.
      */
     public RectangleConstraint(double w, Range h) {
-        this(w, null, LengthConstraintType.FIXED,
-                0.0, h, LengthConstraintType.RANGE);
+        this(w, null, LengthConstraintType.FIXED, 0.0, h, LengthConstraintType.RANGE);
     }
 
     /**
@@ -134,10 +137,7 @@ public class RectangleConstraint {
      * @param heightRange  the height range.
      * @param heightConstraintType  the height type.
      */
-    public RectangleConstraint(double w, Range widthRange,
-                               LengthConstraintType widthConstraintType,
-                               double h, Range heightRange,
-                               LengthConstraintType heightConstraintType) {
+    public RectangleConstraint(double w, Range widthRange, LengthConstraintType widthConstraintType, double h, Range heightRange, LengthConstraintType heightConstraintType) {
         if (widthConstraintType == null) {
             throw new IllegalArgumentException("Null 'widthType' argument.");
         }
@@ -158,7 +158,7 @@ public class RectangleConstraint {
      * @return The width.
      */
     public double getWidth() {
-        return this.width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,7 +167,7 @@ public class RectangleConstraint {
      * @return The range (possibly <code>null</code>).
      */
     public Range getWidthRange() {
-        return this.widthRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,7 +176,7 @@ public class RectangleConstraint {
      * @return The constraint type (never <code>null</code>).
      */
     public LengthConstraintType getWidthConstraintType() {
-        return this.widthConstraintType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,7 +185,7 @@ public class RectangleConstraint {
      * @return The height.
      */
     public double getHeight() {
-        return this.height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +194,7 @@ public class RectangleConstraint {
      * @return The range (possibly <code>null</code>).
      */
     public Range getHeightRange() {
-        return this.heightRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +203,7 @@ public class RectangleConstraint {
      * @return The constraint type (never <code>null</code>).
      */
     public LengthConstraintType getHeightConstraintType() {
-        return this.heightConstraintType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,14 +213,7 @@ public class RectangleConstraint {
      * @return A new constraint.
      */
     public RectangleConstraint toUnconstrainedWidth() {
-        if (this.widthConstraintType == LengthConstraintType.NONE) {
-            return this;
-        }
-        else {
-            return new RectangleConstraint(this.width, this.widthRange,
-                    LengthConstraintType.NONE, this.height, this.heightRange,
-                    this.heightConstraintType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,14 +223,7 @@ public class RectangleConstraint {
      * @return A new constraint.
      */
     public RectangleConstraint toUnconstrainedHeight() {
-        if (this.heightConstraintType == LengthConstraintType.NONE) {
-            return this;
-        }
-        else {
-            return new RectangleConstraint(this.width, this.widthRange,
-                    this.widthConstraintType, 0.0, this.heightRange,
-                    LengthConstraintType.NONE);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,9 +235,7 @@ public class RectangleConstraint {
      * @return A new constraint.
      */
     public RectangleConstraint toFixedWidth(double width) {
-        return new RectangleConstraint(width, this.widthRange,
-                LengthConstraintType.FIXED, this.height, this.heightRange,
-                this.heightConstraintType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,9 +247,7 @@ public class RectangleConstraint {
      * @return A new constraint.
      */
     public RectangleConstraint toFixedHeight(double height) {
-        return new RectangleConstraint(this.width, this.widthRange,
-                this.widthConstraintType, height, this.heightRange,
-                LengthConstraintType.FIXED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,12 +259,7 @@ public class RectangleConstraint {
      * @return A new constraint.
      */
     public RectangleConstraint toRangeWidth(Range range) {
-        if (range == null) {
-            throw new IllegalArgumentException("Null 'range' argument.");
-        }
-        return new RectangleConstraint(range.getUpperBound(), range,
-                LengthConstraintType.RANGE, this.height, this.heightRange,
-                this.heightConstraintType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,12 +271,7 @@ public class RectangleConstraint {
      * @return A new constraint.
      */
     public RectangleConstraint toRangeHeight(Range range) {
-        if (range == null) {
-            throw new IllegalArgumentException("Null 'range' argument.");
-        }
-        return new RectangleConstraint(this.width, this.widthRange,
-                this.widthConstraintType, range.getUpperBound(), range,
-                LengthConstraintType.RANGE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,9 +282,7 @@ public class RectangleConstraint {
      */
     @Override
     public String toString() {
-        return "RectangleConstraint["
-                + this.widthConstraintType.toString() + ": width="
-                + this.width + ", height=" + this.height + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -324,44 +294,6 @@ public class RectangleConstraint {
      * @return The constrained size.
      */
     public Size2D calculateConstrainedSize(Size2D base) {
-        Size2D result = new Size2D();
-        if (this.widthConstraintType == LengthConstraintType.NONE) {
-            result.width = base.width;
-            if (this.heightConstraintType == LengthConstraintType.NONE) {
-               result.height = base.height;
-            }
-            else if (this.heightConstraintType == LengthConstraintType.RANGE) {
-               result.height = this.heightRange.constrain(base.height);
-            }
-            else if (this.heightConstraintType == LengthConstraintType.FIXED) {
-               result.height = this.height;
-            }
-        }
-        else if (this.widthConstraintType == LengthConstraintType.RANGE) {
-            result.width = this.widthRange.constrain(base.width);
-            if (this.heightConstraintType == LengthConstraintType.NONE) {
-                result.height = base.height;
-            }
-            else if (this.heightConstraintType == LengthConstraintType.RANGE) {
-                result.height = this.heightRange.constrain(base.height);
-            }
-            else if (this.heightConstraintType == LengthConstraintType.FIXED) {
-                result.height = this.height;
-            }
-        }
-        else if (this.widthConstraintType == LengthConstraintType.FIXED) {
-            result.width = this.width;
-            if (this.heightConstraintType == LengthConstraintType.NONE) {
-                result.height = base.height;
-            }
-            else if (this.heightConstraintType == LengthConstraintType.RANGE) {
-                result.height = this.heightRange.constrain(base.height);
-            }
-            else if (this.heightConstraintType == LengthConstraintType.FIXED) {
-                result.height = this.height;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

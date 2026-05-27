@@ -38,14 +38,11 @@
  *               the JFreeChart Developer Guide (DG);
  *
  */
-
 package org.jfree.chart.demo;
 
 import java.awt.Color;
 import java.text.SimpleDateFormat;
-
 import javax.swing.JPanel;
-
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.drawable.ColorPainter;
@@ -91,21 +88,14 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
      * @return A chart.
      */
     private static JFreeChart createChart(XYDataset dataset) {
-
-        JFreeChart chart = ChartFactory.createTimeSeriesChart(
-                "Legal & General Unit Trust Prices", 
-                "Date", "Price Per Unit", 
-                dataset);
-
+        JFreeChart chart = ChartFactory.createTimeSeriesChart("Legal & General Unit Trust Prices", "Date", "Price Per Unit", dataset);
         chart.setBackgroundPainter(new ColorPainter(Color.WHITE));
-
         XYPlot plot = (XYPlot) chart.getPlot();
         plot.setDomainGridlinePaint(Color.LIGHT_GRAY);
         plot.setRangeGridlinePaint(Color.LIGHT_GRAY);
         plot.setAxisOffset(new RectangleInsets(5.0, 5.0, 5.0, 5.0));
         plot.setDomainCrosshairVisible(true);
         plot.setRangeCrosshairVisible(true);
-
         XYItemRenderer r = plot.getRenderer();
         if (r instanceof XYLineAndShapeRenderer) {
             XYLineAndShapeRenderer renderer = (XYLineAndShapeRenderer) r;
@@ -113,12 +103,9 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
             renderer.setBaseShapesFilled(true);
             renderer.setDrawSeriesLineAsPath(true);
         }
-
         DateAxis axis = (DateAxis) plot.getDomainAxis();
         axis.setDateFormatOverride(new SimpleDateFormat("MMM-yyyy"));
-
         return chart;
-
     }
 
     /**
@@ -127,7 +114,6 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
      * @return The dataset.
      */
     private static XYDataset createDataset() {
-
         TimeSeries s1 = new TimeSeries("L&G European Index Trust");
         s1.add(new Month(2, 2001), 181.8);
         s1.add(new Month(3, 2001), 167.3);
@@ -147,7 +133,6 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
         s1.add(new Month(5, 2002), 139.8);
         s1.add(new Month(6, 2002), 137.0);
         s1.add(new Month(7, 2002), 132.8);
-
         TimeSeries s2 = new TimeSeries("L&G UK Index Trust");
         s2.add(new Month(2, 2001), 129.6);
         s2.add(new Month(3, 2001), 123.2);
@@ -167,7 +152,6 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
         s2.add(new Month(5, 2002), 111.6);
         s2.add(new Month(6, 2002), 108.8);
         s2.add(new Month(7, 2002), 101.6);
-
         // ******************************************************************
         //  More than 150 demo applications are included with the JFreeChart
         //  Developer Guide...for more information, see:
@@ -175,13 +159,10 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
         //  >   http://www.object-refinery.com/jfreechart/guide.html
         //
         // ******************************************************************
-
         TimeSeriesCollection dataset = new TimeSeriesCollection();
         dataset.addSeries(s1);
         dataset.addSeries(s2);
-
         return dataset;
-
     }
 
     /**
@@ -190,11 +171,7 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
      * @return A panel.
      */
     public static JPanel createDemoPanel() {
-        JFreeChart chart = createChart(createDataset());
-        ChartPanel panel = new ChartPanel(chart);
-        panel.setFillZoomRectangle(true);
-        panel.setMouseWheelEnabled(true);
-        return panel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,13 +180,6 @@ public class TimeSeriesChartDemo1 extends ApplicationFrame {
      * @param args  ignored.
      */
     public static void main(String[] args) {
-
-        TimeSeriesChartDemo1 demo = new TimeSeriesChartDemo1(
-                "Time Series Chart Demo 1");
-        demo.pack();
-        WindowUtils.centerFrameOnScreen(demo);
-        demo.setVisible(true);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

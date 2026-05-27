@@ -40,20 +40,22 @@
  * 19-Mar-2009 : Escape apostrophes - see bug 2690293 with fix by FH (DG);
  *
  */
-
 package org.jfree.chart.imagemap;
 
 /**
  * Generates tooltips using the Dynamic Drive DHTML Tip Message
  * library (http://www.dynamicdrive.com).
  */
-public class DynamicDriveToolTipTagFragmentGenerator
-        implements ToolTipTagFragmentGenerator {
+public class DynamicDriveToolTipTagFragmentGenerator implements ToolTipTagFragmentGenerator {
 
-    /** The title, empty string not to display */
+    /**
+     * The title, empty string not to display
+     */
     protected String title = "";
 
-    /** The style number */
+    /**
+     * The style number
+     */
     protected int style = 1;
 
     /**
@@ -85,10 +87,6 @@ public class DynamicDriveToolTipTagFragmentGenerator
      */
     @Override
     public String generateToolTipFragment(String toolTipText) {
-        return " onMouseOver=\"return stm(['"
-            + ImageMapUtilities.javascriptEscape(this.title) + "','"
-            + ImageMapUtilities.javascriptEscape(toolTipText) + "'],Style["
-            + this.style + "]);\"" + " onMouseOut=\"return htm();\"";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

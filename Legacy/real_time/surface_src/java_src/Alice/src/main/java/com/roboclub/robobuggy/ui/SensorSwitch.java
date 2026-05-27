@@ -8,7 +8,6 @@ import com.roboclub.robobuggy.ros.MessageListener;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -32,8 +31,11 @@ import java.awt.event.ActionListener;
  *          DESCRIPTION: TODO
  */
 public class SensorSwitch extends JPanel {
+
     private static final long serialVersionUID = 8232116275431651229L;
+
     private JButton sensorBtn;
+
     private Publisher publisher;
 
     /**
@@ -45,29 +47,24 @@ public class SensorSwitch extends JPanel {
     public SensorSwitch(String name, NodeChannel sensor) {
         this.setBorder(BorderFactory.createLineBorder(Color.black));
         this.setLayout(new GridLayout(1, 2));
-
         JLabel sensorNameLbl = new JLabel(name, SwingConstants.CENTER);
         //sensorNameLbl.setFont(new Font("serif", Font.BOLD, 20));
         this.add(sensorNameLbl);
-
         sensorBtn = new JButton("OFF");
         sensorBtn.setHorizontalTextPosition(SwingConstants.CENTER);
         sensorBtn.setFont(new Font("serif", Font.BOLD, 20));
         sensorBtn.setForeground(Color.WHITE);
         this.add(sensorBtn);
         sensorBtn.addActionListener(new ResetHandler());
-
         publisher = new Publisher(sensor.getRstPath());
         // Subscriber for sensor state changes
         new Subscriber("uiSenSwitch", sensor.getStatePath(), new UpdateListener());
-
         // Default to displaying sensors as not in use
         updateButton(NodeState.NOT_IN_USE);
     }
 
-
     private void updateButton(NodeState state) {
-        switch (state) {
+        switch(state) {
             case ON:
                 sensorBtn.setEnabled(true);
                 sensorBtn.setText("ON");
@@ -106,10 +103,10 @@ public class SensorSwitch extends JPanel {
      * Private class used to handle reset messages
      */
     private class ResetHandler implements ActionListener {
+
         @Override
         public void actionPerformed(ActionEvent e) {
-            updateButton(NodeState.DISCONNECTED);
-            publisher.publish(new ResetMessage());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -117,9 +114,10 @@ public class SensorSwitch extends JPanel {
      * Private class used to handle update messages
      */
     private class UpdateListener implements MessageListener {
+
         @Override
         public void actionPerformed(String topicName, Message m) {
-            updateButton(((StateMessage) m).getState());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

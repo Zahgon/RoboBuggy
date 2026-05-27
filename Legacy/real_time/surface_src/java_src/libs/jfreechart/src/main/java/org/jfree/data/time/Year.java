@@ -58,7 +58,6 @@
  * 25-Nov-2008 : Added new constructor with Locale (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -87,16 +86,24 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     public static final int MAXIMUM_YEAR = 9999;
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7659990929736074836L;
 
-    /** The year. */
+    /**
+     * The year.
+     */
     private short year;
 
-    /** The first millisecond. */
+    /**
+     * The first millisecond.
+     */
     private long firstMillisecond;
 
-    /** The last millisecond. */
+    /**
+     * The last millisecond.
+     */
     private long lastMillisecond;
 
     /**
@@ -113,8 +120,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     public Year(int year) {
         if ((year < Year.MINIMUM_YEAR) || (year > Year.MAXIMUM_YEAR)) {
-            throw new IllegalArgumentException(
-                "Year constructor: year (" + year + ") outside valid range.");
+            throw new IllegalArgumentException("Year constructor: year (" + year + ") outside valid range.");
         }
         this.year = (short) year;
         peg(Calendar.getInstance());
@@ -155,7 +161,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      * @return The year.
      */
     public int getYear() {
-        return this.year;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +176,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond() {
-        return this.firstMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,7 +191,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond() {
-        return this.lastMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,8 +204,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public void peg(Calendar calendar) {
-        this.firstMillisecond = getFirstMillisecond(calendar);
-        this.lastMillisecond = getLastMillisecond(calendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,10 +215,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod previous() {
-        if (this.year > Year.MINIMUM_YEAR) {
-            return new Year(this.year - 1);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,11 +226,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod next() {
-        if (this.year < Year.MAXIMUM_YEAR) {
-            return new Year(this.year + 1);
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,7 +238,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getSerialIndex() {
-        return this.year;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,9 +253,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        calendar.set(this.year, Calendar.JANUARY, 1, 0, 0, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,9 +268,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        calendar.set(this.year, Calendar.DECEMBER, 31, 23, 59, 59);
-        calendar.set(Calendar.MILLISECOND, 999);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,14 +284,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Year)) {
-            return false;
-        }
-        Year that = (Year) obj;
-        return (this.year == that.year);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,10 +298,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 17;
-        int c = this.year;
-        result = 37 * result + c;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,26 +313,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int compareTo(TimePeriod o1) {
-
-        int result;
-
-        // CASE 1 : Comparing to another Year object
-        // -----------------------------------------
-        if (o1 instanceof Year) {
-            Year y = (Year) o1;
-            result = this.year - y.getYear();
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else  {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,7 +323,7 @@ public class Year extends RegularTimePeriod implements Serializable {
      */
     @Override
     public String toString() {
-        return Integer.toString(this.year);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,19 +335,6 @@ public class Year extends RegularTimePeriod implements Serializable {
      *         otherwise.
      */
     public static Year parseYear(String s) {
-        int y;
-        try {
-            y = Integer.parseInt(s.trim());
-        }
-        catch (NumberFormatException e) {
-            throw new TimePeriodFormatException("Cannot parse string.");
-        }
-        try {
-            return new Year(y);
-        }
-        catch (IllegalArgumentException e) {
-            throw new TimePeriodFormatException("Year outside valid range.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -18,6 +18,7 @@ public class GuiLoggingButtonMessage extends BaseMessage {
      * Logging message state
      */
     public enum LoggingMessage {
+
         START, STOP
     }
 
@@ -50,7 +51,6 @@ public class GuiLoggingButtonMessage extends BaseMessage {
      * @return the logging message
      */
     public LoggingMessage getLoggingMessage() {
-        return lm;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

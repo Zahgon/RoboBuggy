@@ -6,10 +6,13 @@ import com.roboclub.robobuggy.serial.RBSerialMessage;
  * Private class used to represent RBSM messages
  */
 public class RBSMessage {
+
     private static final byte HEADER = RBSerialMessage.getHeaderByte("RBSM_MID_MEGA_COMMAND");
+
     private static final byte FOOTER = RBSerialMessage.getHeaderByte("FOOTER");
 
     private short angle;
+
     private boolean brakesEngaged;
 
     /**
@@ -29,16 +32,6 @@ public class RBSMessage {
      * @return a byte array of the RBSMessage to send to the Arduino
      */
     public byte[] getMessageBytes() {
-        byte[] bytes = new byte[6];
-        bytes[0] = HEADER;
-        bytes[1] = (byte) ((angle >> 8) & 0xFF);
-        bytes[2] = (byte) (angle);
-        if (brakesEngaged)
-            bytes[3] = (byte) 1;
-        else
-            bytes[3] = (byte) 0;
-        bytes[4] = (byte) (0xc0);
-        bytes[5] = FOOTER;
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

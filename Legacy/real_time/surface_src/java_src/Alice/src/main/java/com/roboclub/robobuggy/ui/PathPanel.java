@@ -4,7 +4,6 @@ import com.roboclub.robobuggy.main.RobobuggyConfigFile;
 import com.roboclub.robobuggy.messages.GpsMeasurement;
 import com.roboclub.robobuggy.nodes.localizers.LocTuple;
 import com.roboclub.robobuggy.nodes.planners.WayPointUtil;
-
 import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Graphics;
@@ -24,11 +23,9 @@ public class PathPanel extends JPanel {
      * makes a new PathPanel
      */
     public PathPanel() {
-
         map = new Map();
         map.setBounds(0, 0, getWidth(), getHeight());
         add(map);
-
         try {
             ArrayList<GpsMeasurement> waypoints = WayPointUtil.createWayPointsFromWaypointList(RobobuggyConfigFile.getWaypointSourceLogFile());
             for (int i = 0; i < waypoints.size(); i++) {
@@ -36,9 +33,7 @@ public class PathPanel extends JPanel {
                 map.addPointsToMapTree(Color.BLACK, new LocTuple(thisPoint.getLatitude(), thisPoint.getLongitude()));
                 map.repaint();
             }
-
         } catch (IOException e) {
-
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
@@ -46,8 +41,6 @@ public class PathPanel extends JPanel {
 
     @Override
     public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        map.setBounds(0, 0, getWidth(), getHeight());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

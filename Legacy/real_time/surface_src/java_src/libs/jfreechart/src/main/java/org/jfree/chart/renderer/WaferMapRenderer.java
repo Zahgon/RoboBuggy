@@ -42,7 +42,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  * 
  */
-
 package org.jfree.chart.renderer;
 
 import java.awt.Color;
@@ -56,7 +55,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.plot.DrawingSupplier;
 import org.jfree.chart.plot.WaferMapPlot;
@@ -67,25 +65,39 @@ import org.jfree.data.general.WaferMapDataset;
  */
 public class WaferMapRenderer extends AbstractRenderer {
 
-    /** paint index */
+    /**
+     * paint index
+     */
     private Map<Number, Integer> paintIndex;
 
-    /** plot */
+    /**
+     * plot
+     */
     private WaferMapPlot plot;
 
-    /** paint limit */
+    /**
+     * paint limit
+     */
     private int paintLimit;
 
-    /** default paint limit */
+    /**
+     * default paint limit
+     */
     private static final int DEFAULT_PAINT_LIMIT = 35;
 
-    /** default multivalue paint calculation */
+    /**
+     * default multivalue paint calculation
+     */
     public static final int POSITION_INDEX = 0;
 
-    /** The default value index. */
+    /**
+     * The default value index.
+     */
     public static final int VALUE_INDEX = 1;
 
-    /** paint index method */
+    /**
+     * paint index method
+     */
     private int paintIndexMethod;
 
     /**
@@ -102,17 +114,13 @@ public class WaferMapRenderer extends AbstractRenderer {
      * @param paintIndexMethod  the paint index method.
      */
     public WaferMapRenderer(Integer paintLimit, Integer paintIndexMethod) {
-
         super();
         this.paintIndex = new HashMap<Number, Integer>();
-
         if (paintLimit == null) {
             this.paintLimit = DEFAULT_PAINT_LIMIT;
-        }
-        else {
+        } else {
             this.paintLimit = paintLimit;
         }
-
         this.paintIndexMethod = VALUE_INDEX;
         if (paintIndexMethod != null) {
             if (isMethodValid(paintIndexMethod)) {
@@ -129,10 +137,13 @@ public class WaferMapRenderer extends AbstractRenderer {
      * @return <code>true</code> or </code>false</code>.
      */
     private boolean isMethodValid(int method) {
-        switch (method) {
-            case POSITION_INDEX: return true;
-            case VALUE_INDEX:    return true;
-            default: return false;
+        switch(method) {
+            case POSITION_INDEX:
+                return true;
+            case VALUE_INDEX:
+                return true;
+            default:
+                return false;
         }
     }
 
@@ -143,12 +154,7 @@ public class WaferMapRenderer extends AbstractRenderer {
      */
     @Override
     public DrawingSupplier getDrawingSupplier() {
-        DrawingSupplier result = null;
-        WaferMapPlot p = getPlot();
-        if (p != null) {
-            result = p.getDrawingSupplier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +163,7 @@ public class WaferMapRenderer extends AbstractRenderer {
      * @return The plot.
      */
     public WaferMapPlot getPlot() {
-        return this.plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,8 +172,7 @@ public class WaferMapRenderer extends AbstractRenderer {
      * @param plot  the plot.
      */
     public void setPlot(WaferMapPlot plot) {
-        this.plot = plot;
-        makePaintIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +183,7 @@ public class WaferMapRenderer extends AbstractRenderer {
      * @return The paint.
      */
     public Paint getChipColor(Number value) {
-        return getSeriesPaint(getPaintIndex(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,15 +210,15 @@ public class WaferMapRenderer extends AbstractRenderer {
         Number dataMax = data.getMaxValue();
         Set<Number> uniqueValues = data.getUniqueValues();
         if (uniqueValues.size() <= this.paintLimit) {
-            int count = 0; // assign a color for each unique value
+            // assign a color for each unique value
+            int count = 0;
             for (Number uniqueValue : uniqueValues) {
                 this.paintIndex.put(uniqueValue, count++);
             }
-        }
-        else {
+        } else {
             // more values than paints so map
             // multiple values to the same color
-            switch (this.paintIndexMethod) {
+            switch(this.paintIndexMethod) {
                 case POSITION_INDEX:
                     makePositionIndex(uniqueValues);
                     break;
@@ -233,10 +238,9 @@ public class WaferMapRenderer extends AbstractRenderer {
      * @param uniqueValues  the set of unique values.
      */
     private void makePositionIndex(Set<Number> uniqueValues) {
-        int valuesPerColor = (int) Math.ceil(
-            (double) uniqueValues.size() / this.paintLimit
-        );
-        int count = 0; // assign a color for each unique value
+        int valuesPerColor = (int) Math.ceil((double) uniqueValues.size() / this.paintLimit);
+        // assign a color for each unique value
+        int count = 0;
         int paint = 0;
         for (Number uniqueValue : uniqueValues) {
             this.paintIndex.put(uniqueValue, paint);
@@ -281,49 +285,7 @@ public class WaferMapRenderer extends AbstractRenderer {
      * @return The legend items.
      */
     public List<LegendItem> getLegendCollection() {
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        if (this.paintIndex != null && this.paintIndex.size() > 0) {
-            if (this.paintIndex.size() <= this.paintLimit) {
-                for (Map.Entry<Number, Integer> entry : this.paintIndex.entrySet()) {
-                    // in this case, every color has a unique value
-                    String label = entry.getKey().toString();
-                    String description = label;
-                    Shape shape = new Rectangle2D.Double(1d, 1d, 1d, 1d);
-                    Paint paint = lookupSeriesPaint(
-                            entry.getValue());
-                    Paint outlinePaint = Color.BLACK;
-                    Stroke outlineStroke = DEFAULT_STROKE;
-
-                    result.add(new LegendItem(label, description, null,
-                            null, shape, paint, outlineStroke, outlinePaint));
-
-                }
-            }
-            else {
-                // in this case, every color has a range of values
-                Set<Integer> unique = new HashSet<Integer>();
-                for (Map.Entry<Number, Integer> entry : this.paintIndex.entrySet()) {
-                    if (unique.add(entry.getValue())) {
-                        String label = getMinPaintValue(
-                                entry.getValue()).toString()
-                                + " - " + getMaxPaintValue(
-                                entry.getValue()).toString();
-                        String description = label;
-                        Shape shape = new Rectangle2D.Double(1d, 1d, 1d, 1d);
-                        Paint paint = getSeriesPaint(
-                                entry.getValue()
-                        );
-                        Paint outlinePaint = Color.BLACK;
-                        Stroke outlineStroke = DEFAULT_STROKE;
-
-                        result.add(new LegendItem(label, description,
-                                null, null, shape, paint, outlineStroke,
-                                outlinePaint));
-                    }
-                } // end foreach map entry
-            } // end else
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -365,6 +327,5 @@ public class WaferMapRenderer extends AbstractRenderer {
         }
         return maxValue;
     }
-
-
-} // end class wafermaprenderer
+}
+// end class wafermaprenderer

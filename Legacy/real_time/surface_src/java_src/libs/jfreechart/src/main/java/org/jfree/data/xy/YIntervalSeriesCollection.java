@@ -43,7 +43,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -60,10 +59,11 @@ import org.jfree.data.general.DatasetChangeEvent;
  *
  * @see YIntervalSeries
  */
-public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
-        implements IntervalXYDataset, PublicCloneable, Serializable {
+public class YIntervalSeriesCollection extends AbstractIntervalXYDataset implements IntervalXYDataset, PublicCloneable, Serializable {
 
-    /** Storage for the data series. */
+    /**
+     * Storage for the data series.
+     */
     private List<YIntervalSeries> data;
 
     /**
@@ -80,10 +80,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      * @param series  the series (<code>null</code> not permitted).
      */
     public void addSeries(YIntervalSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        this.data.add(series);
-        series.addChangeListener(this);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,7 +90,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,10 +104,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      *     range <code>0</code> to <code>getSeriesCount() - 1</code>.
      */
     public YIntervalSeries getSeries(int series) {
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException("Series index out of bounds");
-        }
-        return this.data.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,8 +120,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        // defer argument checking
-        return getSeries(series).getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,8 +135,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        // defer argument checking
-        return getSeries(series).getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,8 +148,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        YIntervalSeries s = this.data.get(series);
-        return s.getX(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,8 +162,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getYValue(int series, int item) {
-        YIntervalSeries s = this.data.get(series);
-        return s.getYValue(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,8 +176,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getStartYValue(int series, int item) {
-        YIntervalSeries s = this.data.get(series);
-        return s.getYLowValue(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,8 +190,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getEndYValue(int series, int item) {
-        YIntervalSeries s = this.data.get(series);
-        return s.getYHighValue(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,8 +203,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        YIntervalSeries s = this.data.get(series);
-        return s.getYValue(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +217,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartX(int series, int item) {
-        return getX(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,7 +231,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndX(int series, int item) {
-        return getX(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,8 +244,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartY(int series, int item) {
-        YIntervalSeries s = this.data.get(series);
-        return s.getYLowValue(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,8 +257,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndY(int series, int item) {
-        YIntervalSeries s = this.data.get(series);
-        return s.getYHighValue(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,13 +269,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      * @since 1.0.10
      */
     public void removeSeries(int series) {
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException("Series index out of bounds.");
-        }
-        YIntervalSeries ts = this.data.get(series);
-        ts.removeChangeListener(this);
-        this.data.remove(series);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,12 +281,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      * @since 1.0.10
      */
     public void removeSeries(YIntervalSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        if (this.data.contains(series)) {
-            series.removeChangeListener(this);
-            this.data.remove(series);
-            fireDatasetChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,13 +291,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      * @since 1.0.10
      */
     public void removeAllSeries() {
-        // Unregister the collection as a change listener to each series in
-        // the collection.
-        for (YIntervalSeries series : this.data) {
-          series.removeChangeListener(this);
-        }
-        this.data.clear();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,14 +303,7 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof YIntervalSeriesCollection)) {
-            return false;
-        }
-        YIntervalSeriesCollection that = (YIntervalSeriesCollection) obj;
-        return ObjectUtils.equal(this.data, that.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,10 +315,6 @@ public class YIntervalSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        YIntervalSeriesCollection clone
-                = (YIntervalSeriesCollection) super.clone();
-        clone.data = (List) ObjectUtils.deepClone(this.data);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

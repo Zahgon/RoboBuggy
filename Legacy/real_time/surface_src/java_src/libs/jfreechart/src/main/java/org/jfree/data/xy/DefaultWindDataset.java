@@ -44,7 +44,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -52,20 +51,22 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.chart.util.PublicCloneable;
 
 /**
  * A default implementation of the {@link WindDataset} interface.
  */
-public class DefaultWindDataset extends AbstractXYDataset
-        implements WindDataset, PublicCloneable {
+public class DefaultWindDataset extends AbstractXYDataset implements WindDataset, PublicCloneable {
 
-    /** The keys for the series. */
+    /**
+     * The keys for the series.
+     */
     private List<String> seriesKeys;
 
-    /** Storage for the series data. */
+    /**
+     * Storage for the series data.
+     */
     private List<List<WindDataItem>> allSeriesData;
 
     /**
@@ -126,13 +127,11 @@ public class DefaultWindDataset extends AbstractXYDataset
     public DefaultWindDataset(List<String> seriesKeys, Object[][][] data) {
         ParamChecks.nullNotPermitted(seriesKeys, "seriesKeys");
         if (seriesKeys.size() != data.length) {
-            throw new IllegalArgumentException("The number of series keys does "
-                    + "not match the number of series in the data array.");
+            throw new IllegalArgumentException("The number of series keys does " + "not match the number of series in the data array.");
         }
         this.seriesKeys = seriesKeys;
         int seriesCount = data.length;
         this.allSeriesData = new java.util.ArrayList<List<WindDataItem>>(seriesCount);
-
         for (int seriesIndex = 0; seriesIndex < seriesCount; seriesIndex++) {
             List<WindDataItem> oneSeriesData = new java.util.ArrayList<WindDataItem>();
             int maxItemCount = data[seriesIndex].length;
@@ -142,26 +141,22 @@ public class DefaultWindDataset extends AbstractXYDataset
                     Number xNumber;
                     if (xObject instanceof Number) {
                         xNumber = (Number) xObject;
-                    }
-                    else {
+                    } else {
                         if (xObject instanceof Date) {
                             Date xDate = (Date) xObject;
                             xNumber = xDate.getTime();
-                        }
-                        else {
+                        } else {
                             xNumber = 0;
                         }
                     }
                     Number windDir = (Number) data[seriesIndex][itemIndex][1];
                     Number windForce = (Number) data[seriesIndex][itemIndex][2];
-                    oneSeriesData.add(new WindDataItem(xNumber, windDir,
-                            windForce));
+                    oneSeriesData.add(new WindDataItem(xNumber, windDir, windForce));
                 }
             }
             Collections.sort(oneSeriesData);
             this.allSeriesData.add(seriesIndex, oneSeriesData);
         }
-
     }
 
     /**
@@ -171,7 +166,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.allSeriesData.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,12 +178,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        if (series < 0 || series >= getSeriesCount()) {
-            throw new IllegalArgumentException("Invalid series index: "
-                    + series);
-        }
-        List<WindDataItem> oneSeriesData = this.allSeriesData.get(series);
-        return oneSeriesData.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,11 +190,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        if (series < 0 || series >= getSeriesCount()) {
-            throw new IllegalArgumentException("Invalid series index: "
-                    + series);
-        }
-        return this.seriesKeys.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,9 +205,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        List<WindDataItem> oneSeriesData = this.allSeriesData.get(series);
-        WindDataItem windItem = oneSeriesData.get(item);
-        return windItem.getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +220,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return getWindForce(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,9 +234,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public Number getWindDirection(int series, int item) {
-        List<WindDataItem> oneSeriesData = this.allSeriesData.get(series);
-        WindDataItem windItem = oneSeriesData.get(item);
-        return windItem.getWindDirection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,9 +248,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public Number getWindForce(int series, int item) {
-        List<WindDataItem> oneSeriesData = this.allSeriesData.get(series);
-        WindDataItem windItem = oneSeriesData.get(item);
-        return windItem.getWindForce();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,12 +261,7 @@ public class DefaultWindDataset extends AbstractXYDataset
      * @throws NullPointerException if {@code data} is {@code null}.
      */
     public static List<String> seriesNameListFromDataArray(Object[][] data) {
-        int seriesCount = data.length;
-        List<String> seriesNameList = new java.util.ArrayList<String>(seriesCount);
-        for (int i = 0; i < seriesCount; i++) {
-            seriesNameList.add("Series " + (i + 1));
-        }
-        return seriesNameList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,22 +280,8 @@ public class DefaultWindDataset extends AbstractXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof DefaultWindDataset)) {
-            return false;
-        }
-        DefaultWindDataset that = (DefaultWindDataset) obj;
-        if (!this.seriesKeys.equals(that.seriesKeys)) {
-            return false;
-        }
-        if (!this.allSeriesData.equals(that.allSeriesData)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
 
 /**
@@ -328,13 +289,19 @@ public class DefaultWindDataset extends AbstractXYDataset
  */
 class WindDataItem implements Comparable<WindDataItem>, Serializable {
 
-    /** The x-value. */
+    /**
+     * The x-value.
+     */
     private Number x;
 
-    /** The wind direction. */
+    /**
+     * The wind direction.
+     */
     private Number windDir;
 
-    /** The wind force. */
+    /**
+     * The wind force.
+     */
     private Number windForce;
 
     /**
@@ -356,7 +323,7 @@ class WindDataItem implements Comparable<WindDataItem>, Serializable {
      * @return The x-value.
      */
     public Number getX() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -365,7 +332,7 @@ class WindDataItem implements Comparable<WindDataItem>, Serializable {
      * @return The wind direction.
      */
     public Number getWindDirection() {
-        return this.windDir;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -374,7 +341,7 @@ class WindDataItem implements Comparable<WindDataItem>, Serializable {
      * @return The wind force.
      */
     public Number getWindForce() {
-        return this.windForce;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,15 +353,7 @@ class WindDataItem implements Comparable<WindDataItem>, Serializable {
      */
     @Override
     public int compareTo(WindDataItem item) {
-        if (this.x.doubleValue() > item.x.doubleValue()) {
-            return 1;
-        }
-        else if (this.x.equals(item.x)) {
-            return 0;
-        }
-        else {
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -406,23 +365,6 @@ class WindDataItem implements Comparable<WindDataItem>, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return false;
-        }
-        if (!(obj instanceof WindDataItem)) {
-            return false;
-        }
-        WindDataItem that = (WindDataItem) obj;
-        if (!this.x.equals(that.x)) {
-            return false;
-        }
-        if (!this.windDir.equals(that.windDir)) {
-            return false;
-        }
-        if (!this.windForce.equals(that.windForce)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -60,7 +60,6 @@
  *               executeQuery() is called more than once (DG);
  *
  */
-
 package org.jfree.data.jdbc;
 
 import java.sql.Connection;
@@ -71,7 +70,6 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
-
 import org.jfree.data.category.CategoryDataset;
 import org.jfree.data.category.DefaultCategoryDataset;
 
@@ -92,10 +90,14 @@ import org.jfree.data.category.DefaultCategoryDataset;
  */
 public class JDBCCategoryDataset extends DefaultCategoryDataset {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -3080395327918844965L;
 
-    /** The database connection. */
+    /**
+     * The database connection.
+     */
     private transient Connection connection;
 
     /**
@@ -104,7 +106,6 @@ public class JDBCCategoryDataset extends DefaultCategoryDataset {
      * documentation.
      */
     private boolean transpose = true;
-
 
     /**
      * Creates a new dataset with a database connection.
@@ -118,12 +119,7 @@ public class JDBCCategoryDataset extends DefaultCategoryDataset {
      * @throws SQLException if there is an error obtaining a connection to the
      *                      database.
      */
-    public JDBCCategoryDataset(String url,
-                               String driverName,
-                               String user,
-                               String passwd)
-        throws ClassNotFoundException, SQLException {
-
+    public JDBCCategoryDataset(String url, String driverName, String user, String passwd) throws ClassNotFoundException, SQLException {
         Class.forName(driverName);
         this.connection = DriverManager.getConnection(url, user, passwd);
     }
@@ -149,8 +145,7 @@ public class JDBCCategoryDataset extends DefaultCategoryDataset {
      *
      * @throws SQLException if there is a problem executing the query.
      */
-    public JDBCCategoryDataset(Connection connection, String query)
-        throws SQLException {
+    public JDBCCategoryDataset(Connection connection, String query) throws SQLException {
         this(connection);
         executeQuery(query);
     }
@@ -162,7 +157,7 @@ public class JDBCCategoryDataset extends DefaultCategoryDataset {
      * @return A boolean.
      */
     public boolean getTranspose() {
-        return this.transpose;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,7 +167,7 @@ public class JDBCCategoryDataset extends DefaultCategoryDataset {
      * @param transpose  the flag.
      */
     public void setTranspose(boolean transpose) {
-        this.transpose = transpose;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +183,7 @@ public class JDBCCategoryDataset extends DefaultCategoryDataset {
      * @throws SQLException if there is a problem executing the query.
      */
     public void executeQuery(String query) throws SQLException {
-        executeQuery(this.connection, query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,114 +200,6 @@ public class JDBCCategoryDataset extends DefaultCategoryDataset {
      * @throws SQLException if there is a problem executing the query.
      */
     public void executeQuery(Connection con, String query) throws SQLException {
-
-        Statement statement = null;
-        ResultSet resultSet = null;
-        try {
-            statement = con.createStatement();
-            resultSet = statement.executeQuery(query);
-            ResultSetMetaData metaData = resultSet.getMetaData();
-
-            int columnCount = metaData.getColumnCount();
-
-            if (columnCount < 2) {
-                throw new SQLException(
-                    "JDBCCategoryDataset.executeQuery() : insufficient columns "
-                    + "returned from the database.");
-            }
-
-            // Remove any previous old data
-            int i = getRowCount();
-            while (--i >= 0) {
-                removeRow(i);
-            }
-
-            while (resultSet.next()) {
-                // first column contains the row key...
-                Comparable rowKey = resultSet.getString(1);
-                for (int column = 2; column <= columnCount; column++) {
-
-                    Comparable columnKey = metaData.getColumnName(column);
-                    int columnType = metaData.getColumnType(column);
-
-                    switch (columnType) {
-                        case Types.TINYINT:
-                        case Types.SMALLINT:
-                        case Types.INTEGER:
-                        case Types.BIGINT:
-                        case Types.FLOAT:
-                        case Types.DOUBLE:
-                        case Types.DECIMAL:
-                        case Types.NUMERIC:
-                        case Types.REAL: {
-                            Number value = (Number) resultSet.getObject(column);
-                            if (this.transpose) {
-                                setValue(value, columnKey, rowKey);
-                            }
-                            else {
-                                setValue(value, rowKey, columnKey);
-                            }
-                            break;
-                        }
-                        case Types.DATE:
-                        case Types.TIME:
-                        case Types.TIMESTAMP: {
-                            Date date = (Date) resultSet.getObject(column);
-                            Number value = date.getTime();
-                            if (this.transpose) {
-                                setValue(value, columnKey, rowKey);
-                            }
-                            else {
-                                setValue(value, rowKey, columnKey);
-                            }
-                            break;
-                        }
-                        case Types.CHAR:
-                        case Types.VARCHAR:
-                        case Types.LONGVARCHAR: {
-                            String string
-                                = (String) resultSet.getObject(column);
-                            try {
-                                Number value = Double.valueOf(string);
-                                if (this.transpose) {
-                                    setValue(value, columnKey, rowKey);
-                                }
-                                else {
-                                    setValue(value, rowKey, columnKey);
-                                }
-                            }
-                            catch (NumberFormatException e) {
-                                // suppress (value defaults to null)
-                            }
-                            break;
-                        }
-                        default:
-                            // not a value, can't use it (defaults to null)
-                            break;
-                    }
-                }
-            }
-
-            fireDatasetChanged();
-        }
-        finally {
-            if (resultSet != null) {
-                try {
-                    resultSet.close();
-                }
-                catch (Exception e) {
-                    // report this?
-                }
-            }
-            if (statement != null) {
-                try {
-                    statement.close();
-                }
-                catch (Exception e) {
-                    // report this?
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

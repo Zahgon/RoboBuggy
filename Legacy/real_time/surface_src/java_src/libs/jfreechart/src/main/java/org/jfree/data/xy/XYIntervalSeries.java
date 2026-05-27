@@ -38,7 +38,6 @@
  * 13-Feb-2007 : Added several new accessor methods (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.data.ComparableObjectItem;
@@ -74,8 +73,7 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @param allowDuplicateXValues  a flag that controls whether duplicate
      *                               x-values are allowed.
      */
-    public XYIntervalSeries(Comparable key, boolean autoSort,
-            boolean allowDuplicateXValues) {
+    public XYIntervalSeries(Comparable key, boolean autoSort, boolean allowDuplicateXValues) {
         super(key, autoSort, allowDuplicateXValues);
     }
 
@@ -89,9 +87,8 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @param yLow  the lower bound of the y-interval.
      * @param yHigh  the upper bound of the y-interval.
      */
-    public void add(double x, double xLow, double xHigh, double y, double yLow,
-            double yHigh) {
-        super.add(new XYIntervalDataItem(x, xLow, xHigh, y, yLow, yHigh), true);
+    public void add(double x, double xLow, double xHigh, double y, double yLow, double yHigh) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,8 +99,7 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @return The x-value (never <code>null</code>).
      */
     public Number getX(int index) {
-        XYIntervalDataItem item = (XYIntervalDataItem) getDataItem(index);
-        return item.getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,8 +113,7 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @since 1.0.5
      */
     public double getXLowValue(int index) {
-        XYIntervalDataItem item = (XYIntervalDataItem) getDataItem(index);
-        return item.getXLowValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,8 +127,7 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @since 1.0.5
      */
     public double getXHighValue(int index) {
-        XYIntervalDataItem item = (XYIntervalDataItem) getDataItem(index);
-        return item.getXHighValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,8 +138,7 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @return The y-value.
      */
     public double getYValue(int index) {
-        XYIntervalDataItem item = (XYIntervalDataItem) getDataItem(index);
-        return item.getYValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,8 +152,7 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @since 1.0.5
      */
     public double getYLowValue(int index) {
-        XYIntervalDataItem item = (XYIntervalDataItem) getDataItem(index);
-        return item.getYLowValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,8 +166,7 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      * @since 1.0.5
      */
     public double getYHighValue(int index) {
-        XYIntervalDataItem item = (XYIntervalDataItem) getDataItem(index);
-        return item.getYHighValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +178,6 @@ public class XYIntervalSeries extends ComparableObjectSeries {
      */
     @Override
     public ComparableObjectItem getDataItem(int index) {
-        return super.getDataItem(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

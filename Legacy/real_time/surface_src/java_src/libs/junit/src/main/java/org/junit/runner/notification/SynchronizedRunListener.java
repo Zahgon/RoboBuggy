@@ -21,7 +21,9 @@ import org.junit.runner.Result;
  */
 @RunListener.ThreadSafe
 final class SynchronizedRunListener extends RunListener {
+
     private final RunListener listener;
+
     private final Object monitor;
 
     SynchronizedRunListener(RunListener listener, Object monitor) {
@@ -31,73 +33,51 @@ final class SynchronizedRunListener extends RunListener {
 
     @Override
     public void testRunStarted(Description description) throws Exception {
-        synchronized (monitor) {
-            listener.testRunStarted(description);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testRunFinished(Result result) throws Exception {
-        synchronized (monitor) {
-            listener.testRunFinished(result);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testStarted(Description description) throws Exception {
-        synchronized (monitor) {
-            listener.testStarted(description);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testFinished(Description description) throws Exception {
-        synchronized (monitor) {
-            listener.testFinished(description);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testFailure(Failure failure) throws Exception {
-        synchronized (monitor) {
-            listener.testFailure(failure);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testAssumptionFailure(Failure failure) {
-        synchronized (monitor) {
-            listener.testAssumptionFailure(failure);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testIgnored(Description description) throws Exception {
-        synchronized (monitor) {
-            listener.testIgnored(description);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return listener.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object other) {
-        if (this == other) {
-            return true;
-        }
-        if (!(other instanceof SynchronizedRunListener)) {
-            return false;
-        }
-        SynchronizedRunListener that = (SynchronizedRunListener) other;
-        
-        return listener.equals(that.listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return listener.toString() + " (with synchronization wrapper)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

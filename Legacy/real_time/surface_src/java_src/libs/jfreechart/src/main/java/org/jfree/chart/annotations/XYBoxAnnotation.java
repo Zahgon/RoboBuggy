@@ -39,7 +39,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.BasicStroke;
@@ -52,7 +51,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.ObjectUtils;
@@ -68,31 +66,46 @@ import org.jfree.chart.util.SerialUtils;
  * A box annotation that can be placed on an {@link XYPlot}.  The
  * box coordinates are specified in data space.
  */
-public class XYBoxAnnotation extends AbstractXYAnnotation
-        implements Cloneable, PublicCloneable, Serializable {
+public class XYBoxAnnotation extends AbstractXYAnnotation implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 6764703772526757457L;
 
-    /** The lower x-coordinate. */
+    /**
+     * The lower x-coordinate.
+     */
     private double x0;
 
-    /** The lower y-coordinate. */
+    /**
+     * The lower y-coordinate.
+     */
     private double y0;
 
-    /** The upper x-coordinate. */
+    /**
+     * The upper x-coordinate.
+     */
     private double x1;
 
-    /** The upper y-coordinate. */
+    /**
+     * The upper y-coordinate.
+     */
     private double y1;
 
-    /** The stroke used to draw the box outline. */
+    /**
+     * The stroke used to draw the box outline.
+     */
     private transient Stroke stroke;
 
-    /** The paint used to draw the box outline. */
+    /**
+     * The paint used to draw the box outline.
+     */
     private transient Paint outlinePaint;
 
-    /** The paint used to fill the box. */
+    /**
+     * The paint used to fill the box.
+     */
     private transient Paint fillPaint;
 
     /**
@@ -119,8 +132,7 @@ public class XYBoxAnnotation extends AbstractXYAnnotation
      * @param stroke  the shape stroke (<code>null</code> permitted).
      * @param outlinePaint  the shape color (<code>null</code> permitted).
      */
-    public XYBoxAnnotation(double x0, double y0, double x1, double y1,
-                           Stroke stroke, Paint outlinePaint) {
+    public XYBoxAnnotation(double x0, double y0, double x1, double y1, Stroke stroke, Paint outlinePaint) {
         this(x0, y0, x1, y1, stroke, outlinePaint, null);
     }
 
@@ -136,8 +148,7 @@ public class XYBoxAnnotation extends AbstractXYAnnotation
      * @param fillPaint  the paint used to fill the shape (<code>null</code>
      *                   permitted).
      */
-    public XYBoxAnnotation(double x0, double y0, double x1, double y1,
-                           Stroke stroke, Paint outlinePaint, Paint fillPaint) {
+    public XYBoxAnnotation(double x0, double y0, double x1, double y1, Stroke stroke, Paint outlinePaint, Paint fillPaint) {
         super();
         this.x0 = x0;
         this.y0 = y0;
@@ -161,45 +172,8 @@ public class XYBoxAnnotation extends AbstractXYAnnotation
      * @param info  the plot rendering info.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex, PlotRenderingInfo info) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                plot.getDomainAxisLocation(), orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-                plot.getRangeAxisLocation(), orientation);
-
-        double transX0 = domainAxis.valueToJava2D(this.x0, dataArea,
-                domainEdge);
-        double transY0 = rangeAxis.valueToJava2D(this.y0, dataArea, rangeEdge);
-        double transX1 = domainAxis.valueToJava2D(this.x1, dataArea,
-                domainEdge);
-        double transY1 = rangeAxis.valueToJava2D(this.y1, dataArea, rangeEdge);
-
-        Rectangle2D box = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            box = new Rectangle2D.Double(transY0, transX1, transY1 - transY0,
-                    transX0 - transX1);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            box = new Rectangle2D.Double(transX0, transY1, transX1 - transX0,
-                    transY0 - transY1);
-        }
-
-        if (this.fillPaint != null) {
-            g2.setPaint(this.fillPaint);
-            g2.fill(box);
-        }
-
-        if (this.stroke != null && this.outlinePaint != null) {
-            g2.setPaint(this.outlinePaint);
-            g2.setStroke(this.stroke);
-            g2.draw(box);
-        }
-        addEntity(info, box, rendererIndex, getToolTipText(), getURL());
-
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,40 +185,7 @@ public class XYBoxAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        // now try to reject equality
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof XYBoxAnnotation)) {
-            return false;
-        }
-        XYBoxAnnotation that = (XYBoxAnnotation) obj;
-        if (!(this.x0 == that.x0)) {
-            return false;
-        }
-        if (!(this.y0 == that.y0)) {
-            return false;
-        }
-        if (!(this.x1 == that.x1)) {
-            return false;
-        }
-        if (!(this.y1 == that.y1)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.stroke, that.stroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.fillPaint, that.fillPaint)) {
-            return false;
-        }
-        // seem to be the same
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,17 +195,7 @@ public class XYBoxAnnotation extends AbstractXYAnnotation
      */
     @Override
     public int hashCode() {
-        int result;
-        long temp;
-        temp = Double.doubleToLongBits(this.x0);
-        result = (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.x1);
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.y0);
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.y1);
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,7 +208,7 @@ public class XYBoxAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,13 +233,10 @@ public class XYBoxAnnotation extends AbstractXYAnnotation
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
-
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.stroke = SerialUtils.readStroke(stream);
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.fillPaint = SerialUtils.readPaint(stream);
     }
-
 }

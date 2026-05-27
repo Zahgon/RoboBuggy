@@ -41,12 +41,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data;
 
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.util.PublicCloneable;
 
 /**
@@ -54,10 +52,14 @@ import org.jfree.chart.util.PublicCloneable;
  */
 public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1321582394193530984L;
 
-    /** Storage for the data. */
+    /**
+     * Storage for the data.
+     */
     private List<KeyedObject> data;
 
     /**
@@ -73,7 +75,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @return The item count.
      */
     public int getItemCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,12 +88,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @throws IndexOutOfBoundsException if <code>item</code> is out of bounds.
      */
     public Object getObject(int item) {
-        Object result = null;
-        KeyedObject kobj = this.data.get(item);
-        if (kobj != null) {
-            result = kobj.getObject();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,12 +103,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @see #getIndex(Comparable)
      */
     public Comparable getKey(int index) {
-        Comparable result = null;
-        KeyedObject item = this.data.get(index);
-        if (item != null) {
-            result = item.getKey();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,17 +116,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @see #getKey(int)
      */
     public int getIndex(Comparable key) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        int i = 0;
-        for (KeyedObject ko : this.data) {
-            if (ko.getKey().equals(key)) {
-                return i;
-            }
-            i++;
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,11 +125,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @return The keys (never <code>null</code>).
      */
     public List<Comparable> getKeys() {
-        List<Comparable> result = new java.util.ArrayList<Comparable>();
-        for (KeyedObject ko : this.data) {
-            result.add(ko.getKey());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,12 +139,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @see #addObject(Comparable, Object)
      */
     public Object getObject(Comparable key) {
-        int index = getIndex(key);
-        if (index < 0) {
-            throw new UnknownKeyException("The key (" + key
-                    + ") is not recognised.");
-        }
-        return getObject(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +152,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @see #getObject(Comparable)
      */
     public void addObject(Comparable key, Object object) {
-        setObject(key, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,15 +166,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @see #getObject(Comparable)
      */
     public void setObject(Comparable key, Object object) {
-        int keyIndex = getIndex(key);
-        if (keyIndex >= 0) {
-            KeyedObject ko = this.data.get(keyIndex);
-            ko.setObject(object);
-        }
-        else {
-            KeyedObject ko = new KeyedObject(key, object);
-            this.data.add(ko);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,23 +182,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @since 1.0.7
      */
     public void insertValue(int position, Comparable key, Object value) {
-        if (position < 0 || position > this.data.size()) {
-            throw new IllegalArgumentException("'position' out of bounds.");
-        }
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        int pos = getIndex(key);
-        if (pos >= 0) {
-            this.data.remove(pos);
-        }
-        KeyedObject item = new KeyedObject(key, value);
-        if (position <= this.data.size()) {
-            this.data.add(position, item);
-        }
-        else {
-            this.data.add(item);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,7 +193,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @see #removeValue(Comparable)
      */
     public void removeValue(int index) {
-        this.data.remove(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,13 +206,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @throws UnknownKeyException if the key is not recognised.
      */
     public void removeValue(Comparable key) {
-        // defer argument checking
-        int index = getIndex(key);
-        if (index < 0) {
-            throw new UnknownKeyException("The key (" + key.toString()
-                    + ") is not recognised.");
-        }
-        removeValue(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,7 +215,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      * @since 1.0.7
      */
     public void clear() {
-        this.data.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,12 +229,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        KeyedObjects clone = (KeyedObjects) super.clone();
-        clone.data = new java.util.ArrayList<KeyedObject>();
-        for (KeyedObject ko : this.data) {
-            clone.data.add((KeyedObject) ko.clone());
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,40 +241,7 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof KeyedObjects)) {
-            return false;
-        }
-        KeyedObjects that = (KeyedObjects) obj;
-        int count = getItemCount();
-        if (count != that.getItemCount()) {
-            return false;
-        }
-
-        for (int i = 0; i < count; i++) {
-            Comparable k1 = getKey(i);
-            Comparable k2 = that.getKey(i);
-            if (!k1.equals(k2)) {
-                return false;
-            }
-            Object o1 = getObject(i);
-            Object o2 = that.getObject(i);
-            if (o1 == null) {
-                if (o2 != null) {
-                    return false;
-                }
-            }
-            else {
-                if (!o1.equals(o2)) {
-                    return false;
-                }
-            }
-        }
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -346,7 +251,6 @@ public class KeyedObjects implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        return (this.data != null ? this.data.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

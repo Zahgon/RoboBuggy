@@ -42,7 +42,6 @@
  * 04-Feb-2009 : Added getVisibleSeriesArray() method (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import org.jfree.chart.plot.CategoryCrosshairState;
@@ -55,13 +54,19 @@ import org.jfree.chart.renderer.RendererState;
  */
 public class CategoryItemRendererState extends RendererState {
 
-    /** The bar width. */
+    /**
+     * The bar width.
+     */
     private double barWidth;
 
-    /** The series running total. */
+    /**
+     * The series running total.
+     */
     private double seriesRunningTotal;
 
-    /** The array with the indices of the visible series.*/
+    /**
+     * The array with the indices of the visible series.
+     */
     private int[] visibleSeries;
 
     /**
@@ -92,7 +97,7 @@ public class CategoryItemRendererState extends RendererState {
      * @see #setBarWidth(double)
      */
     public double getBarWidth() {
-        return this.barWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +109,7 @@ public class CategoryItemRendererState extends RendererState {
      * @see #getBarWidth()
      */
     public void setBarWidth(double width) {
-        this.barWidth = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +120,7 @@ public class CategoryItemRendererState extends RendererState {
      * @see #setSeriesRunningTotal(double)
      */
     public double getSeriesRunningTotal() {
-        return this.seriesRunningTotal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +132,7 @@ public class CategoryItemRendererState extends RendererState {
      * @see #getSeriesRunningTotal()
      */
     void setSeriesRunningTotal(double total) {
-        this.seriesRunningTotal = total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +145,7 @@ public class CategoryItemRendererState extends RendererState {
      * @see #setCrosshairState(CategoryCrosshairState)
      */
     public CategoryCrosshairState getCrosshairState() {
-        return this.crosshairState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +158,7 @@ public class CategoryItemRendererState extends RendererState {
      * @see #getCrosshairState()
      */
     public void setCrosshairState(CategoryCrosshairState state) {
-        this.crosshairState = state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,17 +174,7 @@ public class CategoryItemRendererState extends RendererState {
      * @since 1.0.13
      */
     public int getVisibleSeriesIndex(int rowIndex) {
-        if (this.visibleSeries == null) {
-            return rowIndex;
-        }
-        int index = -1;
-        for (int vRow = 0; vRow < this.visibleSeries.length; vRow++) {
-            if (this.visibleSeries[vRow] == rowIndex) {
-                index = vRow;
-                break;
-            }
-        }
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,27 +186,18 @@ public class CategoryItemRendererState extends RendererState {
      * @since 1.0.13
      */
     public int getVisibleSeriesCount() {
-        if (this.visibleSeries == null) {
-            return -1;
-        }
-        return this.visibleSeries.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a copy of the visible series array.
-     * 
+     *
      * @return The visible series array (possibly <code>null</code>).
-     * 
+     *
      * @since 1.0.13
      */
     public int[] getVisibleSeriesArray() {
-        if (this.visibleSeries == null) {
-            return null;
-        }
-        int[] result = new int[this.visibleSeries.length];
-        System.arraycopy(this.visibleSeries, 0, result, 0,
-                this.visibleSeries.length);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,7 +208,6 @@ public class CategoryItemRendererState extends RendererState {
      * @since 1.0.13
      */
     public void setVisibleSeriesArray(int[] visibleSeries) {
-        this.visibleSeries = visibleSeries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

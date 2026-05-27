@@ -38,7 +38,6 @@
  * 25-Oct-2007 : Implemented Serializable and equals() method (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.io.Serializable;
@@ -52,7 +51,9 @@ import java.text.DecimalFormat;
  */
 public class StandardTickUnitSource implements TickUnitSource, Serializable {
 
-    /** Constant for log(10.0). */
+    /**
+     * Constant for log(10.0).
+     */
     private static final double LOG_10_VALUE = Math.log(10.0);
 
     /**
@@ -71,11 +72,7 @@ public class StandardTickUnitSource implements TickUnitSource, Serializable {
      */
     @Override
     public TickUnit getLargerTickUnit(TickUnit unit) {
-        double x = unit.getSize();
-        double log = Math.log(x) / LOG_10_VALUE;
-        double higher = Math.ceil(log);
-        return new NumberTickUnit(Math.pow(10, higher),
-                new DecimalFormat("0.0E0"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +85,7 @@ public class StandardTickUnitSource implements TickUnitSource, Serializable {
      */
     @Override
     public TickUnit getCeilingTickUnit(TickUnit unit) {
-        return getLargerTickUnit(unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,10 +98,7 @@ public class StandardTickUnitSource implements TickUnitSource, Serializable {
      */
     @Override
     public TickUnit getCeilingTickUnit(double size) {
-        double log = Math.log(size) / LOG_10_VALUE;
-        double higher = Math.ceil(log);
-        return new NumberTickUnit(Math.pow(10, higher),
-                new DecimalFormat("0.0E0"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,10 +110,7 @@ public class StandardTickUnitSource implements TickUnitSource, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return (obj instanceof StandardTickUnitSource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +120,6 @@ public class StandardTickUnitSource implements TickUnitSource, Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -37,7 +37,6 @@
  * 14-Jun-2007 : Version 1 (RW);
  *
  */
-
 package org.jfree.chart.util;
 
 import java.text.FieldPosition;
@@ -52,19 +51,29 @@ import java.text.ParsePosition;
  */
 public class HexNumberFormat extends NumberFormat {
 
-    /** Number of hexadecimal digits for a byte. */
+    /**
+     * Number of hexadecimal digits for a byte.
+     */
     public static final int BYTE = 2;
 
-    /** Number of hexadecimal digits for a word. */
+    /**
+     * Number of hexadecimal digits for a word.
+     */
     public static final int WORD = 4;
 
-    /** Number of hexadecimal digits for a double word. */
+    /**
+     * Number of hexadecimal digits for a double word.
+     */
     public static final int DWORD = 8;
 
-    /** Number of hexadecimal digits for a quad word. */
+    /**
+     * Number of hexadecimal digits for a quad word.
+     */
     public static final int QWORD = 16;
 
-    /** The number of digits (shorter strings will be left padded). */
+    /**
+     * The number of digits (shorter strings will be left padded).
+     */
     private int m_numDigits = DWORD;
 
     /**
@@ -76,7 +85,7 @@ public class HexNumberFormat extends NumberFormat {
 
     /**
      * Creates a new instance with the specified number of digits.
-
+     *
      * @param digits  the digits.
      */
     public HexNumberFormat(int digits) {
@@ -90,7 +99,7 @@ public class HexNumberFormat extends NumberFormat {
      * @return The number of digits.
      */
     public final int getNumberOfDigits() {
-        return this.m_numDigits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +108,7 @@ public class HexNumberFormat extends NumberFormat {
      * @param digits  the number of digits.
      */
     public void setNumberOfDigits(int digits) {
-        this.m_numDigits = digits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,9 +122,8 @@ public class HexNumberFormat extends NumberFormat {
      * @return The string buffer.
      */
     @Override
-    public StringBuffer format(double number, StringBuffer toAppendTo,
-            FieldPosition pos) {
-        return format((long) number, toAppendTo, pos);
+    public StringBuffer format(double number, StringBuffer toAppendTo, FieldPosition pos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,20 +137,8 @@ public class HexNumberFormat extends NumberFormat {
      * @return The string buffer.
      */
     @Override
-    public StringBuffer format(long number, StringBuffer toAppendTo,
-            FieldPosition pos) {
-        String l_hex = Long.toHexString(number).toUpperCase();
-
-        int l_pad = this.m_numDigits - l_hex.length();
-        l_pad = (0 < l_pad) ? l_pad : 0;
-
-        StringBuffer l_extended = new StringBuffer("0x");
-        for (int i = 0; i < l_pad; i++) {
-            l_extended.append(0);
-        }
-        l_extended.append(l_hex);
-
-        return l_extended;
+    public StringBuffer format(long number, StringBuffer toAppendTo, FieldPosition pos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,8 +151,7 @@ public class HexNumberFormat extends NumberFormat {
      * @return Always <code>null</code>.
      */
     @Override
-    public Number parse (String source, ParsePosition parsePosition) {
-        return null; // don't bother with parsing
+    public Number parse(String source, ParsePosition parsePosition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

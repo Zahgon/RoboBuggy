@@ -44,7 +44,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.awt.Font;
@@ -56,7 +55,6 @@ import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.general.PieDataset;
 
@@ -69,15 +67,16 @@ import org.jfree.data.general.PieDataset;
  * section, e.g. <code>"{0} = {1} ({2})"</code> will display as
  * <code>apple = 120 (5%)</code>.
  */
-public class StandardPieSectionLabelGenerator
-        extends AbstractPieItemLabelGenerator
-        implements PieSectionLabelGenerator, Cloneable, PublicCloneable,
-                   Serializable {
+public class StandardPieSectionLabelGenerator extends AbstractPieItemLabelGenerator implements PieSectionLabelGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3064190563760203668L;
 
-    /** The default section label format. */
+    /**
+     * The default section label format.
+     */
     public static final String DEFAULT_SECTION_LABEL_FORMAT = "{0}";
 
     /**
@@ -91,8 +90,7 @@ public class StandardPieSectionLabelGenerator
      * platform default number and percentage formatters.
      */
     public StandardPieSectionLabelGenerator() {
-        this(DEFAULT_SECTION_LABEL_FORMAT, NumberFormat.getNumberInstance(),
-                NumberFormat.getPercentInstance());
+        this(DEFAULT_SECTION_LABEL_FORMAT, NumberFormat.getNumberInstance(), NumberFormat.getPercentInstance());
     }
 
     /**
@@ -113,8 +111,7 @@ public class StandardPieSectionLabelGenerator
      * @param labelFormat  the label format (<code>null</code> not permitted).
      */
     public StandardPieSectionLabelGenerator(String labelFormat) {
-        this(labelFormat, NumberFormat.getNumberInstance(),
-                NumberFormat.getPercentInstance());
+        this(labelFormat, NumberFormat.getNumberInstance(), NumberFormat.getPercentInstance());
     }
 
     /**
@@ -126,8 +123,7 @@ public class StandardPieSectionLabelGenerator
      * @since 1.0.7
      */
     public StandardPieSectionLabelGenerator(String labelFormat, Locale locale) {
-        this(labelFormat, NumberFormat.getNumberInstance(locale),
-                NumberFormat.getPercentInstance(locale));
+        this(labelFormat, NumberFormat.getNumberInstance(locale), NumberFormat.getPercentInstance(locale));
     }
 
     /**
@@ -140,8 +136,7 @@ public class StandardPieSectionLabelGenerator
      * @param percentFormat  the format object for the percentages
      *                       (<code>null</code> not permitted).
      */
-    public StandardPieSectionLabelGenerator(String labelFormat,
-            NumberFormat numberFormat, NumberFormat percentFormat) {
+    public StandardPieSectionLabelGenerator(String labelFormat, NumberFormat numberFormat, NumberFormat percentFormat) {
         super(labelFormat, numberFormat, percentFormat);
         this.attributedLabels = new TreeMap<Comparable<?>, AttributedString>();
     }
@@ -155,7 +150,7 @@ public class StandardPieSectionLabelGenerator
      * @return The attributed label.
      */
     public AttributedString getAttributedLabel(Comparable<?> sectionKey) {
-        return this.attributedLabels.get(sectionKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,9 +159,8 @@ public class StandardPieSectionLabelGenerator
      * @param sectionKey  the section key.
      * @param label  the label (<code>null</code> permitted).
      */
-    public void setAttributedLabel(Comparable<?> sectionKey, 
-            AttributedString label) {
-        this.attributedLabels.put(sectionKey, label);
+    public void setAttributedLabel(Comparable<?> sectionKey, AttributedString label) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +173,7 @@ public class StandardPieSectionLabelGenerator
      */
     @Override
     public String generateSectionLabel(PieDataset dataset, Comparable key) {
-        return super.generateSectionLabel(dataset, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,9 +204,8 @@ public class StandardPieSectionLabelGenerator
      * @return An attributed label (possibly <code>null</code>).
      */
     @Override
-    public AttributedString generateAttributedSectionLabel(PieDataset dataset,
-                                                           Comparable key) {
-        return getAttributedLabel(dataset.getIndex(key));
+    public AttributedString generateAttributedSectionLabel(PieDataset dataset, Comparable key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,18 +217,7 @@ public class StandardPieSectionLabelGenerator
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardPieSectionLabelGenerator)) {
-            return false;
-        }
-        StandardPieSectionLabelGenerator that
-                = (StandardPieSectionLabelGenerator) obj;
-        if (!this.attributedLabels.equals(that.attributedLabels)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,11 +229,6 @@ public class StandardPieSectionLabelGenerator
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        StandardPieSectionLabelGenerator clone 
-                = (StandardPieSectionLabelGenerator) super.clone();        
-        clone.attributedLabels = new TreeMap<Comparable<?>, AttributedString>();
-        clone.attributedLabels.putAll(this.attributedLabels);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

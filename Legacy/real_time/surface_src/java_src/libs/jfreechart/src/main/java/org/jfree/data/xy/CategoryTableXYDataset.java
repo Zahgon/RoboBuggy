@@ -47,7 +47,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.chart.util.PublicCloneable;
@@ -70,16 +69,16 @@ import org.jfree.data.general.DatasetUtilities;
  * This class also implements the {@link IntervalXYDataset} interface, but this
  * implementation is provisional.
  */
-public class CategoryTableXYDataset extends AbstractIntervalXYDataset
-        implements TableXYDataset, IntervalXYDataset, DomainInfo,
-                   PublicCloneable {
+public class CategoryTableXYDataset extends AbstractIntervalXYDataset implements TableXYDataset, IntervalXYDataset, DomainInfo, PublicCloneable {
 
     /**
      * The backing data structure.
      */
     private DefaultKeyedValues2D values;
 
-    /** A delegate for controlling the interval width. */
+    /**
+     * A delegate for controlling the interval width.
+     */
     private IntervalXYDelegate intervalDelegate;
 
     /**
@@ -100,7 +99,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @param seriesName  the name of the series to add the data item.
      */
     public void add(double x, double y, String seriesName) {
-        add(x, y, seriesName, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,10 +112,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @param notify  notify listeners?
      */
     public void add(Number x, Number y, String seriesName, boolean notify) {
-        this.values.addValue(y, (Comparable) x, seriesName);
-        if (notify) {
-            fireDatasetChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +122,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @param seriesName  the series name.
      */
     public void remove(double x, String seriesName) {
-        remove(x, seriesName, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,21 +133,17 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @param notify  notify listeners?
      */
     public void remove(Number x, String seriesName, boolean notify) {
-        this.values.removeValue((Comparable) x, seriesName);
-        if (notify) {
-            fireDatasetChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears all data from the dataset and sends a {@link DatasetChangeEvent}
      * to all registered listeners.
-     * 
+     *
      * @since 1.0.14
      */
     public void clear() {
-        this.values.clear();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,7 +153,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.values.getColumnCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +165,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        return this.values.getColumnKey(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,7 +175,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public int getItemCount() {
-        return this.values.getRowCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,8 +188,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return getItemCount();  // all series have the same number of items in
-                                // this dataset
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,7 +201,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return (Number) this.values.getRowKey(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,7 +214,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartX(int series, int item) {
-        return this.intervalDelegate.getStartX(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +227,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndX(int series, int item) {
-        return this.intervalDelegate.getEndX(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,7 +240,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return this.values.getValue(item, series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,7 +253,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -275,7 +266,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,7 +279,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getDomainLowerBound(boolean includeInterval) {
-        return this.intervalDelegate.getDomainLowerBound(includeInterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,7 +292,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getDomainUpperBound(boolean includeInterval) {
-        return this.intervalDelegate.getDomainUpperBound(includeInterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,12 +305,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Range getDomainBounds(boolean includeInterval) {
-        if (includeInterval) {
-            return this.intervalDelegate.getDomainBounds(includeInterval);
-        }
-        else {
-            return DatasetUtilities.iterateDomainBounds(this, includeInterval);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +314,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @return The interval position factor.
      */
     public double getIntervalPositionFactor() {
-        return this.intervalDelegate.getIntervalPositionFactor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,8 +326,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @param d  the new interval position factor.
      */
     public void setIntervalPositionFactor(double d) {
-        this.intervalDelegate.setIntervalPositionFactor(d);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,7 +335,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @return The interval width to use.
      */
     public double getIntervalWidth() {
-        return this.intervalDelegate.getIntervalWidth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -360,8 +345,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @param d  the new interval width (must be &gt; 0).
      */
     public void setIntervalWidth(double d) {
-        this.intervalDelegate.setFixedIntervalWidth(d);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,7 +354,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @return whether the width is automatically calculated or not.
      */
     public boolean isAutoWidth() {
-        return this.intervalDelegate.isAutoWidth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,8 +364,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      * @param b  the flag.
      */
     public void setAutoWidth(boolean b) {
-        this.intervalDelegate.setAutoWidth(b);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -393,17 +376,7 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof CategoryTableXYDataset)) {
-            return false;
-        }
-        CategoryTableXYDataset that = (CategoryTableXYDataset) obj;
-        if (!this.intervalDelegate.equals(that.intervalDelegate)) {
-            return false;
-        }
-        if (!this.values.equals(that.values)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -416,15 +389,6 @@ public class CategoryTableXYDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        CategoryTableXYDataset clone = (CategoryTableXYDataset) super.clone();
-        clone.values = (DefaultKeyedValues2D) this.values.clone();
-        clone.intervalDelegate = new IntervalXYDelegate(clone);
-        // need to configure the intervalDelegate to match the original
-        clone.intervalDelegate.setFixedIntervalWidth(getIntervalWidth());
-        clone.intervalDelegate.setAutoWidth(isAutoWidth());
-        clone.intervalDelegate.setIntervalPositionFactor(
-                getIntervalPositionFactor());
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

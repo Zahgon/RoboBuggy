@@ -47,7 +47,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.BasicStroke;
@@ -64,7 +63,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.text.NumberFormat;
 import java.util.List;
-
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.ObjectUtils;
@@ -77,84 +75,102 @@ import org.jfree.chart.util.SerialUtils;
 import org.jfree.data.Range;
 
 /**
-This class extends NumberAxis and handles cycling.
-
-Traditional representation of data in the range x0..x1
-<pre>
-|-------------------------|
-x0                       x1
-</pre>
-
-Here, the range bounds are at the axis extremities.
-With cyclic axis, however, the time is split in
-"cycles", or "time frames", or the same duration : the period.
-
-A cycle axis cannot by definition handle a larger interval
-than the period : <pre>x1 - x0 &gt;= period</pre>. Thus, at most a full
-period can be represented with such an axis.
-
-The cycle bound is the number between x0 and x1 which marks
-the beginning of new time frame:
-<pre>
-|---------------------|----------------------------|
-x0                   cb                           x1
-&lt;---previous cycle---&gt;&lt;-------current cycle--------&gt;
-</pre>
-
-It is actually a multiple of the period, plus optionally
-a start offset: <pre>cb = n * period + offset</pre>
-
-Thus, by definition, two consecutive cycle bounds
-period apart, which is precisely why it is called a
-period.
-
-The visual representation of a cyclic axis is like that:
-<pre>
-|----------------------------|---------------------|
-cb                         x1|x0                  cb
-&lt;-------current cycle--------&gt;&lt;---previous cycle---&gt;
-</pre>
-
-The cycle bound is at the axis ends, then current
-cycle is shown, then the last cycle. When using
-dynamic data, the visual effect is the current cycle
-erases the last cycle as x grows. Then, the next cycle
-bound is reached, and the process starts over, erasing
-the previous cycle.
-
-A Cyclic item renderer is provided to do exactly this.
-
+ * This class extends NumberAxis and handles cycling.
+ *
+ * Traditional representation of data in the range x0..x1
+ * <pre>
+ * |-------------------------|
+ * x0                       x1
+ * </pre>
+ *
+ * Here, the range bounds are at the axis extremities.
+ * With cyclic axis, however, the time is split in
+ * "cycles", or "time frames", or the same duration : the period.
+ *
+ * A cycle axis cannot by definition handle a larger interval
+ * than the period : <pre>x1 - x0 &gt;= period</pre>. Thus, at most a full
+ * period can be represented with such an axis.
+ *
+ * The cycle bound is the number between x0 and x1 which marks
+ * the beginning of new time frame:
+ * <pre>
+ * |---------------------|----------------------------|
+ * x0                   cb                           x1
+ * &lt;---previous cycle---&gt;&lt;-------current cycle--------&gt;
+ * </pre>
+ *
+ * It is actually a multiple of the period, plus optionally
+ * a start offset: <pre>cb = n * period + offset</pre>
+ *
+ * Thus, by definition, two consecutive cycle bounds
+ * period apart, which is precisely why it is called a
+ * period.
+ *
+ * The visual representation of a cyclic axis is like that:
+ * <pre>
+ * |----------------------------|---------------------|
+ * cb                         x1|x0                  cb
+ * &lt;-------current cycle--------&gt;&lt;---previous cycle---&gt;
+ * </pre>
+ *
+ * The cycle bound is at the axis ends, then current
+ * cycle is shown, then the last cycle. When using
+ * dynamic data, the visual effect is the current cycle
+ * erases the last cycle as x grows. Then, the next cycle
+ * bound is reached, and the process starts over, erasing
+ * the previous cycle.
+ *
+ * A Cyclic item renderer is provided to do exactly this.
  */
 public final class CyclicNumberAxis extends NumberAxis {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -7514160997164582554L;
 
-    /** The default axis line stroke. */
+    /**
+     * The default axis line stroke.
+     */
     public static Stroke DEFAULT_ADVANCE_LINE_STROKE = new BasicStroke(1.0f);
 
-    /** The default axis line paint. */
+    /**
+     * The default axis line paint.
+     */
     public static final Paint DEFAULT_ADVANCE_LINE_PAINT = Color.GRAY;
 
-    /** The offset. */
+    /**
+     * The offset.
+     */
     protected double offset;
 
-    /** The period.*/
+    /**
+     * The period.
+     */
     protected double period;
 
-    /** ??. */
+    /**
+     * ??.
+     */
     protected boolean boundMappedToLastCycle;
 
-    /** A flag that controls whether or not the advance line is visible. */
+    /**
+     * A flag that controls whether or not the advance line is visible.
+     */
     protected boolean advanceLineVisible;
 
-    /** The advance line stroke. */
+    /**
+     * The advance line stroke.
+     */
     protected transient Stroke advanceLineStroke = DEFAULT_ADVANCE_LINE_STROKE;
 
-    /** The advance line paint. */
+    /**
+     * The advance line paint.
+     */
     protected transient Paint advanceLinePaint;
 
     private transient boolean internalMarkerWhenTicksOverlap;
+
     private transient Tick internalMarkerCycleBoundTick;
 
     /**
@@ -209,7 +225,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return A boolean.
      */
     public boolean isAdvanceLineVisible() {
-        return this.advanceLineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,7 +235,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @param visible  the flag.
      */
     public void setAdvanceLineVisible(boolean visible) {
-        this.advanceLineVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,7 +245,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The paint (never <code>null</code>).
      */
     public Paint getAdvanceLinePaint() {
-        return this.advanceLinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,8 +255,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @param paint  the paint (<code>null</code> not permitted).
      */
     public void setAdvanceLinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.advanceLinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,8 +265,9 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The stroke (never <code>null</code>).
      */
     public Stroke getAdvanceLineStroke() {
-        return this.advanceLineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     /**
      * The advance line is the line drawn at the limit of the current cycle,
      * when erasing the previous cycle.
@@ -259,8 +275,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @param stroke  the stroke (<code>null</code> not permitted).
      */
     public void setAdvanceLineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.advanceLineStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,7 +293,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      *         (default)
      */
     public boolean isBoundMappedToLastCycle() {
-        return this.boundMappedToLastCycle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,7 +310,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      *        the last cycle.
      */
     public void setBoundMappedToLastCycle(boolean boundMappedToLastCycle) {
-        this.boundMappedToLastCycle = boundMappedToLastCycle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,20 +321,9 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @param dataArea  the data area.
      * @param edge  the side of the rectangle on which the axis is displayed.
      */
-    protected void selectHorizontalAutoTickUnit(Graphics2D g2, 
-            Rectangle2D drawArea, Rectangle2D dataArea, RectangleEdge edge) {
-
-        double tickLabelWidth
-            = estimateMaximumTickLabelWidth(g2, getTickUnit());
-
-        // Compute number of labels
-        double n = getRange().getLength()
-                   * tickLabelWidth / dataArea.getWidth();
-
-        setTickUnit((NumberTickUnit) getStandardTickUnits()
-                .getCeilingTickUnit(n), false, false);
-
-     }
+    protected void selectHorizontalAutoTickUnit(Graphics2D g2, Rectangle2D drawArea, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Selects a tick unit when the axis is displayed vertically.
@@ -329,20 +333,9 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @param dataArea  the data area.
      * @param edge  the side of the rectangle on which the axis is displayed.
      */
-    protected void selectVerticalAutoTickUnit(Graphics2D g2, 
-            Rectangle2D drawArea, Rectangle2D dataArea, RectangleEdge edge) {
-
-        double tickLabelWidth
-                = estimateMaximumTickLabelWidth(g2, getTickUnit());
-
-        // Compute number of labels
-        double n = getRange().getLength()
-                   * tickLabelWidth / dataArea.getHeight();
-
-        setTickUnit((NumberTickUnit) getStandardTickUnits()
-                .getCeilingTickUnit(n), false, false);
-
-     }
+    protected void selectVerticalAutoTickUnit(Graphics2D g2, Rectangle2D drawArea, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * A special Number tick that also hold information about the cycle bound
@@ -352,7 +345,9 @@ public final class CyclicNumberAxis extends NumberAxis {
      */
     protected static class CycleBoundTick extends NumberTick {
 
-        /** Map to last cycle. */
+        /**
+         * Map to last cycle.
+         */
         public boolean mapToLastCycle;
 
         /**
@@ -365,9 +360,7 @@ public final class CyclicNumberAxis extends NumberAxis {
          * @param rotationAnchor  the rotation anchor.
          * @param angle  the rotation angle.
          */
-        public CycleBoundTick(boolean mapToLastCycle, Number number,
-                              String label, TextAnchor textAnchor,
-                              TextAnchor rotationAnchor, double angle) {
+        public CycleBoundTick(boolean mapToLastCycle, Number number, String label, TextAnchor textAnchor, TextAnchor rotationAnchor, double angle) {
             super(number, label, textAnchor, rotationAnchor, angle);
             this.mapToLastCycle = mapToLastCycle;
         }
@@ -384,22 +377,9 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The anchor point.
      */
     @Override
-    protected float[] calculateAnchorPoint(ValueTick tick, double cursor,
-            Rectangle2D dataArea, RectangleEdge edge) {
-        if (tick instanceof CycleBoundTick) {
-            boolean mapsav = this.boundMappedToLastCycle;
-            this.boundMappedToLastCycle
-                = ((CycleBoundTick) tick).mapToLastCycle;
-            float[] ret = super.calculateAnchorPoint(
-                tick, cursor, dataArea, edge
-            );
-            this.boundMappedToLastCycle = mapsav;
-            return ret;
-        }
-        return super.calculateAnchorPoint(tick, cursor, dataArea, edge);
+    protected float[] calculateAnchorPoint(ValueTick tick, double cursor, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     /**
      * Builds a list of ticks for the axis.  This method is called when the
@@ -412,144 +392,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return A list of ticks.
      */
     @Override
-    protected List<ValueTick> refreshTicksHorizontal(Graphics2D g2,
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        List<ValueTick> result = new java.util.ArrayList<ValueTick>();
-
-        Font tickLabelFont = getTickLabelFont();
-        g2.setFont(tickLabelFont);
-
-        if (isAutoTickUnitSelection()) {
-            selectAutoTickUnit(g2, dataArea, edge);
-        }
-
-        double unit = getTickUnit().getSize();
-        double cycleBound = getCycleBound();
-        double currentTickValue = Math.ceil(cycleBound / unit) * unit;
-        double upperValue = getRange().getUpperBound();
-        boolean cycled = false;
-
-        boolean boundMapping = this.boundMappedToLastCycle;
-        this.boundMappedToLastCycle = false;
-
-        CycleBoundTick lastTick = null;
-        float lastX = 0.0f;
-
-        if (upperValue == cycleBound) {
-            currentTickValue = calculateLowestVisibleTickValue();
-            cycled = true;
-            this.boundMappedToLastCycle = true;
-        }
-
-        while (currentTickValue <= upperValue) {
-
-            // Cycle when necessary
-            boolean cyclenow = false;
-            if ((currentTickValue + unit > upperValue) && !cycled) {
-                cyclenow = true;
-            }
-
-            double xx = valueToJava2D(currentTickValue, dataArea, edge);
-            String tickLabel;
-            NumberFormat formatter = getNumberFormatOverride();
-            if (formatter != null) {
-                tickLabel = formatter.format(currentTickValue);
-            }
-            else {
-                tickLabel = getTickUnit().valueToString(currentTickValue);
-            }
-            float x = (float) xx;
-            TextAnchor anchor;
-            TextAnchor rotationAnchor;
-            double angle = 0.0;
-            if (isVerticalTickLabels()) {
-                if (edge == RectangleEdge.TOP) {
-                    angle = Math.PI / 2.0;
-                }
-                else {
-                    angle = -Math.PI / 2.0;
-                }
-                anchor = TextAnchor.CENTER_RIGHT;
-                // If tick overlap when cycling, update last tick too
-                if ((lastTick != null) && (lastX == x)
-                        && (currentTickValue != cycleBound)) {
-                    anchor = isInverted()
-                        ? TextAnchor.TOP_RIGHT : TextAnchor.BOTTOM_RIGHT;
-                    result.remove(result.size() - 1);
-                    result.add(new CycleBoundTick(
-                        this.boundMappedToLastCycle, lastTick.getNumber(),
-                        lastTick.getText(), anchor, anchor,
-                        lastTick.getAngle())
-                    );
-                    this.internalMarkerWhenTicksOverlap = true;
-                    anchor = isInverted()
-                        ? TextAnchor.BOTTOM_RIGHT : TextAnchor.TOP_RIGHT;
-                }
-                rotationAnchor = anchor;
-            }
-            else {
-                if (edge == RectangleEdge.TOP) {
-                    anchor = TextAnchor.BOTTOM_CENTER;
-                    if ((lastTick != null) && (lastX == x)
-                            && (currentTickValue != cycleBound)) {
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_LEFT : TextAnchor.BOTTOM_RIGHT;
-                        result.remove(result.size() - 1);
-                        result.add(new CycleBoundTick(
-                            this.boundMappedToLastCycle, lastTick.getNumber(),
-                            lastTick.getText(), anchor, anchor,
-                            lastTick.getAngle())
-                        );
-                        this.internalMarkerWhenTicksOverlap = true;
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_RIGHT : TextAnchor.BOTTOM_LEFT;
-                    }
-                    rotationAnchor = anchor;
-                }
-                else {
-                    anchor = TextAnchor.TOP_CENTER;
-                    if ((lastTick != null) && (lastX == x)
-                            && (currentTickValue != cycleBound)) {
-                        anchor = isInverted()
-                            ? TextAnchor.TOP_LEFT : TextAnchor.TOP_RIGHT;
-                        result.remove(result.size() - 1);
-                        result.add(new CycleBoundTick(
-                            this.boundMappedToLastCycle, lastTick.getNumber(),
-                            lastTick.getText(), anchor, anchor,
-                            lastTick.getAngle())
-                        );
-                        this.internalMarkerWhenTicksOverlap = true;
-                        anchor = isInverted()
-                            ? TextAnchor.TOP_RIGHT : TextAnchor.TOP_LEFT;
-                    }
-                    rotationAnchor = anchor;
-                }
-            }
-
-            CycleBoundTick tick = new CycleBoundTick(
-                    this.boundMappedToLastCycle, currentTickValue, tickLabel, 
-                    anchor, rotationAnchor, angle);
-            if (currentTickValue == cycleBound) {
-                this.internalMarkerCycleBoundTick = tick;
-            }
-            result.add(tick);
-            lastTick = tick;
-            lastX = x;
-
-            currentTickValue += unit;
-
-            if (cyclenow) {
-                currentTickValue = calculateLowestVisibleTickValue();
-                upperValue = cycleBound;
-                cycled = true;
-                this.boundMappedToLastCycle = true;
-            }
-
-        }
-        this.boundMappedToLastCycle = boundMapping;
-        return result;
-
+    protected List<ValueTick> refreshTicksHorizontal(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -562,164 +406,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      *
      * @return A list of ticks.
      */
-    protected List<ValueTick> refreshVerticalTicks(Graphics2D g2,
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        List<ValueTick> result = new java.util.ArrayList<ValueTick>();
-        result.clear();
-
-        Font tickLabelFont = getTickLabelFont();
-        g2.setFont(tickLabelFont);
-        if (isAutoTickUnitSelection()) {
-            selectAutoTickUnit(g2, dataArea, edge);
-        }
-
-        double unit = getTickUnit().getSize();
-        double cycleBound = getCycleBound();
-        double currentTickValue = Math.ceil(cycleBound / unit) * unit;
-        double upperValue = getRange().getUpperBound();
-        boolean cycled = false;
-
-        boolean boundMapping = this.boundMappedToLastCycle;
-        this.boundMappedToLastCycle = true;
-
-        NumberTick lastTick = null;
-        float lastY = 0.0f;
-
-        if (upperValue == cycleBound) {
-            currentTickValue = calculateLowestVisibleTickValue();
-            cycled = true;
-            this.boundMappedToLastCycle = true;
-        }
-
-        while (currentTickValue <= upperValue) {
-
-            // Cycle when necessary
-            boolean cyclenow = false;
-            if ((currentTickValue + unit > upperValue) && !cycled) {
-                cyclenow = true;
-            }
-
-            double yy = valueToJava2D(currentTickValue, dataArea, edge);
-            String tickLabel;
-            NumberFormat formatter = getNumberFormatOverride();
-            if (formatter != null) {
-                tickLabel = formatter.format(currentTickValue);
-            }
-            else {
-                tickLabel = getTickUnit().valueToString(currentTickValue);
-            }
-
-            float y = (float) yy;
-            TextAnchor anchor;
-            TextAnchor rotationAnchor;
-            double angle = 0.0;
-            if (isVerticalTickLabels()) {
-
-                if (edge == RectangleEdge.LEFT) {
-                    anchor = TextAnchor.BOTTOM_CENTER;
-                    if ((lastTick != null) && (lastY == y)
-                            && (currentTickValue != cycleBound)) {
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_LEFT : TextAnchor.BOTTOM_RIGHT;
-                        result.remove(result.size() - 1);
-                        result.add(new CycleBoundTick(
-                            this.boundMappedToLastCycle, lastTick.getNumber(),
-                            lastTick.getText(), anchor, anchor,
-                            lastTick.getAngle())
-                        );
-                        this.internalMarkerWhenTicksOverlap = true;
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_RIGHT : TextAnchor.BOTTOM_LEFT;
-                    }
-                    rotationAnchor = anchor;
-                    angle = -Math.PI / 2.0;
-                }
-                else {
-                    anchor = TextAnchor.BOTTOM_CENTER;
-                    if ((lastTick != null) && (lastY == y)
-                            && (currentTickValue != cycleBound)) {
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_RIGHT : TextAnchor.BOTTOM_LEFT;
-                        result.remove(result.size() - 1);
-                        result.add(new CycleBoundTick(
-                            this.boundMappedToLastCycle, lastTick.getNumber(),
-                            lastTick.getText(), anchor, anchor,
-                            lastTick.getAngle())
-                        );
-                        this.internalMarkerWhenTicksOverlap = true;
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_LEFT : TextAnchor.BOTTOM_RIGHT;
-                    }
-                    rotationAnchor = anchor;
-                    angle = Math.PI / 2.0;
-                }
-            }
-            else {
-                if (edge == RectangleEdge.LEFT) {
-                    anchor = TextAnchor.CENTER_RIGHT;
-                    if ((lastTick != null) && (lastY == y)
-                            && (currentTickValue != cycleBound)) {
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_RIGHT : TextAnchor.TOP_RIGHT;
-                        result.remove(result.size() - 1);
-                        result.add(new CycleBoundTick(
-                            this.boundMappedToLastCycle, lastTick.getNumber(),
-                            lastTick.getText(), anchor, anchor,
-                            lastTick.getAngle())
-                        );
-                        this.internalMarkerWhenTicksOverlap = true;
-                        anchor = isInverted()
-                            ? TextAnchor.TOP_RIGHT : TextAnchor.BOTTOM_RIGHT;
-                    }
-                    rotationAnchor = anchor;
-                }
-                else {
-                    anchor = TextAnchor.CENTER_LEFT;
-                    if ((lastTick != null) && (lastY == y)
-                            && (currentTickValue != cycleBound)) {
-                        anchor = isInverted()
-                            ? TextAnchor.BOTTOM_LEFT : TextAnchor.TOP_LEFT;
-                        result.remove(result.size() - 1);
-                        result.add(new CycleBoundTick(
-                            this.boundMappedToLastCycle, lastTick.getNumber(),
-                            lastTick.getText(), anchor, anchor,
-                            lastTick.getAngle())
-                        );
-                        this.internalMarkerWhenTicksOverlap = true;
-                        anchor = isInverted()
-                            ? TextAnchor.TOP_LEFT : TextAnchor.BOTTOM_LEFT;
-                    }
-                    rotationAnchor = anchor;
-                }
-            }
-
-            CycleBoundTick tick = new CycleBoundTick(
-                    this.boundMappedToLastCycle, currentTickValue, tickLabel, 
-                    anchor, rotationAnchor, angle);
-            if (currentTickValue == cycleBound) {
-                this.internalMarkerCycleBoundTick = tick;
-            }
-            result.add(tick);
-            lastTick = tick;
-            lastY = y;
-
-            if (currentTickValue == cycleBound) {
-                this.internalMarkerCycleBoundTick = tick;
-            }
-
-            currentTickValue += unit;
-
-            if (cyclenow) {
-                currentTickValue = calculateLowestVisibleTickValue();
-                upperValue = cycleBound;
-                cycled = true;
-                this.boundMappedToLastCycle = false;
-            }
-
-        }
-        this.boundMappedToLastCycle = boundMapping;
-        return result;
+    protected List<ValueTick> refreshVerticalTicks(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -732,42 +420,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The data value.
      */
     @Override
-    public double java2DToValue(double java2DValue, Rectangle2D dataArea,
-                                RectangleEdge edge) {
-        Range range = getRange();
-
-        double vmax = range.getUpperBound();
-        double vp = getCycleBound();
-
-        double jmin = 0.0;
-        double jmax = 0.0;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            jmin = dataArea.getMinX();
-            jmax = dataArea.getMaxX();
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            jmin = dataArea.getMaxY();
-            jmax = dataArea.getMinY();
-        }
-
-        if (isInverted()) {
-            double jbreak = jmax - (vmax - vp) * (jmax - jmin) / this.period;
-            if (java2DValue >= jbreak) {
-                return vp + (jmax - java2DValue) * this.period / (jmax - jmin);
-            }
-            else {
-                return vp - (java2DValue - jmin) * this.period / (jmax - jmin);
-            }
-        }
-        else {
-            double jbreak = (vmax - vp) * (jmax - jmin) / this.period + jmin;
-            if (java2DValue <= jbreak) {
-                return vp + (java2DValue - jmin) * this.period / (jmax - jmin);
-            }
-            else {
-                return vp - (jmax - java2DValue) * this.period / (jmax - jmin);
-            }
-        }
+    public double java2DToValue(double java2DValue, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -780,52 +434,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The Java 2D value.
      */
     @Override
-    public double valueToJava2D(double value, Rectangle2D dataArea,
-                                RectangleEdge edge) {
-        Range range = getRange();
-
-        double vmin = range.getLowerBound();
-        double vmax = range.getUpperBound();
-        double vp = getCycleBound();
-
-        if ((value < vmin) || (value > vmax)) {
-            return Double.NaN;
-        }
-
-
-        double jmin = 0.0;
-        double jmax = 0.0;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            jmin = dataArea.getMinX();
-            jmax = dataArea.getMaxX();
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            jmax = dataArea.getMinY();
-            jmin = dataArea.getMaxY();
-        }
-
-        if (isInverted()) {
-            if (value == vp) {
-                return this.boundMappedToLastCycle ? jmin : jmax;
-            }
-            else if (value > vp) {
-                return jmax - (value - vp) * (jmax - jmin) / this.period;
-            }
-            else {
-                return jmin + (vp - value) * (jmax - jmin) / this.period;
-            }
-        }
-        else {
-            if (value == vp) {
-                return this.boundMappedToLastCycle ? jmax : jmin;
-            }
-            else if (value >= vp) {
-                return jmin + (value - vp) * (jmax - jmin) / this.period;
-            }
-            else {
-                return jmax - (vp - value) * (jmax - jmin) / this.period;
-            }
-        }
+    public double valueToJava2D(double value, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -835,7 +445,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      */
     @Override
     public void centerRange(double value) {
-        setRange(value - this.period / 2.0, value + this.period / 2.0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -851,10 +461,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      */
     @Override
     public void setAutoRangeMinimumSize(double size, boolean notify) {
-        if (size > this.period) {
-            this.period = size;
-        }
-        super.setAutoRangeMinimumSize(size, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -867,8 +474,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      */
     @Override
     public void setFixedAutoRange(double length) {
-        this.period = length;
-        super.setFixedAutoRange(length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -882,13 +488,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @see org.jfree.chart.axis.ValueAxis#setRange(Range, boolean, boolean)
      */
     @Override
-    public void setRange(Range range, boolean turnOffAutoRange,
-                         boolean notify) {
-        double size = range.getUpperBound() - range.getLowerBound();
-        if (size > this.period) {
-            this.period = size;
-        }
-        super.setRange(range, turnOffAutoRange, notify);
+    public void setRange(Range range, boolean turnOffAutoRange, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -902,9 +503,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The cycle bound.
      */
     public double getCycleBound() {
-        return Math.floor(
-                (getRange().getUpperBound() - this.offset) / this.period) 
-                * this.period + this.offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -917,7 +516,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @see #getCycleBound()
      */
     public double getOffset() {
-        return this.offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -930,7 +529,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @see #getCycleBound()
      */
     public void setOffset(double offset) {
-        this.offset = offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -943,7 +542,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @see #getCycleBound()
      */
     public double getPeriod() {
-        return this.period;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -956,7 +555,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @see #getCycleBound()
      */
     public void setPeriod(double period) {
-        this.period = period;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -971,48 +570,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The axis state.
      */
     @Override
-    protected AxisState drawTickMarksAndLabels(Graphics2D g2, double cursor,
-            Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge) {
-        this.internalMarkerWhenTicksOverlap = false;
-        AxisState ret = super.drawTickMarksAndLabels(g2, cursor, plotArea,
-                dataArea, edge);
-
-        // continue and separate the labels only if necessary
-        if (!this.internalMarkerWhenTicksOverlap) {
-            return ret;
-        }
-
-        double ol;
-        FontMetrics fm = g2.getFontMetrics(getTickLabelFont());
-        if (isVerticalTickLabels()) {
-            ol = fm.getMaxAdvance();
-        }
-        else {
-            ol = fm.getHeight();
-        }
-
-        double il = 0;
-        if (isTickMarksVisible()) {
-            float xx = (float) valueToJava2D(getRange().getUpperBound(),
-                    dataArea, edge);
-            Line2D mark = null;
-            g2.setStroke(getTickMarkStroke());
-            g2.setPaint(getTickMarkPaint());
-            if (edge == RectangleEdge.LEFT) {
-                mark = new Line2D.Double(cursor - ol, xx, cursor + il, xx);
-            }
-            else if (edge == RectangleEdge.RIGHT) {
-                mark = new Line2D.Double(cursor + ol, xx, cursor - il, xx);
-            }
-            else if (edge == RectangleEdge.TOP) {
-                mark = new Line2D.Double(xx, cursor - ol, xx, cursor + il);
-            }
-            else if (edge == RectangleEdge.BOTTOM) {
-                mark = new Line2D.Double(xx, cursor + ol, xx, cursor - il);
-            }
-            g2.draw(mark);
-        }
-        return ret;
+    protected AxisState drawTickMarksAndLabels(Graphics2D g2, double cursor, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1029,37 +588,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The axis state (never <code>null</code>).
      */
     @Override
-    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea,
-            Rectangle2D dataArea, RectangleEdge edge, 
-            PlotRenderingInfo plotState) {
-
-        AxisState ret = super.draw(g2, cursor, plotArea, dataArea, edge, 
-                plotState);
-        if (isAdvanceLineVisible()) {
-            double xx = valueToJava2D(getRange().getUpperBound(), dataArea, 
-                    edge);
-            Line2D mark = null;
-            g2.setStroke(getAdvanceLineStroke());
-            g2.setPaint(getAdvanceLinePaint());
-            if (edge == RectangleEdge.LEFT) {
-                mark = new Line2D.Double(cursor, xx, 
-                        cursor + dataArea.getWidth(), xx);
-            }
-            else if (edge == RectangleEdge.RIGHT) {
-                mark = new Line2D.Double(cursor - dataArea.getWidth(), xx, 
-                        cursor, xx);
-            }
-            else if (edge == RectangleEdge.TOP) {
-                mark = new Line2D.Double(xx, cursor + dataArea.getHeight(), 
-                        xx, cursor);
-            }
-            else if (edge == RectangleEdge.BOTTOM) {
-                mark = new Line2D.Double(xx, cursor, xx, cursor 
-                        - dataArea.getHeight());
-            }
-            g2.draw(mark);
-        }
-        return ret;
+    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1075,38 +605,8 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @return The reserved space.
      */
     @Override
-    public AxisSpace reserveSpace(Graphics2D g2, Plot plot, 
-            Rectangle2D plotArea, RectangleEdge edge, AxisSpace space) {
-
-        this.internalMarkerCycleBoundTick = null;
-        AxisSpace ret = super.reserveSpace(g2, plot, plotArea, edge, space);
-        if (this.internalMarkerCycleBoundTick == null) {
-            return ret;
-        }
-
-        FontMetrics fm = g2.getFontMetrics(getTickLabelFont());
-        Rectangle2D r = TextUtilities.getTextBounds(
-                this.internalMarkerCycleBoundTick.getText(), g2, fm);
-
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            if (isVerticalTickLabels()) {
-                space.add(r.getHeight() / 2, RectangleEdge.RIGHT);
-            }
-            else {
-                space.add(r.getWidth() / 2, RectangleEdge.RIGHT);
-            }
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            if (isVerticalTickLabels()) {
-                space.add(r.getWidth() / 2, RectangleEdge.TOP);
-            }
-            else {
-                space.add(r.getHeight() / 2, RectangleEdge.TOP);
-            }
-        }
-
-        return ret;
-
+    public AxisSpace reserveSpace(Graphics2D g2, Plot plot, Rectangle2D plotArea, RectangleEdge edge, AxisSpace space) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1130,8 +630,7 @@ public final class CyclicNumberAxis extends NumberAxis {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream) throws IOException, 
-            ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.advanceLinePaint = SerialUtils.readPaint(stream);
         this.advanceLineStroke = SerialUtils.readStroke(stream);
@@ -1146,36 +645,6 @@ public final class CyclicNumberAxis extends NumberAxis {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CyclicNumberAxis)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        CyclicNumberAxis that = (CyclicNumberAxis) obj;
-        if (this.period != that.period) {
-            return false;
-        }
-        if (this.offset != that.offset) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.advanceLinePaint,
-                that.advanceLinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.advanceLineStroke,
-                that.advanceLineStroke)) {
-            return false;
-        }
-        if (this.advanceLineVisible != that.advanceLineVisible) {
-            return false;
-        }
-        if (this.boundMappedToLastCycle != that.boundMappedToLastCycle) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

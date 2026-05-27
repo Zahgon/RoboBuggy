@@ -28,14 +28,9 @@ import org.junit.runners.model.Statement;
  * @since 4.7
  */
 public abstract class Verifier implements TestRule {
+
     public Statement apply(final Statement base, Description description) {
-        return new Statement() {
-            @Override
-            public void evaluate() throws Throwable {
-                base.evaluate();
-                verify();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,5 +38,6 @@ public abstract class Verifier implements TestRule {
      * exception to indicate that verification failed.
      */
     protected void verify() throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -44,12 +44,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.xy.XYDataset;
 
@@ -57,13 +55,16 @@ import org.jfree.data.xy.XYDataset;
  * A tool tip generator that stores custom tooltips. The dataset passed into
  * the generateToolTip method is ignored.
  */
-public class CustomXYToolTipGenerator implements XYToolTipGenerator,
-        Cloneable, PublicCloneable, Serializable {
+public class CustomXYToolTipGenerator implements XYToolTipGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8636030004670141362L;
 
-    /** Storage for the tooltip lists. */
+    /**
+     * Storage for the tooltip lists.
+     */
     private List<List<String>> toolTipSeries = new java.util.ArrayList<List<String>>();
 
     /**
@@ -79,7 +80,7 @@ public class CustomXYToolTipGenerator implements XYToolTipGenerator,
      * @return The list count.
      */
     public int getListCount() {
-        return this.toolTipSeries.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,13 +91,7 @@ public class CustomXYToolTipGenerator implements XYToolTipGenerator,
      * @return The tooltip count.
      */
     public int getToolTipCount(int list) {
-
-        int result = 0;
-        List<String> tooltips = this.toolTipSeries.get(list);
-        if (tooltips != null) {
-            result = tooltips.size();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,19 +103,7 @@ public class CustomXYToolTipGenerator implements XYToolTipGenerator,
      * @return The tool tip text.
      */
     public String getToolTipText(int series, int item) {
-
-        String result = null;
-
-        if (series < getListCount()) {
-            List<String> tooltips = this.toolTipSeries.get(series);
-            if (tooltips != null) {
-                if (item < tooltips.size()) {
-                    result = tooltips.get(item);
-                }
-            }
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +112,7 @@ public class CustomXYToolTipGenerator implements XYToolTipGenerator,
      * @param toolTips  the list of tool tips.
      */
     public void addToolTipSeries(List<String> toolTips) {
-        this.toolTipSeries.add(toolTips);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +126,7 @@ public class CustomXYToolTipGenerator implements XYToolTipGenerator,
      */
     @Override
     public String generateToolTip(XYDataset data, int series, int item) {
-        return getToolTipText(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,15 +138,9 @@ public class CustomXYToolTipGenerator implements XYToolTipGenerator,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-
-        CustomXYToolTipGenerator clone
-            = (CustomXYToolTipGenerator) super.clone();
-        if (this.toolTipSeries != null) {
-            clone.toolTipSeries = new java.util.ArrayList<List<String>>(this.toolTipSeries);
-        }
-        return clone;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     /**
      * Tests if this object is equal to another.
      *
@@ -173,31 +150,6 @@ public class CustomXYToolTipGenerator implements XYToolTipGenerator,
      */
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) {
-            return true;
-        }
-
-        if (obj instanceof CustomXYToolTipGenerator) {
-            CustomXYToolTipGenerator generator = (CustomXYToolTipGenerator) obj;
-            boolean result = true;
-            for (int series = 0; series < getListCount(); series++) {
-                for (int item = 0; item < getToolTipCount(series); item++) {
-                    String t1 = getToolTipText(series, item);
-                    String t2 = generator.getToolTipText(series, item);
-                    if (t1 != null) {
-                        result = result && t1.equals(t2);
-                    }
-                    else {
-                        result = result && (t2 == null);
-                    }
-                }
-            }
-            return result;
-        }
-
-        return false;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

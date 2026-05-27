@@ -2,7 +2,6 @@ package org.junit.experimental.theories.internal;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.junit.experimental.theories.ParameterSignature;
 import org.junit.experimental.theories.ParameterSupplier;
 import org.junit.experimental.theories.PotentialAssignment;
@@ -17,14 +16,6 @@ public class EnumSupplier extends ParameterSupplier {
 
     @Override
     public List<PotentialAssignment> getValueSources(ParameterSignature sig) {
-        Object[] enumValues = enumType.getEnumConstants();
-        
-        List<PotentialAssignment> assignments = new ArrayList<PotentialAssignment>();
-        for (Object value : enumValues) {
-            assignments.add(PotentialAssignment.forValue(value.toString(), value));
-        }
-        
-        return assignments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

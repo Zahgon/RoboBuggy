@@ -31,8 +31,7 @@ public final class Throwables {
      * @since 4.12
      */
     public static Exception rethrowAsException(Throwable e) throws Exception {
-        Throwables.<Exception>rethrow(e);
-        return null; // we never get here
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")

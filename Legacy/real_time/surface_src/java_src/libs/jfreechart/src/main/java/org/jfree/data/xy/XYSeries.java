@@ -77,7 +77,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  * 
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -98,17 +97,22 @@ import org.jfree.data.general.SeriesException;
  */
 public class XYSeries extends Series implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -5908509288197150436L;
 
     // In version 0.9.12, in response to several developer requests, I changed
     // the 'data' attribute from 'private' to 'protected', so that others can
     // make subclasses that work directly with the underlying data structure.
-
-    /** Storage for the data items in the series. */
+    /**
+     * Storage for the data items in the series.
+     */
     protected List<XYDataItem> data;
 
-    /** The maximum number of items for the series. */
+    /**
+     * The maximum number of items for the series.
+     */
     private int maximumItemCount = Integer.MAX_VALUE;
 
     /**
@@ -117,19 +121,29 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      */
     private boolean autoSort;
 
-    /** A flag that controls whether or not duplicate x-values are allowed. */
+    /**
+     * A flag that controls whether or not duplicate x-values are allowed.
+     */
     private boolean allowDuplicateXValues;
 
-    /** The lowest x-value in the series, excluding Double.NaN values. */
+    /**
+     * The lowest x-value in the series, excluding Double.NaN values.
+     */
     private double minX;
 
-    /** The highest x-value in the series, excluding Double.NaN values. */
+    /**
+     * The highest x-value in the series, excluding Double.NaN values.
+     */
     private double maxX;
 
-    /** The lowest y-value in the series, excluding Double.NaN values. */
+    /**
+     * The lowest y-value in the series, excluding Double.NaN values.
+     */
     private double minY;
 
-    /** The highest y-value in the series, excluding Double.NaN values. */
+    /**
+     * The highest y-value in the series, excluding Double.NaN values.
+     */
     private double maxY;
 
     /**
@@ -165,8 +179,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @param allowDuplicateXValues  a flag that controls whether duplicate
      *                               x-values are allowed.
      */
-    public XYSeries(Comparable key, boolean autoSort,
-            boolean allowDuplicateXValues) {
+    public XYSeries(Comparable key, boolean autoSort, boolean allowDuplicateXValues) {
         super(key);
         this.data = new java.util.ArrayList<XYDataItem>();
         this.autoSort = autoSort;
@@ -189,7 +202,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.13
      */
     public double getMinX() {
-        return this.minX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,7 +217,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.13
      */
     public double getMaxX() {
-        return this.maxX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,7 +232,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.13
      */
     public double getMinY() {
-        return this.minY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,7 +247,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.13
      */
     public double getMaxY() {
-        return this.maxY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,12 +329,12 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean getAutoSort() {
-        return this.autoSort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a flag that controls whether duplicate x-values are allowed.
-     * The default value is {@code true}.  This flag can only be set in the 
+     * The default value is {@code true}.  This flag can only be set in the
      * constructor.  When it is set to {@code false}, an exception will be
      * thrown if you attempt to add an item with an x-value that already exists
      * in the series.
@@ -329,7 +342,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean getAllowDuplicateXValues() {
-        return this.allowDuplicateXValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,7 +354,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public int getItemCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,7 +364,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return The list of data items.
      */
     public List<XYDataItem> getItems() {
-        return Collections.unmodifiableList(this.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,7 +376,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @see #setMaximumItemCount(int)
      */
     public int getMaximumItemCount() {
-        return this.maximumItemCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,13 +394,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @param maximum  the maximum number of items for the series.
      */
     public void setMaximumItemCount(int maximum) {
-        this.maximumItemCount = maximum;
-        int remove = this.data.size() - maximum;
-        if (remove > 0) {
-            this.data.subList(0, remove).clear();
-            findBoundsByIteration();
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,8 +404,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @param item  the (x, y) item (<code>null</code> not permitted).
      */
     public void add(XYDataItem item) {
-        // argument checking delegated...
-        add(item, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -409,7 +415,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @param y  the y value.
      */
     public void add(double x, double y) {
-        add(new Double(x), new Double(y), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +429,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *                listeners.
      */
     public void add(double x, double y, boolean notify) {
-        add(new Double(x), new Double(y), notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,7 +441,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @param y  the y value (<code>null</code> permitted).
      */
     public void add(double x, Number y) {
-        add(new Double(x), y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -450,7 +456,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *                listeners.
      */
     public void add(double x, Number y, boolean notify) {
-        add(new Double(x), y, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -468,8 +474,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *     <code>allowDuplicateXValues</code> flag is not set for this series.
      */
     public void add(Number x, Number y) {
-        // argument checking delegated...
-        add(x, y, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -486,9 +491,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *                listeners.
      */
     public void add(Number x, Number y, boolean notify) {
-        // delegate argument checking to XYDataItem...
-        XYDataItem item = new XYDataItem(x, y);
-        add(item, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,49 +504,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *                listeners.
      */
     public void add(XYDataItem item, boolean notify) {
-        ParamChecks.nullNotPermitted(item, "item");
-        item = item.copy();
-        if (this.autoSort) {
-            int index = Collections.binarySearch(this.data, item);
-            if (index < 0) {
-                this.data.add(-index - 1, item);
-            } else {
-                if (this.allowDuplicateXValues) {
-                    // need to make sure we are adding *after* any duplicates
-                    int size = this.data.size();
-                    while (index < size && item.compareTo(
-                            this.data.get(index)) == 0) {
-                        index++;
-                    }
-                    if (index < this.data.size()) {
-                        this.data.add(index, item);
-                    } else {
-                        this.data.add(item);
-                    }
-                } else {
-                    throw new SeriesException("X-value already exists.");
-                }
-            }
-        }
-        else {
-            if (!this.allowDuplicateXValues) {
-                // can't allow duplicate values, so we need to check whether
-                // there is an item with the given x-value already
-                int index = indexOf(item.getX());
-                if (index >= 0) {
-                    throw new SeriesException("X-value already exists.");
-                }
-            }
-            this.data.add(item);
-        }
-        updateBoundsForAddedItem(item);
-        if (getItemCount() > this.maximumItemCount) {
-            XYDataItem removed = this.data.remove(0);
-            updateBoundsForRemovedItem(removed);
-        }
-        if (notify) {
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -554,9 +515,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @param end  the end index (zero-based).
      */
     public void delete(int start, int end) {
-        this.data.subList(start, end + 1).clear();
-        findBoundsByIteration();
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -568,10 +527,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return The item removed.
      */
     public XYDataItem remove(int index) {
-        XYDataItem removed = this.data.remove(index);
-        updateBoundsForRemovedItem(removed);
-        fireSeriesChanged();
-        return removed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -581,11 +537,11 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * could remove any one of the items with that x-value.
      *
      * @param x  the x-value.
-
+     *
      * @return The item removed.
      */
     public XYDataItem remove(Number x) {
-        return remove(indexOf(x));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -593,14 +549,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * {@link SeriesChangeEvent} to all registered listeners.
      */
     public void clear() {
-        if (this.data.size() > 0) {
-            this.data.clear();
-            this.minX = Double.NaN;
-            this.maxX = Double.NaN;
-            this.minY = Double.NaN;
-            this.maxY = Double.NaN;
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -611,8 +560,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return The data item with the specified index.
      */
     public XYDataItem getDataItem(int index) {
-        XYDataItem item = this.data.get(index);
-        return item.copy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -625,7 +573,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     XYDataItem getRawDataItem(int index) {
-        return this.data.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -636,7 +584,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return The x-value (never <code>null</code>).
      */
     public Number getX(int index) {
-        return getRawDataItem(index).getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -647,7 +595,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return The y-value (possibly <code>null</code>).
      */
     public Number getY(int index) {
-        return getRawDataItem(index).getY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -698,24 +646,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.1
      */
     public void updateByIndex(int index, Number y) {
-        XYDataItem item = getRawDataItem(index);
-        // figure out if we need to iterate through all the y-values
-        boolean iterate = false;
-        double oldY = item.getYValue();
-        if (!Double.isNaN(oldY)) {
-            iterate = oldY <= this.minY || oldY >= this.maxY;
-        }
-        item.setY(y);
-
-        if (iterate) {
-            findBoundsByIteration();
-        }
-        else if (y != null) {
-            double yy = y.doubleValue();
-            this.minY = minIgnoreNaN(this.minY, yy);
-            this.maxY = maxIgnoreNaN(this.maxY, yy);
-        }
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -728,11 +659,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *         x-value.
      */
     public void update(Number x, Number y) {
-        int index = indexOf(x);
-        if (index < 0) {
-            throw new SeriesException("No observation for x = " + x);
-        }
-        updateByIndex(index, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -747,7 +674,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.10
      */
     public XYDataItem addOrUpdate(double x, double y) {
-        return addOrUpdate(new Double(x), new Double(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -761,8 +688,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *         item was overwritten.
      */
     public XYDataItem addOrUpdate(Number x, Number y) {
-        // defer argument checking
-        return addOrUpdate(new XYDataItem(x, y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -777,57 +703,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public XYDataItem addOrUpdate(XYDataItem item) {
-        ParamChecks.nullNotPermitted(item, "item");
-        if (this.allowDuplicateXValues) {
-            add(item);
-            return null;
-        }
-
-        // if we get to here, we know that duplicate X values are not permitted
-        XYDataItem overwritten = null;
-        int index = indexOf(item.getX());
-        if (index >= 0) {
-            XYDataItem existing = this.data.get(index);
-            overwritten = existing.copy();
-            // figure out if we need to iterate through all the y-values
-            boolean iterate = false;
-            double oldY = existing.getYValue();
-            if (!Double.isNaN(oldY)) {
-                iterate = oldY <= this.minY || oldY >= this.maxY;
-            }
-            existing.setY(item.getY());
-
-            if (iterate) {
-                findBoundsByIteration();
-            }
-            else if (item.getY() != null) {
-                double yy = item.getY().doubleValue();
-                this.minY = minIgnoreNaN(this.minY, yy);
-                this.maxY = maxIgnoreNaN(this.maxY, yy);
-            }
-        }
-        else {
-            // if the series is sorted, the negative index is a result from
-            // Collections.binarySearch() and tells us where to insert the
-            // new item...otherwise it will be just -1 and we should just
-            // append the value to the list...
-            item = item.copy();
-            if (this.autoSort) {
-                this.data.add(-index - 1, item);
-            }
-            else {
-                this.data.add(item);
-            }
-            updateBoundsForAddedItem(item);
-
-            // check if this addition will exceed the maximum item count...
-            if (getItemCount() > this.maximumItemCount) {
-                XYDataItem removed = this.data.remove(0);
-                updateBoundsForRemovedItem(removed);
-            }
-        }
-        fireSeriesChanged();
-        return overwritten;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -841,18 +717,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @return The index.
      */
     public int indexOf(Number x) {
-        if (this.autoSort) {
-            return Collections.binarySearch(this.data, new XYDataItem(x, null));
-        }
-        else {
-            for (int i = 0; i < this.data.size(); i++) {
-                XYDataItem item = this.data.get(i);
-                if (item.getX().equals(x)) {
-                    return i;
-                }
-            }
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -863,19 +728,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      * @since 1.0.4
      */
     public double[][] toArray() {
-        int itemCount = getItemCount();
-        double[][] result = new double[2][itemCount];
-        for (int i = 0; i < itemCount; i++) {
-            result[0][i] = this.getX(i).doubleValue();
-            Number y = getY(i);
-            if (y != null) {
-                result[1][i] = y.doubleValue();
-            }
-            else {
-                result[1][i] = Double.NaN;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -887,9 +740,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYSeries clone = (XYSeries) super.clone();
-        clone.data = ObjectUtils.deepClone(this.data);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -902,25 +753,8 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      *
      * @throws CloneNotSupportedException if there is a cloning problem.
      */
-    public XYSeries createCopy(int start, int end)
-            throws CloneNotSupportedException {
-
-        XYSeries copy = (XYSeries) super.clone();
-        copy.data = new java.util.ArrayList<XYDataItem>();
-        if (this.data.size() > 0) {
-            for (int index = start; index <= end; index++) {
-                XYDataItem item = this.data.get(index);
-                XYDataItem clone = (XYDataItem) item.clone();
-                try {
-                    copy.add(clone);
-                }
-                catch (SeriesException e) {
-                    throw new RuntimeException("Unable to add cloned data item.", e);
-                }
-            }
-        }
-        return copy;
-
+    public XYSeries createCopy(int start, int end) throws CloneNotSupportedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -933,29 +767,7 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYSeries)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        XYSeries that = (XYSeries) obj;
-        if (this.maximumItemCount != that.maximumItemCount) {
-            return false;
-        }
-        if (this.autoSort != that.autoSort) {
-            return false;
-        }
-        if (this.allowDuplicateXValues != that.allowDuplicateXValues) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.data, that.data)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -965,27 +777,6 @@ public class XYSeries extends Series implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        // it is too slow to look at every data item, so let's just look at
-        // the first, middle and last items...
-        int count = getItemCount();
-        if (count > 0) {
-            XYDataItem item = getRawDataItem(0);
-            result = 29 * result + item.hashCode();
-        }
-        if (count > 1) {
-            XYDataItem item = getRawDataItem(count - 1);
-            result = 29 * result + item.hashCode();
-        }
-        if (count > 2) {
-            XYDataItem item = getRawDataItem(count / 2);
-            result = 29 * result + item.hashCode();
-        }
-        result = 29 * result + this.maximumItemCount;
-        result = 29 * result + (this.autoSort ? 1 : 0);
-        result = 29 * result + (this.allowDuplicateXValues ? 1 : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

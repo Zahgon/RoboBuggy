@@ -40,11 +40,9 @@
  * 07-Oct-2002 : Fixed errors reported by Checkstyle (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import javax.swing.table.AbstractTableModel;
-
 import org.jfree.data.general.SeriesChangeEvent;
 import org.jfree.data.general.SeriesChangeListener;
 
@@ -52,19 +50,26 @@ import org.jfree.data.general.SeriesChangeListener;
  * Wrapper around a time series to convert it to a table model for use in
  * a <code>JTable</code>.
  */
-public class TimeSeriesTableModel extends AbstractTableModel
-        implements SeriesChangeListener {
+public class TimeSeriesTableModel extends AbstractTableModel implements SeriesChangeListener {
 
-    /** The series. */
+    /**
+     * The series.
+     */
     private TimeSeries series;
 
-    /** A flag that controls whether the series is editable. */
+    /**
+     * A flag that controls whether the series is editable.
+     */
     private boolean editable;
 
-    /** The new time period. */
+    /**
+     * The new time period.
+     */
     private RegularTimePeriod newTimePeriod;
 
-    /** The new value. */
+    /**
+     * The new value.
+     */
     private Number newValue;
 
     /**
@@ -103,7 +108,7 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public int getColumnCount() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,15 +120,7 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public Class getColumnClass(int column) {
-        if (column == 0) {
-            return String.class;
-        } else {
-            if (column == 1) {
-                return Double.class;
-            } else {
-                return null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,19 +132,7 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public String getColumnName(int column) {
-
-        if (column == 0) {
-            return "Period:";
-        }
-        else {
-            if (column == 1) {
-                return "Value:";
-            }
-            else {
-                return null;
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +142,7 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public int getRowCount() {
-        return this.series.getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,34 +155,7 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public Object getValueAt(int row, int column) {
-
-        if (row < this.series.getItemCount()) {
-            if (column == 0) {
-                return this.series.getTimePeriod(row);
-            }
-            else {
-                if (column == 1) {
-                    return this.series.getValue(row);
-                }
-                else {
-                    return null;
-                }
-            }
-        }
-        else {
-            if (column == 0) {
-                return this.newTimePeriod;
-            }
-            else {
-                if (column == 1) {
-                    return this.newValue;
-                }
-                else {
-                    return null;
-                }
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,15 +168,7 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public boolean isCellEditable(int row, int column) {
-        if (this.editable) {
-            if ((column == 0) || (column == 1)) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,30 +180,7 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public void setValueAt(Object value, int row, int column) {
-
-        if (row < this.series.getItemCount()) {
-
-            // update the time series appropriately
-            if (column == 1) {
-                try {
-                    Double v = Double.valueOf(value.toString());
-                    this.series.update(row, v);
-
-                }
-                catch (NumberFormatException nfe) {
-                    System.err.println("Number format exception");
-                }
-            }
-        }
-        else {
-            if (column == 0) {
-                // this.series.getClass().valueOf(value.toString());
-                this.newTimePeriod = null;
-            }
-            else if (column == 1) {
-                this.newValue = Double.valueOf(value.toString());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +191,6 @@ public class TimeSeriesTableModel extends AbstractTableModel
      */
     @Override
     public void seriesChanged(SeriesChangeEvent event) {
-        fireTableDataChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

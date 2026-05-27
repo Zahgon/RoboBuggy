@@ -17,47 +17,37 @@ public class ImuPanel extends RobobuggyGUIContainer {
 
             @Override
             public double getY(Message m) {
-                ImuMeasurement imuM = (ImuMeasurement) m;
-                return imuM.getYaw();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public double getX(Message m) {
-                ImuMeasurement imuM = (ImuMeasurement) m;
-                return imuM.getTimestamp().getTime();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }), 0.0, 0.0, .5, .5);
-
         this.addComponent(new RoboBuggyGraph("Pitch", NodeChannel.IMU.getMsgPath(), new RoboBuggyGraph.GetGraphValues() {
 
             @Override
             public double getY(Message m) {
-                ImuMeasurement imuM = (ImuMeasurement) m;
-                return imuM.getPitch();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public double getX(Message m) {
-                ImuMeasurement imuM = (ImuMeasurement) m;
-                return imuM.getTimestamp().getTime();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }), 0.5, 0.0, .5, .5);
-
         this.addComponent(new RoboBuggyGraph("Roll", NodeChannel.IMU.getMsgPath(), new RoboBuggyGraph.GetGraphValues() {
 
             @Override
             public double getY(Message m) {
-                ImuMeasurement imuM = (ImuMeasurement) m;
-                return imuM.getRoll();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public double getX(Message m) {
-                ImuMeasurement imuM = (ImuMeasurement) m;
-                return imuM.getTimestamp().getTime();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }), 0.0, 0.5, .5, .5);
-
     }
-
 }

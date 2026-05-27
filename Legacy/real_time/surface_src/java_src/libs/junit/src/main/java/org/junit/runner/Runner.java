@@ -20,6 +20,7 @@ import org.junit.runner.notification.RunNotifier;
  * @since 4.0
  */
 public abstract class Runner implements Describable {
+
     /*
      * (non-Javadoc)
      * @see org.junit.runner.Describable#getDescription()
@@ -38,6 +39,6 @@ public abstract class Runner implements Describable {
      * @return the number of tests to be run by the receiver
      */
     public int testCount() {
-        return getDescription().testCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

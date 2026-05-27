@@ -37,7 +37,6 @@
  * 23-Jan-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xml;
 
 import org.jfree.data.category.CategoryDataset;
@@ -51,7 +50,9 @@ import org.xml.sax.helpers.DefaultHandler;
  */
 public class CategoryDatasetHandler extends RootHandler implements DatasetTags {
 
-    /** The dataset under construction. */
+    /**
+     * The dataset under construction.
+     */
     private DefaultCategoryDataset dataset;
 
     /**
@@ -67,7 +68,7 @@ public class CategoryDatasetHandler extends RootHandler implements DatasetTags {
      * @return The dataset.
      */
     public CategoryDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +79,7 @@ public class CategoryDatasetHandler extends RootHandler implements DatasetTags {
      * @param value  the value.
      */
     public void addItem(Comparable rowKey, Comparable columnKey, Number value) {
-        this.dataset.addValue(value, rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,27 +93,8 @@ public class CategoryDatasetHandler extends RootHandler implements DatasetTags {
      * @throws SAXException for errors.
      */
     @Override
-    public void startElement(String namespaceURI,
-                             String localName,
-                             String qName,
-                             Attributes atts) throws SAXException {
-
-        DefaultHandler current = getCurrentHandler();
-        if (current != this) {
-            current.startElement(namespaceURI, localName, qName, atts);
-        }
-        else if (qName.equals(CATEGORYDATASET_TAG)) {
-            this.dataset = new DefaultCategoryDataset();
-        }
-        else if (qName.equals(SERIES_TAG)) {
-            CategorySeriesHandler subhandler = new CategorySeriesHandler(this);
-            getSubHandlers().push(subhandler);
-            subhandler.startElement(namespaceURI, localName, qName, atts);
-        }
-        else {
-            throw new SAXException("Element not recognised: " + qName);
-        }
-
+    public void startElement(String namespaceURI, String localName, String qName, Attributes atts) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,15 +107,7 @@ public class CategoryDatasetHandler extends RootHandler implements DatasetTags {
      * @throws SAXException for errors.
      */
     @Override
-    public void endElement(String namespaceURI,
-                           String localName,
-                           String qName) throws SAXException {
-
-        DefaultHandler current = getCurrentHandler();
-        if (current != this) {
-            current.endElement(namespaceURI, localName, qName);
-        }
-
+    public void endElement(String namespaceURI, String localName, String qName) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -44,11 +44,9 @@
  * 02-Feb-2007 : Removed author tags all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
-
 import org.jfree.data.general.Series;
 
 /**
@@ -57,10 +55,14 @@ import org.jfree.data.general.Series;
  */
 public class MatrixSeries extends Series implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7934188527308315704L;
 
-    /** Series matrix values */
+    /**
+     * Series matrix values
+     */
     protected double[][] data;
 
     /**
@@ -85,9 +87,8 @@ public class MatrixSeries extends Series implements Serializable {
      * @return The number of columns in this matrix series.
      */
     public int getColumnsCount() {
-        return this.data[0].length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Return the matrix item at the specified index.  Note that this method
@@ -100,14 +101,8 @@ public class MatrixSeries extends Series implements Serializable {
      * @see #get(int, int)
      */
     public Number getItem(int itemIndex) {
-        int i = getItemRow(itemIndex);
-        int j = getItemColumn(itemIndex);
-
-        Number n = get(i, j);
-
-        return n;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the column of the specified item.
@@ -117,10 +112,8 @@ public class MatrixSeries extends Series implements Serializable {
      * @return The column of the specified item.
      */
     public int getItemColumn(int itemIndex) {
-        //assert itemIndex >= 0 && itemIndex < getItemCount();
-        return itemIndex % getColumnsCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the number of items in the series.
@@ -129,9 +122,8 @@ public class MatrixSeries extends Series implements Serializable {
      */
     @Override
     public int getItemCount() {
-        return getRowCount() * getColumnsCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the row of the specified item.
@@ -141,10 +133,8 @@ public class MatrixSeries extends Series implements Serializable {
      * @return The row of the specified item.
      */
     public int getItemRow(int itemIndex) {
-        //assert itemIndex >= 0 && itemIndex < getItemCount();
-        return itemIndex / getColumnsCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the number of rows in this matrix series.
@@ -152,9 +142,8 @@ public class MatrixSeries extends Series implements Serializable {
      * @return The number of rows in this matrix series.
      */
     public int getRowCount() {
-        return this.data.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the value of the specified item in this matrix series.
@@ -168,9 +157,8 @@ public class MatrixSeries extends Series implements Serializable {
      * @see #update(int, int, double)
      */
     public double get(int i, int j) {
-        return this.data[i][j];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Updates the value of the specified item in this matrix series.
@@ -182,10 +170,8 @@ public class MatrixSeries extends Series implements Serializable {
      * @see #get(int, int)
      */
     public void update(int i, int j, double mij) {
-        this.data[i][j] = mij;
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Sets all matrix values to zero and sends a
@@ -193,15 +179,7 @@ public class MatrixSeries extends Series implements Serializable {
      * listeners.
      */
     public void zeroAll() {
-        int rows = getRowCount();
-        int columns = getColumnsCount();
-
-        for (int row = 0; row < rows; row++) {
-            for (int column = 0; column < columns; column++) {
-                this.data[row][column] = 0.0;
-            }
-        }
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,27 +191,6 @@ public class MatrixSeries extends Series implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MatrixSeries)) {
-            return false;
-        }
-        MatrixSeries that = (MatrixSeries) obj;
-        if (!(getRowCount() == that.getRowCount())) {
-            return false;
-        }
-        if (!(getColumnsCount() == that.getColumnsCount())) {
-            return false;
-        }
-        for (int r = 0; r < getRowCount(); r++) {
-            for (int c = 0; c < getColumnsCount(); c++) {
-                if (get(r, c) != that.get(r, c)) {
-                    return false;
-                }
-            }
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

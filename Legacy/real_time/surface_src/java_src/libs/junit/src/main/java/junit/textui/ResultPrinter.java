@@ -3,7 +3,6 @@ package junit.textui;
 import java.io.PrintStream;
 import java.text.NumberFormat;
 import java.util.Enumeration;
-
 import junit.framework.AssertionFailedError;
 import junit.framework.Test;
 import junit.framework.TestFailure;
@@ -12,7 +11,9 @@ import junit.framework.TestResult;
 import junit.runner.BaseTestRunner;
 
 public class ResultPrinter implements TestListener {
+
     PrintStream fWriter;
+
     int fColumn = 0;
 
     public ResultPrinter(PrintStream writer) {
@@ -20,75 +21,45 @@ public class ResultPrinter implements TestListener {
     }
 
     /* API for use by textui.TestRunner */
-
     synchronized void print(TestResult result, long runTime) {
-        printHeader(runTime);
-        printErrors(result);
-        printFailures(result);
-        printFooter(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void printWaitPrompt() {
-        getWriter().println();
-        getWriter().println("<RETURN> to continue");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Internal methods */
-
     protected void printHeader(long runTime) {
-        getWriter().println();
-        getWriter().println("Time: " + elapsedTimeAsString(runTime));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printErrors(TestResult result) {
-        printDefects(result.errors(), result.errorCount(), "error");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printFailures(TestResult result) {
-        printDefects(result.failures(), result.failureCount(), "failure");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printDefects(Enumeration<TestFailure> booBoos, int count, String type) {
-        if (count == 0) return;
-        if (count == 1) {
-            getWriter().println("There was " + count + " " + type + ":");
-        } else {
-            getWriter().println("There were " + count + " " + type + "s:");
-        }
-        for (int i = 1; booBoos.hasMoreElements(); i++) {
-            printDefect(booBoos.nextElement(), i);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void printDefect(TestFailure booBoo, int count) { // only public for testing purposes
-        printDefectHeader(booBoo, count);
-        printDefectTrace(booBoo);
+    public void printDefect(TestFailure booBoo, int count) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printDefectHeader(TestFailure booBoo, int count) {
-        // I feel like making this a println, then adding a line giving the throwable a chance to print something
-        // before we get to the stack trace.
-        getWriter().print(count + ") " + booBoo.failedTest());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printDefectTrace(TestFailure booBoo) {
-        getWriter().print(BaseTestRunner.getFilteredTrace(booBoo.trace()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printFooter(TestResult result) {
-        if (result.wasSuccessful()) {
-            getWriter().println();
-            getWriter().print("OK");
-            getWriter().println(" (" + result.runCount() + " test" + (result.runCount() == 1 ? "" : "s") + ")");
-
-        } else {
-            getWriter().println();
-            getWriter().println("FAILURES!!!");
-            getWriter().println("Tests run: " + result.runCount() +
-                    ",  Failures: " + result.failureCount() +
-                    ",  Errors: " + result.errorCount());
-        }
-        getWriter().println();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,42 +67,38 @@ public class ResultPrinter implements TestListener {
      * Duplicated from BaseTestRunner. Fix it.
      */
     protected String elapsedTimeAsString(long runTime) {
-        return NumberFormat.getInstance().format((double) runTime / 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrintStream getWriter() {
-        return fWriter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @see junit.framework.TestListener#addError(Test, Throwable)
      */
     public void addError(Test test, Throwable e) {
-        getWriter().print("E");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @see junit.framework.TestListener#addFailure(Test, AssertionFailedError)
      */
     public void addFailure(Test test, AssertionFailedError t) {
-        getWriter().print("F");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @see junit.framework.TestListener#endTest(Test)
      */
     public void endTest(Test test) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @see junit.framework.TestListener#startTest(Test)
      */
     public void startTest(Test test) {
-        getWriter().print(".");
-        if (fColumn++ >= 40) {
-            getWriter().println();
-            fColumn = 0;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

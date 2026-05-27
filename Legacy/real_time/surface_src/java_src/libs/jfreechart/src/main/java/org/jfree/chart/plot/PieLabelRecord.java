@@ -39,11 +39,9 @@
  * 21-Nov-2007 : Implemented equals() to shut up FindBugs (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.io.Serializable;
-
 import org.jfree.chart.text.TextBox;
 
 /**
@@ -52,28 +50,44 @@ import org.jfree.chart.text.TextBox;
  */
 public class PieLabelRecord implements Comparable, Serializable {
 
-    /** The section key. */
+    /**
+     * The section key.
+     */
     private Comparable key;
 
-    /** The angle of the centre of the section (in radians). */
+    /**
+     * The angle of the centre of the section (in radians).
+     */
     private double angle;
 
-    /** The base y-coordinate. */
+    /**
+     * The base y-coordinate.
+     */
     private double baseY;
 
-    /** The allocated y-coordinate. */
+    /**
+     * The allocated y-coordinate.
+     */
     private double allocatedY;
 
-    /** The label. */
+    /**
+     * The label.
+     */
     private TextBox label;
 
-    /** The label height. */
+    /**
+     * The label height.
+     */
     private double labelHeight;
 
-    /** The gap. */
+    /**
+     * The gap.
+     */
     private double gap;
 
-    /** The link percent. */
+    /**
+     * The link percent.
+     */
     private double linkPercent;
 
     /**
@@ -87,9 +101,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @param gap  the offset to the left.
      * @param linkPercent  the link percent.
      */
-    public PieLabelRecord(Comparable key, double angle, double baseY,
-                          TextBox label, double labelHeight, double gap,
-                          double linkPercent) {
+    public PieLabelRecord(Comparable key, double angle, double baseY, TextBox label, double labelHeight, double gap, double linkPercent) {
         this.key = key;
         this.angle = angle;
         this.baseY = baseY;
@@ -107,7 +119,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The base y-coordinate.
      */
     public double getBaseY() {
-        return this.baseY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +128,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @param base  the base y-coordinate.
      */
     public void setBaseY(double base) {
-        this.baseY = base;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +137,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The lower bound.
      */
     public double getLowerY() {
-        return this.allocatedY - this.labelHeight / 2.0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +146,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The upper bound.
      */
     public double getUpperY() {
-        return this.allocatedY + this.labelHeight / 2.0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +155,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The angle, in radians.
      */
     public double getAngle() {
-        return this.angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +164,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The key.
      */
     public Comparable getKey() {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,7 +173,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The label.
      */
     public TextBox getLabel() {
-        return this.label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,7 +183,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The label height (in Java2D units).
      */
     public double getLabelHeight() {
-        return this.labelHeight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +192,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The allocated y-coordinate.
      */
     public double getAllocatedY() {
-        return this.allocatedY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +201,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @param y  the y-coordinate.
      */
     public void setAllocatedY(double y) {
-        this.allocatedY = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +210,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The gap.
      */
     public double getGap() {
-        return this.gap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +219,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      * @return The link percent.
      */
     public double getLinkPercent() {
-        return this.linkPercent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,17 +231,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      */
     @Override
     public int compareTo(Object obj) {
-        int result = 0;
-        if (obj instanceof PieLabelRecord) {
-            PieLabelRecord plr = (PieLabelRecord) obj;
-            if (this.baseY < plr.baseY) {
-                result = -1;
-            }
-            else if (this.baseY > plr.baseY) {
-                result = 1;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,38 +243,7 @@ public class PieLabelRecord implements Comparable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof PieLabelRecord)) {
-            return false;
-        }
-        PieLabelRecord that = (PieLabelRecord) obj;
-        if (!this.key.equals(that.key)) {
-            return false;
-        }
-        if (this.angle != that.angle) {
-            return false;
-        }
-        if (this.gap != that.gap) {
-            return false;
-        }
-        if (this.allocatedY != that.allocatedY) {
-            return false;
-        }
-        if (this.baseY != that.baseY) {
-            return false;
-        }
-        if (this.labelHeight != that.labelHeight) {
-            return false;
-        }
-        if (this.linkPercent != that.linkPercent) {
-            return false;
-        }
-        if (!this.label.equals(that.label)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,6 +253,6 @@ public class PieLabelRecord implements Comparable, Serializable {
      */
     @Override
     public String toString() {
-        return this.baseY + ", " + this.key.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

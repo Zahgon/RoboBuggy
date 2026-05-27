@@ -38,7 +38,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
@@ -52,7 +51,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.ui.RectangleAnchor;
 import org.jfree.chart.util.PaintUtils;
@@ -68,16 +66,24 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class Crosshair implements Cloneable, PublicCloneable, Serializable {
 
-    /** Flag controlling visibility. */
+    /**
+     * Flag controlling visibility.
+     */
     private boolean visible;
 
-    /** The crosshair value. */
+    /**
+     * The crosshair value.
+     */
     private double value;
 
-    /** The paint for the crosshair line. */
+    /**
+     * The paint for the crosshair line.
+     */
     private transient Paint paint;
 
-    /** The stroke for the crosshair line. */
+    /**
+     * The stroke for the crosshair line.
+     */
     private transient Stroke stroke;
 
     /**
@@ -91,7 +97,9 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      */
     private RectangleAnchor labelAnchor;
 
-    /** A label generator. */
+    /**
+     * A label generator.
+     */
     private CrosshairLabelGenerator labelGenerator;
 
     /**
@@ -119,16 +127,24 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      */
     private transient Paint labelBackgroundPaint;
 
-    /** A flag that controls the visibility of the label outline. */
+    /**
+     * A flag that controls the visibility of the label outline.
+     */
     private boolean labelOutlineVisible;
 
-    /** The label outline stroke. */
+    /**
+     * The label outline stroke.
+     */
     private transient Stroke labelOutlineStroke;
 
-    /** The label outline paint. */
+    /**
+     * The label outline paint.
+     */
     private transient Paint labelOutlinePaint;
 
-    /** Property change support. */
+    /**
+     * Property change support.
+     */
     private transient PropertyChangeSupport pcs;
 
     /**
@@ -144,7 +160,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @param value  the value.
      */
     public Crosshair(double value) {
-       this(value, Color.BLACK, new BasicStroke(1.0f));
+        this(value, Color.BLACK, new BasicStroke(1.0f));
     }
 
     /**
@@ -188,7 +204,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setVisible(boolean)
      */
     public boolean isVisible() {
-        return this.visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,9 +217,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #isVisible()
      */
     public void setVisible(boolean visible) {
-        boolean old = this.visible;
-        this.visible = visible;
-        this.pcs.firePropertyChange("visible", old, visible);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +228,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setValue(double)
      */
     public double getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,9 +240,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getValue()
      */
     public void setValue(double value) {
-        Double oldValue = this.value;
-        this.value = value;
-        this.pcs.firePropertyChange("value", oldValue, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,7 +251,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setPaint(java.awt.Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,9 +263,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        Paint old = this.paint;
-        this.paint = paint;
-        this.pcs.firePropertyChange("paint", old, paint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +274,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setStroke(java.awt.Stroke)
      */
     public Stroke getStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,9 +286,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getStroke()
      */
     public void setStroke(Stroke stroke) {
-        Stroke old = this.stroke;
-        this.stroke = stroke;
-        this.pcs.firePropertyChange("stroke", old, stroke);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +298,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelVisible(boolean)
      */
     public boolean isLabelVisible() {
-        return this.labelVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,9 +311,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #isLabelVisible()
      */
     public void setLabelVisible(boolean visible) {
-        boolean old = this.labelVisible;
-        this.labelVisible = visible;
-        this.pcs.firePropertyChange("labelVisible", old, visible);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,7 +322,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelGenerator(org.jfree.chart.labels.CrosshairLabelGenerator)
      */
     public CrosshairLabelGenerator getLabelGenerator() {
-        return this.labelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,12 +334,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelGenerator()
      */
     public void setLabelGenerator(CrosshairLabelGenerator generator) {
-        if (generator == null) {
-            throw new IllegalArgumentException("Null 'generator' argument.");
-        }
-        CrosshairLabelGenerator old = this.labelGenerator;
-        this.labelGenerator = generator;
-        this.pcs.firePropertyChange("labelGenerator", old, generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,10 +342,10 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      *
      * @return the label anchor point (never <code>null</code>.
      *
-     * @see #setLabelAnchor(org.jfree.chart.ui.RectangleAnchor) 
+     * @see #setLabelAnchor(org.jfree.chart.ui.RectangleAnchor)
      */
     public RectangleAnchor getLabelAnchor() {
-        return this.labelAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,9 +357,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelAnchor()
      */
     public void setLabelAnchor(RectangleAnchor anchor) {
-        RectangleAnchor old = this.labelAnchor;
-        this.labelAnchor = anchor;
-        this.pcs.firePropertyChange("labelAnchor", old, anchor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,7 +368,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelXOffset(double)
      */
     public double getLabelXOffset() {
-        return this.labelXOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,9 +380,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelXOffset()
      */
     public void setLabelXOffset(double offset) {
-        Double old = this.labelXOffset;
-        this.labelXOffset = offset;
-        this.pcs.firePropertyChange("labelXOffset", old, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,7 +391,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelYOffset(double)
      */
     public double getLabelYOffset() {
-        return this.labelYOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -406,9 +403,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelYOffset()
      */
     public void setLabelYOffset(double offset) {
-        Double old = this.labelYOffset;
-        this.labelYOffset = offset;
-        this.pcs.firePropertyChange("labelYOffset", old, offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,7 +414,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelFont(java.awt.Font)
      */
     public Font getLabelFont() {
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,12 +426,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelFont()
      */
     public void setLabelFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        Font old = this.labelFont;
-        this.labelFont = font;
-        this.pcs.firePropertyChange("labelFont", old, font);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -447,7 +437,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelPaint
      */
     public Paint getLabelPaint() {
-        return this.labelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -459,12 +449,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelPaint()
      */
     public void setLabelPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        Paint old = this.labelPaint;
-        this.labelPaint = paint;
-        this.pcs.firePropertyChange("labelPaint", old, paint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -475,7 +460,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelBackgroundPaint(java.awt.Paint)
      */
     public Paint getLabelBackgroundPaint() {
-        return this.labelBackgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -487,9 +472,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelBackgroundPaint()
      */
     public void setLabelBackgroundPaint(Paint paint) {
-        Paint old = this.labelBackgroundPaint;
-        this.labelBackgroundPaint = paint;
-        this.pcs.firePropertyChange("labelBackgroundPaint", old, paint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -500,7 +483,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelOutlineVisible(boolean)
      */
     public boolean isLabelOutlineVisible() {
-        return this.labelOutlineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -513,9 +496,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #isLabelOutlineVisible()
      */
     public void setLabelOutlineVisible(boolean visible) {
-        boolean old = this.labelOutlineVisible;
-        this.labelOutlineVisible = visible;
-        this.pcs.firePropertyChange("labelOutlineVisible", old, visible);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -526,7 +507,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelOutlinePaint(java.awt.Paint)
      */
     public Paint getLabelOutlinePaint() {
-        return this.labelOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -538,12 +519,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelOutlinePaint()
      */
     public void setLabelOutlinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        Paint old = this.labelOutlinePaint;
-        this.labelOutlinePaint = paint;
-        this.pcs.firePropertyChange("labelOutlinePaint", old, paint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -554,7 +530,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #setLabelOutlineStroke(java.awt.Stroke)
      */
     public Stroke getLabelOutlineStroke() {
-        return this.labelOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -566,12 +542,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #getLabelOutlineStroke()
      */
     public void setLabelOutlineStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        Stroke old = this.labelOutlineStroke;
-        this.labelOutlineStroke = stroke;
-        this.pcs.firePropertyChange("labelOutlineStroke", old, stroke);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -583,61 +554,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Crosshair)) {
-            return false;
-        }
-        Crosshair that = (Crosshair) obj;
-        if (this.visible != that.visible) {
-            return false;
-        }
-        if (this.value != that.value) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!this.stroke.equals(that.stroke)) {
-            return false;
-        }
-        if (this.labelVisible != that.labelVisible) {
-            return false;
-        }
-        if (!this.labelGenerator.equals(that.labelGenerator)) {
-            return false;
-        }
-        if (!this.labelAnchor.equals(that.labelAnchor)) {
-            return false;
-        }
-        if (this.labelXOffset != that.labelXOffset) {
-            return false;
-        }
-        if (this.labelYOffset != that.labelYOffset) {
-            return false;
-        }
-        if (!this.labelFont.equals(that.labelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelPaint, that.labelPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelBackgroundPaint,
-                that.labelBackgroundPaint)) {
-            return false;
-        }
-        if (this.labelOutlineVisible != that.labelOutlineVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelOutlinePaint,
-                that.labelOutlinePaint)) {
-            return false;
-        }
-        if (!this.labelOutlineStroke.equals(that.labelOutlineStroke)) {
-            return false;
-        }
-        return true;  // can't find any difference
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -647,23 +564,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = HashUtils.hashCode(hash, this.visible);
-        hash = HashUtils.hashCode(hash, this.value);
-        hash = HashUtils.hashCode(hash, this.paint);
-        hash = HashUtils.hashCode(hash, this.stroke);
-        hash = HashUtils.hashCode(hash, this.labelVisible);
-        hash = HashUtils.hashCode(hash, this.labelAnchor);
-        hash = HashUtils.hashCode(hash, this.labelGenerator);
-        hash = HashUtils.hashCode(hash, this.labelXOffset);
-        hash = HashUtils.hashCode(hash, this.labelYOffset);
-        hash = HashUtils.hashCode(hash, this.labelFont);
-        hash = HashUtils.hashCode(hash, this.labelPaint);
-        hash = HashUtils.hashCode(hash, this.labelBackgroundPaint);
-        hash = HashUtils.hashCode(hash, this.labelOutlineVisible);
-        hash = HashUtils.hashCode(hash, this.labelOutlineStroke);
-        hash = HashUtils.hashCode(hash, this.labelOutlinePaint);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -671,13 +572,12 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      *
      * @return An independent copy of this instance.
      *
-     * @throws java.lang.CloneNotSupportedException if there is a problem 
+     * @throws java.lang.CloneNotSupportedException if there is a problem
      *     cloning.
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        // FIXME: clone generator
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -688,7 +588,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #removePropertyChangeListener(java.beans.PropertyChangeListener)
      */
     public void addPropertyChangeListener(PropertyChangeListener l) {
-        this.pcs.addPropertyChangeListener(l);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -699,7 +599,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @see #addPropertyChangeListener(java.beans.PropertyChangeListener)
      */
     public void removePropertyChangeListener(PropertyChangeListener l) {
-        this.pcs.removePropertyChangeListener(l);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -727,8 +627,7 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
         this.stroke = SerialUtils.readStroke(stream);
@@ -738,5 +637,4 @@ public class Crosshair implements Cloneable, PublicCloneable, Serializable {
         this.labelOutlinePaint = SerialUtils.readPaint(stream);
         this.pcs = new PropertyChangeSupport(this);
     }
-
 }

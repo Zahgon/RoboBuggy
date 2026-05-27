@@ -41,7 +41,6 @@
  * 27-Mar-2003 : Implemented Serializable (DG);
  *
  */
-
 package org.jfree.data.general;
 
 import java.io.Serializable;
@@ -50,10 +49,11 @@ import java.io.Serializable;
  * An abstract implementation of the {@link SeriesDataset} interface,
  * containing a mechanism for registering change listeners.
  */
-public abstract class AbstractSeriesDataset extends AbstractDataset
-        implements SeriesDataset, SeriesChangeListener, Serializable {
+public abstract class AbstractSeriesDataset extends AbstractDataset implements SeriesDataset, SeriesChangeListener, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6074996219705033171L;
 
     /**
@@ -95,13 +95,7 @@ public abstract class AbstractSeriesDataset extends AbstractDataset
      */
     @Override
     public int indexOf(Comparable seriesKey) {
-        int seriesCount = getSeriesCount();
-        for (int s = 0; s < seriesCount; s++) {
-           if (getSeriesKey(s).equals(seriesKey)) {
-               return s;
-           }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +105,6 @@ public abstract class AbstractSeriesDataset extends AbstractDataset
      */
     @Override
     public void seriesChanged(SeriesChangeEvent event) {
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

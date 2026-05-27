@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
 import org.junit.runner.Runner;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.InitializationError;
@@ -81,7 +80,7 @@ import org.junit.runners.parameterized.TestWithParameters;
  *      return Arrays.asList(new Object[][] { { 0, 0 }, { 1, 1 }, { 2, 1 },
  *                 { 3, 2 }, { 4, 3 }, { 5, 5 }, { 6, 8 } });
  *  }
- *  
+ *
  *  &#064;Parameter(0)
  *  public int fInput;
  *
@@ -101,7 +100,7 @@ import org.junit.runners.parameterized.TestWithParameters;
  *
  * <p>
  * The parameters can be provided as an array, too:
- * 
+ *
  * <pre>
  * &#064;Parameters
  * public static Object[][] data() {
@@ -109,7 +108,7 @@ import org.junit.runners.parameterized.TestWithParameters;
  * 			{ 5, 5 }, { 6, 8 } };
  * }
  * </pre>
- * 
+ *
  * <h3>Tests with single parameter</h3>
  * <p>
  * If your test needs a single parameter only, you don't have to wrap it with an
@@ -163,6 +162,7 @@ import org.junit.runners.parameterized.TestWithParameters;
  * @since 4.0
  */
 public class Parameterized extends Suite {
+
     /**
      * Annotation for a method which provides parameters to be injected into the
      * test class constructor by <code>Parameterized</code>. The method has to
@@ -171,6 +171,7 @@ public class Parameterized extends Suite {
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.METHOD)
     public static @interface Parameters {
+
         /**
          * Optional pattern to derive the test's name from the parameters. Use
          * numbers in braces to refer to the parameters or the additional data
@@ -202,6 +203,7 @@ public class Parameterized extends Suite {
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.FIELD)
     public static @interface Parameter {
+
         /**
          * Method that returns the index of the parameter in the array
          * returned by the method annotated by <code>Parameters</code>.
@@ -223,6 +225,7 @@ public class Parameterized extends Suite {
     @Inherited
     @Target(ElementType.TYPE)
     public @interface UseParametersRunnerFactory {
+
         /**
          * @return a {@link ParametersRunnerFactory} class (must have a default
          *         constructor)
@@ -241,38 +244,29 @@ public class Parameterized extends Suite {
      */
     public Parameterized(Class<?> klass) throws Throwable {
         super(klass, NO_RUNNERS);
-        ParametersRunnerFactory runnerFactory = getParametersRunnerFactory(
-                klass);
-        Parameters parameters = getParametersMethod().getAnnotation(
-                Parameters.class);
-        runners = Collections.unmodifiableList(createRunnersForParameters(
-                allParameters(), parameters.name(), runnerFactory));
+        ParametersRunnerFactory runnerFactory = getParametersRunnerFactory(klass);
+        Parameters parameters = getParametersMethod().getAnnotation(Parameters.class);
+        runners = Collections.unmodifiableList(createRunnersForParameters(allParameters(), parameters.name(), runnerFactory));
     }
 
-    private ParametersRunnerFactory getParametersRunnerFactory(Class<?> klass)
-            throws InstantiationException, IllegalAccessException {
-        UseParametersRunnerFactory annotation = klass
-                .getAnnotation(UseParametersRunnerFactory.class);
+    private ParametersRunnerFactory getParametersRunnerFactory(Class<?> klass) throws InstantiationException, IllegalAccessException {
+        UseParametersRunnerFactory annotation = klass.getAnnotation(UseParametersRunnerFactory.class);
         if (annotation == null) {
             return DEFAULT_FACTORY;
         } else {
-            Class<? extends ParametersRunnerFactory> factoryClass = annotation
-                    .value();
+            Class<? extends ParametersRunnerFactory> factoryClass = annotation.value();
             return factoryClass.newInstance();
         }
     }
 
     @Override
     protected List<Runner> getChildren() {
-        return runners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private TestWithParameters createTestWithNotNormalizedParameters(
-            String pattern, int index, Object parametersOrSingleParameter) {
-        Object[] parameters= (parametersOrSingleParameter instanceof Object[]) ? (Object[]) parametersOrSingleParameter
-            : new Object[] { parametersOrSingleParameter };
-        return createTestWithParameters(getTestClass(), pattern, index,
-                parameters);
+    private TestWithParameters createTestWithNotNormalizedParameters(String pattern, int index, Object parametersOrSingleParameter) {
+        Object[] parameters = (parametersOrSingleParameter instanceof Object[]) ? (Object[]) parametersOrSingleParameter : new Object[] { parametersOrSingleParameter };
+        return createTestWithParameters(getTestClass(), pattern, index, parameters);
     }
 
     @SuppressWarnings("unchecked")
@@ -288,30 +282,21 @@ public class Parameterized extends Suite {
     }
 
     private FrameworkMethod getParametersMethod() throws Exception {
-        List<FrameworkMethod> methods = getTestClass().getAnnotatedMethods(
-                Parameters.class);
+        List<FrameworkMethod> methods = getTestClass().getAnnotatedMethods(Parameters.class);
         for (FrameworkMethod each : methods) {
             if (each.isStatic() && each.isPublic()) {
                 return each;
             }
         }
-
-        throw new Exception("No public static parameters method on class "
-                + getTestClass().getName());
+        throw new Exception("No public static parameters method on class " + getTestClass().getName());
     }
 
-    private List<Runner> createRunnersForParameters(
-            Iterable<Object> allParameters, String namePattern,
-            ParametersRunnerFactory runnerFactory)
-            throws InitializationError,
-            Exception {
+    private List<Runner> createRunnersForParameters(Iterable<Object> allParameters, String namePattern, ParametersRunnerFactory runnerFactory) throws InitializationError, Exception {
         try {
-            List<TestWithParameters> tests = createTestsForParameters(
-                    allParameters, namePattern);
+            List<TestWithParameters> tests = createTestsForParameters(allParameters, namePattern);
             List<Runner> runners = new ArrayList<Runner>();
             for (TestWithParameters test : tests) {
-                runners.add(runnerFactory
-                        .createRunnerForTestWithParameters(test));
+                runners.add(runnerFactory.createRunnerForTestWithParameters(test));
             }
             return runners;
         } catch (ClassCastException e) {
@@ -319,14 +304,11 @@ public class Parameterized extends Suite {
         }
     }
 
-    private List<TestWithParameters> createTestsForParameters(
-            Iterable<Object> allParameters, String namePattern)
-            throws Exception {
+    private List<TestWithParameters> createTestsForParameters(Iterable<Object> allParameters, String namePattern) throws Exception {
         int i = 0;
         List<TestWithParameters> children = new ArrayList<TestWithParameters>();
         for (Object parametersOfSingleTest : allParameters) {
-            children.add(createTestWithNotNormalizedParameters(namePattern,
-                    i++, parametersOfSingleTest));
+            children.add(createTestWithNotNormalizedParameters(namePattern, i++, parametersOfSingleTest));
         }
         return children;
     }
@@ -334,18 +316,13 @@ public class Parameterized extends Suite {
     private Exception parametersMethodReturnedWrongType() throws Exception {
         String className = getTestClass().getName();
         String methodName = getParametersMethod().getName();
-        String message = MessageFormat.format(
-                "{0}.{1}() must return an Iterable of arrays.",
-                className, methodName);
+        String message = MessageFormat.format("{0}.{1}() must return an Iterable of arrays.", className, methodName);
         return new Exception(message);
     }
 
-    private static TestWithParameters createTestWithParameters(
-            TestClass testClass, String pattern, int index, Object[] parameters) {
-        String finalPattern = pattern.replaceAll("\\{index\\}",
-                Integer.toString(index));
+    private static TestWithParameters createTestWithParameters(TestClass testClass, String pattern, int index, Object[] parameters) {
+        String finalPattern = pattern.replaceAll("\\{index\\}", Integer.toString(index));
         String name = MessageFormat.format(finalPattern, parameters);
-        return new TestWithParameters("[" + name + "]", testClass,
-                Arrays.asList(parameters));
+        return new TestWithParameters("[" + name + "]", testClass, Arrays.asList(parameters));
     }
 }

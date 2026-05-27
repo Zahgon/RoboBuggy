@@ -41,14 +41,12 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.BorderLayout;
 import java.awt.Stroke;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
@@ -59,7 +57,9 @@ import javax.swing.JPanel;
  */
 public class StrokeChooserPanel extends JPanel {
 
-    /** A combo for selecting the stroke. */
+    /**
+     * A combo for selecting the stroke.
+     */
     private JComboBox selector;
 
     /**
@@ -84,13 +84,13 @@ public class StrokeChooserPanel extends JPanel {
         add(this.selector);
         // Changes due to focus problems!! DZ
         this.selector.addActionListener(new ActionListener() {
+
             @Override
             public void actionPerformed(final ActionEvent evt) {
-                getSelector().transferFocus();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
-
 
     /**
      * Returns the selector component.
@@ -98,7 +98,7 @@ public class StrokeChooserPanel extends JPanel {
      * @return Returns the selector.
      */
     protected final JComboBox getSelector() {
-        return this.selector;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +107,6 @@ public class StrokeChooserPanel extends JPanel {
      * @return The selected stroke (possibly <code>null</code>).
      */
     public Stroke getSelectedStroke() {
-        return (Stroke) this.selector.getSelectedItem();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

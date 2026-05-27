@@ -40,7 +40,6 @@
  * 22-Nov-2007 : Implemented hashCode() (DG)
  *
  */
-
 package org.jfree.chart.needle;
 
 import java.awt.Graphics2D;
@@ -52,17 +51,19 @@ import java.io.Serializable;
  * A needle that indicates wind direction, for use with the
  * {@link org.jfree.chart.plot.CompassPlot} class.
  */
-public class WindNeedle extends ArrowNeedle
-                                implements Cloneable, Serializable {
+public class WindNeedle extends ArrowNeedle implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -2861061368907167834L;
 
     /**
      * Default constructor.
      */
     public WindNeedle() {
-        super(false);  // isArrowAtTop
+        // isArrowAtTop
+        super(false);
     }
 
     /**
@@ -74,26 +75,8 @@ public class WindNeedle extends ArrowNeedle
      * @param angle  the angle.
      */
     @Override
-    protected void drawNeedle(Graphics2D g2, Rectangle2D plotArea,
-                              Point2D rotate, double angle) {
-
-        super.drawNeedle(g2, plotArea, rotate, angle);
-        if ((rotate != null) && (plotArea != null)) {
-
-            int spacing = getSize() * 3;
-            Rectangle2D newArea = new Rectangle2D.Double();
-
-            Point2D newRotate = rotate;
-            newArea.setRect(plotArea.getMinX() - spacing, plotArea.getMinY(),
-                    plotArea.getWidth(), plotArea.getHeight());
-            super.drawNeedle(g2, newArea, newRotate, angle);
-
-            newArea.setRect(plotArea.getMinX() + spacing,
-                    plotArea.getMinY(), plotArea.getWidth(),
-                    plotArea.getHeight());
-            super.drawNeedle(g2, newArea, newRotate, angle);
-
-        }
+    protected void drawNeedle(Graphics2D g2, Rectangle2D plotArea, Point2D rotate, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,16 +88,7 @@ public class WindNeedle extends ArrowNeedle
      */
     @Override
     public boolean equals(Object object) {
-        if (object == null) {
-            return false;
-        }
-        if (object == this) {
-            return true;
-        }
-        if (super.equals(object) && object instanceof WindNeedle) {
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,8 +98,6 @@ public class WindNeedle extends ArrowNeedle
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

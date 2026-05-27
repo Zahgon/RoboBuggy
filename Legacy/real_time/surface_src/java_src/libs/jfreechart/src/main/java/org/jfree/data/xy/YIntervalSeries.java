@@ -38,7 +38,6 @@
  * 20-Feb-2007 : Added getYHighValue() and getYLowValue() methods (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.data.ComparableObjectItem;
@@ -74,8 +73,7 @@ public class YIntervalSeries extends ComparableObjectSeries {
      * @param allowDuplicateXValues  a flag that controls whether duplicate
      *                               x-values are allowed.
      */
-    public YIntervalSeries(Comparable key, boolean autoSort,
-            boolean allowDuplicateXValues) {
+    public YIntervalSeries(Comparable key, boolean autoSort, boolean allowDuplicateXValues) {
         super(key, autoSort, allowDuplicateXValues);
     }
 
@@ -88,7 +86,7 @@ public class YIntervalSeries extends ComparableObjectSeries {
      * @param yHigh  the upper bound of the y-interval.
      */
     public void add(double x, double y, double yLow, double yHigh) {
-        super.add(new YIntervalDataItem(x, y, yLow, yHigh), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,8 +97,7 @@ public class YIntervalSeries extends ComparableObjectSeries {
      * @return The x-value (never <code>null</code>).
      */
     public Number getX(int index) {
-        YIntervalDataItem item = (YIntervalDataItem) getDataItem(index);
-        return item.getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,8 +108,7 @@ public class YIntervalSeries extends ComparableObjectSeries {
      * @return The y-value.
      */
     public double getYValue(int index) {
-        YIntervalDataItem item = (YIntervalDataItem) getDataItem(index);
-        return item.getYValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,8 +122,7 @@ public class YIntervalSeries extends ComparableObjectSeries {
      * @since 1.0.5
      */
     public double getYLowValue(int index) {
-        YIntervalDataItem item = (YIntervalDataItem) getDataItem(index);
-        return item.getYLowValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,8 +136,7 @@ public class YIntervalSeries extends ComparableObjectSeries {
      * @since 1.0.5
      */
     public double getYHighValue(int index) {
-        YIntervalDataItem item = (YIntervalDataItem) getDataItem(index);
-        return item.getYHighValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +148,6 @@ public class YIntervalSeries extends ComparableObjectSeries {
      */
     @Override
     public ComparableObjectItem getDataItem(int index) {
-        return super.getDataItem(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

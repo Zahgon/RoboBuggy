@@ -87,7 +87,6 @@
  * 23-Feb-2014 : Improve implementation of getRangeBounds() (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.beans.PropertyChangeEvent;
@@ -99,7 +98,6 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
 import java.util.TimeZone;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.data.DomainInfo;
@@ -119,17 +117,21 @@ import org.jfree.data.xy.XYRangeInfo;
  * {@link IntervalXYDataset} interface.  This makes it a convenient dataset for
  * use with the {@link org.jfree.chart.plot.XYPlot} class.
  */
-public class TimeSeriesCollection extends AbstractIntervalXYDataset
-        implements XYDataset, IntervalXYDataset, DomainInfo, XYDomainInfo,
-        XYRangeInfo, VetoableChangeListener, Serializable {
+public class TimeSeriesCollection extends AbstractIntervalXYDataset implements XYDataset, IntervalXYDataset, DomainInfo, XYDomainInfo, XYRangeInfo, VetoableChangeListener, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 834149929022371137L;
 
-    /** Storage for the time series. */
+    /**
+     * Storage for the time series.
+     */
     private List<TimeSeries> data;
 
-    /** A working calendar (to recycle) */
+    /**
+     * A working calendar (to recycle)
+     */
     private Calendar workingCalendar;
 
     /**
@@ -188,7 +190,6 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
             series.addChangeListener(this);
         }
         this.xPosition = TimePeriodAnchor.START;
-
     }
 
     /**
@@ -198,19 +199,19 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public DomainOrder getDomainOrder() {
-        return DomainOrder.ASCENDING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the position within each time period that is used for the X
      * value when the collection is used as an
-     * {@link org.jfree.data.xy.XYDataset}.  The default value is 
+     * {@link org.jfree.data.xy.XYDataset}.  The default value is
      * {@code TimePeriodAnchor.START}.
      *
      * @return The anchor position (never {@code null}).
      */
     public TimePeriodAnchor getXPosition() {
-        return this.xPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,9 +222,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @param anchor  the anchor position ({@code null} not permitted).
      */
     public void setXPosition(TimePeriodAnchor anchor) {
-        ParamChecks.nullNotPermitted(anchor, "anchor");
-        this.xPosition = anchor;
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +231,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The list (which is unmodifiable).
      */
     public List<TimeSeries> getSeries() {
-        return Collections.unmodifiableList(this.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +241,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,8 +255,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @since 1.0.6
      */
     public int indexOf(TimeSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        return this.data.indexOf(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,11 +266,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The series.
      */
     public TimeSeries getSeries(int series) {
-        if ((series < 0) || (series >= getSeriesCount())) {
-            throw new IllegalArgumentException(
-                "The 'series' argument is out of bounds (" + series + ").");
-        }
-        return this.data.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,14 +278,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The series with the given key.
      */
     public TimeSeries getSeries(Comparable key) {
-        TimeSeries result = null;
-        for (TimeSeries series : this.data) {
-           Comparable k = series.getKey();
-            if (k != null && k.equals(key)) {
-                result = series;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,31 +290,21 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        // check arguments...delegated
-        // fetch the series name...
-        return getSeries(series).getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the index of the series with the specified key, or -1 if no
      * series has that key.
-     * 
+     *
      * @param key  the key ({@code null} not permitted).
-     * 
+     *
      * @return The index.
-     * 
+     *
      * @since 1.0.17
      */
     public int getSeriesIndex(Comparable key) {
-        ParamChecks.nullNotPermitted(key, "key");
-        int seriesCount = getSeriesCount();
-        for (int i = 0; i < seriesCount; i++) {
-            TimeSeries series = (TimeSeries) this.data.get(i);
-            if (key.equals(series.getKey())) {
-                return i;
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,11 +314,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @param series  the series ({@code null} not permitted).
      */
     public void addSeries(TimeSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        this.data.add(series);
-        series.addChangeListener(this);
-        series.addVetoableChangeListener(this);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,11 +324,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @param series  the series ({@code null} not permitted).
      */
     public void removeSeries(TimeSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        this.data.remove(series);
-        series.removeChangeListener(this);
-        series.removeVetoableChangeListener(this);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,10 +333,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @param index  the series index (zero-based).
      */
     public void removeSeries(int index) {
-        TimeSeries series = getSeries(index);
-        if (series != null) {
-            removeSeries(series);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -375,18 +341,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * {@link DatasetChangeEvent} to all registered listeners.
      */
     public void removeAllSeries() {
-
-        // deregister the collection as a change listener to each series in the
-        // collection
-        for (TimeSeries series : this.data) {
-            series.removeChangeListener(this);
-            series.removeVetoableChangeListener(this);
-        }
-
-        // remove all the series from the collection and notify listeners.
-        this.data.clear();
-        fireDatasetChanged();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,7 +354,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return getSeries(series).getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -412,9 +367,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getXValue(int series, int item) {
-        TimeSeries s = this.data.get(series);
-        RegularTimePeriod period = s.getTimePeriod(item);
-        return getX(period);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -427,9 +380,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        TimeSeries ts = this.data.get(series);
-        RegularTimePeriod period = ts.getTimePeriod(item);
-        return getX(period);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -440,17 +391,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The x-value.
      */
     protected synchronized long getX(RegularTimePeriod period) {
-        long result = 0L;
-        if (this.xPosition == TimePeriodAnchor.START) {
-            result = period.getFirstMillisecond(this.workingCalendar);
-        }
-        else if (this.xPosition == TimePeriodAnchor.MIDDLE) {
-            result = period.getMiddleMillisecond(this.workingCalendar);
-        }
-        else if (this.xPosition == TimePeriodAnchor.END) {
-            result = period.getLastMillisecond(this.workingCalendar);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,9 +404,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public synchronized Number getStartX(int series, int item) {
-        TimeSeries ts = this.data.get(series);
-        return ts.getTimePeriod(item).getFirstMillisecond(
-                this.workingCalendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,9 +417,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public synchronized Number getEndX(int series, int item) {
-        TimeSeries ts = this.data.get(series);
-        return ts.getTimePeriod(item).getLastMillisecond(
-                this.workingCalendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -493,8 +430,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        TimeSeries ts = this.data.get(series);
-        return ts.getValue(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -507,7 +443,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -520,9 +456,8 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the indices of the two data items surrounding a particular
@@ -535,20 +470,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      *         the time.
      */
     public int[] getSurroundingItems(int series, long milliseconds) {
-        int[] result = new int[] {-1, -1};
-        TimeSeries timeSeries = getSeries(series);
-        for (int i = 0; i < timeSeries.getItemCount(); i++) {
-            Number x = getX(series, i);
-            long m = x.longValue();
-            if (m <= milliseconds) {
-                result[0] = i;
-            }
-            if (m >= milliseconds) {
-                result[1] = i;
-                break;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -561,12 +483,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getDomainLowerBound(boolean includeInterval) {
-        double result = Double.NaN;
-        Range r = getDomainBounds(includeInterval);
-        if (r != null) {
-            result = r.getLowerBound();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -579,12 +496,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getDomainUpperBound(boolean includeInterval) {
-        double result = Double.NaN;
-        Range r = getDomainBounds(includeInterval);
-        if (r != null) {
-            result = r.getUpperBound();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -597,24 +509,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Range getDomainBounds(boolean includeInterval) {
-        Range result = null;
-        for (TimeSeries series : this.data) {
-            int count = series.getItemCount();
-            if (count > 0) {
-                RegularTimePeriod start = series.getTimePeriod(0);
-                RegularTimePeriod end = series.getTimePeriod(count - 1);
-                Range temp;
-                if (!includeInterval) {
-                    temp = new Range(getX(start), getX(end));
-                } else {
-                    temp = new Range(
-                            start.getFirstMillisecond(this.workingCalendar),
-                            end.getLastMillisecond(this.workingCalendar));
-                }
-                result = Range.combine(result, temp);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -628,27 +523,8 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @since 1.0.13
      */
     @Override
-    public Range getDomainBounds(List<Comparable> visibleSeriesKeys,
-            boolean includeInterval) {
-        Range result = null;
-        for (Comparable seriesKey : visibleSeriesKeys) {
-            TimeSeries series = getSeries(seriesKey);
-            int count = series.getItemCount();
-            if (count > 0) {
-                RegularTimePeriod start = series.getTimePeriod(0);
-                RegularTimePeriod end = series.getTimePeriod(count - 1);
-                Range temp;
-                if (!includeInterval) {
-                    temp = new Range(getX(start), getX(end));
-                } else {
-                    temp = new Range(
-                            start.getFirstMillisecond(this.workingCalendar),
-                            end.getLastMillisecond(this.workingCalendar));
-                }
-                result = Range.combine(result, temp);
-            }
-        }
-        return result;
+    public Range getDomainBounds(List<Comparable> visibleSeriesKeys, boolean includeInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -661,11 +537,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @since 1.0.15
      */
     public Range getRangeBounds(boolean includeInterval) {
-        Range result = null;
-        for (TimeSeries series : this.data) {
-            result = Range.combineIgnoringNaN(result, series.findValueRange());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -680,47 +552,22 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      * @since 1.0.14
      */
     @Override
-    public Range getRangeBounds(List<Comparable> visibleSeriesKeys, 
-            Range xRange, boolean includeInterval) {
-        Range result = null;
-        for (Comparable seriesKey : visibleSeriesKeys) {
-            TimeSeries series = getSeries(seriesKey);
-            Range r = series.findValueRange(xRange, this.xPosition, 
-                    this.workingCalendar.getTimeZone());
-            result = Range.combineIgnoringNaN(result, r);
-        }
-        return result;
+    public Range getRangeBounds(List<Comparable> visibleSeriesKeys, Range xRange, boolean includeInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Receives notification that the key for one of the series in the 
-     * collection has changed, and vetos it if the key is already present in 
+     * Receives notification that the key for one of the series in the
+     * collection has changed, and vetos it if the key is already present in
      * the collection.
-     * 
+     *
      * @param e  the event.
-     * 
+     *
      * @since 1.0.17
      */
     @Override
-    public void vetoableChange(PropertyChangeEvent e)
-            throws PropertyVetoException {
-        // if it is not the series name, then we have no interest
-        if (!"Key".equals(e.getPropertyName())) {
-            return;
-        }
-        
-        // to be defensive, let's check that the source series does in fact
-        // belong to this collection
-        Series s = (Series) e.getSource();
-        if (getSeriesIndex(s.getKey()) == -1) {
-            throw new IllegalStateException("Receiving events from a series " +
-                    "that does not belong to this collection.");
-        }
-        // check if the new series name already exists for another series
-        Comparable key = (Comparable) e.getNewValue();
-        if (getSeriesIndex(key) >= 0) {
-            throw new PropertyVetoException("Duplicate key2", e);
-        }
+    public void vetoableChange(PropertyChangeEvent e) throws PropertyVetoException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -732,20 +579,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TimeSeriesCollection)) {
-            return false;
-        }
-        TimeSeriesCollection that = (TimeSeriesCollection) obj;
-        if (this.xPosition != that.xPosition) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.data, that.data)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -755,13 +589,7 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public int hashCode() {
-        int result;
-        result = this.data.hashCode();
-        result = 29 * result + (this.workingCalendar != null
-                ? this.workingCalendar.hashCode() : 0);
-        result = 29 * result + (this.xPosition != null
-                ? this.xPosition.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -769,15 +597,11 @@ public class TimeSeriesCollection extends AbstractIntervalXYDataset
      *
      * @return A clone.
      *
-     * @throws java.lang.CloneNotSupportedException if there is a problem 
+     * @throws java.lang.CloneNotSupportedException if there is a problem
      *     with cloning.
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        TimeSeriesCollection clone = (TimeSeriesCollection) super.clone();
-        clone.data = ObjectUtils.deepClone(this.data);
-        clone.workingCalendar = (Calendar) this.workingCalendar.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

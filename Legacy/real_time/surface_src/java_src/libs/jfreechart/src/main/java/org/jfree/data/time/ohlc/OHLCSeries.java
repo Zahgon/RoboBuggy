@@ -38,7 +38,6 @@
  * 17-Jun-2009 : Added remove(int) method (DG);
  *
  */
-
 package org.jfree.data.time.ohlc;
 
 import org.jfree.chart.util.ParamChecks;
@@ -74,8 +73,7 @@ public class OHLCSeries extends ComparableObjectSeries {
      * @return The time period.
      */
     public RegularTimePeriod getPeriod(int index) {
-        OHLCItem item = (OHLCItem) getDataItem(index);
-        return item.getPeriod();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +85,7 @@ public class OHLCSeries extends ComparableObjectSeries {
      */
     @Override
     public ComparableObjectItem getDataItem(int index) {
-        return super.getDataItem(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,30 +97,20 @@ public class OHLCSeries extends ComparableObjectSeries {
      * @param low  the low-value.
      * @param close  the close-value.
      */
-    public void add(RegularTimePeriod period, double open, double high,
-            double low, double close) {
-        if (getItemCount() > 0) {
-            OHLCItem item0 = (OHLCItem) this.getDataItem(0);
-            if (!period.getClass().equals(item0.getPeriod().getClass())) {
-                throw new IllegalArgumentException(
-                        "Can't mix RegularTimePeriod class types.");
-            }
-        }
-        super.add(new OHLCItem(period, open, high, low, close), true);
+    public void add(RegularTimePeriod period, double open, double high, double low, double close) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a data item to the series.  The values from the item passed to
      * this method will be copied into a new object.
-     * 
+     *
      * @param item  the item (<code>null</code> not permitted).
-     * 
+     *
      * @since 1.0.17
      */
     public void add(OHLCItem item) {
-        ParamChecks.nullNotPermitted(item, "item");
-        add(item.getPeriod(), item.getOpenValue(), item.getHighValue(),
-                item.getLowValue(), item.getCloseValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +122,6 @@ public class OHLCSeries extends ComparableObjectSeries {
      */
     @Override
     public ComparableObjectItem remove(int index) {
-        return super.remove(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

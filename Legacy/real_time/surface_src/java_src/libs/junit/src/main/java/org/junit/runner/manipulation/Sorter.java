@@ -1,7 +1,6 @@
 package org.junit.runner.manipulation;
 
 import java.util.Comparator;
-
 import org.junit.runner.Description;
 
 /**
@@ -11,12 +10,14 @@ import org.junit.runner.Description;
  * @since 4.0
  */
 public class Sorter implements Comparator<Description> {
+
     /**
      * NULL is a <code>Sorter</code> that leaves elements in an undefined order
      */
     public static final Sorter NULL = new Sorter(new Comparator<Description>() {
+
         public int compare(Description o1, Description o2) {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     });
 
@@ -36,13 +37,10 @@ public class Sorter implements Comparator<Description> {
      * Sorts the test in <code>runner</code> using <code>comparator</code>
      */
     public void apply(Object object) {
-        if (object instanceof Sortable) {
-            Sortable sortable = (Sortable) object;
-            sortable.sort(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int compare(Description o1, Description o2) {
-        return comparator.compare(o1, o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

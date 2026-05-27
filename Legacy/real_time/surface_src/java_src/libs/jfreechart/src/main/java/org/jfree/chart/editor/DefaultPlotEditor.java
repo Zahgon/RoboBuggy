@@ -44,7 +44,6 @@
  * 15-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.editor;
 
 import java.awt.BasicStroke;
@@ -55,7 +54,6 @@ import java.awt.Stroke;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -65,7 +63,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
-
 import org.jfree.chart.axis.Axis;
 import org.jfree.chart.drawable.BorderPainter;
 import org.jfree.chart.ui.LCBLayout;
@@ -89,18 +86,28 @@ import org.jfree.chart.util.ResourceBundleWrapper;
  */
 class DefaultPlotEditor extends JPanel implements ActionListener {
 
-    /** Orientation constants. */
-    private final static String[] orientationNames = {"Vertical", "Horizontal"};
+    /**
+     * Orientation constants.
+     */
+    private final static String[] orientationNames = { "Vertical", "Horizontal" };
+
     private final static int ORIENTATION_VERTICAL = 0;
+
     private final static int ORIENTATION_HORIZONTAL = 1;
 
-    /** The paint (color) used to fill the background of the plot. */
+    /**
+     * The paint (color) used to fill the background of the plot.
+     */
     private PaintSample backgroundPaintSample;
 
-    /** The stroke used to draw the outline of the plot. */
+    /**
+     * The stroke used to draw the outline of the plot.
+     */
     private StrokeSample outlineStrokeSample;
 
-    /** The paint (color) used to draw the outline of the plot. */
+    /**
+     * The paint (color) used to draw the outline of the plot.
+     */
     private PaintSample outlinePaintSample;
 
     /**
@@ -113,10 +120,14 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      */
     private DefaultAxisEditor rangeAxisPropertyPanel;
 
-    /** An array of stroke samples to choose from. */
+    /**
+     * An array of stroke samples to choose from.
+     */
     private StrokeSample[] availableStrokeSamples;
 
-    /** The insets for the plot. */
+    /**
+     * The insets for the plot.
+     */
     private RectangleInsets plotInsets;
 
     /**
@@ -131,7 +142,8 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      */
     private JComboBox orientationCombo;
 
-    /** Whether or not to draw lines between each data point (for
+    /**
+     * Whether or not to draw lines between each data point (for
      * <tt>LineAndShapeRenderer</tt>s and <tt>StandardXYItemRenderer</tt>s).
      */
     private Boolean drawLines;
@@ -141,7 +153,8 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      */
     private JCheckBox drawLinesCheckBox;
 
-    /** Whether or not to draw shapes at each data point (for
+    /**
+     * Whether or not to draw shapes at each data point (for
      * <tt>LineAndShapeRenderer</tt>s and <tt>StandardXYItemRenderer</tt>s).
      */
     private Boolean drawShapes;
@@ -151,10 +164,10 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      */
     private JCheckBox drawShapesCheckBox;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.editor.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.editor.LocalizationBundle");
 
     /**
      * Standard constructor - constructs a panel for editing the properties of
@@ -173,185 +186,11 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
     }
 
     protected JPanel createPlotPanel(Plot plot) {
-        this.plotInsets = plot.getInsets();
-        this.backgroundPaintSample = new PaintSample(Color.WHITE);
-        this.outlineStrokeSample = new StrokeSample(new BasicStroke(1.0f));
-        this.outlinePaintSample = new PaintSample(Color.WHITE);
-        if (plot instanceof CategoryPlot) {
-            this.plotOrientation = ((CategoryPlot) plot).getOrientation();
-        }
-        else if (plot instanceof XYPlot) {
-            this.plotOrientation = ((XYPlot) plot).getOrientation();
-        }
-        if (plot instanceof CategoryPlot) {
-            CategoryItemRenderer renderer = ((CategoryPlot) plot).getRenderer();
-            if (renderer instanceof LineAndShapeRenderer) {
-                LineAndShapeRenderer r = (LineAndShapeRenderer) renderer;
-                this.drawLines = r.getBaseLinesVisible();
-                this.drawShapes = r.getBaseShapesVisible();
-            }
-        }
-        else if (plot instanceof XYPlot) {
-            XYItemRenderer renderer = ((XYPlot) plot).getRenderer();
-            if (renderer instanceof StandardXYItemRenderer) {
-                StandardXYItemRenderer r = (StandardXYItemRenderer) renderer;
-                this.drawLines = r.getPlotLines();
-                this.drawShapes = r.getBaseShapesVisible();
-            }
-        }
-
-        setLayout(new BorderLayout());
-
-        this.availableStrokeSamples = new StrokeSample[4];
-        this.availableStrokeSamples[0] = new StrokeSample(null);
-        this.availableStrokeSamples[1] = new StrokeSample(
-                new BasicStroke(1.0f));
-        this.availableStrokeSamples[2] = new StrokeSample(
-                new BasicStroke(2.0f));
-        this.availableStrokeSamples[3] = new StrokeSample(
-                new BasicStroke(3.0f));
-
-        // create a panel for the settings...
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createEtchedBorder(), plot.getPlotType()
-                + localizationResources.getString(":")));
-
-        JPanel general = new JPanel(new BorderLayout());
-        general.setBorder(BorderFactory.createTitledBorder(
-                localizationResources.getString("General")));
-
-        JPanel interior = new JPanel(new LCBLayout(7));
-        interior.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
-
-//        interior.add(new JLabel(localizationResources.getString("Insets")));
-//        JButton button = new JButton(
-//            localizationResources.getString("Edit...")
-//        );
-//        button.setActionCommand("Insets");
-//        button.addActionListener(this);
-//
-//        this.insetsTextField = new InsetsTextField(this.plotInsets);
-//        this.insetsTextField.setEnabled(false);
-//        interior.add(this.insetsTextField);
-//        interior.add(button);
-
-        interior.add(new JLabel(localizationResources.getString(
-                "Outline_stroke")));
-        JButton button = new JButton(localizationResources.getString(
-                "Select..."));
-        button.setActionCommand("OutlineStroke");
-        button.addActionListener(this);
-        interior.add(this.outlineStrokeSample);
-        interior.add(button);
-
-        interior.add(new JLabel(localizationResources.getString(
-                "Outline_Paint")));
-        button = new JButton(localizationResources.getString("Select..."));
-        button.setActionCommand("OutlinePaint");
-        button.addActionListener(this);
-        interior.add(this.outlinePaintSample);
-        interior.add(button);
-
-        interior.add(new JLabel(localizationResources.getString(
-                "Background_paint")));
-        button = new JButton(localizationResources.getString("Select..."));
-        button.setActionCommand("BackgroundPaint");
-        button.addActionListener(this);
-        interior.add(this.backgroundPaintSample);
-        interior.add(button);
-
-        if (this.plotOrientation != null) {
-            boolean isVertical = this.plotOrientation.equals(
-                    PlotOrientation.VERTICAL);
-            int index = isVertical ? ORIENTATION_VERTICAL
-                    : ORIENTATION_HORIZONTAL;
-            interior.add(new JLabel(localizationResources.getString(
-                    "Orientation")));
-            this.orientationCombo = new JComboBox(orientationNames);
-            this.orientationCombo.setSelectedIndex(index);
-            this.orientationCombo.setActionCommand("Orientation");
-            this.orientationCombo.addActionListener(this);
-            interior.add(new JPanel());
-            interior.add(this.orientationCombo);
-        }
-
-        if (this.drawLines != null) {
-            interior.add(new JLabel(localizationResources.getString(
-                    "Draw_lines")));
-            this.drawLinesCheckBox = new JCheckBox();
-            this.drawLinesCheckBox.setSelected(this.drawLines);
-            this.drawLinesCheckBox.setActionCommand("DrawLines");
-            this.drawLinesCheckBox.addActionListener(this);
-            interior.add(new JPanel());
-            interior.add(this.drawLinesCheckBox);
-        }
-
-        if (this.drawShapes != null) {
-            interior.add(new JLabel(localizationResources.getString(
-                    "Draw_shapes")));
-            this.drawShapesCheckBox = new JCheckBox();
-            this.drawShapesCheckBox.setSelected(this.drawShapes);
-            this.drawShapesCheckBox.setActionCommand("DrawShapes");
-            this.drawShapesCheckBox.addActionListener(this);
-            interior.add(new JPanel());
-            interior.add(this.drawShapesCheckBox);
-        }
-
-        general.add(interior, BorderLayout.NORTH);
-
-        JPanel appearance = new JPanel(new BorderLayout());
-        appearance.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
-        appearance.add(general, BorderLayout.NORTH);
-
-        JTabbedPane tabs = createPlotTabs(plot);
-        tabs.add(localizationResources.getString("Appearance"), appearance);
-        panel.add(tabs);
-
-        return panel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected JTabbedPane createPlotTabs(Plot plot)
-    {
-        JTabbedPane tabs = new JTabbedPane();
-        tabs.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
-
-        Axis domainAxis = null;
-        if (plot instanceof CategoryPlot) {
-            domainAxis = ((CategoryPlot) plot).getDomainAxis();
-        }
-        else if (plot instanceof XYPlot) {
-            domainAxis = ((XYPlot) plot).getDomainAxis();
-        }
-        this.domainAxisPropertyPanel = DefaultAxisEditor.getInstance(
-                domainAxis);
-        if (this.domainAxisPropertyPanel != null) {
-            this.domainAxisPropertyPanel.setBorder(
-                    BorderFactory.createEmptyBorder(2, 2, 2, 2));
-            tabs.add(localizationResources.getString("Domain_Axis"),
-                    this.domainAxisPropertyPanel);
-        }
-
-        Axis rangeAxis = null;
-        if (plot instanceof CategoryPlot) {
-            rangeAxis = ((CategoryPlot) plot).getRangeAxis();
-        }
-        else if (plot instanceof XYPlot) {
-            rangeAxis = ((XYPlot) plot).getRangeAxis();
-        }
-        else if (plot instanceof PolarPlot) {
-            rangeAxis = ((PolarPlot) plot).getAxis();
-        }
-
-        this.rangeAxisPropertyPanel = DefaultAxisEditor.getInstance(rangeAxis);
-        if (this.rangeAxisPropertyPanel != null) {
-            this.rangeAxisPropertyPanel.setBorder(
-                    BorderFactory.createEmptyBorder(2, 2, 2, 2));
-            tabs.add(localizationResources.getString("Range_Axis"),
-                    this.rangeAxisPropertyPanel);
-        }
-
-        return tabs;
+    protected JTabbedPane createPlotTabs(Plot plot) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -360,10 +199,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * @return The current plot insets.
      */
     public RectangleInsets getPlotInsets() {
-        if (this.plotInsets == null) {
-            this.plotInsets = new RectangleInsets(0.0, 0.0, 0.0, 0.0);
-        }
-        return this.plotInsets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,7 +208,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * @return The current background paint.
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaintSample.getPaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,7 +217,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * @return The current outline stroke (possibly <code>null</code>).
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStrokeSample.getStroke();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,7 +226,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * @return The current outline paint.
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaintSample.getPaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -400,7 +236,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * @return A reference to a panel.
      */
     public DefaultAxisEditor getDomainAxisPropertyEditPanel() {
-        return this.domainAxisPropertyPanel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -410,7 +246,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * @return A reference to a panel.
      */
     public DefaultAxisEditor getRangeAxisPropertyEditPanel() {
-        return this.rangeAxisPropertyPanel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,28 +255,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      */
     @Override
     public void actionPerformed(ActionEvent event) {
-        String command = event.getActionCommand();
-        if (command.equals("BackgroundPaint")) {
-            attemptBackgroundPaintSelection();
-        }
-        else if (command.equals("OutlineStroke")) {
-            attemptOutlineStrokeSelection();
-        }
-        else if (command.equals("OutlinePaint")) {
-            attemptOutlinePaintSelection();
-        }
-//        else if (command.equals("Insets")) {
-//            editInsets();
-//        }
-        else if (command.equals("Orientation")) {
-            attemptOrientationSelection();
-        }
-        else if (command.equals("DrawLines")) {
-            attemptDrawLinesSelection();
-        }
-        else if (command.equals("DrawShapes")) {
-            attemptDrawShapesSelection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -448,8 +263,7 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      */
     private void attemptBackgroundPaintSelection() {
         Color c;
-        c = JColorChooser.showDialog(this, localizationResources.getString(
-                "Background_Color"), Color.BLUE);
+        c = JColorChooser.showDialog(this, localizationResources.getString("Background_Color"), Color.BLUE);
         if (c != null) {
             this.backgroundPaintSample.setPaint(c);
         }
@@ -459,12 +273,8 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * Allow the user to change the outline stroke.
      */
     private void attemptOutlineStrokeSelection() {
-        StrokeChooserPanel panel = new StrokeChooserPanel(
-                this.outlineStrokeSample, this.availableStrokeSamples);
-        int result = JOptionPane.showConfirmDialog(this, panel,
-                localizationResources.getString("Stroke_Selection"),
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-
+        StrokeChooserPanel panel = new StrokeChooserPanel(this.outlineStrokeSample, this.availableStrokeSamples);
+        int result = JOptionPane.showConfirmDialog(this, panel, localizationResources.getString("Stroke_Selection"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
         if (result == JOptionPane.OK_OPTION) {
             this.outlineStrokeSample.setStroke(panel.getSelectedStroke());
         }
@@ -476,42 +286,38 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      */
     private void attemptOutlinePaintSelection() {
         Color c;
-        c = JColorChooser.showDialog(this, localizationResources.getString(
-                "Outline_Color"), Color.BLUE);
+        c = JColorChooser.showDialog(this, localizationResources.getString("Outline_Color"), Color.BLUE);
         if (c != null) {
             this.outlinePaintSample.setPaint(c);
         }
     }
 
-//    /**
-//     * Allow the user to edit the individual insets' values.
-//     */
-//    private void editInsets() {
-//        InsetsChooserPanel panel = new InsetsChooserPanel(this.plotInsets);
-//        int result = JOptionPane.showConfirmDialog(
-//            this, panel, localizationResources.getString("Edit_Insets"),
-//            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE
-//        );
-//
-//        if (result == JOptionPane.OK_OPTION) {
-//            this.plotInsets = panel.getInsets();
-//            this.insetsTextField.setInsets(this.plotInsets);
-//        }
-//
-//    }
-//
+    //    /**
+    //     * Allow the user to edit the individual insets' values.
+    //     */
+    //    private void editInsets() {
+    //        InsetsChooserPanel panel = new InsetsChooserPanel(this.plotInsets);
+    //        int result = JOptionPane.showConfirmDialog(
+    //            this, panel, localizationResources.getString("Edit_Insets"),
+    //            JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE
+    //        );
+    //
+    //        if (result == JOptionPane.OK_OPTION) {
+    //            this.plotInsets = panel.getInsets();
+    //            this.insetsTextField.setInsets(this.plotInsets);
+    //        }
+    //
+    //    }
+    //
     /**
      * Allow the user to modify the plot orientation if this is an editor for a
      * <tt>CategoryPlot</tt> or a <tt>XYPlot</tt>.
      */
     private void attemptOrientationSelection() {
-
         int index = this.orientationCombo.getSelectedIndex();
-
         if (index == ORIENTATION_VERTICAL) {
             this.plotOrientation = PlotOrientation.VERTICAL;
-        }
-        else {
+        } else {
             this.plotOrientation = PlotOrientation.HORIZONTAL;
         }
     }
@@ -539,97 +345,6 @@ class DefaultPlotEditor extends JPanel implements ActionListener {
      * @param plot  The plot.
      */
     public void updatePlotProperties(Plot plot) {
-
-        // set the plot properties...
-        plot.setBorderPainter(new BorderPainter((Color) getOutlinePaint(), 
-                getOutlineStroke()));
-        plot.setBackgroundColor((Color) getBackgroundPaint());
-        plot.setInsets(getPlotInsets());
-
-        // then the axis properties...
-        if (this.domainAxisPropertyPanel != null) {
-            Axis domainAxis = null;
-            if (plot instanceof CategoryPlot) {
-                CategoryPlot p = (CategoryPlot) plot;
-                domainAxis = p.getDomainAxis();
-            }
-            else if (plot instanceof XYPlot) {
-                XYPlot p = (XYPlot) plot;
-                domainAxis = p.getDomainAxis();
-            }
-            if (domainAxis != null) {
-                this.domainAxisPropertyPanel.setAxisProperties(domainAxis);
-            }
-        }
-
-        if (this.rangeAxisPropertyPanel != null) {
-            Axis rangeAxis = null;
-            if (plot instanceof CategoryPlot) {
-                CategoryPlot p = (CategoryPlot) plot;
-                rangeAxis = p.getRangeAxis();
-            }
-            else if (plot instanceof XYPlot) {
-                XYPlot p = (XYPlot) plot;
-                rangeAxis = p.getRangeAxis();
-            }
-            else if (plot instanceof PolarPlot) {
-                PolarPlot p = (PolarPlot) plot;
-                rangeAxis = p.getAxis();
-            }
-            if (rangeAxis != null) {
-                this.rangeAxisPropertyPanel.setAxisProperties(rangeAxis);
-            }
-        }
-
-        if (this.plotOrientation != null) {
-            if (plot instanceof CategoryPlot) {
-                CategoryPlot p = (CategoryPlot) plot;
-                p.setOrientation(this.plotOrientation);
-            }
-            else if (plot instanceof XYPlot) {
-                XYPlot p = (XYPlot) plot;
-                p.setOrientation(this.plotOrientation);
-            }
-        }
-
-        if (this.drawLines != null) {
-            if (plot instanceof CategoryPlot) {
-                CategoryPlot p = (CategoryPlot) plot;
-                CategoryItemRenderer r = p.getRenderer();
-                if (r instanceof LineAndShapeRenderer) {
-                    ((LineAndShapeRenderer) r).setBaseLinesVisible(
-                            this.drawLines);
-                }
-            }
-            else if (plot instanceof XYPlot) {
-                XYPlot p = (XYPlot) plot;
-                XYItemRenderer r = p.getRenderer();
-                if (r instanceof StandardXYItemRenderer) {
-                    ((StandardXYItemRenderer) r).setPlotLines(
-                            this.drawLines);
-                }
-            }
-        }
-
-        if (this.drawShapes != null) {
-            if (plot instanceof CategoryPlot) {
-                CategoryPlot p = (CategoryPlot) plot;
-                CategoryItemRenderer r = p.getRenderer();
-                if (r instanceof LineAndShapeRenderer) {
-                    ((LineAndShapeRenderer) r).setBaseShapesVisible(
-                            this.drawShapes);
-                }
-            }
-            else if (plot instanceof XYPlot) {
-                XYPlot p = (XYPlot) plot;
-                XYItemRenderer r = p.getRenderer();
-                if (r instanceof StandardXYItemRenderer) {
-                    ((StandardXYItemRenderer) r).setBaseShapesVisible(
-                            this.drawShapes);
-                }
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

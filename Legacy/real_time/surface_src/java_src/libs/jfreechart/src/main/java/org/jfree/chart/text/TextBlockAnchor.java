@@ -41,7 +41,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.text;
 
 /**
@@ -49,34 +48,46 @@ package org.jfree.chart.text;
  */
 public enum TextBlockAnchor {
 
-    /** Top/left. */
+    /**
+     * Top/left.
+     */
     TOP_LEFT("TextBlockAnchor.TOP_LEFT"),
-
-    /** Top/center. */
+    /**
+     * Top/center.
+     */
     TOP_CENTER("TextBlockAnchor.TOP_CENTER"),
-
-    /** Top/right. */
+    /**
+     * Top/right.
+     */
     TOP_RIGHT("TextBlockAnchor.TOP_RIGHT"),
-
-    /** Middle/left. */
+    /**
+     * Middle/left.
+     */
     CENTER_LEFT("TextBlockAnchor.CENTER_LEFT"),
-
-    /** Middle/center. */
+    /**
+     * Middle/center.
+     */
     CENTER("TextBlockAnchor.CENTER"),
-
-    /** Middle/right. */
+    /**
+     * Middle/right.
+     */
     CENTER_RIGHT("TextBlockAnchor.CENTER_RIGHT"),
-
-    /** Bottom/left. */
+    /**
+     * Bottom/left.
+     */
     BOTTOM_LEFT("TextBlockAnchor.BOTTOM_LEFT"),
-
-    /** Bottom/center. */
+    /**
+     * Bottom/center.
+     */
     BOTTOM_CENTER("TextBlockAnchor.BOTTOM_CENTER"),
-
-    /** Bottom/right. */
+    /**
+     * Bottom/right.
+     */
     BOTTOM_RIGHT("TextBlockAnchor.BOTTOM_RIGHT");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -95,7 +106,6 @@ public enum TextBlockAnchor {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -45,17 +45,17 @@ package org.jfree.chart.urls;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.category.CategoryDataset;
 
 /**
  * A custom URL generator.
  */
-public class CustomCategoryURLGenerator implements CategoryURLGenerator,
-        Cloneable, PublicCloneable, Serializable {
+public class CustomCategoryURLGenerator implements CategoryURLGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** Storage for the URLs. */
+    /**
+     * Storage for the URLs.
+     */
     private List<List<String>> urlSeries = new ArrayList<List<String>>();
 
     /**
@@ -71,7 +71,7 @@ public class CustomCategoryURLGenerator implements CategoryURLGenerator,
      * @return The list count.
      */
     public int getListCount() {
-        return this.urlSeries.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,12 +82,7 @@ public class CustomCategoryURLGenerator implements CategoryURLGenerator,
      * @return The URL count.
      */
     public int getURLCount(int list) {
-        int result = 0;
-        List<String> urls = this.urlSeries.get(list);
-        if (urls != null) {
-            result = urls.size();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,16 +94,7 @@ public class CustomCategoryURLGenerator implements CategoryURLGenerator,
      * @return The URL (possibly <code>null</code>).
      */
     public String getURL(int series, int item) {
-        String result = null;
-        if (series < getListCount()) {
-            List<String> urls = this.urlSeries.get(series);
-            if (urls != null) {
-                if (item < urls.size()) {
-                    result = urls.get(item);
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +108,7 @@ public class CustomCategoryURLGenerator implements CategoryURLGenerator,
      */
     @Override
     public String generateURL(CategoryDataset dataset, int series, int item) {
-        return getURL(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,11 +117,7 @@ public class CustomCategoryURLGenerator implements CategoryURLGenerator,
      * @param urls  the list of URLs (<code>null</code> permitted).
      */
     public void addURLSeries(List<String> urls) {
-        List<String> listToAdd = null;
-        if (urls != null) {
-            listToAdd = new java.util.ArrayList<String>(urls);
-        }
-        this.urlSeries.add(listToAdd);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,39 +129,7 @@ public class CustomCategoryURLGenerator implements CategoryURLGenerator,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CustomCategoryURLGenerator)) {
-            return false;
-        }
-        CustomCategoryURLGenerator generator = (CustomCategoryURLGenerator) obj;
-        int listCount = getListCount();
-        if (listCount != generator.getListCount()) {
-            return false;
-        }
-
-        for (int series = 0; series < listCount; series++) {
-            int urlCount = getURLCount(series);
-            if (urlCount != generator.getURLCount(series)) {
-                return false;
-            }
-
-            for (int item = 0; item < urlCount; item++) {
-                String u1 = getURL(series, item);
-                String u2 = generator.getURL(series, item);
-                if (u1 != null) {
-                    if (!u1.equals(u2)) {
-                        return false;
-                    }
-                } else {
-                    if (u2 != null) {
-                        return false;
-                    }
-                }
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,10 +142,6 @@ public class CustomCategoryURLGenerator implements CategoryURLGenerator,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        CustomCategoryURLGenerator clone
-                = (CustomCategoryURLGenerator) super.clone();
-        clone.urlSeries = new java.util.ArrayList<List<String>>(this.urlSeries);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

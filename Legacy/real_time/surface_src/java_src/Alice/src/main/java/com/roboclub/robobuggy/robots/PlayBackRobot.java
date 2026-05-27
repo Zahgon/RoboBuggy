@@ -13,7 +13,6 @@ import com.roboclub.robobuggy.ui.MainGuiWindow;
 import com.roboclub.robobuggy.ui.PathPanel;
 import com.roboclub.robobuggy.ui.RobobuggyGUITabs;
 import com.roboclub.robobuggy.ui.RobobuggyJFrame;
-
 import java.io.FileNotFoundException;
 
 /**
@@ -32,16 +31,12 @@ public final class PlayBackRobot extends AbstractRobot {
      * @return a reference to the one instance of the {@link Robot} object
      */
     public static AbstractRobot getInstance() {
-        if (instance == null) {
-            instance = new PlayBackRobot();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PlayBackRobot() {
         super();
         new LineByLineSensorPlayer(RobobuggyConfigFile.getPlayBackSourceFile(), 1);
-
         RobobuggyJFrame mainWindow = new RobobuggyJFrame("MainWindow", 1.0, 1.0);
         Gui.getInstance().addWindow(mainWindow);
         RobobuggyGUITabs tabs = new RobobuggyGUITabs();
@@ -50,5 +45,4 @@ public final class PlayBackRobot extends AbstractRobot {
         tabs.add(new PathPanel(), "Path Visualizer");
         tabs.addTab(new ConfigurationPanel(), "Configuration");
     }
-}	
-
+}

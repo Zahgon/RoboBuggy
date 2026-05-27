@@ -41,11 +41,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 
 /**
@@ -55,13 +53,19 @@ import org.jfree.chart.util.ObjectUtils;
  */
 public class MeanAndStandardDeviation implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7413468697315721515L;
 
-    /** The mean. */
+    /**
+     * The mean.
+     */
     private Number mean;
 
-    /** The standard deviation. */
+    /**
+     * The standard deviation.
+     */
     private Number standardDeviation;
 
     /**
@@ -92,7 +96,7 @@ public class MeanAndStandardDeviation implements Serializable {
      * @return The mean.
      */
     public Number getMean() {
-        return this.mean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,11 +110,7 @@ public class MeanAndStandardDeviation implements Serializable {
      * @since 1.0.7
      */
     public double getMeanValue() {
-        double result = Double.NaN;
-        if (this.mean != null) {
-            result = this.mean.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +119,7 @@ public class MeanAndStandardDeviation implements Serializable {
      * @return The standard deviation.
      */
     public Number getStandardDeviation() {
-        return this.standardDeviation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,11 +132,7 @@ public class MeanAndStandardDeviation implements Serializable {
      * @since 1.0.7
      */
     public double getStandardDeviationValue() {
-        double result = Double.NaN;
-        if (this.standardDeviation != null) {
-            result = this.standardDeviation.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,22 +144,7 @@ public class MeanAndStandardDeviation implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MeanAndStandardDeviation)) {
-            return false;
-        }
-        MeanAndStandardDeviation that = (MeanAndStandardDeviation) obj;
-        if (!ObjectUtils.equal(this.mean, that.mean)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(
-            this.standardDeviation, that.standardDeviation)
-        ) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,7 +156,6 @@ public class MeanAndStandardDeviation implements Serializable {
      */
     @Override
     public String toString() {
-        return "[" + this.mean + ", " + this.standardDeviation + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

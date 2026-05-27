@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import org.jfree.chart.ui.TextAnchor;
@@ -52,13 +51,19 @@ import org.jfree.chart.text.TextBlockAnchor;
  */
 public class CategoryTick extends Tick {
 
-    /** The category. */
+    /**
+     * The category.
+     */
     private Comparable category;
 
-    /** The label. */
+    /**
+     * The label.
+     */
     private TextBlock label;
 
-    /** The label anchor. */
+    /**
+     * The label anchor.
+     */
     private TextBlockAnchor labelAnchor;
 
     /**
@@ -70,17 +75,11 @@ public class CategoryTick extends Tick {
      * @param rotationAnchor  the rotation anchor.
      * @param angle  the rotation angle (in radians).
      */
-    public CategoryTick(Comparable category,
-                        TextBlock label,
-                        TextBlockAnchor labelAnchor,
-                        TextAnchor rotationAnchor,
-                        double angle) {
-
+    public CategoryTick(Comparable category, TextBlock label, TextBlockAnchor labelAnchor, TextAnchor rotationAnchor, double angle) {
         super("", TextAnchor.CENTER, rotationAnchor, angle);
         this.category = category;
         this.label = label;
         this.labelAnchor = labelAnchor;
-
     }
 
     /**
@@ -89,7 +88,7 @@ public class CategoryTick extends Tick {
      * @return The category.
      */
     public Comparable getCategory() {
-        return this.category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +97,7 @@ public class CategoryTick extends Tick {
      * @return The label.
      */
     public TextBlock getLabel() {
-        return this.label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +106,7 @@ public class CategoryTick extends Tick {
      * @return The label anchor.
      */
     public TextBlockAnchor getLabelAnchor() {
-        return this.labelAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,23 +118,7 @@ public class CategoryTick extends Tick {
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof CategoryTick && super.equals(obj)) {
-            CategoryTick that = (CategoryTick) obj;
-            if (!ObjectUtils.equal(this.category, that.category)) {
-                return false;
-            }
-            if (!ObjectUtils.equal(this.label, that.label)) {
-                return false;
-            }
-            if (!ObjectUtils.equal(this.labelAnchor, that.labelAnchor)) {
-                return false;
-           }
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,10 +128,6 @@ public class CategoryTick extends Tick {
      */
     @Override
     public int hashCode() {
-        int result = 41;
-        result = 37 * result + this.category.hashCode();
-        result = 37 * result + this.label.hashCode();
-        result = 37 * result + this.labelAnchor.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

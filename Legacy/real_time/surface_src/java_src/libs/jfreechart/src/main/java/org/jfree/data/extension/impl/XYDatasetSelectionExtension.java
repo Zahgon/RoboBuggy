@@ -37,12 +37,10 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.data.extension.impl;
 
 import java.util.ArrayList;
 import java.util.Iterator;
-
 import org.jfree.data.extension.DatasetCursor;
 import org.jfree.data.extension.DatasetIterator;
 import org.jfree.data.extension.DatasetSelectionExtension;
@@ -52,90 +50,91 @@ import org.jfree.data.general.SelectionChangeListener;
 import org.jfree.data.xy.XYDataset;
 
 /**
- * Extends a xy dataset with a selection state for each data item. 
- * 
+ * Extends a xy dataset with a selection state for each data item.
+ *
  * @author zinsmaie
  */
-public class XYDatasetSelectionExtension extends
-        AbstractDatasetSelectionExtension<XYCursor, XYDataset> 
-        implements IterableSelection<XYCursor> {
+public class XYDatasetSelectionExtension extends AbstractDatasetSelectionExtension<XYCursor, XYDataset> implements IterableSelection<XYCursor> {
 
-    /** A generated serial id. */
+    /**
+     * A generated serial id.
+     */
     private static final long serialVersionUID = 4859712483757720877L;
 
-    /** private ref to the stored dataset to avoid casting same as ({@link AbstractDatasetSelectionExtension#dataset})*/
+    /**
+     * private ref to the stored dataset to avoid casting same as ({@link AbstractDatasetSelectionExtension#dataset})
+     */
     private XYDataset dataset;
-    
-    /** 
-     * Storage for the selection attributes of the data items (one list for 
-     * each series). 
+
+    /**
+     * Storage for the selection attributes of the data items (one list for
+     * each series).
      */
     private ArrayList<Boolean>[] selectionData;
-    
+
     /**
      * Creates a separate selection extension for the specified dataset.
-     * 
+     *
      * @param dataset  the underlying dataset (<code>null</code> not permitted).
      */
-    @SuppressWarnings("unchecked") //can't instantiate selection data with 
-            //correct type (array limits)
-    public XYDatasetSelectionExtension(XYDataset dataset) {
+    //can't instantiate selection data with
+    @SuppressWarnings("unchecked")
+    public //correct type (array limits)
+    XYDatasetSelectionExtension(XYDataset dataset) {
         super(dataset);
         this.dataset = dataset;
-        this.selectionData = new ArrayList[dataset.getSeriesCount()];    
+        this.selectionData = new ArrayList[dataset.getSeriesCount()];
         initSelection();
     }
 
     /**
-     * Creates a separate selection extension for the specified dataset. And 
-     * adds an initial selection change listener, e.g. a plot that should be 
+     * Creates a separate selection extension for the specified dataset. And
+     * adds an initial selection change listener, e.g. a plot that should be
      * redrawn on selection changes.
-     * 
+     *
      * @param dataset  the dataset ({@code null} not permitted).
      * @param initialListener  a change listener.
      */
-    public XYDatasetSelectionExtension(XYDataset dataset,
-            SelectionChangeListener<XYCursor> initialListener) {
+    public XYDatasetSelectionExtension(XYDataset dataset, SelectionChangeListener<XYCursor> initialListener) {
         super(dataset);
         addChangeListener(initialListener);
     }
-    
+
     /**
-     * A change of the underlying dataset clears the selection and 
+     * A change of the underlying dataset clears the selection and
      * reinitializes it.
-     * 
+     *
      * @param event  the event details.
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        initSelection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns {@code true} if the data item that the cursor points to is
      * selected, and {@code false} otherwise.
-     * 
-     * @param cursor specifies the position of the data item ({@code null} not 
+     *
+     * @param cursor specifies the position of the data item ({@code null} not
      *     permitted).
-     * 
+     *
      * @return A boolean.
      */
     @Override
     public boolean isSelected(XYCursor cursor) {
-        return (selectionData[cursor.series].get(cursor.item));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the selection state of a data item.
-     * 
+     *
      * @param cursor specifies the position of the data item ({@code null} not
      *     permitted).
      * @param selected  the new selection state.
      */
     @Override
     public void setSelected(XYCursor cursor, boolean selected) {
-        selectionData[cursor.series].set(cursor.item, selected);
-        notifyIfRequired();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +142,7 @@ public class XYDatasetSelectionExtension extends
      */
     @Override
     public void clearSelection() {
-        initSelection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,13 +159,12 @@ public class XYDatasetSelectionExtension extends
     }
 
     // ITERATOR IMPLEMENTATION
-
     /**
      * {@link IterableSelection#getIterator()}
      */
     @Override
     public DatasetIterator<XYCursor> getIterator() {
-        return new XYDatasetSelectionIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,34 +172,38 @@ public class XYDatasetSelectionExtension extends
      */
     @Override
     public DatasetIterator<XYCursor> getSelectionIterator(boolean selected) {
-        return new XYDatasetSelectionIterator(selected);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Allows to iterate over all data items or the selected / unselected data 
-     * items.  Provides on each iteration step a DatasetCursor that defines the 
+     * Allows to iterate over all data items or the selected / unselected data
+     * items.  Provides on each iteration step a DatasetCursor that defines the
      * position of the data item.
-     * 
+     *
      * @author zinsmaie
      */
-    private class XYDatasetSelectionIterator 
-            implements DatasetIterator<XYCursor> {
-        
-        // could be improved wtr speed by storing selected elements directly 
+    private class XYDatasetSelectionIterator implements DatasetIterator<XYCursor> {
+
+        // could be improved wtr speed by storing selected elements directly
         // for faster access however storage efficiency would decrease
-        
-        /** A generated serial id. */
+        /**
+         * A generated serial id.
+         */
         private static final long serialVersionUID = 125607273863837608L;
-        
-        /** current series position */
+
+        /**
+         * current series position
+         */
         private int series = 0;
-        
-        /** current item position initialized before the start of the dataset */
+
+        /**
+         * current item position initialized before the start of the dataset
+         */
         private int item = -1;
-        
-        /** 
-         * return all data item positions (null), only the selected (true) or 
-         * only the unselected (false) 
+
+        /**
+         * return all data item positions (null), only the selected (true) or
+         * only the unselected (false)
          */
         private Boolean filter = null;
 
@@ -211,24 +213,23 @@ public class XYDatasetSelectionExtension extends
         public XYDatasetSelectionIterator() {
         }
 
-        /** 
-         * Creates an iterator that iterates either over all selected or all 
+        /**
+         * Creates an iterator that iterates either over all selected or all
          * unselected data item positions.
-         * 
-         * @param selected if true the iterator will iterate over the selected 
+         *
+         * @param selected if true the iterator will iterate over the selected
          *     data item positions
          */
         public XYDatasetSelectionIterator(boolean selected) {
             this.filter = selected;
         }
 
-        /** {@link Iterator#hasNext() */
+        /**
+         * {@link Iterator#hasNext()
+         */
         @Override
         public boolean hasNext() {
-            if (nextPosition()[0] != -1) {
-                return true;
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -236,10 +237,7 @@ public class XYDatasetSelectionExtension extends
          */
         @Override
         public XYCursor next() {
-            int[] newPos = nextPosition();
-            this.series = newPos[0];
-            this.item = newPos[1];
-            return new XYCursor(this.series, this.item);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -247,37 +245,33 @@ public class XYDatasetSelectionExtension extends
          */
         @Override
         public void remove() {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Calculates the next position based on the current position
          * and the filter status.
-         * @return an array holding the next position [series, item] 
+         * @return an array holding the next position [series, item]
          */
         private int[] nextPosition() {
             int pSeries = this.series;
             int pItem = this.item;
-            
             while (pSeries < selectionData.length) {
-                if ((pItem+1) >= selectionData[pSeries].size()) {
+                if ((pItem + 1) >= selectionData[pSeries].size()) {
                     pSeries++;
                     pItem = -1;
                     continue;
-                }                
+                }
                 if (filter != null) {
                     if (!(filter.equals(selectionData[pSeries].get(pItem + 1)))) {
                         pItem++;
                         continue;
                     }
                 }
-                
                 //success
-                return new int[] {pSeries, (pItem+1)};
+                return new int[] { pSeries, (pItem + 1) };
             }
-            
-            return new int[] {-1,-1};
+            return new int[] { -1, -1 };
         }
     }
-
 }

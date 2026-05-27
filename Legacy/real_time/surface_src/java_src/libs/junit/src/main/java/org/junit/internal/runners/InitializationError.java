@@ -10,6 +10,7 @@ import java.util.List;
  */
 @Deprecated
 public class InitializationError extends Exception {
+
     private static final long serialVersionUID = 1L;
 
     /*
@@ -32,6 +33,6 @@ public class InitializationError extends Exception {
     }
 
     public List<Throwable> getCauses() {
-        return fErrors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

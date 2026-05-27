@@ -37,7 +37,6 @@
  * 19-Apr-2005 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import org.jfree.chart.entity.EntityCollection;
@@ -48,7 +47,9 @@ import org.jfree.chart.entity.EntityCollection;
  */
 public class BlockResult implements EntityBlockResult {
 
-    /** The entities from the block. */
+    /**
+     * The entities from the block.
+     */
     private EntityCollection entities;
 
     /**
@@ -65,7 +66,7 @@ public class BlockResult implements EntityBlockResult {
      */
     @Override
     public EntityCollection getEntityCollection() {
-        return this.entities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +75,6 @@ public class BlockResult implements EntityBlockResult {
      * @param entities  the entities.
      */
     public void setEntityCollection(EntityCollection entities) {
-        this.entities = entities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -38,14 +38,12 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.util.ObjectUtils;
@@ -58,11 +56,15 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class JFreeChartEntity extends ChartEntity {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4445994133561919083L;
-            //same as for ChartEntity!
 
-    /** The chart. */
+    //same as for ChartEntity!
+    /**
+     * The chart.
+     */
     private JFreeChart chart;
 
     /**
@@ -97,13 +99,11 @@ public class JFreeChartEntity extends ChartEntity {
      * @param urlText  the URL text for HTML image maps (<code>null</code>
      *                 permitted).
      */
-    public JFreeChartEntity(Shape area, JFreeChart chart, String toolTipText,
-            String urlText) {
+    public JFreeChartEntity(Shape area, JFreeChart chart, String toolTipText, String urlText) {
         super(area, toolTipText, urlText);
         if (chart == null) {
             throw new IllegalArgumentException("Null 'chart' argument.");
         }
-
         this.chart = chart;
     }
 
@@ -113,7 +113,7 @@ public class JFreeChartEntity extends ChartEntity {
      * @return The chart (never <code>null</code>).
      */
     public JFreeChart getChart() {
-        return this.chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,10 +124,7 @@ public class JFreeChartEntity extends ChartEntity {
      */
     @Override
     public String toString() {
-        StringBuilder buf = new StringBuilder("JFreeChartEntity: ");
-        buf.append("tooltip = ");
-        buf.append(getToolTipText());
-        return buf.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,26 +136,7 @@ public class JFreeChartEntity extends ChartEntity {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof JFreeChartEntity)) {
-            return false;
-        }
-        JFreeChartEntity that = (JFreeChartEntity) obj;
-        if (!getArea().equals(that.getArea())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(getToolTipText(), that.getToolTipText())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(getURLText(), that.getURLText())) {
-            return false;
-        }
-        if (!(this.chart.equals(that.chart))) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,10 +146,7 @@ public class JFreeChartEntity extends ChartEntity {
      */
     @Override
     public int hashCode() {
-        int result = 39;
-        result = HashUtils.hashCode(result, getToolTipText());
-        result = HashUtils.hashCode(result, getURLText());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +159,7 @@ public class JFreeChartEntity extends ChartEntity {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,7 +172,7 @@ public class JFreeChartEntity extends ChartEntity {
     private void writeObject(ObjectOutputStream stream) throws IOException {
         stream.defaultWriteObject();
         SerialUtils.writeShape(getArea(), stream);
-     }
+    }
 
     /**
      * Provides serialization support.
@@ -207,10 +182,8 @@ public class JFreeChartEntity extends ChartEntity {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         setArea(SerialUtils.readShape(stream));
     }
-
 }

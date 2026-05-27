@@ -171,7 +171,6 @@
  * 29-Aug-2014 : Localisation updates from patch attached to bug 1129 (SL);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.AWTEvent;
@@ -223,7 +222,6 @@ import java.util.EventListener;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ResourceBundle;
-
 import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
@@ -234,7 +232,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.ToolTipManager;
 import javax.swing.event.EventListenerList;
 import javax.swing.filechooser.FileNameExtensionFilter;
-
 import org.jfree.chart.editor.ChartEditor;
 import org.jfree.chart.editor.ChartEditorManager;
 import org.jfree.chart.entity.ChartEntity;
@@ -265,11 +262,11 @@ import org.jfree.chart.util.SerialUtils;
  * component of the chart.  The chart is redrawn automatically whenever this
  * notification is received.
  */
-public class ChartPanel extends JPanel implements ChartChangeListener,
-        ChartProgressListener, ActionListener, MouseListener,
-        MouseMotionListener, OverlayChangeListener, Printable, Serializable {
+public class ChartPanel extends JPanel implements ChartChangeListener, ChartProgressListener, ActionListener, MouseListener, MouseMotionListener, OverlayChangeListener, Printable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 6046366297214274674L;
 
     /**
@@ -280,28 +277,44 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     public static final boolean DEFAULT_BUFFER_USED = true;
 
-    /** The default panel width. */
+    /**
+     * The default panel width.
+     */
     public static final int DEFAULT_WIDTH = 680;
 
-    /** The default panel height. */
+    /**
+     * The default panel height.
+     */
     public static final int DEFAULT_HEIGHT = 420;
 
-    /** The default limit below which chart scaling kicks in. */
+    /**
+     * The default limit below which chart scaling kicks in.
+     */
     public static final int DEFAULT_MINIMUM_DRAW_WIDTH = 300;
 
-    /** The default limit below which chart scaling kicks in. */
+    /**
+     * The default limit below which chart scaling kicks in.
+     */
     public static final int DEFAULT_MINIMUM_DRAW_HEIGHT = 200;
 
-    /** The default limit above which chart scaling kicks in. */
+    /**
+     * The default limit above which chart scaling kicks in.
+     */
     public static final int DEFAULT_MAXIMUM_DRAW_WIDTH = 1024;
 
-    /** The default limit above which chart scaling kicks in. */
+    /**
+     * The default limit above which chart scaling kicks in.
+     */
     public static final int DEFAULT_MAXIMUM_DRAW_HEIGHT = 768;
 
-    /** The minimum size required to perform a zoom on a rectangle */
+    /**
+     * The minimum size required to perform a zoom on a rectangle
+     */
     public static final int DEFAULT_ZOOM_TRIGGER_DISTANCE = 10;
 
-    /** Properties action command. */
+    /**
+     * Properties action command.
+     */
     public static final String PROPERTIES_COMMAND = "PROPERTIES";
 
     /**
@@ -311,67 +324,109 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     public static final String COPY_COMMAND = "COPY";
 
-    /** Save action command. */
+    /**
+     * Save action command.
+     */
     public static final String SAVE_COMMAND = "SAVE";
 
-    /** Action command to save as PNG. */
+    /**
+     * Action command to save as PNG.
+     */
     private static final String SAVE_AS_PNG_COMMAND = "SAVE_AS_PNG";
-    
-    /** Action command to save as SVG. */
+
+    /**
+     * Action command to save as SVG.
+     */
     private static final String SAVE_AS_SVG_COMMAND = "SAVE_AS_SVG";
-    
-    /** Action command to save as PDF. */
+
+    /**
+     * Action command to save as PDF.
+     */
     private static final String SAVE_AS_PDF_COMMAND = "SAVE_AS_PDF";
-    
-    /** Print action command. */
+
+    /**
+     * Print action command.
+     */
     public static final String PRINT_COMMAND = "PRINT";
 
-    /** Zoom in (both axes) action command. */
+    /**
+     * Zoom in (both axes) action command.
+     */
     public static final String ZOOM_IN_BOTH_COMMAND = "ZOOM_IN_BOTH";
 
-    /** Zoom in (domain axis only) action command. */
+    /**
+     * Zoom in (domain axis only) action command.
+     */
     public static final String ZOOM_IN_DOMAIN_COMMAND = "ZOOM_IN_DOMAIN";
 
-    /** Zoom in (range axis only) action command. */
+    /**
+     * Zoom in (range axis only) action command.
+     */
     public static final String ZOOM_IN_RANGE_COMMAND = "ZOOM_IN_RANGE";
 
-    /** Zoom out (both axes) action command. */
+    /**
+     * Zoom out (both axes) action command.
+     */
     public static final String ZOOM_OUT_BOTH_COMMAND = "ZOOM_OUT_BOTH";
 
-    /** Zoom out (domain axis only) action command. */
+    /**
+     * Zoom out (domain axis only) action command.
+     */
     public static final String ZOOM_OUT_DOMAIN_COMMAND = "ZOOM_DOMAIN_BOTH";
 
-    /** Zoom out (range axis only) action command. */
+    /**
+     * Zoom out (range axis only) action command.
+     */
     public static final String ZOOM_OUT_RANGE_COMMAND = "ZOOM_RANGE_BOTH";
 
-    /** Zoom reset (both axes) action command. */
+    /**
+     * Zoom reset (both axes) action command.
+     */
     public static final String ZOOM_RESET_BOTH_COMMAND = "ZOOM_RESET_BOTH";
 
-    /** Zoom reset (domain axis only) action command. */
+    /**
+     * Zoom reset (domain axis only) action command.
+     */
     public static final String ZOOM_RESET_DOMAIN_COMMAND = "ZOOM_RESET_DOMAIN";
 
-    /** Zoom reset (range axis only) action command. */
+    /**
+     * Zoom reset (range axis only) action command.
+     */
     public static final String ZOOM_RESET_RANGE_COMMAND = "ZOOM_RESET_RANGE";
 
-    /** The chart that is displayed in the panel. */
+    /**
+     * The chart that is displayed in the panel.
+     */
     private JFreeChart chart;
 
-    /** Storage for registered (chart) mouse listeners. */
+    /**
+     * Storage for registered (chart) mouse listeners.
+     */
     private transient EventListenerList chartMouseListeners;
 
-    /** A flag that controls whether or not the off-screen buffer is used. */
+    /**
+     * A flag that controls whether or not the off-screen buffer is used.
+     */
     private boolean useBuffer;
 
-    /** A flag that indicates that the buffer should be refreshed. */
+    /**
+     * A flag that indicates that the buffer should be refreshed.
+     */
     private boolean refreshBuffer;
 
-    /** A buffer for the rendered chart. */
+    /**
+     * A buffer for the rendered chart.
+     */
     private transient Image chartBuffer;
 
-    /** The height of the chart buffer. */
+    /**
+     * The height of the chart buffer.
+     */
     private int chartBufferHeight;
 
-    /** The width of the chart buffer. */
+    /**
+     * The width of the chart buffer.
+     */
     private int chartBufferWidth;
 
     /**
@@ -397,28 +452,44 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     private int maximumDrawHeight;
 
-    /** The popup menu for the frame. */
+    /**
+     * The popup menu for the frame.
+     */
     private JPopupMenu popup;
 
-    /** The drawing info collected the last time the chart was drawn. */
+    /**
+     * The drawing info collected the last time the chart was drawn.
+     */
     private ChartRenderingInfo info;
 
-    /** The chart anchor point. */
+    /**
+     * The chart anchor point.
+     */
     private Point2D anchor;
 
-    /** The scale factor used to draw the chart. */
+    /**
+     * The scale factor used to draw the chart.
+     */
     private double scaleX;
 
-    /** The scale factor used to draw the chart. */
+    /**
+     * The scale factor used to draw the chart.
+     */
     private double scaleY;
 
-    /** The plot orientation. */
+    /**
+     * The plot orientation.
+     */
     private PlotOrientation orientation = PlotOrientation.VERTICAL;
 
-    /** A flag that controls whether or not domain zooming is enabled. */
+    /**
+     * A flag that controls whether or not domain zooming is enabled.
+     */
     private boolean domainZoomable = false;
 
-    /** A flag that controls whether or not range zooming is enabled. */
+    /**
+     * A flag that controls whether or not range zooming is enabled.
+     */
     private boolean rangeZoomable = false;
 
     /**
@@ -428,46 +499,74 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     private Point2D zoomPoint = null;
 
-    /** The zoom rectangle (selected by the user with the mouse). */
+    /**
+     * The zoom rectangle (selected by the user with the mouse).
+     */
     private transient Rectangle2D zoomRectangle = null;
 
-    /** Controls if the zoom rectangle is drawn as an outline or filled. */
+    /**
+     * Controls if the zoom rectangle is drawn as an outline or filled.
+     */
     private boolean fillZoomRectangle = true;
 
-    /** The minimum distance required to drag the mouse to trigger a zoom. */
+    /**
+     * The minimum distance required to drag the mouse to trigger a zoom.
+     */
     private int zoomTriggerDistance;
 
-    /** A vertical trace line. */
+    /**
+     * A vertical trace line.
+     */
     private transient Line2D verticalTraceLine;
 
-    /** A horizontal trace line. */
+    /**
+     * A horizontal trace line.
+     */
     private transient Line2D horizontalTraceLine;
 
-    /** Menu item for zooming in on a chart (both axes). */
+    /**
+     * Menu item for zooming in on a chart (both axes).
+     */
     private JMenuItem zoomInBothMenuItem;
 
-    /** Menu item for zooming in on a chart (domain axis). */
+    /**
+     * Menu item for zooming in on a chart (domain axis).
+     */
     private JMenuItem zoomInDomainMenuItem;
 
-    /** Menu item for zooming in on a chart (range axis). */
+    /**
+     * Menu item for zooming in on a chart (range axis).
+     */
     private JMenuItem zoomInRangeMenuItem;
 
-    /** Menu item for zooming out on a chart. */
+    /**
+     * Menu item for zooming out on a chart.
+     */
     private JMenuItem zoomOutBothMenuItem;
 
-    /** Menu item for zooming out on a chart (domain axis). */
+    /**
+     * Menu item for zooming out on a chart (domain axis).
+     */
     private JMenuItem zoomOutDomainMenuItem;
 
-    /** Menu item for zooming out on a chart (range axis). */
+    /**
+     * Menu item for zooming out on a chart (range axis).
+     */
     private JMenuItem zoomOutRangeMenuItem;
 
-    /** Menu item for resetting the zoom (both axes). */
+    /**
+     * Menu item for resetting the zoom (both axes).
+     */
     private JMenuItem zoomResetBothMenuItem;
 
-    /** Menu item for resetting the zoom (domain axis only). */
+    /**
+     * Menu item for resetting the zoom (domain axis only).
+     */
     private JMenuItem zoomResetDomainMenuItem;
 
-    /** Menu item for resetting the zoom (range axis only). */
+    /**
+     * Menu item for resetting the zoom (range axis only).
+     */
     private JMenuItem zoomResetRangeMenuItem;
 
     /**
@@ -477,43 +576,57 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     private File defaultDirectoryForSaveAs;
 
-    /** A flag that controls whether or not file extensions are enforced. */
+    /**
+     * A flag that controls whether or not file extensions are enforced.
+     */
     private boolean enforceFileExtensions;
 
-    /** A flag that indicates if original tooltip settings are changed. */
+    /**
+     * A flag that indicates if original tooltip settings are changed.
+     */
     private boolean toolTipSettingsActive;
 
-    /** 
+    /**
      * The tooltip initial delay to be used in this chart panel (defaults to
-     * the global ToolTipManager setting). 
+     * the global ToolTipManager setting).
      */
     private int toolTipInitialDelay;
 
-    /** 
+    /**
      * The tooltip dismiss delay to be used in this chart panel (defaults to
-     * the global ToolTipManager setting). 
+     * the global ToolTipManager setting).
      */
     private int toolTipDismissDelay;
 
     /**
      * The tooltip reshow delay to be used in this chart panel (defaults to
-     * the global ToolTipManager setting). 
+     * the global ToolTipManager setting).
      */
     private int toolTipReshowDelay;
 
-    /** Original initial tooltip delay of ToolTipManager.sharedInstance(). */
+    /**
+     * Original initial tooltip delay of ToolTipManager.sharedInstance().
+     */
     private int originalToolTipInitialDelay;
 
-    /** Original reshow tooltip delay of ToolTipManager.sharedInstance(). */
+    /**
+     * Original reshow tooltip delay of ToolTipManager.sharedInstance().
+     */
     private int originalToolTipReshowDelay;
 
-    /** Original dismiss tooltip delay of ToolTipManager.sharedInstance(). */
+    /**
+     * Original dismiss tooltip delay of ToolTipManager.sharedInstance().
+     */
     private int originalToolTipDismissDelay;
 
-    /** The factor used to zoom in on an axis range. */
+    /**
+     * The factor used to zoom in on an axis range.
+     */
     private double zoomInFactor = 0.5;
 
-    /** The factor used to zoom out on an axis range. */
+    /**
+     * The factor used to zoom out on an axis range.
+     */
     private double zoomOutFactor = 2.0;
 
     /**
@@ -538,10 +651,10 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     private transient Paint zoomFillPaint;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.LocalizationBundle");
 
     /**
      * A list of overlays for the panel.
@@ -551,7 +664,6 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
     private List<Overlay> overlays;
 
     //adding mouse handlers to support selection ...
-    
     private SelectionManager selectionManager;
 
     /**
@@ -581,9 +693,9 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * The selection shape (may be <code>null</code>).
      */
     private Shape selectionShape;
-     
+
     /**
-     * The selection fill paint (may be <code>null</code>). 
+     * The selection fill paint (may be <code>null</code>).
      */
     private Paint selectionFillPaint;
 
@@ -595,9 +707,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
     /**
      * The selection outline stroke
      */
-    private transient Stroke selectionOutlineStroke = new BasicStroke(1.0f,
-            BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 4.0f, new float[] {
-                         3.0f, 3.0f }, 0.0f);
+    private transient Stroke selectionOutlineStroke = new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 4.0f, new float[] { 3.0f, 3.0f }, 0.0f);
 
     /**
      * Constructs a panel that displays the specified chart.
@@ -605,23 +715,12 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param chart  the chart.
      */
     public ChartPanel(JFreeChart chart) {
-
-        this(
-            chart,
-            DEFAULT_WIDTH,
-            DEFAULT_HEIGHT,
-            DEFAULT_MINIMUM_DRAW_WIDTH,
-            DEFAULT_MINIMUM_DRAW_HEIGHT,
-            DEFAULT_MAXIMUM_DRAW_WIDTH,
-            DEFAULT_MAXIMUM_DRAW_HEIGHT,
-            DEFAULT_BUFFER_USED,
-            true,  // properties
-            true,  // save
-            true,  // print
-            true,  // zoom
-            true   // tooltips
-        );
-
+        this(chart, DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_MINIMUM_DRAW_WIDTH, DEFAULT_MINIMUM_DRAW_HEIGHT, DEFAULT_MAXIMUM_DRAW_WIDTH, DEFAULT_MAXIMUM_DRAW_HEIGHT, DEFAULT_BUFFER_USED, // properties
+        true, // save
+        true, // print
+        true, // zoom
+        true, // tooltips
+        true);
     }
 
     /**
@@ -641,17 +740,12 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *                   to <code>false</code>).
      */
     public ChartPanel(JFreeChart chart, boolean useBuffer) {
-
-        this(chart, DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_MINIMUM_DRAW_WIDTH,
-                DEFAULT_MINIMUM_DRAW_HEIGHT, DEFAULT_MAXIMUM_DRAW_WIDTH,
-                DEFAULT_MAXIMUM_DRAW_HEIGHT, useBuffer,
-                true,  // properties
-                true,  // save
-                true,  // print
-                true,  // zoom
-                true   // tooltips
-                );
-
+        this(chart, DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_MINIMUM_DRAW_WIDTH, DEFAULT_MINIMUM_DRAW_HEIGHT, DEFAULT_MAXIMUM_DRAW_WIDTH, DEFAULT_MAXIMUM_DRAW_HEIGHT, useBuffer, // properties
+        true, // save
+        true, // print
+        true, // zoom
+        true, // tooltips
+        true);
     }
 
     /**
@@ -669,28 +763,8 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param tooltips  a flag indicating whether or not tooltips should be
      *                  enabled for the chart.
      */
-    public ChartPanel(JFreeChart chart,
-                      boolean properties,
-                      boolean save,
-                      boolean print,
-                      boolean zoom,
-                      boolean tooltips) {
-
-        this(chart,
-             DEFAULT_WIDTH,
-             DEFAULT_HEIGHT,
-             DEFAULT_MINIMUM_DRAW_WIDTH,
-             DEFAULT_MINIMUM_DRAW_HEIGHT,
-             DEFAULT_MAXIMUM_DRAW_WIDTH,
-             DEFAULT_MAXIMUM_DRAW_HEIGHT,
-             DEFAULT_BUFFER_USED,
-             properties,
-             save,
-             print,
-             zoom,
-             tooltips
-             );
-
+    public ChartPanel(JFreeChart chart, boolean properties, boolean save, boolean print, boolean zoom, boolean tooltips) {
+        this(chart, DEFAULT_WIDTH, DEFAULT_HEIGHT, DEFAULT_MINIMUM_DRAW_WIDTH, DEFAULT_MINIMUM_DRAW_HEIGHT, DEFAULT_MAXIMUM_DRAW_WIDTH, DEFAULT_MAXIMUM_DRAW_HEIGHT, DEFAULT_BUFFER_USED, properties, save, print, zoom, tooltips);
     }
 
     /**
@@ -717,14 +791,8 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param tooltips  a flag indicating whether or not tooltips should be
      *                  enabled for the chart.
      */
-    public ChartPanel(JFreeChart chart, int width, int height,
-            int minimumDrawWidth, int minimumDrawHeight, int maximumDrawWidth,
-            int maximumDrawHeight, boolean useBuffer, boolean properties,
-            boolean save, boolean print, boolean zoom, boolean tooltips) {
-
-        this(chart, width, height, minimumDrawWidth, minimumDrawHeight,
-                maximumDrawWidth, maximumDrawHeight, useBuffer, properties,
-                true, save, print, zoom, tooltips);
+    public ChartPanel(JFreeChart chart, int width, int height, int minimumDrawWidth, int minimumDrawHeight, int maximumDrawWidth, int maximumDrawHeight, boolean useBuffer, boolean properties, boolean save, boolean print, boolean zoom, boolean tooltips) {
+        this(chart, width, height, minimumDrawWidth, minimumDrawHeight, maximumDrawWidth, maximumDrawHeight, useBuffer, properties, true, save, print, zoom, tooltips);
     }
 
     /**
@@ -755,12 +823,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @since 1.0.13
      */
-    public ChartPanel(JFreeChart chart, int width, int height,
-           int minimumDrawWidth, int minimumDrawHeight, int maximumDrawWidth,
-           int maximumDrawHeight, boolean useBuffer, boolean properties,
-           boolean copy, boolean save, boolean print, boolean zoom,
-           boolean tooltips) {
-
+    public ChartPanel(JFreeChart chart, int width, int height, int minimumDrawWidth, int minimumDrawHeight, int maximumDrawWidth, int maximumDrawHeight, boolean useBuffer, boolean properties, boolean copy, boolean save, boolean print, boolean zoom, boolean tooltips) {
         setChart(chart);
         this.chartMouseListeners = new EventListenerList();
         this.info = new ChartRenderingInfo();
@@ -772,40 +835,31 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
         this.maximumDrawWidth = maximumDrawWidth;
         this.maximumDrawHeight = maximumDrawHeight;
         this.zoomTriggerDistance = DEFAULT_ZOOM_TRIGGER_DISTANCE;
-
         // set up popup menu...
         this.popup = null;
         if (properties || copy || save || print || zoom) {
             this.popup = createPopupMenu(properties, copy, save, print, zoom);
         }
-
         enableEvents(AWTEvent.MOUSE_EVENT_MASK);
         enableEvents(AWTEvent.MOUSE_MOTION_EVENT_MASK);
         setDisplayToolTips(tooltips);
         addMouseListener(this);
         addMouseMotionListener(this);
-
         this.defaultDirectoryForSaveAs = null;
         this.enforceFileExtensions = true;
-
         // initialize ChartPanel-specific tool tip delays with
         // values the from ToolTipManager.sharedInstance()
         ToolTipManager ttm = ToolTipManager.sharedInstance();
         this.toolTipInitialDelay = ttm.getInitialDelay();
         this.toolTipDismissDelay = ttm.getDismissDelay();
         this.toolTipReshowDelay = ttm.getReshowDelay();
-
         this.zoomAroundAnchor = false;
         this.zoomOutlinePaint = Color.BLUE;
         this.zoomFillPaint = new Color(0, 0, 255, 63);
-
         this.overlays = new ArrayList<Overlay>();
-
         this.availableLiveMouseHandlers = new ArrayList<AbstractMouseHandler>();
-
         this.zoomHandler = new ZoomHandler();
         this.availableLiveMouseHandlers.add(zoomHandler);
-
         PanHandler panHandler = new PanHandler();
         int panMask = InputEvent.CTRL_MASK;
         // for MacOSX we can't use the CTRL key for mouse drags, see:
@@ -825,7 +879,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The chart (possibly <code>null</code>).
      */
     public JFreeChart getChart() {
-        return this.chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -834,37 +888,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param chart  the chart (<code>null</code> permitted).
      */
     public void setChart(JFreeChart chart) {
-
-        // stop listening for changes to the existing chart
-        if (this.chart != null) {
-            this.chart.removeChangeListener(this);
-            this.chart.removeProgressListener(this);
-        }
-
-        // add the new chart
-        this.chart = chart;
-        if (chart != null) {
-            this.chart.addChangeListener(this);
-            this.chart.addProgressListener(this);
-            Plot plot = chart.getPlot();
-            this.domainZoomable = false;
-            this.rangeZoomable = false;
-            if (plot instanceof Zoomable) {
-                Zoomable z = (Zoomable) plot;
-                this.domainZoomable = z.isDomainZoomable();
-                this.rangeZoomable = z.isRangeZoomable();
-                this.orientation = z.getOrientation();
-            }
-        }
-        else {
-            this.domainZoomable = false;
-            this.rangeZoomable = false;
-        }
-        if (this.useBuffer) {
-            this.refreshBuffer = true;
-        }
-        repaint();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -876,7 +900,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The minimum drawing width.
      */
     public int getMinimumDrawWidth() {
-        return this.minimumDrawWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -889,7 +913,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param width  The width.
      */
     public void setMinimumDrawWidth(int width) {
-        this.minimumDrawWidth = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -901,7 +925,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The maximum drawing width.
      */
     public int getMaximumDrawWidth() {
-        return this.maximumDrawWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -914,7 +938,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param width  The width.
      */
     public void setMaximumDrawWidth(int width) {
-        this.maximumDrawWidth = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -926,7 +950,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The minimum drawing height.
      */
     public int getMinimumDrawHeight() {
-        return this.minimumDrawHeight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -939,7 +963,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param height  The height.
      */
     public void setMinimumDrawHeight(int height) {
-        this.minimumDrawHeight = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -951,7 +975,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The maximum drawing height.
      */
     public int getMaximumDrawHeight() {
-        return this.maximumDrawHeight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -964,7 +988,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param height  The height.
      */
     public void setMaximumDrawHeight(int height) {
-        this.maximumDrawHeight = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -974,7 +998,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The scale factor.
      */
     public double getScaleX() {
-        return this.scaleX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -984,7 +1008,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The scale factor.
      */
     public double getScaleY() {
-        return this.scaleY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -993,7 +1017,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The anchor point (possibly <code>null</code>).
      */
     public Point2D getAnchor() {
-        return this.anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1003,7 +1027,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param anchor  the anchor point (<code>null</code> permitted).
      */
     protected void setAnchor(Point2D anchor) {
-        this.anchor = anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1012,7 +1036,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The popup menu.
      */
     public JPopupMenu getPopupMenu() {
-        return this.popup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1021,7 +1045,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param popup  the popup menu (<code>null</code> permitted).
      */
     public void setPopupMenu(JPopupMenu popup) {
-        this.popup = popup;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1030,7 +1054,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The chart rendering info.
      */
     public ChartRenderingInfo getChartRenderingInfo() {
-        return this.info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1040,7 +1064,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *              zoom.
      */
     public void setMouseZoomable(boolean flag) {
-        setMouseZoomable(flag, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1051,9 +1075,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *                       false if rectangle is shown as outline only.
      */
     public void setMouseZoomable(boolean flag, boolean fillRectangle) {
-        setDomainZoomable(flag);
-        setRangeZoomable(flag);
-        setFillZoomRectangle(fillRectangle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1063,7 +1085,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return A boolean.
      */
     public boolean isDomainZoomable() {
-        return this.domainZoomable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1074,16 +1096,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param flag  <code>true</code> enables zooming if possible.
      */
     public void setDomainZoomable(boolean flag) {
-        if (flag) {
-            Plot plot = this.chart.getPlot();
-            if (plot instanceof Zoomable) {
-                Zoomable z = (Zoomable) plot;
-                this.domainZoomable = z.isDomainZoomable();
-            }
-        }
-        else {
-            this.domainZoomable = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1093,7 +1106,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return A boolean.
      */
     public boolean isRangeZoomable() {
-        return this.rangeZoomable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1102,16 +1115,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param flag  <code>true</code> enables zooming.
      */
     public void setRangeZoomable(boolean flag) {
-        if (flag) {
-            Plot plot = this.chart.getPlot();
-            if (plot instanceof Zoomable) {
-                Zoomable z = (Zoomable) plot;
-                this.rangeZoomable = z.isRangeZoomable();
-            }
-        }
-        else {
-            this.rangeZoomable = false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1121,7 +1125,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return A boolean.
      */
     public boolean getFillZoomRectangle() {
-        return this.fillZoomRectangle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1131,7 +1135,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *              zoom, otherwise it will be outlined.
      */
     public void setFillZoomRectangle(boolean flag) {
-        this.fillZoomRectangle = flag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1141,7 +1145,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The distance (in Java2D units).
      */
     public int getZoomTriggerDistance() {
-        return this.zoomTriggerDistance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1151,7 +1155,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param distance  the distance (in Java2D units).
      */
     public void setZoomTriggerDistance(int distance) {
-        this.zoomTriggerDistance = distance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1162,7 +1166,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.7
      */
     public File getDefaultDirectoryForSaveAs() {
-        return this.defaultDirectoryForSaveAs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1174,13 +1178,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.7
      */
     public void setDefaultDirectoryForSaveAs(File directory) {
-        if (directory != null) {
-            if (!directory.isDirectory()) {
-                throw new IllegalArgumentException(
-                        "The 'directory' argument is not a directory.");
-            }
-        }
-        this.defaultDirectoryForSaveAs = directory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1192,7 +1190,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #setEnforceFileExtensions(boolean)
      */
     public boolean isEnforceFileExtensions() {
-        return this.enforceFileExtensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1203,7 +1201,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #isEnforceFileExtensions()
      */
     public void setEnforceFileExtensions(boolean enforce) {
-        this.enforceFileExtensions = enforce;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1217,7 +1215,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #setZoomAroundAnchor(boolean)
      */
     public boolean getZoomAroundAnchor() {
-        return this.zoomAroundAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1231,7 +1229,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #getZoomAroundAnchor()
      */
     public void setZoomAroundAnchor(boolean zoomAroundAnchor) {
-        this.zoomAroundAnchor = zoomAroundAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1245,7 +1243,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public Paint getZoomFillPaint() {
-        return this.zoomFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1259,8 +1257,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public void setZoomFillPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.zoomFillPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1274,7 +1271,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public Paint getZoomOutlinePaint() {
-        return this.zoomOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1288,7 +1285,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public void setZoomOutlinePaint(Paint paint) {
-        this.zoomOutlinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1305,7 +1302,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public boolean isMouseWheelEnabled() {
-        return this.mouseWheelHandler != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1316,13 +1313,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public void setMouseWheelEnabled(boolean flag) {
-        if (flag && this.mouseWheelHandler == null) {
-            this.mouseWheelHandler = new MouseWheelHandler(this);
-        }
-        else if (!flag && this.mouseWheelHandler != null) {
-            this.removeMouseWheelListener(this.mouseWheelHandler);
-            this.mouseWheelHandler = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1333,10 +1324,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public void addOverlay(Overlay overlay) {
-        ParamChecks.nullNotPermitted(overlay, "overlay");
-        this.overlays.add(overlay);
-        overlay.addChangeListener(this);
-        repaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1347,12 +1335,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public void removeOverlay(Overlay overlay) {
-        ParamChecks.nullNotPermitted(overlay, "overlay");
-        boolean removed = this.overlays.remove(overlay);
-        if (removed) {
-            overlay.removeChangeListener(this);
-            repaint();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1364,7 +1347,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void overlayChanged(OverlayChangeEvent event) {
-        repaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1376,12 +1359,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *              disable tooltips.
      */
     public void setDisplayToolTips(boolean flag) {
-        if (flag) {
-            ToolTipManager.sharedInstance().registerComponent(this);
-        }
-        else {
-            ToolTipManager.sharedInstance().unregisterComponent(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1393,20 +1371,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public String getToolTipText(MouseEvent e) {
-        String result = null;
-        if (this.info != null) {
-            EntityCollection entities = this.info.getEntityCollection();
-            if (entities != null) {
-                Insets insets = getInsets();
-                ChartEntity entity = entities.getEntity(
-                        (int) ((e.getX() - insets.left) / this.scaleX),
-                        (int) ((e.getY() - insets.top) / this.scaleY));
-                if (entity != null) {
-                    result = entity.getToolTipText();
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1417,10 +1382,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The screen location.
      */
     public Point translateJava2DToScreen(Point2D java2DPoint) {
-        Insets insets = getInsets();
-        int x = (int) (java2DPoint.getX() * this.scaleX + insets.left);
-        int y = (int) (java2DPoint.getY() * this.scaleY + insets.top);
-        return new Point(x, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1432,10 +1394,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The Java2D coordinates.
      */
     public Point2D translateScreenToJava2D(Point screenPoint) {
-        Insets insets = getInsets();
-        double x = (screenPoint.getX() - insets.left) / this.scaleX;
-        double y = (screenPoint.getY() - insets.top) / this.scaleY;
-        return new Point2D.Double(x, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1447,12 +1406,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return A new scaled rectangle.
      */
     public Rectangle2D scale(Rectangle2D rect) {
-        Insets insets = getInsets();
-        double x = rect.getX() * getScaleX() + insets.left;
-        double y = rect.getY() * getScaleY() + insets.top;
-        double w = rect.getWidth() * getScaleX();
-        double h = rect.getHeight() * getScaleY();
-        return new Rectangle2D.Double(x, y, w, h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1467,17 +1421,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The chart entity (possibly <code>null</code>).
      */
     public ChartEntity getEntityForPoint(int viewX, int viewY) {
-
-        ChartEntity result = null;
-        if (this.info != null) {
-            Insets insets = getInsets();
-            double x = (viewX - insets.left) / this.scaleX;
-            double y = (viewY - insets.top) / this.scaleY;
-            EntityCollection entities = this.info.getEntityCollection();
-            result = entities != null ? entities.getEntity(x, y) : null;
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1487,7 +1431,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return A boolean.
      */
     public boolean getRefreshBuffer() {
-        return this.refreshBuffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1498,7 +1442,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *              refreshed.
      */
     public void setRefreshBuffer(boolean flag) {
-        this.refreshBuffer = flag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1511,131 +1455,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        if (this.chart == null) {
-            return;
-        }
-        Graphics2D g2 = (Graphics2D) g.create();
-
-        // first determine the size of the chart rendering area...
-        Dimension size = getSize();
-        Insets insets = getInsets();
-        Rectangle2D available = new Rectangle2D.Double(insets.left, insets.top,
-                size.getWidth() - insets.left - insets.right,
-                size.getHeight() - insets.top - insets.bottom);
-
-        // work out if scaling is required...
-        boolean scale = false;
-        double drawWidth = available.getWidth();
-        double drawHeight = available.getHeight();
-        this.scaleX = 1.0;
-        this.scaleY = 1.0;
-
-        if (drawWidth < this.minimumDrawWidth) {
-            this.scaleX = drawWidth / this.minimumDrawWidth;
-            drawWidth = this.minimumDrawWidth;
-            scale = true;
-        }
-        else if (drawWidth > this.maximumDrawWidth) {
-            this.scaleX = drawWidth / this.maximumDrawWidth;
-            drawWidth = this.maximumDrawWidth;
-            scale = true;
-        }
-
-        if (drawHeight < this.minimumDrawHeight) {
-            this.scaleY = drawHeight / this.minimumDrawHeight;
-            drawHeight = this.minimumDrawHeight;
-            scale = true;
-        }
-        else if (drawHeight > this.maximumDrawHeight) {
-            this.scaleY = drawHeight / this.maximumDrawHeight;
-            drawHeight = this.maximumDrawHeight;
-            scale = true;
-        }
-
-        Rectangle2D chartArea = new Rectangle2D.Double(0.0, 0.0, drawWidth,
-                drawHeight);
-
-        // are we using the chart buffer?
-        if (this.useBuffer) {
-
-            // do we need to resize the buffer?
-            if ((this.chartBuffer == null)
-                    || (this.chartBufferWidth != available.getWidth())
-                    || (this.chartBufferHeight != available.getHeight())) {
-                this.chartBufferWidth = (int) available.getWidth();
-                this.chartBufferHeight = (int) available.getHeight();
-                GraphicsConfiguration gc = g2.getDeviceConfiguration();
-                this.chartBuffer = gc.createCompatibleImage(
-                        this.chartBufferWidth, this.chartBufferHeight,
-                        Transparency.TRANSLUCENT);
-                this.refreshBuffer = true;
-            }
-
-            // do we need to redraw the buffer?
-            if (this.refreshBuffer) {
-
-                this.refreshBuffer = false; // clear the flag
-
-                Rectangle2D bufferArea = new Rectangle2D.Double(
-                        0, 0, this.chartBufferWidth, this.chartBufferHeight);
-
-                // make the background of the buffer clear and transparent
-                Graphics2D bufferG2 = (Graphics2D)
-                        this.chartBuffer.getGraphics();
-                Composite savedComposite = bufferG2.getComposite();
-                bufferG2.setComposite(AlphaComposite.getInstance(
-                        AlphaComposite.CLEAR, 0.0f));
-                Rectangle r = new Rectangle(0, 0, this.chartBufferWidth,
-                        this.chartBufferHeight);
-                bufferG2.fill(r);
-                bufferG2.setComposite(savedComposite);
-
-                if (scale) {
-                    AffineTransform saved = bufferG2.getTransform();
-                    AffineTransform st = AffineTransform.getScaleInstance(
-                            this.scaleX, this.scaleY);
-                    bufferG2.transform(st);
-                    this.chart.draw(bufferG2, chartArea, this.anchor,
-                            this.info);
-                    bufferG2.setTransform(saved);
-                } else {
-                    this.chart.draw(bufferG2, bufferArea, this.anchor,
-                            this.info);
-                }
-
-            }
-
-            // zap the buffer onto the panel...
-            g2.drawImage(this.chartBuffer, insets.left, insets.top, this);
-
-        } else { // redrawing the chart every time...
-            AffineTransform saved = g2.getTransform();
-            g2.translate(insets.left, insets.top);
-            if (scale) {
-                AffineTransform st = AffineTransform.getScaleInstance(
-                        this.scaleX, this.scaleY);
-                g2.transform(st);
-            }
-            this.chart.draw(g2, chartArea, this.anchor, this.info);
-            g2.setTransform(saved);
-
-        }
-
-        for (Overlay overlay : this.overlays) {
-            overlay.paintOverlay(g2, this);
-        }
-
-        // redraw the zoom rectangle (if present) - if useBuffer is false,
-        // we use XOR so we can XOR the rectangle away again without redrawing
-        // the chart
-        drawZoomRectangle(g2, !this.useBuffer);
-        drawSelectionShape(g2, !this.useBuffer);
-        g2.dispose();
-
-        this.anchor = null;
-        this.verticalTraceLine = null;
-        this.horizontalTraceLine = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1645,13 +1465,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void chartChanged(ChartChangeEvent event) {
-        this.refreshBuffer = true;
-        Plot plot = this.chart.getPlot();
-        if (plot instanceof Zoomable) {
-            Zoomable z = (Zoomable) plot;
-            this.orientation = z.getOrientation();
-        }
-        repaint();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1661,7 +1475,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void chartProgress(ChartProgressEvent event) {
-        // does nothing - override if necessary
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1671,78 +1485,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void actionPerformed(ActionEvent event) {
-
-        String command = event.getActionCommand();
-
-        // many of the zoom methods need a screen location - all we have is
-        // the zoomPoint, but it might be null.  Here we grab the x and y
-        // coordinates, or use defaults...
-        double screenX = -1.0;
-        double screenY = -1.0;
-        if (this.zoomPoint != null) {
-            screenX = this.zoomPoint.getX();
-            screenY = this.zoomPoint.getY();
-        }
-
-        if (command.equals(PROPERTIES_COMMAND)) {
-            doEditChartProperties();
-        }
-        else if (command.equals(COPY_COMMAND)) {
-            doCopy();
-        }
-        else if (command.equals(SAVE_AS_PNG_COMMAND)) {
-            try {
-                doSaveAs();
-            }
-            catch (IOException e) {
-                JOptionPane.showMessageDialog(this, "I/O error occurred.", 
-                        localizationResources.getString("Save_as_PNG"),
-                        JOptionPane.WARNING_MESSAGE);
-            }
-        }
-        else if (command.equals(SAVE_AS_SVG_COMMAND)) {
-            try {
-                saveAsSVG(null);
-            } catch (IOException e) {
-                JOptionPane.showMessageDialog(this, "I/O error occurred.", 
-                        localizationResources.getString("Save_as_SVG"),
-                        JOptionPane.WARNING_MESSAGE);
-            }
-        }
-        else if (command.equals(SAVE_AS_PDF_COMMAND)) {
-            saveAsPDF(null);
-        }
-        else if (command.equals(PRINT_COMMAND)) {
-            createChartPrintJob();
-        }
-        else if (command.equals(ZOOM_IN_BOTH_COMMAND)) {
-            zoomInBoth(screenX, screenY);
-        }
-        else if (command.equals(ZOOM_IN_DOMAIN_COMMAND)) {
-            zoomInDomain(screenX, screenY);
-        }
-        else if (command.equals(ZOOM_IN_RANGE_COMMAND)) {
-            zoomInRange(screenX, screenY);
-        }
-        else if (command.equals(ZOOM_OUT_BOTH_COMMAND)) {
-            zoomOutBoth(screenX, screenY);
-        }
-        else if (command.equals(ZOOM_OUT_DOMAIN_COMMAND)) {
-            zoomOutDomain(screenX, screenY);
-        }
-        else if (command.equals(ZOOM_OUT_RANGE_COMMAND)) {
-            zoomOutRange(screenX, screenY);
-        }
-        else if (command.equals(ZOOM_RESET_BOTH_COMMAND)) {
-            restoreAutoBounds();
-        }
-        else if (command.equals(ZOOM_RESET_DOMAIN_COMMAND)) {
-            restoreAutoDomainBounds();
-        }
-        else if (command.equals(ZOOM_RESET_RANGE_COMMAND)) {
-            restoreAutoRangeBounds();
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1753,30 +1496,8 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param e  the mouse event.
      */
     @Override
-    public void mouseEntered(MouseEvent e) { 
-        if (!this.toolTipSettingsActive) {
-            ToolTipManager ttm = ToolTipManager.sharedInstance();
-            this.originalToolTipInitialDelay = ttm.getInitialDelay();
-            ttm.setInitialDelay(this.toolTipInitialDelay);
-            this.originalToolTipDismissDelay = ttm.getDismissDelay();
-            ttm.setDismissDelay(this.toolTipDismissDelay);
-            this.originalToolTipReshowDelay = ttm.getReshowDelay();
-            ttm.setReshowDelay(this.toolTipReshowDelay);
-            this.toolTipSettingsActive = true;
-        }
-
-        if (this.liveMouseHandler != null) {
-             this.liveMouseHandler.mouseEntered(e);
-        }
-
-        //handle auxiliary handlers
-        int mods = e.getModifiers();
-        for (AbstractMouseHandler handler : auxiliaryMouseHandlers) {
-            if (handler.getModifier() == 0 || 
-                    (mods & handler.getModifier()) == handler.getModifier()) {
-                handler.mouseEntered(e);
-            }
-        }
+    public void mouseEntered(MouseEvent e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1788,27 +1509,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void mouseExited(MouseEvent e) {
-        if (this.toolTipSettingsActive) {
-            // restore original tooltip dealys
-            ToolTipManager ttm = ToolTipManager.sharedInstance();
-            ttm.setInitialDelay(this.originalToolTipInitialDelay);
-            ttm.setDismissDelay(this.originalToolTipDismissDelay);
-            ttm.setReshowDelay(this.originalToolTipReshowDelay);
-            this.toolTipSettingsActive = false;
-        }
-
-        if (this.liveMouseHandler != null) {
-            this.liveMouseHandler.mouseExited(e);
-        }
-
-        //handle auxiliary handlers
-        int mods = e.getModifiers();
-        for (AbstractMouseHandler handler : auxiliaryMouseHandlers) {
-            if (handler.getModifier() == 0 || 
-                    (mods & handler.getModifier()) == handler.getModifier()) {
-                handler.mouseExited(e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1821,47 +1522,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void mousePressed(MouseEvent e) {
-        int mods = e.getModifiers();
-        if (e.isPopupTrigger()) {
-            if (this.popup != null) {
-                displayPopupMenu(e.getX(), e.getY());
-            }
-            return;
-        }
-
-        if (this.liveMouseHandler != null) {
-            this.liveMouseHandler.mousePressed(e);
-        } else {
-            AbstractMouseHandler h = null;
-            boolean found = false;
-            Iterator<AbstractMouseHandler> iterator 
-                    = this.availableLiveMouseHandlers.iterator();
-            AbstractMouseHandler nomod = null;
-            while (iterator.hasNext() && !found) {
-                h = (AbstractMouseHandler) iterator.next();
-                if (h.getModifier() == 0 && nomod == null) {
-                    nomod = h;
-                } else {
-                    found = (mods & h.getModifier()) == h.getModifier();
-                }
-            }
-            if (!found && nomod != null) {
-                h = nomod;
-                found = true;
-            }
-            if (found) {
-                this.liveMouseHandler = h;
-                this.liveMouseHandler.mousePressed(e);
-            }
-        }
-        // handle auxiliary handlers
-
-        for (AbstractMouseHandler handler : auxiliaryMouseHandlers) {
-            if (handler.getModifier() == 0 || 
-                    (mods & handler.getModifier()) == handler.getModifier()) {
-                handler.mousePressed(e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1871,24 +1532,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void mouseDragged(MouseEvent e) {
-
-        // if the popup menu has already been triggered, then ignore dragging...
-        if (this.popup != null && this.popup.isShowing()) {
-            return;
-        }
-
-        if (this.liveMouseHandler != null) {
-            this.liveMouseHandler.mouseDragged(e);
-        }
-
-        //handle auxiliary handlers
-        int mods = e.getModifiers();
-        for (AbstractMouseHandler handler : auxiliaryMouseHandlers) {
-            if (handler.getModifier() == 0 || 
-                    (mods & handler.getModifier()) == handler.getModifier()) {
-                handler.mouseDragged(e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1900,26 +1544,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void mouseReleased(MouseEvent e) {
-
-        if (e.isPopupTrigger()) {
-            if (this.popup != null) {
-                displayPopupMenu(e.getX(), e.getY());
-            }
-            return;
-        }
-
-        if (this.liveMouseHandler != null) {
-            this.liveMouseHandler.mouseReleased(e);
-        }
-
-        //handle auxiliary handlers
-        int mods = e.getModifiers();
-        for (AbstractMouseHandler handler : auxiliaryMouseHandlers) {
-            if (handler.getModifier() == 0 || 
-                    (mods & handler.getModifier()) == handler.getModifier()) {
-                handler.mouseReleased(e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1930,48 +1555,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void mouseClicked(MouseEvent event) {
-
-        Insets insets = getInsets();
-        int x = (int) ((event.getX() - insets.left) / this.scaleX);
-        int y = (int) ((event.getY() - insets.top) / this.scaleY);
-
-        this.anchor = new Point2D.Double(x, y);
-        if (this.chart == null) {
-            return;
-        }
-        this.chart.setNotify(true);  // force a redraw
-        // new entity code...
-        Object[] listeners = this.chartMouseListeners.getListeners(
-                ChartMouseListener.class);
-        if (listeners.length > 0) {
-            // handle old listeners
-            ChartEntity entity = null;
-            if (this.info != null) {
-                EntityCollection entities = this.info.getEntityCollection();
-                if (entities != null) {
-                    entity = entities.getEntity(x, y);
-                }
-            }
-            ChartMouseEvent chartEvent = new ChartMouseEvent(getChart(), event,
-                    entity);
-            for (int i = listeners.length - 1; i >= 0; i -= 1) {
-                ((ChartMouseListener) listeners[i]).chartMouseClicked(chartEvent);
-            }
-        }
-
-        // handle new mouse handler based listeners
-        if (this.liveMouseHandler != null) {
-            this.liveMouseHandler.mouseClicked(event);
-        }
-
-        // handle auxiliary handlers
-        int mods = event.getModifiers();
-        for (AbstractMouseHandler handler : auxiliaryMouseHandlers) {
-            if (handler.getModifier() == 0 || 
-                    (mods & handler.getModifier()) == handler.getModifier()) {
-                handler.mouseClicked(event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1981,45 +1565,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void mouseMoved(MouseEvent e) {
-        Object[] listeners = this.chartMouseListeners.getListeners(
-                ChartMouseListener.class);
-        if (listeners.length > 0) {
-            Insets insets = getInsets();
-            int x = (int) ((e.getX() - insets.left) / this.scaleX);
-            int y = (int) ((e.getY() - insets.top) / this.scaleY);
-
-            ChartEntity entity = null;
-            if (this.info != null) {
-                EntityCollection entities = this.info.getEntityCollection();
-                if (entities != null) {
-                    entity = entities.getEntity(x, y);
-                }
-            }
-
-            // we can only generate events if the panel's chart is not null
-            // (see bug report 1556951)
-            if (this.chart != null) {
-                ChartMouseEvent event = new ChartMouseEvent(getChart(), e, entity);
-                for (int i = listeners.length - 1; i >= 0; i -= 1) {
-                    ((ChartMouseListener) listeners[i]).chartMouseMoved(event);
-                }
-            }
-        }
-
-        // handle new mouse handler based listeners
-        if (this.chart != null) {
-             if (this.liveMouseHandler != null) {
-                  this.liveMouseHandler.mouseMoved(e);
-             }
-             //handle auxiliary handlers
-             int mods = e.getModifiers();
-             for (AbstractMouseHandler handler : auxiliaryMouseHandlers) {
-                 if (handler.getModifier() == 0 || 
-                         (mods & handler.getModifier()) == handler.getModifier()) {
-                     handler.mouseMoved(e);
-                 }
-             }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2029,18 +1575,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param y  the y value (in screen coordinates).
      */
     public void zoomInBoth(double x, double y) {
-        Plot plot = this.chart.getPlot();
-        if (plot == null) {
-            return;
-        }
-        // here we tweak the notify flag on the plot so that only
-        // one notification happens even though we update multiple
-        // axes...
-        boolean savedNotify = plot.isNotify();
-        plot.setNotify(false);
-        zoomInDomain(x, y);
-        zoomInRange(x, y);
-        plot.setNotify(savedNotify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2052,19 +1587,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param y  the y-coordinate (in screen coordinates).
      */
     public void zoomInDomain(double x, double y) {
-        Plot plot = this.chart.getPlot();
-        if (plot instanceof Zoomable) {
-            // here we tweak the notify flag on the plot so that only
-            // one notification happens even though we update multiple
-            // axes...
-            boolean savedNotify = plot.isNotify();
-            plot.setNotify(false);
-            Zoomable z = (Zoomable) plot;
-            z.zoomDomainAxes(this.zoomInFactor, this.info.getPlotInfo(),
-                    translateScreenToJava2D(new Point((int) x, (int) y)),
-                    this.zoomAroundAnchor);
-            plot.setNotify(savedNotify);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2076,19 +1599,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param y  the y coordinate (in screen coordinates).
      */
     public void zoomInRange(double x, double y) {
-        Plot plot = this.chart.getPlot();
-        if (plot instanceof Zoomable) {
-            // here we tweak the notify flag on the plot so that only
-            // one notification happens even though we update multiple
-            // axes...
-            boolean savedNotify = plot.isNotify();
-            plot.setNotify(false);
-            Zoomable z = (Zoomable) plot;
-            z.zoomRangeAxes(this.zoomInFactor, this.info.getPlotInfo(),
-                    translateScreenToJava2D(new Point((int) x, (int) y)),
-                    this.zoomAroundAnchor);
-            plot.setNotify(savedNotify);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2098,18 +1609,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param y  the y value (in screen coordinates).
      */
     public void zoomOutBoth(double x, double y) {
-        Plot plot = this.chart.getPlot();
-        if (plot == null) {
-            return;
-        }
-        // here we tweak the notify flag on the plot so that only
-        // one notification happens even though we update multiple
-        // axes...
-        boolean savedNotify = plot.isNotify();
-        plot.setNotify(false);
-        zoomOutDomain(x, y);
-        zoomOutRange(x, y);
-        plot.setNotify(savedNotify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2121,19 +1621,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param y  the y-coordinate (in screen coordinates).
      */
     public void zoomOutDomain(double x, double y) {
-        Plot plot = this.chart.getPlot();
-        if (plot instanceof Zoomable) {
-            // here we tweak the notify flag on the plot so that only
-            // one notification happens even though we update multiple
-            // axes...
-            boolean savedNotify = plot.isNotify();
-            plot.setNotify(false);
-            Zoomable z = (Zoomable) plot;
-            z.zoomDomainAxes(this.zoomOutFactor, this.info.getPlotInfo(),
-                    translateScreenToJava2D(new Point((int) x, (int) y)),
-                    this.zoomAroundAnchor);
-            plot.setNotify(savedNotify);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2145,19 +1633,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param y  the y-coordinate (in screen coordinates).
      */
     public void zoomOutRange(double x, double y) {
-        Plot plot = this.chart.getPlot();
-        if (plot instanceof Zoomable) {
-            // here we tweak the notify flag on the plot so that only
-            // one notification happens even though we update multiple
-            // axes...
-            boolean savedNotify = plot.isNotify();
-            plot.setNotify(false);
-            Zoomable z = (Zoomable) plot;
-            z.zoomRangeAxes(this.zoomOutFactor, this.info.getPlotInfo(),
-                    translateScreenToJava2D(new Point((int) x, (int) y)),
-                    this.zoomAroundAnchor);
-            plot.setNotify(savedNotify);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2166,105 +1642,28 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param selection  the selected region.
      */
     public void zoom(Rectangle2D selection) {
-
-        // get the origin of the zoom selection in the Java2D space used for
-        // drawing the chart (that is, before any scaling to fit the panel)
-        Point2D selectOrigin = translateScreenToJava2D(new Point(
-                (int) Math.ceil(selection.getX()),
-                (int) Math.ceil(selection.getY())));
-        PlotRenderingInfo plotInfo = this.info.getPlotInfo();
-        Rectangle2D scaledDataArea = getScreenDataArea(
-                (int) selection.getCenterX(), (int) selection.getCenterY());
-        if ((selection.getHeight() > 0) && (selection.getWidth() > 0)) {
-
-            double hLower = (selection.getMinX() - scaledDataArea.getMinX())
-                / scaledDataArea.getWidth();
-            double hUpper = (selection.getMaxX() - scaledDataArea.getMinX())
-                / scaledDataArea.getWidth();
-            double vLower = (scaledDataArea.getMaxY() - selection.getMaxY())
-                / scaledDataArea.getHeight();
-            double vUpper = (scaledDataArea.getMaxY() - selection.getMinY())
-                / scaledDataArea.getHeight();
-
-            Plot p = this.chart.getPlot();
-            if (p instanceof Zoomable) {
-                // here we tweak the notify flag on the plot so that only
-                // one notification happens even though we update multiple
-                // axes...
-                boolean savedNotify = p.isNotify();
-                p.setNotify(false);
-                Zoomable z = (Zoomable) p;
-                if (z.getOrientation() == PlotOrientation.HORIZONTAL) {
-                    z.zoomDomainAxes(vLower, vUpper, plotInfo, selectOrigin);
-                    z.zoomRangeAxes(hLower, hUpper, plotInfo, selectOrigin);
-                }
-                else {
-                    z.zoomDomainAxes(hLower, hUpper, plotInfo, selectOrigin);
-                    z.zoomRangeAxes(vLower, vUpper, plotInfo, selectOrigin);
-                }
-                p.setNotify(savedNotify);
-            }
-
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Restores the auto-range calculation on both axes.
      */
     public void restoreAutoBounds() {
-        Plot plot = this.chart.getPlot();
-        if (plot == null) {
-            return;
-        }
-        // here we tweak the notify flag on the plot so that only
-        // one notification happens even though we update multiple
-        // axes...
-        boolean savedNotify = plot.isNotify();
-        plot.setNotify(false);
-        restoreAutoDomainBounds();
-        restoreAutoRangeBounds();
-        plot.setNotify(savedNotify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Restores the auto-range calculation on the domain axis.
      */
     public void restoreAutoDomainBounds() {
-        Plot plot = this.chart.getPlot();
-        if (plot instanceof Zoomable) {
-            Zoomable z = (Zoomable) plot;
-            // here we tweak the notify flag on the plot so that only
-            // one notification happens even though we update multiple
-            // axes...
-            boolean savedNotify = plot.isNotify();
-            plot.setNotify(false);
-            // we need to guard against this.zoomPoint being null
-            Point2D zp = (this.zoomPoint != null
-                    ? this.zoomPoint : new Point());
-            z.zoomDomainAxes(0.0, this.info.getPlotInfo(), zp);
-            plot.setNotify(savedNotify);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Restores the auto-range calculation on the range axis.
      */
     public void restoreAutoRangeBounds() {
-        Plot plot = this.chart.getPlot();
-        if (plot instanceof Zoomable) {
-            Zoomable z = (Zoomable) plot;
-            // here we tweak the notify flag on the plot so that only
-            // one notification happens even though we update multiple
-            // axes...
-            boolean savedNotify = plot.isNotify();
-            plot.setNotify(false);
-            // we need to guard against this.zoomPoint being null
-            Point2D zp = (this.zoomPoint != null
-                    ? this.zoomPoint : new Point());
-            z.zoomRangeAxes(0.0, this.info.getPlotInfo(), zp);
-            plot.setNotify(savedNotify);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2274,13 +1673,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The scaled data area.
      */
     public Rectangle2D getScreenDataArea() {
-        Rectangle2D dataArea = this.info.getPlotInfo().getDataArea();
-        Insets insets = getInsets();
-        double x = dataArea.getX() * this.scaleX + insets.left;
-        double y = dataArea.getY() * this.scaleY + insets.top;
-        double w = dataArea.getWidth() * this.scaleX;
-        double h = dataArea.getHeight() * this.scaleY;
-        return new Rectangle2D.Double(x, y, w, h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2293,22 +1686,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return The scaled data area.
      */
     public Rectangle2D getScreenDataArea(int x, int y) {
-        PlotRenderingInfo plotInfo = this.info.getPlotInfo();
-        Rectangle2D result;
-        if (plotInfo.getSubplotCount() == 0) {
-            result = getScreenDataArea();
-        }
-        else {
-            // get the origin of the zoom selection in the Java2D space used for
-            // drawing the chart (that is, before any scaling to fit the panel)
-            Point2D selectOrigin = translateScreenToJava2D(new Point(x, y));
-            int subplotIndex = plotInfo.getSubplotIndex(selectOrigin);
-            if (subplotIndex == -1) {
-                return null;
-            }
-            result = scale(plotInfo.getSubplotInfo(subplotIndex).getDataArea());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2316,10 +1694,10 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @return An integer representing the initial delay value, in milliseconds.
      *
-     * @see #setToolTipInitialDelay(int) 
+     * @see #setToolTipInitialDelay(int)
      */
     public int getToolTipInitialDelay() {
-        return this.toolTipInitialDelay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2327,10 +1705,10 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @param millis  the delay in milliseconds.
      *
-     * @see #getToolTipInitialDelay() 
+     * @see #getToolTipInitialDelay()
      */
     public void setToolTipInitialDelay(int millis) {
-        this.toolTipInitialDelay = millis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2339,10 +1717,10 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @return An integer representing the dismissal delay value, in
      *         milliseconds.
      *
-     * @see #setToolTipDismissDelay(int) 
+     * @see #setToolTipDismissDelay(int)
      */
     public int getToolTipDismissDelay() {
-        return this.toolTipDismissDelay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2350,10 +1728,10 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @param millis  the delay in milliseconds.
      *
-     * @see #getToolTipDismissDelay() 
+     * @see #getToolTipDismissDelay()
      */
     public void setToolTipDismissDelay(int millis) {
-        this.toolTipDismissDelay = millis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2361,10 +1739,10 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @return An integer representing the reshow delay value, in milliseconds.
      *
-     * @see #setToolTipReshowDelay(int) 
+     * @see #setToolTipReshowDelay(int)
      */
     public int getToolTipReshowDelay() {
-        return this.toolTipReshowDelay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2373,10 +1751,10 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @param millis  the delay in milliseconds.
      *
-     * @see #getToolTipReshowDelay() 
+     * @see #getToolTipReshowDelay()
      */
     public void setToolTipReshowDelay(int millis) {
-        this.toolTipReshowDelay = millis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2387,7 +1765,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #setZoomInFactor(double)
      */
     public double getZoomInFactor() {
-        return this.zoomInFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2398,7 +1776,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #getZoomInFactor()
      */
     public void setZoomInFactor(double factor) {
-        this.zoomInFactor = factor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2409,7 +1787,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #setZoomOutFactor(double)
      */
     public double getZoomOutFactor() {
-        return this.zoomOutFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2420,7 +1798,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @see #getZoomOutFactor()
      */
     public void setZoomOutFactor(double factor) {
-        this.zoomOutFactor = factor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2436,14 +1814,13 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
     private void drawZoomRectangle(Graphics2D g2, boolean xor) {
         if (this.zoomRectangle != null) {
             if (xor) {
-                 // Set XOR mode to draw the zoom rectangle
+                // Set XOR mode to draw the zoom rectangle
                 g2.setXORMode(Color.GRAY);
             }
             if (this.fillZoomRectangle) {
                 g2.setPaint(this.zoomFillPaint);
                 g2.fill(this.zoomRectangle);
-            }
-            else {
+            } else {
                 g2.setPaint(this.zoomOutlinePaint);
                 g2.draw(this.zoomRectangle);
             }
@@ -2454,38 +1831,37 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
         }
     }
 
-     /**
-      * Draws zoom rectangle (if present). The drawing is performed in XOR mode,
-      * therefore when this method is called twice in a row, the second call will
-      * completely restore the state of the canvas.
-      * 
-      * @param g2  the graphics device.
-      * @param xor  use XOR for drawing?
-      */
-     private void drawSelectionShape(Graphics2D g2, boolean xor) {
-          if (this.selectionShape != null) {
-               if (xor) {
-                    // Set XOR mode to draw the zoom rectangle
-                    g2.setXORMode(Color.gray);
-               }
-               if (this.selectionFillPaint != null) {
-                    g2.setPaint(this.selectionFillPaint);
-                    g2.fill(this.selectionShape);
-               }
-               if (this.selectionOutlinePaint != null 
-                       && this.selectionOutlineStroke != null) {
-                   g2.setPaint(this.selectionOutlinePaint);
-                   g2.setStroke(this.selectionOutlineStroke);
-                   GeneralPath pp = new GeneralPath(this.selectionShape);
-                   pp.closePath();
-                   g2.draw(pp);
-               }
-               if (xor) {
-                    // Reset to the default 'overwrite' mode
-                    g2.setPaintMode();
-               }
-          }
-     }
+    /**
+     * Draws zoom rectangle (if present). The drawing is performed in XOR mode,
+     * therefore when this method is called twice in a row, the second call will
+     * completely restore the state of the canvas.
+     *
+     * @param g2  the graphics device.
+     * @param xor  use XOR for drawing?
+     */
+    private void drawSelectionShape(Graphics2D g2, boolean xor) {
+        if (this.selectionShape != null) {
+            if (xor) {
+                // Set XOR mode to draw the zoom rectangle
+                g2.setXORMode(Color.gray);
+            }
+            if (this.selectionFillPaint != null) {
+                g2.setPaint(this.selectionFillPaint);
+                g2.fill(this.selectionShape);
+            }
+            if (this.selectionOutlinePaint != null && this.selectionOutlineStroke != null) {
+                g2.setPaint(this.selectionOutlinePaint);
+                g2.setStroke(this.selectionOutlineStroke);
+                GeneralPath pp = new GeneralPath(this.selectionShape);
+                pp.closePath();
+                g2.draw(pp);
+            }
+            if (xor) {
+                // Reset to the default 'overwrite' mode
+                g2.setPaintMode();
+            }
+        }
+    }
 
     /**
      * Displays a dialog that allows the user to edit the properties for the
@@ -2494,15 +1870,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.3
      */
     public void doEditChartProperties() {
-
-        ChartEditor editor = ChartEditorManager.getChartEditor(this.chart);
-        int result = JOptionPane.showConfirmDialog(this, editor,
-                localizationResources.getString("Chart_Properties"),
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (result == JOptionPane.OK_OPTION) {
-            editor.updateChart(this.chart);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2511,15 +1879,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @since 1.0.13
      */
     public void doCopy() {
-        Clipboard systemClipboard
-                = Toolkit.getDefaultToolkit().getSystemClipboard();
-        Insets insets = getInsets();
-        int w = getWidth() - insets.left - insets.right;
-        int h = getHeight() - insets.top - insets.bottom;
-        ChartTransferable selection = new ChartTransferable(this.chart, w, h,
-                getMinimumDrawWidth(), getMinimumDrawHeight(),
-                getMaximumDrawWidth(), getMaximumDrawHeight(), true);
-        systemClipboard.setContents(selection, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2529,30 +1889,13 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @throws IOException if there is an I/O error.
      */
     public void doSaveAs() throws IOException {
-        JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setCurrentDirectory(this.defaultDirectoryForSaveAs);
-        FileNameExtensionFilter filter = new FileNameExtensionFilter(
-                    localizationResources.getString("PNG_Image_Files"), "png");
-        fileChooser.addChoosableFileFilter(filter);
-        fileChooser.setFileFilter(filter);
-
-        int option = fileChooser.showSaveDialog(this);
-        if (option == JFileChooser.APPROVE_OPTION) {
-            String filename = fileChooser.getSelectedFile().getPath();
-            if (isEnforceFileExtensions()) {
-                if (!filename.endsWith(".png")) {
-                    filename = filename + ".png";
-                }
-            }
-            ChartUtilities.saveChartAsPNG(new File(filename), this.chart,
-                    getWidth(), getHeight());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Saves the chart in SVG format (a filechooser will be displayed so that
      * the user can specify the filename).  Note that this method only works
-     * if the JFreeSVG library is on the classpath...if this library is not 
+     * if the JFreeSVG library is on the classpath...if this library is not
      * present, the method will fail.
      */
     private void saveAsSVG(File f) throws IOException {
@@ -2560,34 +1903,27 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
         if (file == null) {
             JFileChooser fileChooser = new JFileChooser();
             fileChooser.setCurrentDirectory(this.defaultDirectoryForSaveAs);
-            FileNameExtensionFilter filter = new FileNameExtensionFilter(
-                    localizationResources.getString("SVG_Files"), "svg");
+            FileNameExtensionFilter filter = new FileNameExtensionFilter(localizationResources.getString("SVG_Files"), "svg");
             fileChooser.addChoosableFileFilter(filter);
             fileChooser.setFileFilter(filter);
-
             int option = fileChooser.showSaveDialog(this);
             if (option == JFileChooser.APPROVE_OPTION) {
                 String filename = fileChooser.getSelectedFile().getPath();
                 if (isEnforceFileExtensions()) {
                     if (!filename.endsWith(".svg")) {
                         filename = filename + ".svg";
-    }
+                    }
                 }
                 file = new File(filename);
                 if (file.exists()) {
-                    String fileExists = localizationResources.getString(
-                            "FILE_EXISTS_CONFIRM_OVERWRITE");
-                    int response = JOptionPane.showConfirmDialog(this, 
-                            fileExists,
-                            localizationResources.getString("Save_as_SVG"),
-                            JOptionPane.OK_CANCEL_OPTION);
+                    String fileExists = localizationResources.getString("FILE_EXISTS_CONFIRM_OVERWRITE");
+                    int response = JOptionPane.showConfirmDialog(this, fileExists, localizationResources.getString("Save_as_SVG"), JOptionPane.OK_CANCEL_OPTION);
                     if (response == JOptionPane.CANCEL_OPTION) {
                         file = null;
                     }
                 }
             }
         }
-
         if (file != null) {
             // use reflection to get the SVG string
             String svg = generateSVG(getWidth(), getHeight());
@@ -2605,17 +1941,16 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
                 } catch (IOException ex) {
                     throw new RuntimeException(ex);
                 }
-            } 
-
+            }
         }
     }
-    
+
     /**
      * Generates a string containing a rendering of the chart in SVG format.
-     * This feature is only supported if the JFreeSVG library is included on 
+     * This feature is only supported if the JFreeSVG library is included on
      * the classpath.
-     * 
-     * @return A string containing an SVG element for the current chart, or 
+     *
+     * @return A string containing an SVG element for the current chart, or
      *     <code>null</code> if there is a problem with the method invocation
      *     by reflection.
      */
@@ -2680,11 +2015,9 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
         if (file == null) {
             JFileChooser fileChooser = new JFileChooser();
             fileChooser.setCurrentDirectory(this.defaultDirectoryForSaveAs);
-            FileNameExtensionFilter filter = new FileNameExtensionFilter(
-                    localizationResources.getString("PDF_Files"), "pdf");
+            FileNameExtensionFilter filter = new FileNameExtensionFilter(localizationResources.getString("PDF_Files"), "pdf");
             fileChooser.addChoosableFileFilter(filter);
             fileChooser.setFileFilter(filter);
-
             int option = fileChooser.showSaveDialog(this);
             if (option == JFileChooser.APPROVE_OPTION) {
                 String filename = fileChooser.getSelectedFile().getPath();
@@ -2695,29 +2028,24 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
                 }
                 file = new File(filename);
                 if (file.exists()) {
-                    String fileExists = localizationResources.getString(
-                            "FILE_EXISTS_CONFIRM_OVERWRITE");
-                    int response = JOptionPane.showConfirmDialog(this, 
-                            fileExists,
-                            localizationResources.getString("Save_as_PDF"),
-                            JOptionPane.OK_CANCEL_OPTION);
+                    String fileExists = localizationResources.getString("FILE_EXISTS_CONFIRM_OVERWRITE");
+                    int response = JOptionPane.showConfirmDialog(this, fileExists, localizationResources.getString("Save_as_PDF"), JOptionPane.OK_CANCEL_OPTION);
                     if (response == JOptionPane.CANCEL_OPTION) {
                         file = null;
                     }
                 }
             }
         }
-        
         if (file != null) {
             writeAsPDF(file, getWidth(), getHeight());
         }
     }
 
     /**
-     * Returns <code>true</code> if OrsonPDF is on the classpath, and 
+     * Returns <code>true</code> if OrsonPDF is on the classpath, and
      * <code>false</code> otherwise.  The OrsonPDF library can be found at
      * http://www.object-refinery.com/pdf/
-     * 
+     *
      * @return A boolean.
      */
     private boolean isOrsonPDFAvailable() {
@@ -2729,21 +2057,20 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
         }
         return (pdfDocumentClass != null);
     }
-    
+
     /**
-     * Writes the current chart to the specified file in PDF format.  This 
+     * Writes the current chart to the specified file in PDF format.  This
      * will only work when the OrsonPDF library is found on the classpath.
      * Reflection is used to ensure there is no compile-time dependency on
      * OrsonPDF (which is non-free software).
-     * 
+     *
      * @param file  the output file (<code>null</code> not permitted).
      * @param w  the chart width.
      * @param h  the chart height.
      */
     private void writeAsPDF(File file, int w, int h) {
         if (!isOrsonPDFAvailable()) {
-            throw new IllegalStateException(
-                    "OrsonPDF is not present on the classpath.");
+            throw new IllegalStateException("OrsonPDF is not present on the classpath.");
         }
         ParamChecks.nullNotPermitted(file, "file");
         try {
@@ -2782,20 +2109,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * Creates a print job for the chart.
      */
     public void createChartPrintJob() {
-        PrinterJob job = PrinterJob.getPrinterJob();
-        PageFormat pf = job.defaultPage();
-        PageFormat pf2 = job.pageDialog(pf);
-        if (pf2 != pf) {
-            job.setPrintable(this, pf2);
-            if (job.printDialog()) {
-                try {
-                    job.print();
-                }
-                catch (PrinterException e) {
-                    JOptionPane.showMessageDialog(this, e);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2810,19 +2124,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public int print(Graphics g, PageFormat pf, int pageIndex) {
-
-        if (pageIndex != 0) {
-            return NO_SUCH_PAGE;
-        }
-        Graphics2D g2 = (Graphics2D) g;
-        double x = pf.getImageableX();
-        double y = pf.getImageableY();
-        double w = pf.getImageableWidth();
-        double h = pf.getImageableHeight();
-        this.chart.draw(g2, new Rectangle2D.Double(x, y, w, h), this.anchor,
-                null);
-        return PAGE_EXISTS;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2831,8 +2133,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param listener  the listener (<code>null</code> not permitted).
      */
     public void addChartMouseListener(ChartMouseListener listener) {
-        ParamChecks.nullNotPermitted(listener, "listener");
-        this.chartMouseListeners.add(ChartMouseListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2842,7 +2143,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param listener  the listener.
      */
     public void removeChartMouseListener(ChartMouseListener listener) {
-        this.chartMouseListeners.remove(ChartMouseListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2855,11 +2156,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public <T extends EventListener> T[] getListeners(Class<T> listenerType) {
-        if (listenerType == ChartMouseListener.class) {
-            // fetch listeners from local storage
-            return this.chartMouseListeners.getListeners(listenerType);
-        }
-        return super.getListeners(listenerType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2872,9 +2169,8 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @return The popup menu.
      */
-    protected JPopupMenu createPopupMenu(boolean properties, boolean save,
-            boolean print, boolean zoom) {
-        return createPopupMenu(properties, false, save, print, zoom);
+    protected JPopupMenu createPopupMenu(boolean properties, boolean save, boolean print, boolean zoom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2890,164 +2186,8 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      *
      * @since 1.0.13
      */
-    protected JPopupMenu createPopupMenu(boolean properties,
-            boolean copy, boolean save, boolean print, boolean zoom) {
-
-        JPopupMenu result = new JPopupMenu(localizationResources.getString("Chart") + ":");
-        boolean separator = false;
-
-        if (properties) {
-            JMenuItem propertiesItem = new JMenuItem(
-                    localizationResources.getString("Properties..."));
-            propertiesItem.setActionCommand(PROPERTIES_COMMAND);
-            propertiesItem.addActionListener(this);
-            result.add(propertiesItem);
-            separator = true;
-        }
-
-        if (copy) {
-            if (separator) {
-                result.addSeparator();
-            }
-            JMenuItem copyItem = new JMenuItem(
-                    localizationResources.getString("Copy"));
-            copyItem.setActionCommand(COPY_COMMAND);
-            copyItem.addActionListener(this);
-            result.add(copyItem);
-            separator = !save;
-        }
-
-        if (save) {
-            if (separator) {
-                result.addSeparator();
-            }
-            JMenu saveSubMenu = new JMenu(localizationResources.getString(
-                    "Save_as"));
-            JMenuItem pngItem = new JMenuItem(localizationResources.getString(
-                    "PNG..."));
-            pngItem.setActionCommand("SAVE_AS_PNG");
-            pngItem.addActionListener(this);
-            saveSubMenu.add(pngItem);
-            
-            if (createSVGGraphics2D(10, 10) != null) {
-                JMenuItem svgItem = new JMenuItem(localizationResources.getString(
-                        "SVG..."));
-                svgItem.setActionCommand("SAVE_AS_SVG");
-                svgItem.addActionListener(this);
-                saveSubMenu.add(svgItem);                
-            }
-            
-            if (isOrsonPDFAvailable()) {
-                JMenuItem pdfItem = new JMenuItem(
-                        localizationResources.getString("PDF..."));
-                pdfItem.setActionCommand("SAVE_AS_PDF");
-                pdfItem.addActionListener(this);
-                saveSubMenu.add(pdfItem);
-            }
-            result.add(saveSubMenu);
-            separator = true;
-        }
-
-        if (print) {
-            if (separator) {
-                result.addSeparator();
-            }
-            JMenuItem printItem = new JMenuItem(
-                    localizationResources.getString("Print..."));
-            printItem.setActionCommand(PRINT_COMMAND);
-            printItem.addActionListener(this);
-            result.add(printItem);
-            separator = true;
-        }
-
-        if (zoom) {
-            if (separator) {
-                result.addSeparator();
-            }
-
-            JMenu zoomInMenu = new JMenu(
-                    localizationResources.getString("Zoom_In"));
-
-            this.zoomInBothMenuItem = new JMenuItem(
-                    localizationResources.getString("All_Axes"));
-            this.zoomInBothMenuItem.setActionCommand(ZOOM_IN_BOTH_COMMAND);
-            this.zoomInBothMenuItem.addActionListener(this);
-            zoomInMenu.add(this.zoomInBothMenuItem);
-
-            zoomInMenu.addSeparator();
-
-            this.zoomInDomainMenuItem = new JMenuItem(
-                    localizationResources.getString("Domain_Axis"));
-            this.zoomInDomainMenuItem.setActionCommand(ZOOM_IN_DOMAIN_COMMAND);
-            this.zoomInDomainMenuItem.addActionListener(this);
-            zoomInMenu.add(this.zoomInDomainMenuItem);
-
-            this.zoomInRangeMenuItem = new JMenuItem(
-                    localizationResources.getString("Range_Axis"));
-            this.zoomInRangeMenuItem.setActionCommand(ZOOM_IN_RANGE_COMMAND);
-            this.zoomInRangeMenuItem.addActionListener(this);
-            zoomInMenu.add(this.zoomInRangeMenuItem);
-
-            result.add(zoomInMenu);
-
-            JMenu zoomOutMenu = new JMenu(
-                    localizationResources.getString("Zoom_Out"));
-
-            this.zoomOutBothMenuItem = new JMenuItem(
-                    localizationResources.getString("All_Axes"));
-            this.zoomOutBothMenuItem.setActionCommand(ZOOM_OUT_BOTH_COMMAND);
-            this.zoomOutBothMenuItem.addActionListener(this);
-            zoomOutMenu.add(this.zoomOutBothMenuItem);
-
-            zoomOutMenu.addSeparator();
-
-            this.zoomOutDomainMenuItem = new JMenuItem(
-                    localizationResources.getString("Domain_Axis"));
-            this.zoomOutDomainMenuItem.setActionCommand(
-                    ZOOM_OUT_DOMAIN_COMMAND);
-            this.zoomOutDomainMenuItem.addActionListener(this);
-            zoomOutMenu.add(this.zoomOutDomainMenuItem);
-
-            this.zoomOutRangeMenuItem = new JMenuItem(
-                    localizationResources.getString("Range_Axis"));
-            this.zoomOutRangeMenuItem.setActionCommand(ZOOM_OUT_RANGE_COMMAND);
-            this.zoomOutRangeMenuItem.addActionListener(this);
-            zoomOutMenu.add(this.zoomOutRangeMenuItem);
-
-            result.add(zoomOutMenu);
-
-            JMenu autoRangeMenu = new JMenu(
-                    localizationResources.getString("Auto_Range"));
-
-            this.zoomResetBothMenuItem = new JMenuItem(
-                    localizationResources.getString("All_Axes"));
-            this.zoomResetBothMenuItem.setActionCommand(
-                    ZOOM_RESET_BOTH_COMMAND);
-            this.zoomResetBothMenuItem.addActionListener(this);
-            autoRangeMenu.add(this.zoomResetBothMenuItem);
-
-            autoRangeMenu.addSeparator();
-            this.zoomResetDomainMenuItem = new JMenuItem(
-                    localizationResources.getString("Domain_Axis"));
-            this.zoomResetDomainMenuItem.setActionCommand(
-                    ZOOM_RESET_DOMAIN_COMMAND);
-            this.zoomResetDomainMenuItem.addActionListener(this);
-            autoRangeMenu.add(this.zoomResetDomainMenuItem);
-
-            this.zoomResetRangeMenuItem = new JMenuItem(
-                    localizationResources.getString("Range_Axis"));
-            this.zoomResetRangeMenuItem.setActionCommand(
-                    ZOOM_RESET_RANGE_COMMAND);
-            this.zoomResetRangeMenuItem.addActionListener(this);
-            autoRangeMenu.add(this.zoomResetRangeMenuItem);
-
-            result.addSeparator();
-            result.add(autoRangeMenu);
-
-        }
-
-        return result;
-
+    protected JPopupMenu createPopupMenu(boolean properties, boolean copy, boolean save, boolean print, boolean zoom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3058,58 +2198,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @param y  vertical position of the popup.
      */
     protected void displayPopupMenu(int x, int y) {
-
-        if (this.popup == null) {
-            return;
-        }
-
-        // go through each zoom menu item and decide whether or not to
-        // enable it...
-        boolean isDomainZoomable = false;
-        boolean isRangeZoomable = false;
-        Plot plot = (this.chart != null ? this.chart.getPlot() : null);
-        if (plot instanceof Zoomable) {
-            Zoomable z = (Zoomable) plot;
-            isDomainZoomable = z.isDomainZoomable();
-            isRangeZoomable = z.isRangeZoomable();
-        }
-
-        if (this.zoomInDomainMenuItem != null) {
-            this.zoomInDomainMenuItem.setEnabled(isDomainZoomable);
-        }
-        if (this.zoomOutDomainMenuItem != null) {
-            this.zoomOutDomainMenuItem.setEnabled(isDomainZoomable);
-        }
-        if (this.zoomResetDomainMenuItem != null) {
-            this.zoomResetDomainMenuItem.setEnabled(isDomainZoomable);
-        }
-
-        if (this.zoomInRangeMenuItem != null) {
-            this.zoomInRangeMenuItem.setEnabled(isRangeZoomable);
-        }
-        if (this.zoomOutRangeMenuItem != null) {
-            this.zoomOutRangeMenuItem.setEnabled(isRangeZoomable);
-        }
-
-        if (this.zoomResetRangeMenuItem != null) {
-            this.zoomResetRangeMenuItem.setEnabled(isRangeZoomable);
-        }
-
-        if (this.zoomInBothMenuItem != null) {
-            this.zoomInBothMenuItem.setEnabled(isDomainZoomable
-                    && isRangeZoomable);
-        }
-        if (this.zoomOutBothMenuItem != null) {
-            this.zoomOutBothMenuItem.setEnabled(isDomainZoomable
-                    && isRangeZoomable);
-        }
-        if (this.zoomResetBothMenuItem != null) {
-            this.zoomResetBothMenuItem.setEnabled(isDomainZoomable
-                    && isRangeZoomable);
-        }
-
-        this.popup.show(this, x, y);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3117,12 +2206,7 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      */
     @Override
     public void updateUI() {
-        // here we need to update the UI for the popup menu, if the panel
-        // has one...
-        if (this.popup != null) {
-            SwingUtilities.updateComponentTreeUI(this.popup);
-        }
-        super.updateUI();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3147,16 +2231,13 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.zoomFillPaint = SerialUtils.readPaint(stream);
         this.zoomOutlinePaint = SerialUtils.readPaint(stream);
         this.selectionOutlineStroke = SerialUtils.readStroke(stream);
-          
         // we create a new but empty chartMouseListeners list
         this.chartMouseListeners = new EventListenerList();
-
         // register as a listener with sub-components...
         if (this.chart != null) {
             this.chart.addChangeListener(this);
@@ -3166,47 +2247,39 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
     /**
      * Returns the value of the <code>useBuffer</code> flag as set in the
      * constructor.
-     * 
+     *
      * @return A boolean.
      */
     public boolean getUseBuffer() {
-        return this.useBuffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PlotOrientation getOrientation() {
-        return this.orientation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a mouse handler.
-     * 
+     *
      * @param handler  the handler (<code>null</code> not permitted).
-     * 
+     *
      * @see #removeMouseHandler(org.jfree.chart.panel.AbstractMouseHandler)
      */
     public void addMouseHandler(AbstractMouseHandler handler) {
-        if (handler.isLiveHandler()) {
-            this.availableLiveMouseHandlers.add(handler);
-        } else {
-            this.auxiliaryMouseHandlers.add(handler);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Removes a mouse handler.
-     * 
+     *
      * @param handler  the handler (<code>null</code> not permitted).
-     * 
+     *
      * @return A boolean.
-     * 
+     *
      * @see #addMouseHandler(org.jfree.chart.panel.AbstractMouseHandler)
      */
     public boolean removeMouseHandler(AbstractMouseHandler handler) {
-        if (handler.isLiveHandler()) {
-            return this.availableLiveMouseHandlers.remove(handler);
-        } else {
-            return this.auxiliaryMouseHandlers.remove(handler);
-        }          
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3214,148 +2287,147 @@ public class ChartPanel extends JPanel implements ChartChangeListener,
      * calling this method when they have finished handling mouse events.
      */
     public void clearLiveMouseHandler() {
-        this.liveMouseHandler = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the selection shape.
-     * 
+     *
      * @return The selection shape (possibly <code>null</code>).
-     * 
+     *
      * @see #setSelectionShape(java.awt.Shape)
      */
     public Shape getSelectionShape() {
-        return this.selectionShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the selection shape.
-     * 
+     *
      * @param shape  the selection shape (<code>null</code> permitted).
-     * 
+     *
      * @see #getSelectionShape()
      */
     public void setSelectionShape(Shape shape) {
-        this.selectionShape = shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the selection fill paint.
-     * 
+     *
      * @return The selection fill paint (possibly {@code null}).
-     * 
+     *
      * @see #setSelectionFillPaint(java.awt.Paint)
      */
     public Paint getSelectionFillPaint() {
-        return this.selectionFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the selection fill paint.
-     * 
+     *
      * @param paint  the paint (<code>null</code> permitted).
-     * 
+     *
      * @see #getSelectionFillPaint()
      */
     public void setSelectionFillPaint(Paint paint) {
-        this.selectionFillPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the outline paint used to draw the selection.
-     * 
-     * @return The paint (possibly {@code null}). 
+     *
+     * @return The paint (possibly {@code null}).
      */
     public Paint getSelectionOutlinePaint() {
-        return this.selectionOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the selection outline paint.
-     * 
+     *
      * @param paint  the paint ({@code null} permitted).
-     * 
+     *
      * @see #getSelectionOutlinePaint()
      */
     public void setSelectionOutlinePaint(Paint paint) {
-        this.selectionOutlinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the stroke used to draw the selection outline.
-     * 
-     * @return The stroke (possibly {@code null}). 
+     *
+     * @return The stroke (possibly {@code null}).
      */
     public Stroke getSelectionOutlineStroke() {
-        return this.selectionOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the selection outline stroke
-     * 
+     *
      * @param stroke  the paint (<code>null</code> permitted).
-     * 
+     *
      * @see #getSelectionOutlineStroke()
      */
     public void setSelectionOutlineStroke(Stroke stroke) {
-        this.selectionOutlineStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the zoom rectangle.
-     * 
+     *
      * @return The zoom rectangle (possibly <code>null</code>).
      */
     public Rectangle2D getZoomRectangle() {
-        return this.zoomRectangle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the zoom rectangle for the panel.
-     * 
+     *
      * @param rect  the rectangle (<code>null</code> permitted).
      */
     public void setZoomRectangle(Rectangle2D rect) {
-        this.zoomRectangle = rect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the zoom handler that is installed by default in the 
-     * constructor.  You can remove this handler by calling the 
+     * Returns the zoom handler that is installed by default in the
+     * constructor.  You can remove this handler by calling the
      * removeMouseHandler() method.
-     * 
+     *
      * @return The zoom handler.
      */
     public ZoomHandler getZoomHandler() {
-        return this.zoomHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns a selection manager that can be used for point or area selection. 
-     * (e.g. 
-     * {@link org.jfree.chart.panel.selectionhandler.RegionSelectionHandler 
+     * Returns a selection manager that can be used for point or area selection.
+     * (e.g.
+     * {@link org.jfree.chart.panel.selectionhandler.RegionSelectionHandler
      * RegionSelectionHandlers})
-     * 
-     * @return the selection manager that has been set via setSelectionManager 
+     *
+     * @return the selection manager that has been set via setSelectionManager
      *     or null
      */
     public SelectionManager getSelectionManager() {
-        return this.selectionManager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the selection manager of the ChartPanel. The manager can be 
-     * retrieved via the getSelectionManager method to be used for point or 
-     * area selection. 
-     * 
-     * (e.g. 
-     * {@link org.jfree.chart.panel.selectionhandler.RegionSelectionHandler 
+     * Sets the selection manager of the ChartPanel. The manager can be
+     * retrieved via the getSelectionManager method to be used for point or
+     * area selection.
+     *
+     * (e.g.
+     * {@link org.jfree.chart.panel.selectionhandler.RegionSelectionHandler
      * RegionSelectionHandlers})
-     * 
+     *
      * @param manager  the manager.
      */
     public void setSelectionManager(SelectionManager manager) {
-        this.selectionManager = manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

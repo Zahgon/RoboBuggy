@@ -5,7 +5,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import purejavacomm.CommPortIdentifier;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -27,11 +26,7 @@ public final class Util {
      * @return the identity matrix
      */
     public static Matrix createIdentityMatrix(int size) {
-        Matrix result = new Matrix(size, size, 0.0);
-        for (int i = 0; i < size; i++) {
-            result.set(i, i, 1.0);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,19 +35,7 @@ public final class Util {
      * @return List<String> of available com ports
      */
     public static List<String> getAvailablePorts() {
-
-        List<String> list = new ArrayList<String>();
-
-        Enumeration<?> portList = CommPortIdentifier.getPortIdentifiers();
-
-        while (portList.hasMoreElements()) {
-            CommPortIdentifier portId = (CommPortIdentifier) portList.nextElement();
-            if (portId.getPortType() == CommPortIdentifier.PORT_SERIAL) {
-                list.add(portId.getName());
-            }
-        }
-
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,12 +48,8 @@ public final class Util {
      * @throws FileNotFoundException        if the file is not found
      */
     public static JsonObject readJSONFile(String path) throws UnsupportedEncodingException, FileNotFoundException {
-        Gson translator = new GsonBuilder().create();
-        InputStreamReader fileReader = new InputStreamReader(new FileInputStream(new File(path)), "UTF-8");
-        return translator.fromJson(fileReader, JsonObject.class);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Clamp an an input angle in degrees to be between -180 and 180
@@ -79,16 +58,7 @@ public final class Util {
      * @return normalized angle in degrees
      */
     public static double normalizeAngleDeg(double degrees) {
-        //java mod keeps the sign of the dividend so lets make everything positive
-        while (degrees < 0.0) {
-            degrees = degrees + 360;
-        }
-        degrees = degrees % 360.0;
-        if (degrees > 180.0) {
-            degrees = degrees - 360.0;
-        }
-        return degrees;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,19 +68,6 @@ public final class Util {
      * @return normalized angle in radians
      */
     public static double normalizeAngleRad(double radians) {
-        //java mod keeps the sign of the dividend so lets make everything positive
-        while (radians < 0.0) {
-            radians = radians + 2 * Math.PI;
-        }
-
-        radians = radians % (2 * Math.PI);
-
-        if (radians > Math.PI) {
-            radians = radians - 2.0 * Math.PI;
-        }
-        return radians;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

@@ -37,7 +37,6 @@
  * 05-Mar-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.data;
 
 /**
@@ -46,13 +45,18 @@ package org.jfree.data;
  */
 public enum KeyedValueComparatorType {
 
-    /** An object representing 'by key' sorting. */
+    /**
+     * An object representing 'by key' sorting.
+     */
     BY_KEY("KeyedValueComparatorType.BY_KEY"),
-
-    /** An object representing 'by value' sorting. */
+    /**
+     * An object representing 'by value' sorting.
+     */
     BY_VALUE("KeyedValueComparatorType.BY_VALUE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -71,8 +75,6 @@ public enum KeyedValueComparatorType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

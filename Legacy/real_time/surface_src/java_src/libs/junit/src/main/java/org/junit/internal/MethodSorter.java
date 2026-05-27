@@ -3,21 +3,17 @@ package org.junit.internal;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Comparator;
-
 import org.junit.FixMethodOrder;
 
 public class MethodSorter {
+
     /**
      * DEFAULT sort order
      */
     public static final Comparator<Method> DEFAULT = new Comparator<Method>() {
+
         public int compare(Method m1, Method m2) {
-            int i1 = m1.getName().hashCode();
-            int i2 = m2.getName().hashCode();
-            if (i1 != i2) {
-                return i1 < i2 ? -1 : 1;
-            }
-            return NAME_ASCENDING.compare(m1, m2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -25,12 +21,9 @@ public class MethodSorter {
      * Method name ascending lexicographic sort order, with {@link Method#toString()} as a tiebreaker
      */
     public static final Comparator<Method> NAME_ASCENDING = new Comparator<Method>() {
+
         public int compare(Method m1, Method m2) {
-            final int comparison = m1.getName().compareTo(m2.getName());
-            if (comparison != 0) {
-                return comparison;
-            }
-            return m1.toString().compareTo(m2.toString());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -49,14 +42,7 @@ public class MethodSorter {
      *      (non-)bug #7023180</a>
      */
     public static Method[] getDeclaredMethods(Class<?> clazz) {
-        Comparator<Method> comparator = getSorter(clazz.getAnnotation(FixMethodOrder.class));
-
-        Method[] methods = clazz.getDeclaredMethods();
-        if (comparator != null) {
-            Arrays.sort(methods, comparator);
-        }
-
-        return methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MethodSorter() {
@@ -66,7 +52,6 @@ public class MethodSorter {
         if (fixMethodOrder == null) {
             return DEFAULT;
         }
-
         return fixMethodOrder.value().getComparator();
     }
 }

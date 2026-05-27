@@ -129,7 +129,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.Font;
@@ -146,7 +145,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
-
 import org.jfree.chart.event.AxisChangeEvent;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.ui.RectangleInsets;
@@ -177,23 +175,34 @@ import org.jfree.data.time.Year;
  */
 public class DateAxis extends ValueAxis implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -1013460999649007604L;
 
-    /** The default axis range. */
+    /**
+     * The default axis range.
+     */
     public static final DateRange DEFAULT_DATE_RANGE = new DateRange();
 
-    /** The default minimum auto range size. */
-    public static final double
-            DEFAULT_AUTO_RANGE_MINIMUM_SIZE_IN_MILLISECONDS = 2.0;
+    /**
+     * The default minimum auto range size.
+     */
+    public static final double DEFAULT_AUTO_RANGE_MINIMUM_SIZE_IN_MILLISECONDS = 2.0;
 
-    /** The default anchor date. */
+    /**
+     * The default anchor date.
+     */
     public static final Date DEFAULT_ANCHOR_DATE = new Date();
 
-    /** The current tick unit. */
+    /**
+     * The current tick unit.
+     */
     private DateTickUnit tickUnit;
 
-    /** The override date format. */
+    /**
+     * The override date format.
+     */
     private DateFormat dateFormatOverride;
 
     /**
@@ -217,7 +226,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public long toTimelineValue(long millisecond) {
-            return millisecond;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -229,7 +238,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public long toTimelineValue(Date date) {
-            return date.getTime();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -242,7 +251,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public long toMillisecond(long value) {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -255,7 +264,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public boolean containsDomainValue(long millisecond) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -268,7 +277,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public boolean containsDomainValue(Date date) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -282,7 +291,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public boolean containsDomainRange(long from, long to) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -296,7 +305,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public boolean containsDomainRange(Date from, Date to) {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -308,23 +317,18 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
          */
         @Override
         public boolean equals(Object object) {
-            if (object == null) {
-                return false;
-            }
-            if (object == this) {
-                return true;
-            }
-            if (object instanceof DefaultTimeline) {
-                return true;
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** A static default timeline shared by all standard DateAxis */
+    /**
+     * A static default timeline shared by all standard DateAxis
+     */
     private static final Timeline DEFAULT_TIMELINE = new DefaultTimeline();
 
-    /** The time zone for the axis. */
+    /**
+     * The time zone for the axis.
+     */
     private TimeZone timeZone;
 
     /**
@@ -334,7 +338,9 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     private Locale locale;
 
-    /** Our underlying timeline. */
+    /**
+     * Our underlying timeline.
+     */
     private Timeline timeline;
 
     /**
@@ -343,7 +349,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
     public DateAxis() {
         this(null);
     }
-    
+
     /**
      * Creates a date axis with the specified label.
      *
@@ -366,10 +372,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     public DateAxis(String label, TimeZone zone, Locale locale) {
         super(label, DateAxis.createStandardDateTickUnits(zone, locale));
-        this.tickUnit = new DateTickUnit(DateTickUnitType.DAY, 1, 
-                new SimpleDateFormat());
-        setAutoRangeMinimumSize(
-                DEFAULT_AUTO_RANGE_MINIMUM_SIZE_IN_MILLISECONDS);
+        this.tickUnit = new DateTickUnit(DateTickUnitType.DAY, 1, new SimpleDateFormat());
+        setAutoRangeMinimumSize(DEFAULT_AUTO_RANGE_MINIMUM_SIZE_IN_MILLISECONDS);
         setRange(DEFAULT_DATE_RANGE, false, false);
         this.dateFormatOverride = null;
         this.timeZone = zone;
@@ -387,7 +391,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see #setTimeZone(TimeZone)
      */
     public TimeZone getTimeZone() {
-        return this.timeZone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,35 +405,28 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see #getTimeZone()
      */
     public void setTimeZone(TimeZone zone) {
-        ParamChecks.nullNotPermitted(zone, "zone");
-        this.timeZone = zone;
-        setStandardTickUnits(createStandardDateTickUnits(zone, this.locale));
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the locale for this axis.
-     * 
+     *
      * @return The locale (never <code>null</code>).
-     * 
+     *
      * @since 1.0.18
      */
     public Locale getLocale() {
-        return this.locale;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Sets the locale for the axis and sends a change event to all registered 
+     * Sets the locale for the axis and sends a change event to all registered
      * listeners.
-     * 
+     *
      * @param locale  the new locale (<code>null</code> not permitted).
      */
     public void setLocale(Locale locale) {
-        ParamChecks.nullNotPermitted(locale, "locale");
-        this.locale = locale;
-        setStandardTickUnits(createStandardDateTickUnits(this.timeZone, 
-                this.locale));
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,20 +435,17 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The timeline.
      */
     public Timeline getTimeline() {
-        return this.timeline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the underlying timeline to use for this axis.  If the timeline is 
+     * Sets the underlying timeline to use for this axis.  If the timeline is
      * changed, an {@link AxisChangeEvent} is sent to all registered listeners.
      *
      * @param timeline  the timeline.
      */
     public void setTimeline(Timeline timeline) {
-        if (this.timeline != timeline) {
-            this.timeline = timeline;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -468,7 +462,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see ValueAxis#isAutoTickUnitSelection()
      */
     public DateTickUnit getTickUnit() {
-        return this.tickUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -482,11 +476,11 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see #setTickUnit(DateTickUnit, boolean, boolean)
      */
     public void setTickUnit(DateTickUnit unit) {
-        setTickUnit(unit, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the tick unit attribute and, if requested, sends an 
+     * Sets the tick unit attribute and, if requested, sends an
      * {@link AxisChangeEvent} to all registered listeners.
      *
      * @param unit  the new tick unit.
@@ -495,17 +489,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @see #getTickUnit()
      */
-    public void setTickUnit(DateTickUnit unit, boolean notify,
-                            boolean turnOffAutoSelection) {
-
-        this.tickUnit = unit;
-        if (turnOffAutoSelection) {
-            setAutoTickUnitSelection(false, false);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
-
+    public void setTickUnit(DateTickUnit unit, boolean notify, boolean turnOffAutoSelection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,19 +500,18 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The formatter (possibly <code>null</code>).
      */
     public DateFormat getDateFormatOverride() {
-        return this.dateFormatOverride;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the date format override and sends an {@link AxisChangeEvent} to 
+     * Sets the date format override and sends an {@link AxisChangeEvent} to
      * all registered listeners.  If this is non-null, then it will be
      * used to format the dates on the axis.
      *
      * @param formatter  the date formatter (<code>null</code> permitted).
      */
     public void setDateFormatOverride(DateFormat formatter) {
-        this.dateFormatOverride = formatter;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -539,7 +523,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     @Override
     public void setRange(Range range) {
-        setRange(range, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -554,15 +538,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *                notified.
      */
     @Override
-    public void setRange(Range range, boolean turnOffAutoRange,
-                         boolean notify) {
-        ParamChecks.nullNotPermitted(range, "range");
-        // usually the range will be a DateRange, but if it isn't do a
-        // conversion...
-        if (!(range instanceof DateRange)) {
-            range = new DateRange(range);
-        }
-        super.setRange(range, turnOffAutoRange, notify);
+    public void setRange(Range range, boolean turnOffAutoRange, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -573,10 +550,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @param upper  the upper bound for the axis.
      */
     public void setRange(Date lower, Date upper) {
-        if (lower.getTime() >= upper.getTime()) {
-            throw new IllegalArgumentException("Requires 'lower' < 'upper'.");
-        }
-        setRange(new DateRange(lower, upper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -588,10 +562,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     @Override
     public void setRange(double lower, double upper) {
-        if (lower >= upper) {
-            throw new IllegalArgumentException("Requires 'lower' < 'upper'.");
-        }
-        setRange(new DateRange(lower, upper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -603,16 +574,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see #getMaximumDate()
      */
     public Date getMinimumDate() {
-        Date result;
-        Range range = getRange();
-        if (range instanceof DateRange) {
-            DateRange r = (DateRange) range;
-            result = r.getLowerDate();
-        }
-        else {
-            result = new Date((long) range.getLowerBound());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -628,18 +590,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see #setMaximumDate(Date)
      */
     public void setMinimumDate(Date date) {
-        ParamChecks.nullNotPermitted(date, "date");
-        // check the new minimum date relative to the current maximum date
-        Date maxDate = getMaximumDate();
-        long maxMillis = maxDate.getTime();
-        long newMinMillis = date.getTime();
-        if (maxMillis <= newMinMillis) {
-            Date oldMin = getMinimumDate();
-            long length = maxMillis - oldMin.getTime();
-            maxDate = new Date(newMinMillis + length);
-        }
-        setRange(new DateRange(date, maxDate), true, false);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -651,16 +602,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see #getMinimumDate()
      */
     public Date getMaximumDate() {
-        Date result;
-        Range range = getRange();
-        if (range instanceof DateRange) {
-            DateRange r = (DateRange) range;
-            result = r.getUpperDate();
-        }
-        else {
-            result = new Date((long) range.getUpperBound());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -676,18 +618,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @see #setMinimumDate(Date)
      */
     public void setMaximumDate(Date maximumDate) {
-        ParamChecks.nullNotPermitted(maximumDate, "maximumDate");
-        // check the new maximum date relative to the current minimum date
-        Date minDate = getMinimumDate();
-        long minMillis = minDate.getTime();
-        long newMaxMillis = maximumDate.getTime();
-        if (minMillis >= newMaxMillis) {
-            Date oldMax = getMaximumDate();
-            long length = oldMax.getTime() - minMillis;
-            minDate = new Date(newMaxMillis - length);
-        }
-        setRange(new DateRange(minDate, maximumDate), true, false);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -696,7 +627,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The position (never <code>null</code>).
      */
     public DateTickMarkPosition getTickMarkPosition() {
-        return this.tickMarkPosition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -706,9 +637,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @param position  the position (<code>null</code> not permitted).
      */
     public void setTickMarkPosition(DateTickMarkPosition position) {
-        ParamChecks.nullNotPermitted(position, "position");
-        this.tickMarkPosition = position;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -717,9 +646,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     @Override
     public void configure() {
-        if (isAutoRange()) {
-            autoAdjustRange();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -731,7 +658,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return A value.
      */
     public boolean isHiddenValue(long millis) {
-        return (!this.timeline.containsDomainValue(new Date(millis)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -746,40 +673,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The coordinate corresponding to the supplied data value.
      */
     @Override
-    public double valueToJava2D(double value, Rectangle2D area,
-                                RectangleEdge edge) {
-
-        value = this.timeline.toTimelineValue((long) value);
-
-        DateRange range = (DateRange) getRange();
-        double axisMin = this.timeline.toTimelineValue(range.getLowerMillis());
-        double axisMax = this.timeline.toTimelineValue(range.getUpperMillis());
-        double result = 0.0;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            double minX = area.getX();
-            double maxX = area.getMaxX();
-            if (isInverted()) {
-                result = maxX + ((value - axisMin) / (axisMax - axisMin))
-                         * (minX - maxX);
-            }
-            else {
-                result = minX + ((value - axisMin) / (axisMax - axisMin))
-                         * (maxX - minX);
-            }
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            double minY = area.getMinY();
-            double maxY = area.getMaxY();
-            if (isInverted()) {
-                result = minY + (((value - axisMin) / (axisMax - axisMin))
-                         * (maxY - minY));
-            }
-            else {
-                result = maxY - (((value - axisMin) / (axisMax - axisMin))
-                         * (maxY - minY));
-            }
-        }
-        return result;
+    public double valueToJava2D(double value, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -793,10 +688,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @return The coordinate corresponding to the supplied date.
      */
-    public double dateToJava2D(Date date, Rectangle2D area,
-                               RectangleEdge edge) {
-        double value = date.getTime();
-        return valueToJava2D(value, area, edge);
+    public double dateToJava2D(Date date, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -812,35 +705,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return A data value.
      */
     @Override
-    public double java2DToValue(double java2DValue, Rectangle2D area,
-                                RectangleEdge edge) {
-
-        DateRange range = (DateRange) getRange();
-        double axisMin = this.timeline.toTimelineValue(range.getLowerMillis());
-        double axisMax = this.timeline.toTimelineValue(range.getUpperMillis());
-
-        double min = 0.0;
-        double max = 0.0;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            min = area.getX();
-            max = area.getMaxX();
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            min = area.getMaxY();
-            max = area.getY();
-        }
-
-        double result;
-        if (isInverted()) {
-             result = axisMax - ((java2DValue - min) / (max - min)
-                      * (axisMax - axisMin));
-        }
-        else {
-             result = axisMin + ((java2DValue - min) / (max - min)
-                      * (axisMax - axisMin));
-        }
-
-        return this.timeline.toMillisecond((long) result);
+    public double java2DToValue(double java2DValue, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -851,7 +717,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The value of the lowest visible tick on the axis.
      */
     public Date calculateLowestVisibleTickValue(DateTickUnit unit) {
-        return nextStandardDate(getMinimumDate(), unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -862,7 +728,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The value of the highest visible tick on the axis.
      */
     public Date calculateHighestVisibleTickValue(DateTickUnit unit) {
-        return previousStandardDate(getMaximumDate(), unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -874,177 +740,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The previous "standard" date.
      */
     protected Date previousStandardDate(Date date, DateTickUnit unit) {
-
-        int milliseconds;
-        int seconds;
-        int minutes;
-        int hours;
-        int days;
-        int months;
-        int years;
-
-        Calendar calendar = Calendar.getInstance(this.timeZone, this.locale);
-        calendar.setTime(date);
-        int count = unit.getMultiple();
-        int current = calendar.get(unit.getCalendarField());
-        int value = count * (current / count);
-
-        if (DateTickUnitType.MILLISECOND.equals(unit.getUnitType())) {
-            years = calendar.get(Calendar.YEAR);
-            months = calendar.get(Calendar.MONTH);
-            days = calendar.get(Calendar.DATE);
-            hours = calendar.get(Calendar.HOUR_OF_DAY);
-            minutes = calendar.get(Calendar.MINUTE);
-            seconds = calendar.get(Calendar.SECOND);
-            calendar.set(years, months, days, hours, minutes, seconds);
-            calendar.set(Calendar.MILLISECOND, value);
-            Date mm = calendar.getTime();
-            if (mm.getTime() >= date.getTime()) {
-                calendar.set(Calendar.MILLISECOND, value - 1);
-                mm = calendar.getTime();
-            }
-            return mm;
-        }
-        else if (DateTickUnitType.SECOND.equals(unit.getUnitType())) {
-            years = calendar.get(Calendar.YEAR);
-            months = calendar.get(Calendar.MONTH);
-            days = calendar.get(Calendar.DATE);
-            hours = calendar.get(Calendar.HOUR_OF_DAY);
-            minutes = calendar.get(Calendar.MINUTE);
-            if (this.tickMarkPosition == DateTickMarkPosition.START) {
-                milliseconds = 0;
-            }
-            else if (this.tickMarkPosition == DateTickMarkPosition.MIDDLE) {
-                milliseconds = 500;
-            }
-            else {
-                milliseconds = 999;
-            }
-            calendar.set(Calendar.MILLISECOND, milliseconds);
-            calendar.set(years, months, days, hours, minutes, value);
-            Date dd = calendar.getTime();
-            if (dd.getTime() >= date.getTime()) {
-                calendar.set(Calendar.SECOND, value - 1);
-                dd = calendar.getTime();
-            }
-            return dd;
-        }
-        else if (DateTickUnitType.MINUTE.equals(unit.getUnitType())) {
-            years = calendar.get(Calendar.YEAR);
-            months = calendar.get(Calendar.MONTH);
-            days = calendar.get(Calendar.DATE);
-            hours = calendar.get(Calendar.HOUR_OF_DAY);
-            if (this.tickMarkPosition == DateTickMarkPosition.START) {
-                seconds = 0;
-            }
-            else if (this.tickMarkPosition == DateTickMarkPosition.MIDDLE) {
-                seconds = 30;
-            }
-            else {
-                seconds = 59;
-            }
-            calendar.clear(Calendar.MILLISECOND);
-            calendar.set(years, months, days, hours, value, seconds);
-            Date d0 = calendar.getTime();
-            if (d0.getTime() >= date.getTime()) {
-                calendar.set(Calendar.MINUTE, value - 1);
-                d0 = calendar.getTime();
-            }
-            return d0;
-        }
-        else if (DateTickUnitType.HOUR.equals(unit.getUnitType())) {
-            years = calendar.get(Calendar.YEAR);
-            months = calendar.get(Calendar.MONTH);
-            days = calendar.get(Calendar.DATE);
-            if (this.tickMarkPosition == DateTickMarkPosition.START) {
-                minutes = 0;
-                seconds = 0;
-            }
-            else if (this.tickMarkPosition == DateTickMarkPosition.MIDDLE) {
-                minutes = 30;
-                seconds = 0;
-            }
-            else {
-                minutes = 59;
-                seconds = 59;
-            }
-            calendar.clear(Calendar.MILLISECOND);
-            calendar.set(years, months, days, value, minutes, seconds);
-            Date d1 = calendar.getTime();
-            if (d1.getTime() >= date.getTime()) {
-                calendar.set(Calendar.HOUR_OF_DAY, value - 1);
-                d1 = calendar.getTime();
-            }
-            return d1;
-        }
-        else if (DateTickUnitType.DAY.equals(unit.getUnitType())) {
-            years = calendar.get(Calendar.YEAR);
-            months = calendar.get(Calendar.MONTH);
-            if (this.tickMarkPosition == DateTickMarkPosition.START) {
-                hours = 0;
-            }
-            else if (this.tickMarkPosition == DateTickMarkPosition.MIDDLE) {
-                hours = 12;
-            }
-            else {
-                hours = 23;
-            }
-            calendar.clear(Calendar.MILLISECOND);
-            calendar.set(years, months, value, hours, 0, 0);
-            // long result = calendar.getTimeInMillis();
-            // won't work with JDK 1.3
-            Date d2 = calendar.getTime();
-            if (d2.getTime() >= date.getTime()) {
-                calendar.set(Calendar.DATE, value - 1);
-                d2 = calendar.getTime();
-            }
-            return d2;
-        }
-        else if (DateTickUnitType.MONTH.equals(unit.getUnitType())) {
-            years = calendar.get(Calendar.YEAR);
-            calendar.clear(Calendar.MILLISECOND);
-            calendar.set(years, value, 1, 0, 0, 0);
-            Month month = new Month(calendar.getTime(), this.timeZone,
-                    this.locale);
-            Date standardDate = calculateDateForPosition(
-                    month, this.tickMarkPosition);
-            long millis = standardDate.getTime();
-            if (millis >= date.getTime()) {
-                month = (Month) month.previous();
-                // need to peg the month in case the time zone isn't the
-                // default - see bug 2078057
-                month.peg(Calendar.getInstance(this.timeZone));
-                standardDate = calculateDateForPosition(
-                        month, this.tickMarkPosition);
-            }
-            return standardDate;
-        }
-        else if (DateTickUnitType.YEAR.equals(unit.getUnitType())) {
-            if (this.tickMarkPosition == DateTickMarkPosition.START) {
-                months = 0;
-                days = 1;
-            }
-            else if (this.tickMarkPosition == DateTickMarkPosition.MIDDLE) {
-                months = 6;
-                days = 1;
-            }
-            else {
-                months = 11;
-                days = 31;
-            }
-            calendar.clear(Calendar.MILLISECOND);
-            calendar.set(value, months, days, 0, 0, 0);
-            Date d3 = calendar.getTime();
-            if (d3.getTime() >= date.getTime()) {
-                calendar.set(Calendar.YEAR, value - 1);
-                d3 = calendar.getTime();
-            }
-            return d3;
-        }
-        else {
-            return null;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1056,21 +752,17 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @return A date.
      */
-    private Date calculateDateForPosition(RegularTimePeriod period,
-                                          DateTickMarkPosition position) {
+    private Date calculateDateForPosition(RegularTimePeriod period, DateTickMarkPosition position) {
         ParamChecks.nullNotPermitted(period, "period");
         Date result = null;
         if (position == DateTickMarkPosition.START) {
             result = new Date(period.getFirstMillisecond());
-        }
-        else if (position == DateTickMarkPosition.MIDDLE) {
+        } else if (position == DateTickMarkPosition.MIDDLE) {
             result = new Date(period.getMiddleMillisecond());
-        }
-        else if (position == DateTickMarkPosition.END) {
+        } else if (position == DateTickMarkPosition.END) {
             result = new Date(period.getLastMillisecond());
         }
         return result;
-
     }
 
     /**
@@ -1083,11 +775,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The next "standard" date.
      */
     protected Date nextStandardDate(Date date, DateTickUnit unit) {
-        Date previous = previousStandardDate(date, unit);
-        Calendar calendar = Calendar.getInstance(this.timeZone, this.locale);
-        calendar.setTime(previous);
-        calendar.add(unit.getCalendarField(), unit.getMultiple());
-        return calendar.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1100,8 +788,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return A collection of standard date tick units.
      */
     public static TickUnitSource createStandardDateTickUnits() {
-        return createStandardDateTickUnits(TimeZone.getDefault(),
-                Locale.getDefault());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1118,125 +805,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @since 1.0.11
      */
-    public static TickUnitSource createStandardDateTickUnits(TimeZone zone,
-            Locale locale) {
-
-        ParamChecks.nullNotPermitted(zone, "zone");
-        ParamChecks.nullNotPermitted(locale, "locale");
-        TickUnits units = new TickUnits();
-
-        // date formatters
-        DateFormat f1 = new SimpleDateFormat("HH:mm:ss.SSS", locale);
-        DateFormat f2 = new SimpleDateFormat("HH:mm:ss", locale);
-        DateFormat f3 = new SimpleDateFormat("HH:mm", locale);
-        DateFormat f4 = new SimpleDateFormat("d-MMM, HH:mm", locale);
-        DateFormat f5 = new SimpleDateFormat("d-MMM", locale);
-        DateFormat f6 = new SimpleDateFormat("MMM-yyyy", locale);
-        DateFormat f7 = new SimpleDateFormat("yyyy", locale);
-
-        f1.setTimeZone(zone);
-        f2.setTimeZone(zone);
-        f3.setTimeZone(zone);
-        f4.setTimeZone(zone);
-        f5.setTimeZone(zone);
-        f6.setTimeZone(zone);
-        f7.setTimeZone(zone);
-
-        // milliseconds
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 1, f1));
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 5,
-                DateTickUnitType.MILLISECOND, 1, f1));
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 10,
-                DateTickUnitType.MILLISECOND, 1, f1));
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 25,
-                DateTickUnitType.MILLISECOND, 5, f1));
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 50,
-                DateTickUnitType.MILLISECOND, 10, f1));
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 100,
-                DateTickUnitType.MILLISECOND, 10, f1));
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 250,
-                DateTickUnitType.MILLISECOND, 10, f1));
-        units.add(new DateTickUnit(DateTickUnitType.MILLISECOND, 500,
-                DateTickUnitType.MILLISECOND, 50, f1));
-
-        // seconds
-        units.add(new DateTickUnit(DateTickUnitType.SECOND, 1,
-                DateTickUnitType.MILLISECOND, 50, f2));
-        units.add(new DateTickUnit(DateTickUnitType.SECOND, 5,
-                DateTickUnitType.SECOND, 1, f2));
-        units.add(new DateTickUnit(DateTickUnitType.SECOND, 10,
-                DateTickUnitType.SECOND, 1, f2));
-        units.add(new DateTickUnit(DateTickUnitType.SECOND, 30,
-                DateTickUnitType.SECOND, 5, f2));
-
-        // minutes
-        units.add(new DateTickUnit(DateTickUnitType.MINUTE, 1,
-                DateTickUnitType.SECOND, 5, f3));
-        units.add(new DateTickUnit(DateTickUnitType.MINUTE, 2,
-                DateTickUnitType.SECOND, 10, f3));
-        units.add(new DateTickUnit(DateTickUnitType.MINUTE, 5,
-                DateTickUnitType.MINUTE, 1, f3));
-        units.add(new DateTickUnit(DateTickUnitType.MINUTE, 10,
-                DateTickUnitType.MINUTE, 1, f3));
-        units.add(new DateTickUnit(DateTickUnitType.MINUTE, 15,
-                DateTickUnitType.MINUTE, 5, f3));
-        units.add(new DateTickUnit(DateTickUnitType.MINUTE, 20,
-                DateTickUnitType.MINUTE, 5, f3));
-        units.add(new DateTickUnit(DateTickUnitType.MINUTE, 30,
-                DateTickUnitType.MINUTE, 5, f3));
-
-        // hours
-        units.add(new DateTickUnit(DateTickUnitType.HOUR, 1,
-                DateTickUnitType.MINUTE, 5, f3));
-        units.add(new DateTickUnit(DateTickUnitType.HOUR, 2,
-                DateTickUnitType.MINUTE, 10, f3));
-        units.add(new DateTickUnit(DateTickUnitType.HOUR, 4,
-                DateTickUnitType.MINUTE, 30, f3));
-        units.add(new DateTickUnit(DateTickUnitType.HOUR, 6,
-                DateTickUnitType.HOUR, 1, f3));
-        units.add(new DateTickUnit(DateTickUnitType.HOUR, 12,
-                DateTickUnitType.HOUR, 1, f4));
-
-        // days
-        units.add(new DateTickUnit(DateTickUnitType.DAY, 1,
-                DateTickUnitType.HOUR, 1, f5));
-        units.add(new DateTickUnit(DateTickUnitType.DAY, 2,
-                DateTickUnitType.HOUR, 1, f5));
-        units.add(new DateTickUnit(DateTickUnitType.DAY, 7,
-                DateTickUnitType.DAY, 1, f5));
-        units.add(new DateTickUnit(DateTickUnitType.DAY, 15,
-                DateTickUnitType.DAY, 1, f5));
-
-        // months
-        units.add(new DateTickUnit(DateTickUnitType.MONTH, 1,
-                DateTickUnitType.DAY, 1, f6));
-        units.add(new DateTickUnit(DateTickUnitType.MONTH, 2,
-                DateTickUnitType.DAY, 1, f6));
-        units.add(new DateTickUnit(DateTickUnitType.MONTH, 3,
-                DateTickUnitType.MONTH, 1, f6));
-        units.add(new DateTickUnit(DateTickUnitType.MONTH, 4,
-                DateTickUnitType.MONTH, 1, f6));
-        units.add(new DateTickUnit(DateTickUnitType.MONTH, 6,
-                DateTickUnitType.MONTH, 1, f6));
-
-        // years
-        units.add(new DateTickUnit(DateTickUnitType.YEAR, 1,
-                DateTickUnitType.MONTH, 1, f7));
-        units.add(new DateTickUnit(DateTickUnitType.YEAR, 2,
-                DateTickUnitType.MONTH, 3, f7));
-        units.add(new DateTickUnit(DateTickUnitType.YEAR, 5,
-                DateTickUnitType.YEAR, 1, f7));
-        units.add(new DateTickUnit(DateTickUnitType.YEAR, 10,
-                DateTickUnitType.YEAR, 1, f7));
-        units.add(new DateTickUnit(DateTickUnitType.YEAR, 25,
-                DateTickUnitType.YEAR, 5, f7));
-        units.add(new DateTickUnit(DateTickUnitType.YEAR, 50,
-                DateTickUnitType.YEAR, 10, f7));
-        units.add(new DateTickUnit(DateTickUnitType.YEAR, 100,
-                DateTickUnitType.YEAR, 20, f7));
-
-        return units;
-
+    public static TickUnitSource createStandardDateTickUnits(TimeZone zone, Locale locale) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1244,47 +814,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     @Override
     protected void autoAdjustRange() {
-
-        Plot plot = getPlot();
-
-        if (plot == null) {
-            return;  // no plot, no data
-        }
-
-        if (plot instanceof ValueAxisPlot) {
-            ValueAxisPlot vap = (ValueAxisPlot) plot;
-
-            Range r = vap.getDataRange(this);
-            if (r == null) {
-                r = new DateRange();
-            }
-
-            long upper = this.timeline.toTimelineValue(
-                    (long) r.getUpperBound());
-            long lower;
-            long fixedAutoRange = (long) getFixedAutoRange();
-            if (fixedAutoRange > 0.0) {
-                lower = upper - fixedAutoRange;
-            }
-            else {
-                lower = this.timeline.toTimelineValue((long) r.getLowerBound());
-                double range = upper - lower;
-                long minRange = (long) getAutoRangeMinimumSize();
-                if (range < minRange) {
-                    long expand = (long) (minRange - range) / 2;
-                    upper = upper + expand;
-                    lower = lower - expand;
-                }
-                upper = upper + (long) (range * getUpperMargin());
-                lower = lower - (long) (range * getLowerMargin());
-            }
-
-            upper = this.timeline.toMillisecond(upper);
-            lower = this.timeline.toMillisecond(lower);
-            DateRange dr = new DateRange(new Date(lower), new Date(upper));
-            setRange(dr, false, false);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1296,16 +826,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @param dataArea  the area defined by the axes.
      * @param edge  the axis location.
      */
-    protected void selectAutoTickUnit(Graphics2D g2, Rectangle2D dataArea,
-                                      RectangleEdge edge) {
-
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            selectHorizontalAutoTickUnit(g2, dataArea, edge);
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            selectVerticalAutoTickUnit(g2, dataArea, edge);
-        }
-
+    protected void selectAutoTickUnit(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1317,30 +839,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @param dataArea  the area defined by the axes.
      * @param edge  the axis location.
      */
-    protected void selectHorizontalAutoTickUnit(Graphics2D g2,
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        long shift = 0;
-        double zero = valueToJava2D(shift + 0.0, dataArea, edge);
-        double tickLabelWidth = estimateMaximumTickLabelWidth(g2,
-                getTickUnit());
-
-        // start with the current tick unit...
-        TickUnitSource tickUnits = getStandardTickUnits();
-        TickUnit unit1 = tickUnits.getCeilingTickUnit(getTickUnit());
-        double x1 = valueToJava2D(shift + unit1.getSize(), dataArea, edge);
-        double unit1Width = Math.abs(x1 - zero);
-
-        // then extrapolate...
-        double guess = (tickLabelWidth / unit1Width) * unit1.getSize();
-        DateTickUnit unit2 = (DateTickUnit) tickUnits.getCeilingTickUnit(guess);
-        double x2 = valueToJava2D(shift + unit2.getSize(), dataArea, edge);
-        double unit2Width = Math.abs(x2 - zero);
-        tickLabelWidth = estimateMaximumTickLabelWidth(g2, unit2);
-        if (tickLabelWidth > unit2Width) {
-            unit2 = (DateTickUnit) tickUnits.getLargerTickUnit(unit2);
-        }
-        setTickUnit(unit2, false, false);
+    protected void selectHorizontalAutoTickUnit(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1352,40 +852,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @param dataArea  the area in which the plot should be drawn.
      * @param edge  the axis location.
      */
-    protected void selectVerticalAutoTickUnit(Graphics2D g2,
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        // start with the current tick unit...
-        TickUnitSource tickUnits = getStandardTickUnits();
-        double zero = valueToJava2D(0.0, dataArea, edge);
-
-        // start with a unit that is at least 1/10th of the axis length
-        double estimate1 = getRange().getLength() / 10.0;
-        DateTickUnit candidate1
-            = (DateTickUnit) tickUnits.getCeilingTickUnit(estimate1);
-        double labelHeight1 = estimateMaximumTickLabelHeight(g2, candidate1);
-        double y1 = valueToJava2D(candidate1.getSize(), dataArea, edge);
-        double candidate1UnitHeight = Math.abs(y1 - zero);
-
-        // now extrapolate based on label height and unit height...
-        double estimate2
-            = (labelHeight1 / candidate1UnitHeight) * candidate1.getSize();
-        DateTickUnit candidate2
-            = (DateTickUnit) tickUnits.getCeilingTickUnit(estimate2);
-        double labelHeight2 = estimateMaximumTickLabelHeight(g2, candidate2);
-        double y2 = valueToJava2D(candidate2.getSize(), dataArea, edge);
-        double unit2Height = Math.abs(y2 - zero);
-
-       // make final selection...
-       DateTickUnit finalUnit;
-       if (labelHeight2 < unit2Height) {
-           finalUnit = candidate2;
-       }
-       else {
-           finalUnit = (DateTickUnit) tickUnits.getLargerTickUnit(candidate2);
-       }
-       setTickUnit(finalUnit, false, false);
-
+    protected void selectVerticalAutoTickUnit(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1401,12 +869,9 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @return The estimated maximum width of the tick labels.
      */
-    private double estimateMaximumTickLabelWidth(Graphics2D g2,
-                                                 DateTickUnit unit) {
-
+    private double estimateMaximumTickLabelWidth(Graphics2D g2, DateTickUnit unit) {
         RectangleInsets tickLabelInsets = getTickLabelInsets();
         double result = tickLabelInsets.getLeft() + tickLabelInsets.getRight();
-
         Font tickLabelFont = getTickLabelFont();
         FontRenderContext frc = g2.getFontRenderContext();
         LineMetrics lm = tickLabelFont.getLineMetrics("ABCxyz", frc);
@@ -1414,8 +879,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
             // all tick labels have the same width (equal to the height of
             // the font)...
             result += lm.getHeight();
-        }
-        else {
+        } else {
             // look at lower and upper bounds...
             DateRange range = (DateRange) getRange();
             Date lower = range.getLowerDate();
@@ -1425,8 +889,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
             if (formatter != null) {
                 lowerStr = formatter.format(lower);
                 upperStr = formatter.format(upper);
-            }
-            else {
+            } else {
                 lowerStr = unit.dateToString(lower);
                 upperStr = unit.dateToString(upper);
             }
@@ -1435,9 +898,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
             double w2 = fm.stringWidth(upperStr);
             result += Math.max(w1, w2);
         }
-
         return result;
-
     }
 
     /**
@@ -1453,12 +914,9 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @return The estimated maximum width of the tick labels.
      */
-    private double estimateMaximumTickLabelHeight(Graphics2D g2,
-                                                  DateTickUnit unit) {
-
+    private double estimateMaximumTickLabelHeight(Graphics2D g2, DateTickUnit unit) {
         RectangleInsets tickLabelInsets = getTickLabelInsets();
         double result = tickLabelInsets.getTop() + tickLabelInsets.getBottom();
-
         Font tickLabelFont = getTickLabelFont();
         FontRenderContext frc = g2.getFontRenderContext();
         LineMetrics lm = tickLabelFont.getLineMetrics("ABCxyz", frc);
@@ -1466,8 +924,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
             // all tick labels have the same width (equal to the height of
             // the font)...
             result += lm.getHeight();
-        }
-        else {
+        } else {
             // look at lower and upper bounds...
             DateRange range = (DateRange) getRange();
             Date lower = range.getLowerDate();
@@ -1477,8 +934,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
             if (formatter != null) {
                 lowerStr = formatter.format(lower);
                 upperStr = formatter.format(upper);
-            }
-            else {
+            } else {
                 lowerStr = unit.dateToString(lower);
                 upperStr = unit.dateToString(upper);
             }
@@ -1487,9 +943,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
             double w2 = fm.stringWidth(upperStr);
             result += Math.max(w1, w2);
         }
-
         return result;
-
     }
 
     /**
@@ -1504,16 +958,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return A list of ticks.
      */
     @Override
-    public List<ValueTick> refreshTicks(Graphics2D g2, AxisState state,
-            Rectangle2D dataArea, RectangleEdge edge) {
-        List<ValueTick> result = null;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            result = refreshTicksHorizontal(g2, dataArea, edge);
-        }
-        else if (RectangleEdge.isLeftOrRight(edge)) {
-            result = refreshTicksVertical(g2, dataArea, edge);
-        }
-        return result;
+    public List<ValueTick> refreshTicks(Graphics2D g2, AxisState state, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1525,15 +971,12 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @return The adjusted time.
      */
-    private Date correctTickDateForPosition(Date time, DateTickUnit unit,
-            DateTickMarkPosition position) {
+    private Date correctTickDateForPosition(Date time, DateTickUnit unit, DateTickMarkPosition position) {
         Date result = time;
         if (unit.getUnitType().equals(DateTickUnitType.MONTH)) {
-            result = calculateDateForPosition(new Month(time, this.timeZone,
-                    this.locale), position);
+            result = calculateDateForPosition(new Month(time, this.timeZone, this.locale), position);
         } else if (unit.getUnitType().equals(DateTickUnitType.YEAR)) {
-            result = calculateDateForPosition(new Year(time, this.timeZone,
-                    this.locale), position);
+            result = calculateDateForPosition(new Year(time, this.timeZone, this.locale), position);
         }
         return result;
     }
@@ -1547,104 +990,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @return A list of ticks.
      */
-    protected List<ValueTick> refreshTicksHorizontal(Graphics2D g2,
-                Rectangle2D dataArea, RectangleEdge edge) {
-
-        List<ValueTick> result = new java.util.ArrayList<ValueTick>();
-
-        Font tickLabelFont = getTickLabelFont();
-        g2.setFont(tickLabelFont);
-
-        if (isAutoTickUnitSelection()) {
-            selectAutoTickUnit(g2, dataArea, edge);
-        }
-
-        DateTickUnit unit = getTickUnit();
-        Date tickDate = calculateLowestVisibleTickValue(unit);
-        Date upperDate = getMaximumDate();
-
-        boolean hasRolled = false;
-        while (tickDate.before(upperDate)) {
-            // could add a flag to make the following correction optional...
-            if (!hasRolled) {
-                tickDate = correctTickDateForPosition(tickDate, unit,
-                     this.tickMarkPosition);
-            }
-
-            long lowestTickTime = tickDate.getTime();
-            long distance = unit.addToDate(tickDate, this.timeZone).getTime()
-                    - lowestTickTime;
-            int minorTickIntervals = unit.getMinorTickIntervals();
-            for (int mt = 1; mt < minorTickIntervals; mt++) {
-                long minorTickTime = lowestTickTime 
-                        - distance * mt / minorTickIntervals;
-                if (minorTickTime > 0 && getRange().contains(minorTickTime)
-                        && (!isHiddenValue(minorTickTime))) {
-                    result.add(new DateTick(TickType.MINOR,
-                            new Date(minorTickTime), "", TextAnchor.TOP_CENTER,
-                            TextAnchor.CENTER, 0.0));
-                }
-            }
-
-            if (!isHiddenValue(tickDate.getTime())) {
-                // work out the value, label and position
-                String tickLabel;
-                DateFormat formatter = getDateFormatOverride();
-                if (formatter != null) {
-                    tickLabel = formatter.format(tickDate);
-                }
-                else {
-                    tickLabel = this.tickUnit.dateToString(tickDate);
-                }
-                TextAnchor anchor, rotationAnchor;
-                double angle = 0.0;
-                if (isVerticalTickLabels()) {
-                    anchor = TextAnchor.CENTER_RIGHT;
-                    rotationAnchor = TextAnchor.CENTER_RIGHT;
-                    if (edge == RectangleEdge.TOP) {
-                        angle = Math.PI / 2.0;
-                    }
-                    else {
-                        angle = -Math.PI / 2.0;
-                    }
-                }
-                else {
-                    if (edge == RectangleEdge.TOP) {
-                        anchor = TextAnchor.BOTTOM_CENTER;
-                        rotationAnchor = TextAnchor.BOTTOM_CENTER;
-                    }
-                    else {
-                        anchor = TextAnchor.TOP_CENTER;
-                        rotationAnchor = TextAnchor.TOP_CENTER;
-                    }
-                }
-
-                result.add(new DateTick(tickDate, tickLabel, anchor,
-                        rotationAnchor, angle));
-                hasRolled = false;
-
-                long currentTickTime = tickDate.getTime();
-                tickDate = unit.addToDate(tickDate, this.timeZone);
-                long nextTickTime = tickDate.getTime();
-                for (int mt = 1; mt < minorTickIntervals; mt++) {
-                    long minorTickTime = currentTickTime
-                            + (nextTickTime - currentTickTime) 
-                            * mt / minorTickIntervals;
-                    if (getRange().contains(minorTickTime)
-                            && (!isHiddenValue(minorTickTime))) {
-                        result.add(new DateTick(TickType.MINOR,
-                                new Date(minorTickTime), "",
-                                TextAnchor.TOP_CENTER, TextAnchor.CENTER, 0.0));
-                    }
-                }
-            } else {
-                tickDate = unit.rollDate(tickDate, this.timeZone);
-                hasRolled = true;
-                continue;
-            }
-        }
-        return result;
-
+    protected List<ValueTick> refreshTicksHorizontal(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1656,100 +1003,8 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      *
      * @return A list of ticks.
      */
-    protected List<ValueTick> refreshTicksVertical(Graphics2D g2,
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        List<ValueTick> result = new java.util.ArrayList<ValueTick>();
-
-        Font tickLabelFont = getTickLabelFont();
-        g2.setFont(tickLabelFont);
-
-        if (isAutoTickUnitSelection()) {
-            selectAutoTickUnit(g2, dataArea, edge);
-        }
-        DateTickUnit unit = getTickUnit();
-        Date tickDate = calculateLowestVisibleTickValue(unit);
-        Date upperDate = getMaximumDate();
-
-        boolean hasRolled = false;
-        while (tickDate.before(upperDate)) {
-
-            // could add a flag to make the following correction optional...
-            if (!hasRolled) {
-                tickDate = correctTickDateForPosition(tickDate, unit,
-                    this.tickMarkPosition);
-            }
-
-            long lowestTickTime = tickDate.getTime();
-            long distance = unit.addToDate(tickDate, this.timeZone).getTime()
-                    - lowestTickTime;
-            int minorTickIntervals = unit.getMinorTickIntervals();
-            for (int mt = 1; mt < minorTickIntervals; mt++) {
-                long minorTickTime = lowestTickTime 
-                        - distance * mt / minorTickIntervals;
-                if (minorTickTime > 0 && getRange().contains(minorTickTime)
-                        && (!isHiddenValue(minorTickTime))) {
-                    result.add(new DateTick(TickType.MINOR,
-                            new Date(minorTickTime), "", TextAnchor.TOP_CENTER,
-                            TextAnchor.CENTER, 0.0));
-                }
-            }
-            if (!isHiddenValue(tickDate.getTime())) {
-                // work out the value, label and position
-                String tickLabel;
-                DateFormat formatter = getDateFormatOverride();
-                if (formatter != null) {
-                    tickLabel = formatter.format(tickDate);
-                } else {
-                    tickLabel = this.tickUnit.dateToString(tickDate);
-                }
-                TextAnchor anchor, rotationAnchor;
-                double angle = 0.0;
-                if (isVerticalTickLabels()) {
-                    anchor = TextAnchor.BOTTOM_CENTER;
-                    rotationAnchor = TextAnchor.BOTTOM_CENTER;
-                    if (edge == RectangleEdge.LEFT) {
-                        angle = -Math.PI / 2.0;
-                    } else {
-                        angle = Math.PI / 2.0;
-                    }
-                }
-                else {
-                    if (edge == RectangleEdge.LEFT) {
-                        anchor = TextAnchor.CENTER_RIGHT;
-                        rotationAnchor = TextAnchor.CENTER_RIGHT;
-                    }
-                    else {
-                        anchor = TextAnchor.CENTER_LEFT;
-                        rotationAnchor = TextAnchor.CENTER_LEFT;
-                    }
-                }
-
-                result.add(new DateTick(tickDate, tickLabel, anchor,
-                        rotationAnchor, angle));
-                hasRolled = false;
-
-                long currentTickTime = tickDate.getTime();
-                tickDate = unit.addToDate(tickDate, this.timeZone);
-                long nextTickTime = tickDate.getTime();
-                for (int mt = 1; mt < minorTickIntervals; mt++) {
-                    long minorTickTime = currentTickTime
-                            + (nextTickTime - currentTickTime)
-                            * mt / minorTickIntervals;
-                    if (getRange().contains(minorTickTime)
-                            && (!isHiddenValue(minorTickTime))) {
-                        result.add(new DateTick(TickType.MINOR,
-                                new Date(minorTickTime), "",
-                                TextAnchor.TOP_CENTER, TextAnchor.CENTER,
-                                0.0));
-                    }
-                }
-            } else {
-                tickDate = unit.rollDate(tickDate, this.timeZone);
-                hasRolled = true;
-            }
-        }
-        return result;
+    protected List<ValueTick> refreshTicksVertical(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1769,64 +1024,20 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      * @return The axis state (never <code>null</code>).
      */
     @Override
-    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea,
-            Rectangle2D dataArea, RectangleEdge edge,
-            PlotRenderingInfo plotState) {
-
-        // if the axis is not visible, don't draw it...
-        if (!isVisible()) {
-            AxisState state = new AxisState(cursor);
-            // even though the axis is not visible, we need to refresh ticks in
-            // case the grid is being drawn...
-            List<ValueTick> ticks = refreshTicks(g2, state, dataArea, edge);
-            state.setTicks(ticks);
-            return state;
-        }
-
-        AxisState state = drawTickMarksAndLabels(g2, cursor, plotArea,
-                dataArea, edge);
-
-        // draw the axis label (note that 'state' is passed in *and*
-        // returned)...
-        state = drawLabel(getLabel(), g2, plotArea, dataArea, edge, state);
-        createAndAddEntity(cursor, state, dataArea, edge, plotState);
-        return state;
-
+    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Zooms in on the current range (zoom-in stops once the axis length 
-     * reaches the equivalent of one millisecond).  
+     * Zooms in on the current range (zoom-in stops once the axis length
+     * reaches the equivalent of one millisecond).
      *
      * @param lowerPercent  the new lower bound.
      * @param upperPercent  the new upper bound.
      */
     @Override
     public void zoomRange(double lowerPercent, double upperPercent) {
-        double start = this.timeline.toTimelineValue(
-                (long) getRange().getLowerBound());
-        double end = this.timeline.toTimelineValue(
-                (long) getRange().getUpperBound());
-        double length = end - start;
-        Range adjusted;
-        long adjStart, adjEnd;
-        if (isInverted()) {
-            adjStart = (long) (start + (length * (1 - upperPercent)));
-            adjEnd = (long) (start + (length * (1 - lowerPercent)));
-        }
-        else {
-            adjStart = (long) (start + length * lowerPercent);
-            adjEnd = (long) (start + length * upperPercent);
-        }
-        // when zooming to sub-millisecond ranges, it can be the case that
-        // adjEnd == adjStart...and we can't have an axis with zero length
-        // so we apply this instead:
-        if (adjEnd <= adjStart) {
-            adjEnd = adjStart + 1L;
-        }
-        adjusted = new DateRange(this.timeline.toMillisecond(adjStart),
-                this.timeline.toMillisecond(adjEnd));
-        setRange(adjusted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1838,34 +1049,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DateAxis)) {
-            return false;
-        }
-        DateAxis that = (DateAxis) obj;
-        if (!ObjectUtils.equal(this.timeZone, that.timeZone)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.locale, that.locale)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.tickUnit, that.tickUnit)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.dateFormatOverride,
-                that.dateFormatOverride)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.tickMarkPosition,
-                that.tickMarkPosition)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.timeline, that.timeline)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1875,7 +1059,7 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1888,14 +1072,6 @@ public class DateAxis extends ValueAxis implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DateAxis clone = (DateAxis) super.clone();
-        // 'dateTickUnit' is immutable : no need to clone
-        if (this.dateFormatOverride != null) {
-            clone.dateFormatOverride
-                = (DateFormat) this.dateFormatOverride.clone();
-        }
-        // 'tickMarkPosition' is immutable : no need to clone
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -38,7 +38,6 @@
  * 21-Nov-2007 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 /**
@@ -52,14 +51,15 @@ public enum SeriesRenderingOrder {
      * of series.
      */
     FORWARD("SeriesRenderingOrder.FORWARD"),
-
     /**
      * Render series in the order N-1, N-2, ..., 2, 1, 0, where N is the
      * number of series.
      */
     REVERSE("SeriesRenderingOrder.REVERSE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -78,7 +78,6 @@ public enum SeriesRenderingOrder {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -60,7 +60,6 @@
  * 02-Mar-2009 : Added new constructor with Locale (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -71,7 +70,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
-
 import org.jfree.chart.date.SerialDate;
 import org.jfree.chart.util.ParamChecks;
 
@@ -82,32 +80,44 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class Day extends RegularTimePeriod implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7082667380758962755L;
 
-    /** A standard date formatter. */
-    protected static final DateFormat DATE_FORMAT
-        = new SimpleDateFormat("yyyy-MM-dd");
+    /**
+     * A standard date formatter.
+     */
+    protected static final DateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd");
 
-    /** A date formatter for the default locale. */
-    protected static final DateFormat
-        DATE_FORMAT_SHORT = DateFormat.getDateInstance(DateFormat.SHORT);
+    /**
+     * A date formatter for the default locale.
+     */
+    protected static final DateFormat DATE_FORMAT_SHORT = DateFormat.getDateInstance(DateFormat.SHORT);
 
-    /** A date formatter for the default locale. */
-    protected static final DateFormat
-        DATE_FORMAT_MEDIUM = DateFormat.getDateInstance(DateFormat.MEDIUM);
+    /**
+     * A date formatter for the default locale.
+     */
+    protected static final DateFormat DATE_FORMAT_MEDIUM = DateFormat.getDateInstance(DateFormat.MEDIUM);
 
-    /** A date formatter for the default locale. */
-    protected static final DateFormat
-        DATE_FORMAT_LONG = DateFormat.getDateInstance(DateFormat.LONG);
+    /**
+     * A date formatter for the default locale.
+     */
+    protected static final DateFormat DATE_FORMAT_LONG = DateFormat.getDateInstance(DateFormat.LONG);
 
-    /** The day (uses SerialDate for convenience). */
+    /**
+     * The day (uses SerialDate for convenience).
+     */
     private SerialDate serialDate;
 
-    /** The first millisecond. */
+    /**
+     * The first millisecond.
+     */
     private long firstMillisecond;
 
-    /** The last millisecond. */
+    /**
+     * The last millisecond.
+     */
     private long lastMillisecond;
 
     /**
@@ -183,7 +193,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      * @return The day as a {@link SerialDate}.
      */
     public SerialDate getSerialDate() {
-        return this.serialDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +202,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      * @return The year.
      */
     public int getYear() {
-        return this.serialDate.getYYYY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +211,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      * @return The month.
      */
     public int getMonth() {
-        return this.serialDate.getMonth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,7 +220,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      * @return The day of the month.
      */
     public int getDayOfMonth() {
-        return this.serialDate.getDayOfMonth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +235,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond() {
-        return this.firstMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,7 +250,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond() {
-        return this.lastMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,8 +263,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public void peg(Calendar calendar) {
-        this.firstMillisecond = getFirstMillisecond(calendar);
-        this.lastMillisecond = getLastMillisecond(calendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,12 +273,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod previous() {
-        int serial = this.serialDate.toSerial();
-        if (serial > SerialDate.SERIAL_LOWER_BOUND) {
-            SerialDate yesterday = SerialDate.createInstance(serial - 1);
-            return new Day(yesterday);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,12 +285,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod next() {
-        int serial = this.serialDate.toSerial();
-        if (serial < SerialDate.SERIAL_UPPER_BOUND) {
-            SerialDate tomorrow = SerialDate.createInstance(serial + 1);
-            return new Day(tomorrow);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,7 +295,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getSerialIndex() {
-        return this.serialDate.toSerial();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,13 +310,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        int year = this.serialDate.getYYYY();
-        int month = this.serialDate.getMonth();
-        int day = this.serialDate.getDayOfMonth();
-        calendar.clear();
-        calendar.set(year, month - 1, day, 0, 0, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,13 +325,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        int year = this.serialDate.getYYYY();
-        int month = this.serialDate.getMonth();
-        int day = this.serialDate.getDayOfMonth();
-        calendar.clear();
-        calendar.set(year, month - 1, day, 23, 59, 59);
-        calendar.set(Calendar.MILLISECOND, 999);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,17 +340,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Day)) {
-            return false;
-        }
-        Day that = (Day) obj;
-        if (!this.serialDate.equals(that.getSerialDate())) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -377,7 +354,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int hashCode() {
-        return this.serialDate.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -392,24 +369,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int compareTo(TimePeriod o1) {
-        int result;
-
-        // CASE 1 : Comparing to another Day object
-        // ----------------------------------------
-        if (o1 instanceof Day) {
-            Day d = (Day) o1;
-            result = -d.getSerialDate().compare(this.serialDate);
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,7 +379,7 @@ public class Day extends RegularTimePeriod implements Serializable {
      */
     @Override
     public String toString() {
-        return this.serialDate.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,18 +394,6 @@ public class Day extends RegularTimePeriod implements Serializable {
      *      string, the day otherwise.
      */
     public static Day parseDay(String s) {
-        try {
-            return new Day (Day.DATE_FORMAT.parse(s));
-        }
-        catch (ParseException e1) {
-            try {
-                return new Day (Day.DATE_FORMAT_SHORT.parse(s));
-            }
-            catch (ParseException e2) {
-              // ignore
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

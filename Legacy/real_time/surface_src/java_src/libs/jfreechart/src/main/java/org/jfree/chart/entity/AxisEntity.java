@@ -38,14 +38,12 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.Axis;
 import org.jfree.chart.util.ObjectUtils;
@@ -58,11 +56,15 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class AxisEntity extends ChartEntity {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4445994133561919083L;
-                  //same as for ChartEntity!
 
-    /** The axis for the entity. */
+    //same as for ChartEntity!
+    /**
+     * The axis for the entity.
+     */
     private Axis axis;
 
     /**
@@ -97,13 +99,11 @@ public class AxisEntity extends ChartEntity {
      * @param urlText  the URL text for HTML image maps (<code>null</code>
      *                 permitted).
      */
-    public AxisEntity(Shape area, Axis axis, String toolTipText,
-            String urlText) {
+    public AxisEntity(Shape area, Axis axis, String toolTipText, String urlText) {
         super(area, toolTipText, urlText);
         if (axis == null) {
             throw new IllegalArgumentException("Null 'axis' argument.");
         }
-
         this.axis = axis;
     }
 
@@ -113,7 +113,7 @@ public class AxisEntity extends ChartEntity {
      * @return The axis (never <code>null</code>).
      */
     public Axis getAxis() {
-        return this.axis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,10 +124,7 @@ public class AxisEntity extends ChartEntity {
      */
     @Override
     public String toString() {
-        StringBuilder buf = new StringBuilder("AxisEntity: ");
-        buf.append("tooltip = ");
-        buf.append(getToolTipText());
-        return buf.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,26 +136,7 @@ public class AxisEntity extends ChartEntity {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AxisEntity)) {
-            return false;
-        }
-        AxisEntity that = (AxisEntity) obj;
-        if (!getArea().equals(that.getArea())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(getToolTipText(), that.getToolTipText())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(getURLText(), that.getURLText())) {
-            return false;
-        }
-        if (!(this.axis.equals(that.axis))) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,10 +146,7 @@ public class AxisEntity extends ChartEntity {
      */
     @Override
     public int hashCode() {
-        int result = 39;
-        result = HashUtils.hashCode(result, getToolTipText());
-        result = HashUtils.hashCode(result, getURLText());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +159,7 @@ public class AxisEntity extends ChartEntity {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,10 +182,8 @@ public class AxisEntity extends ChartEntity {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         setArea(SerialUtils.readShape(stream));
     }
-
 }

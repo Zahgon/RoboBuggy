@@ -37,7 +37,6 @@
  * 09-Jan-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.util.Calendar;
@@ -49,32 +48,43 @@ import java.util.Calendar;
  */
 public enum DateTickUnitType {
 
-    /** Year. */
+    /**
+     * Year.
+     */
     YEAR("DateTickUnitType.YEAR", Calendar.YEAR),
-
-    /** Month. */
+    /**
+     * Month.
+     */
     MONTH("DateTickUnitType.MONTH", Calendar.MONTH),
-
-    /** Day. */
+    /**
+     * Day.
+     */
     DAY("DateTickUnitType.DAY", Calendar.DATE),
-
-
-    /** Hour. */
+    /**
+     * Hour.
+     */
     HOUR("DateTickUnitType.HOUR", Calendar.HOUR_OF_DAY),
-
-    /** Minute. */
+    /**
+     * Minute.
+     */
     MINUTE("DateTickUnitType.MINUTE", Calendar.MINUTE),
-
-    /** Second. */
+    /**
+     * Second.
+     */
     SECOND("DateTickUnitType.SECOND", Calendar.SECOND),
-
-    /** Millisecond. */
+    /**
+     * Millisecond.
+     */
     MILLISECOND("DateTickUnitType.MILLISECOND", Calendar.MILLISECOND);
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
-    /** The corresponding field value in Java's Calendar class. */
+    /**
+     * The corresponding field value in Java's Calendar class.
+     */
     private int calendarField;
 
     /**
@@ -94,7 +104,7 @@ public enum DateTickUnitType {
      * @return The calendar field.
      */
     public int getCalendarField() {
-        return this.calendarField;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +114,6 @@ public enum DateTickUnitType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

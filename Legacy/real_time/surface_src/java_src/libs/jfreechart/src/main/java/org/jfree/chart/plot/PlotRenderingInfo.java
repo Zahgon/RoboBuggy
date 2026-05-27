@@ -44,7 +44,6 @@
  * 17-Jun-2012 : Removed from JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.geom.Point2D;
@@ -54,7 +53,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.ChartRenderingInfo;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.SerialUtils;
@@ -64,16 +62,24 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class PlotRenderingInfo implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8446720134379617220L;
 
-    /** The owner of this info. */
+    /**
+     * The owner of this info.
+     */
     private ChartRenderingInfo owner;
 
-    /** The plot area. */
+    /**
+     * The plot area.
+     */
     private transient Rectangle2D plotArea;
 
-    /** The data area. */
+    /**
+     * The data area.
+     */
     private transient Rectangle2D dataArea;
 
     /**
@@ -98,7 +104,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @return The owner (possibly <code>null</code>).
      */
     public ChartRenderingInfo getOwner() {
-        return this.owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,7 +115,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @see #setPlotArea(Rectangle2D)
      */
     public Rectangle2D getPlotArea() {
-        return this.plotArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +127,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @see #getPlotArea()
      */
     public void setPlotArea(Rectangle2D area) {
-        this.plotArea = area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +138,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @see #setDataArea(Rectangle2D)
      */
     public Rectangle2D getDataArea() {
-        return this.dataArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +150,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @see #getDataArea()
      */
     public void setDataArea(Rectangle2D area) {
-        this.dataArea = area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +159,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @return The subplot count.
      */
     public int getSubplotCount() {
-        return this.subplotInfo.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +170,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @see #getSubplotInfo(int)
      */
     public void addSubplotInfo(PlotRenderingInfo info) {
-        this.subplotInfo.add(info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +183,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @see #addSubplotInfo(PlotRenderingInfo)
      */
     public PlotRenderingInfo getSubplotInfo(int index) {
-        return this.subplotInfo.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,18 +200,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      *         <code>source</code>).
      */
     public int getSubplotIndex(Point2D source) {
-        if (source == null) {
-            throw new IllegalArgumentException("Null 'source' argument.");
-        }
-        int subplotCount = getSubplotCount();
-        for (int i = 0; i < subplotCount; i++) {
-            PlotRenderingInfo info = getSubplotInfo(i);
-            Rectangle2D area = info.getDataArea();
-            if (area.contains(source)) {
-                return i;
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,23 +212,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof PlotRenderingInfo)) {
-            return false;
-        }
-        PlotRenderingInfo that = (PlotRenderingInfo) obj;
-        if (!ObjectUtils.equal(this.dataArea, that.dataArea)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.plotArea, that.plotArea)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.subplotInfo, that.subplotInfo)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,20 +224,7 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        PlotRenderingInfo clone = (PlotRenderingInfo) super.clone();
-        if (this.plotArea != null) {
-            clone.plotArea = (Rectangle2D) this.plotArea.clone();
-        }
-        if (this.dataArea != null) {
-            clone.dataArea = (Rectangle2D) this.dataArea.clone();
-        }
-        clone.subplotInfo = new java.util.ArrayList<PlotRenderingInfo>(this.subplotInfo.size());
-        for (int i = 0; i < this.subplotInfo.size(); i++) {
-            PlotRenderingInfo info
-                    = this.subplotInfo.get(i);
-            clone.subplotInfo.add((PlotRenderingInfo)info.clone());
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,11 +248,9 @@ public class PlotRenderingInfo implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.dataArea = (Rectangle2D) SerialUtils.readShape(stream);
         this.plotArea = (Rectangle2D) SerialUtils.readShape(stream);
     }
-
 }

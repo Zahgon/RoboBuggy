@@ -58,7 +58,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.Font;
@@ -73,7 +72,6 @@ import java.text.Format;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.ui.TextAnchor;
@@ -93,31 +91,41 @@ import org.jfree.data.Range;
  */
 public class LogAxis extends ValueAxis {
 
-    /** The logarithm base. */
+    /**
+     * The logarithm base.
+     */
     private double base = 10.0;
 
-    /** The logarithm of the base value - cached for performance. */
+    /**
+     * The logarithm of the base value - cached for performance.
+     */
     private double baseLog = Math.log(10.0);
 
-    /** 
+    /**
      * The base symbol to display (if {@code null} then the numerical
      * value of the base is displayed).
      */
     private String baseSymbol = null;
-    
-    /** 
+
+    /**
      * The formatter to use for the base value when the base is displayed
      * as a numerical value.
      */
     private Format baseFormatter = new DecimalFormat("0");
-    
-    /**  The smallest value permitted on the axis. */
+
+    /**
+     *  The smallest value permitted on the axis.
+     */
     private double smallestValue = 1E-100;
 
-    /** The current tick unit. */
+    /**
+     * The current tick unit.
+     */
     private NumberTickUnit tickUnit;
 
-    /** The override number format. */
+    /**
+     * The override number format.
+     */
     private NumberFormat numberFormatOverride;
 
     /**
@@ -147,7 +155,7 @@ public class LogAxis extends ValueAxis {
      * @see #setBase(double)
      */
     public double getBase() {
-        return this.base;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,68 +167,60 @@ public class LogAxis extends ValueAxis {
      * @see #getBase()
      */
     public void setBase(double base) {
-        if (base <= 1.0) {
-            throw new IllegalArgumentException("Requires 'base' > 1.0.");
-        }
-        this.base = base;
-        this.baseLog = Math.log(base);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the symbol used to represent the base of the logarithmic scale
-     * for the axis.  If this is {@code null} (the default) then the 
+     * for the axis.  If this is {@code null} (the default) then the
      * numerical value of the base is displayed.
-     * 
+     *
      * @return The base symbol (possibly {@code null}).
-     * 
+     *
      * @since 1.0.18
      */
     public String getBaseSymbol() {
-        return this.baseSymbol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Sets the symbol used to represent the base value of the logarithmic 
+     * Sets the symbol used to represent the base value of the logarithmic
      * scale and sends a change event to all registered listeners.
-     * 
+     *
      * @param symbol  the symbol ({@code null} permitted).
-     * 
+     *
      * @since 1.0.18
      */
     public void setBaseSymbol(String symbol) {
-        this.baseSymbol = symbol;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the formatter used to format the base value of the logarithmic
      * scale when it is displayed numerically.  The default value is
      * <code>new DecimalFormat("0")</code>.
-     * 
+     *
      * @return The base formatter (never {@code null}).
-     * 
+     *
      * @since 1.0.18
      */
     public Format getBaseFormatter() {
-        return this.baseFormatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Sets the formatter used to format the base value of the logarithmic 
+     * Sets the formatter used to format the base value of the logarithmic
      * scale when it is displayed numerically and sends a change event to all
      * registered listeners.
-     * 
+     *
      * @param formatter  the formatter ({@code null} not permitted).
-     * 
+     *
      * @since 1.0.18
      */
     public void setBaseFormatter(Format formatter) {
-        ParamChecks.nullNotPermitted(formatter, "formatter");
-        this.baseFormatter = formatter;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the smallest value represented by the axis.
      *
@@ -229,7 +229,7 @@ public class LogAxis extends ValueAxis {
      * @see #setSmallestValue(double)
      */
     public double getSmallestValue() {
-        return this.smallestValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,11 +241,7 @@ public class LogAxis extends ValueAxis {
      * @see #getSmallestValue()
      */
     public void setSmallestValue(double value) {
-        if (value <= 0.0) {
-            throw new IllegalArgumentException("Requires 'value' > 0.0.");
-        }
-        this.smallestValue = value;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,7 +252,7 @@ public class LogAxis extends ValueAxis {
      * @see #setTickUnit(NumberTickUnit)
      */
     public NumberTickUnit getTickUnit() {
-        return this.tickUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,8 +267,7 @@ public class LogAxis extends ValueAxis {
      * @see #getTickUnit()
      */
     public void setTickUnit(NumberTickUnit unit) {
-        // defer argument checking...
-        setTickUnit(unit, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,20 +283,12 @@ public class LogAxis extends ValueAxis {
      *
      * @see #getTickUnit()
      */
-    public void setTickUnit(NumberTickUnit unit, boolean notify,
-                            boolean turnOffAutoSelect) {
-        ParamChecks.nullNotPermitted(unit, "unit");
-        this.tickUnit = unit;
-        if (turnOffAutoSelect) {
-            setAutoTickUnitSelection(false, false);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setTickUnit(NumberTickUnit unit, boolean notify, boolean turnOffAutoSelect) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the number format override.  If this is non-{@code null}, 
+     * Returns the number format override.  If this is non-{@code null},
      * then it will be used to format the numbers on the axis.
      *
      * @return The number formatter (possibly {@code null}).
@@ -309,11 +296,11 @@ public class LogAxis extends ValueAxis {
      * @see #setNumberFormatOverride(NumberFormat)
      */
     public NumberFormat getNumberFormatOverride() {
-        return this.numberFormatOverride;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the number format override and sends a change event to all 
+     * Sets the number format override and sends a change event to all
      * registered listeners.  If this is non-{@code null}, then it will be
      * used to format the numbers on the axis.
      *
@@ -322,8 +309,7 @@ public class LogAxis extends ValueAxis {
      * @see #getNumberFormatOverride()
      */
     public void setNumberFormatOverride(NumberFormat formatter) {
-        this.numberFormatOverride = formatter;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,7 +323,7 @@ public class LogAxis extends ValueAxis {
      * @see #getBase()
      */
     public double calculateLog(double value) {
-        return Math.log(value) / this.baseLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,7 +337,7 @@ public class LogAxis extends ValueAxis {
      * @see #getBase()
      */
     public double calculateValue(double log) {
-        return Math.pow(this.base, log);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private double calculateValueNoINF(double log) {
@@ -367,7 +353,7 @@ public class LogAxis extends ValueAxis {
 
     /**
      * Converts a Java2D coordinate to an axis value, assuming that the
-     * axis is aligned to the specified <code>edge</code> of the 
+     * axis is aligned to the specified <code>edge</code> of the
      * <code>area</code>.
      *
      * @param java2DValue  the Java2D coordinate.
@@ -378,31 +364,8 @@ public class LogAxis extends ValueAxis {
      * @return A value along the axis scale.
      */
     @Override
-    public double java2DToValue(double java2DValue, Rectangle2D area,
-            RectangleEdge edge) {
-
-        Range range = getRange();
-        double axisMin = calculateLog(range.getLowerBound());
-        double axisMax = calculateLog(range.getUpperBound());
-
-        double min = 0.0;
-        double max = 0.0;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            min = area.getX();
-            max = area.getMaxX();
-        } else if (RectangleEdge.isLeftOrRight(edge)) {
-            min = area.getMaxY();
-            max = area.getY();
-        }
-        double log;
-        if (isInverted()) {
-            log = axisMax - (java2DValue - min) / (max - min)
-                    * (axisMax - axisMin);
-        } else {
-            log = axisMin + (java2DValue - min) / (max - min)
-                    * (axisMax - axisMin);
-        }
-        return calculateValue(log);
+    public double java2DToValue(double java2DValue, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,30 +380,8 @@ public class LogAxis extends ValueAxis {
      * @return The Java2D coordinate corresponding to <code>value</code>.
      */
     @Override
-    public double valueToJava2D(double value, Rectangle2D area,
-            RectangleEdge edge) {
-
-        Range range = getRange();
-        double axisMin = calculateLog(range.getLowerBound());
-        double axisMax = calculateLog(range.getUpperBound());
-        value = calculateLog(value);
-
-        double min = 0.0;
-        double max = 0.0;
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            min = area.getX();
-            max = area.getMaxX();
-        } else if (RectangleEdge.isLeftOrRight(edge)) {
-            max = area.getMinY();
-            min = area.getMaxY();
-        }
-        if (isInverted()) {
-            return max
-                   - ((value - axisMin) / (axisMax - axisMin)) * (max - min);
-        } else {
-            return min
-                   + ((value - axisMin) / (axisMax - axisMin)) * (max - min);
-        }
+    public double valueToJava2D(double value, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,9 +390,7 @@ public class LogAxis extends ValueAxis {
      */
     @Override
     public void configure() {
-        if (isAutoRange()) {
-            autoAdjustRange();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -460,49 +399,7 @@ public class LogAxis extends ValueAxis {
      */
     @Override
     protected void autoAdjustRange() {
-        Plot plot = getPlot();
-        if (plot == null) {
-            return;  // no plot, no data
-        }
-
-        if (plot instanceof ValueAxisPlot) {
-            ValueAxisPlot vap = (ValueAxisPlot) plot;
-
-            Range r = vap.getDataRange(this);
-            if (r == null) {
-                r = getDefaultAutoRange();
-            }
-
-            double upper = r.getUpperBound();
-            double lower = Math.max(r.getLowerBound(), this.smallestValue);
-            double range = upper - lower;
-
-            // if fixed auto range, then derive lower bound...
-            double fixedAutoRange = getFixedAutoRange();
-            if (fixedAutoRange > 0.0) {
-                lower = Math.max(upper - fixedAutoRange, this.smallestValue);
-            }
-            else {
-                // ensure the autorange is at least <minRange> in size...
-                double minRange = getAutoRangeMinimumSize();
-                if (range < minRange) {
-                    double expand = (minRange - range) / 2;
-                    upper = upper + expand;
-                    lower = lower - expand;
-                }
-
-                // apply the margins - these should apply to the exponent range
-                double logUpper = calculateLog(upper);
-                double logLower = calculateLog(lower);
-                double logRange = logUpper - logLower;
-                logUpper = logUpper + getUpperMargin() * logRange;
-                logLower = logLower - getLowerMargin() * logRange;
-                upper = calculateValueNoINF(logUpper);
-                lower = calculateValueNoINF(logLower);
-            }
-            setRange(new Range(lower, upper), false, false);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -520,24 +417,8 @@ public class LogAxis extends ValueAxis {
      * @return The axis state (never {@code null}).
      */
     @Override
-    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea,
-            Rectangle2D dataArea, RectangleEdge edge,
-            PlotRenderingInfo plotState) {
-
-        AxisState state;
-        // if the axis is not visible, don't draw it...
-        if (!isVisible()) {
-            state = new AxisState(cursor);
-            // even though the axis is not visible, we need ticks for the
-            // gridlines...
-            List<ValueTick> ticks = refreshTicks(g2, state, dataArea, edge);
-            state.setTicks(ticks);
-            return state;
-        }
-        state = drawTickMarksAndLabels(g2, cursor, plotArea, dataArea, edge);
-        state = drawLabel(getLabel(), g2, plotArea, dataArea, edge, state);
-        createAndAddEntity(cursor, state, dataArea, edge, plotState);
-        return state;
+    public AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -552,15 +433,8 @@ public class LogAxis extends ValueAxis {
      * @return A list of ticks.
      */
     @Override
-    public List<ValueTick> refreshTicks(Graphics2D g2, AxisState state,
-            Rectangle2D dataArea, RectangleEdge edge) {
-        List<ValueTick> result = new java.util.ArrayList<ValueTick>();
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            result = refreshTicksHorizontal(g2, dataArea, edge);
-        } else if (RectangleEdge.isLeftOrRight(edge)) {
-            result = refreshTicksVertical(g2, dataArea, edge);
-        }
-        return result;
+    public List<ValueTick> refreshTicks(Graphics2D g2, AxisState state, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -572,51 +446,8 @@ public class LogAxis extends ValueAxis {
      *
      * @return A list of ticks.
      */
-    protected List<ValueTick> refreshTicksHorizontal(Graphics2D g2, 
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        Range range = getRange();
-        List<ValueTick> ticks = new ArrayList<ValueTick>();
-        Font tickLabelFont = getTickLabelFont();
-        g2.setFont(tickLabelFont);
-        TextAnchor textAnchor;
-        if (edge == RectangleEdge.TOP) {
-            textAnchor = TextAnchor.BOTTOM_CENTER;
-        } else {
-            textAnchor = TextAnchor.TOP_CENTER;
-        }
-
-        if (isAutoTickUnitSelection()) {
-            selectAutoTickUnit(g2, dataArea, edge);
-        }
-        double unit = getTickUnit().getSize();
-        double index = Math.ceil(calculateLog(getRange().getLowerBound()) 
-                / unit);
-        double start = index * unit;
-        double end = calculateLog(getUpperBound());
-        double current = start;
-        boolean hasTicks = (this.tickUnit.getSize() > 0.0)
-                           && !Double.isInfinite(start);
-        while (hasTicks && current <= end) {
-            double v = calculateValueNoINF(current);
-            if (range.contains(v)) {
-                ticks.add(new LogTick(TickType.MAJOR, v, createTickLabel(v),
-                        textAnchor));
-            }
-            // add minor ticks (for gridlines)
-            double next = Math.pow(this.base, current
-                    + this.tickUnit.getSize());
-            int minorTickIntervals = this.tickUnit.getMinorTickIntervals();
-            for (int i = 1; i < minorTickIntervals; i++) {
-                double minorV = v + i * ((next - v) / minorTickIntervals);
-                if (range.contains(minorV)) {
-                    ticks.add(new LogTick(TickType.MINOR, minorV, null,
-                            textAnchor));
-                }
-            }
-            current = current + this.tickUnit.getSize();
-        }
-        return ticks;
+    protected List<ValueTick> refreshTicksHorizontal(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -624,56 +455,13 @@ public class LogAxis extends ValueAxis {
      *
      * @param g2  the graphics device ({@code null} not permitted).
      * @param dataArea  the data area ({@code null} not permitted).
-     * @param edge  the edge that the axis is aligned to ({@code null} 
+     * @param edge  the edge that the axis is aligned to ({@code null}
      *     not permitted).
      *
      * @return A list of ticks.
      */
-    protected List<ValueTick> refreshTicksVertical(Graphics2D g2, 
-            Rectangle2D dataArea, RectangleEdge edge) {
-
-        Range range = getRange();
-        List<ValueTick> ticks = new ArrayList<ValueTick>();
-        Font tickLabelFont = getTickLabelFont();
-        g2.setFont(tickLabelFont);
-        TextAnchor textAnchor;
-        if (edge == RectangleEdge.RIGHT) {
-            textAnchor = TextAnchor.CENTER_LEFT;
-        } else {
-            textAnchor = TextAnchor.CENTER_RIGHT;
-        }
-
-        if (isAutoTickUnitSelection()) {
-            selectAutoTickUnit(g2, dataArea, edge);
-        }
-        double unit = getTickUnit().getSize();
-        double index = Math.ceil(calculateLog(getRange().getLowerBound()) 
-                / unit);
-        double start = index * unit;
-        double end = calculateLog(getUpperBound());
-        double current = start;
-        boolean hasTicks = (this.tickUnit.getSize() > 0.0)
-                           && !Double.isInfinite(start);
-        while (hasTicks && current <= end) {
-            double v = calculateValueNoINF(current);
-            if (range.contains(v)) {
-                ticks.add(new LogTick(TickType.MAJOR, v, createTickLabel(v),
-                        textAnchor));
-            }
-            // add minor ticks (for gridlines)
-            double next = Math.pow(this.base, current
-                    + this.tickUnit.getSize());
-            int minorTickIntervals = this.tickUnit.getMinorTickIntervals();
-            for (int i = 1; i < minorTickIntervals; i++) {
-                double minorV = v + i * ((next - v) / minorTickIntervals);
-                if (range.contains(minorV)) {
-                    ticks.add(new LogTick(TickType.MINOR, minorV, null,
-                            textAnchor));
-                }
-            }
-            current = current + this.tickUnit.getSize();
-        }
-        return ticks;
+    protected List<ValueTick> refreshTicksVertical(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -682,19 +470,14 @@ public class LogAxis extends ValueAxis {
      * tick units) without the labels overlapping.
      *
      * @param g2  the graphics device ({@code null} not permitted).
-     * @param dataArea  the area defined by the axes ({@code null} not 
+     * @param dataArea  the area defined by the axes ({@code null} not
      *     permitted).
      * @param edge  the axis location ({@code null} not permitted).
      *
      * @since 1.0.7
      */
-    protected void selectAutoTickUnit(Graphics2D g2, Rectangle2D dataArea,
-            RectangleEdge edge) {
-        if (RectangleEdge.isTopOrBottom(edge)) {
-            selectHorizontalAutoTickUnit(g2, dataArea, edge);
-        } else if (RectangleEdge.isLeftOrRight(edge)) {
-            selectVerticalAutoTickUnit(g2, dataArea, edge);
-        }
+    protected void selectAutoTickUnit(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -708,42 +491,8 @@ public class LogAxis extends ValueAxis {
      *
      * @since 1.0.7
      */
-   protected void selectHorizontalAutoTickUnit(Graphics2D g2,
-           Rectangle2D dataArea, RectangleEdge edge) {
-
-        // select a tick unit that is the next one bigger than the current
-        // (log) range divided by 50
-        Range range = getRange();
-        double logAxisMin = calculateLog(range.getLowerBound());
-        double logAxisMax = calculateLog(range.getUpperBound());
-        double size = (logAxisMax - logAxisMin) / 50;
-        TickUnitSource tickUnits = getStandardTickUnits();
-        TickUnit candidate = tickUnits.getCeilingTickUnit(size);
-        TickUnit prevCandidate = candidate;
-        boolean found = false;
-        while (!found) {
-        // while the tick labels overlap and there are more tick sizes available,
-            // choose the next bigger label
-            this.tickUnit = (NumberTickUnit) candidate;
-            double tickLabelWidth = estimateMaximumTickLabelWidth(g2, 
-                    candidate);
-            // what is the available space for one unit?
-            double candidateWidth = exponentLengthToJava2D(candidate.getSize(), 
-                    dataArea, edge);
-            if (tickLabelWidth < candidateWidth) {
-                found = true;
-            } else if (Double.isNaN(candidateWidth)) {
-                candidate = prevCandidate;
-                found = true;
-            } else {
-                prevCandidate = candidate;
-                candidate = tickUnits.getLargerTickUnit(prevCandidate);
-                if (candidate.equals(prevCandidate)) {
-                    found = true;  // there are no more candidates
-                }
-            }
-        } 
-        setTickUnit((NumberTickUnit) candidate, false, false);
+    protected void selectHorizontalAutoTickUnit(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -758,11 +507,8 @@ public class LogAxis extends ValueAxis {
      *
      * @since 1.0.7
      */
-    public double exponentLengthToJava2D(double length, Rectangle2D area,
-            RectangleEdge edge) {
-        double one = valueToJava2D(calculateValueNoINF(1.0), area, edge);
-        double l = valueToJava2D(calculateValueNoINF(length + 1.0), area, edge);
-        return Math.abs(l - one);
+    public double exponentLengthToJava2D(double length, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -776,40 +522,8 @@ public class LogAxis extends ValueAxis {
      *
      * @since 1.0.7
      */
-    protected void selectVerticalAutoTickUnit(Graphics2D g2,
-           Rectangle2D dataArea, RectangleEdge edge) {
-        // select a tick unit that is the next one bigger than the current
-        // (log) range divided by 50
-        Range range = getRange();
-        double logAxisMin = calculateLog(range.getLowerBound());
-        double logAxisMax = calculateLog(range.getUpperBound());
-        double size = (logAxisMax - logAxisMin) / 50;
-        TickUnitSource tickUnits = getStandardTickUnits();
-        TickUnit candidate = tickUnits.getCeilingTickUnit(size);
-        TickUnit prevCandidate = candidate;
-        boolean found = false;
-        while (!found) {
-        // while the tick labels overlap and there are more tick sizes available,
-            // choose the next bigger label
-            this.tickUnit = (NumberTickUnit) candidate;
-            double tickLabelHeight = estimateMaximumTickLabelHeight(g2);
-            // what is the available space for one unit?
-            double candidateHeight = exponentLengthToJava2D(candidate.getSize(), 
-                    dataArea, edge);
-            if (tickLabelHeight < candidateHeight) {
-                found = true;
-            } else if (Double.isNaN(candidateHeight)) {
-                candidate = prevCandidate;
-                found = true;
-            } else {
-                prevCandidate = candidate;
-                candidate = tickUnits.getLargerTickUnit(prevCandidate);
-                if (candidate.equals(prevCandidate)) {
-                    found = true;  // there are no more candidates
-                }
-            }
-        } 
-        setTickUnit((NumberTickUnit) candidate, false, false);
+    protected void selectVerticalAutoTickUnit(Graphics2D g2, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -823,24 +537,7 @@ public class LogAxis extends ValueAxis {
      * @since 1.0.18
      */
     protected AttributedString createTickLabel(double value) {
-        if (this.numberFormatOverride != null) {
-            return new AttributedString(
-                    this.numberFormatOverride.format(value));
-        } else {
-            String baseStr = this.baseSymbol;
-            if (baseStr == null) {
-                baseStr = this.baseFormatter.format(this.base);
-            }
-            double logy = calculateLog(value);
-            String exponentStr = getTickUnit().valueToString(logy);
-            AttributedString as = new AttributedString(baseStr + exponentStr);
-            as.addAttributes(getTickLabelFont().getAttributes(), 0, (baseStr 
-                    + exponentStr).length());
-            as.addAttribute(TextAttribute.SUPERSCRIPT, 
-                    TextAttribute.SUPERSCRIPT_SUPER, baseStr.length(), 
-                    baseStr.length() + exponentStr.length());
-            return as;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -853,13 +550,7 @@ public class LogAxis extends ValueAxis {
      * @since 1.0.7
      */
     protected double estimateMaximumTickLabelHeight(Graphics2D g2) {
-        RectangleInsets tickLabelInsets = getTickLabelInsets();
-        double result = tickLabelInsets.getTop() + tickLabelInsets.getBottom();
-
-        Font tickLabelFont = getTickLabelFont();
-        FontRenderContext frc = g2.getFontRenderContext();
-        result += tickLabelFont.getLineMetrics("123", frc).getHeight();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -877,30 +568,8 @@ public class LogAxis extends ValueAxis {
      *
      * @since 1.0.7
      */
-    protected double estimateMaximumTickLabelWidth(Graphics2D g2,
-            TickUnit unit) {
-
-        RectangleInsets tickLabelInsets = getTickLabelInsets();
-        double result = tickLabelInsets.getLeft() + tickLabelInsets.getRight();
-
-        if (isVerticalTickLabels()) {
-            // all tick labels have the same width (equal to the height of the
-            // font)...
-            FontRenderContext frc = g2.getFontRenderContext();
-            LineMetrics lm = getTickLabelFont().getLineMetrics("0", frc);
-            result += lm.getHeight();
-        } else {
-            // look at lower and upper bounds...
-            Range range = getRange();
-            double lower = range.getLowerBound();
-            double upper = range.getUpperBound();
-            AttributedString lowerStr = createTickLabel(lower);
-            AttributedString upperStr = createTickLabel(upper);
-            double w1 = TextUtilities.getTextBounds(lowerStr, g2).getWidth();
-            double w2 = TextUtilities.getTextBounds(upperStr, g2).getWidth();
-            result += Math.max(w1, w2);
-        }
-        return result;
+    protected double estimateMaximumTickLabelWidth(Graphics2D g2, TickUnit unit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -911,29 +580,7 @@ public class LogAxis extends ValueAxis {
      */
     @Override
     public void zoomRange(double lowerPercent, double upperPercent) {
-        Range range = getRange();
-        double start = range.getLowerBound();
-        double end = range.getUpperBound();
-        double log1 = calculateLog(start);
-        double log2 = calculateLog(end);
-        double length = log2 - log1;
-        Range adjusted;
-        if (isInverted()) {
-            double logA = log1 + length * (1 - upperPercent);
-            double logB = log1 + length * (1 - lowerPercent);
-            adjusted = new Range(calculateValueNoINF(logA), 
-                    calculateValueNoINF(logB));
-        } else {
-            double logA = log1 + length * lowerPercent;
-            double logB = log1 + length * upperPercent;
-            adjusted = new Range(calculateValueNoINF(logA), 
-                    calculateValueNoINF(logB));
-        }
-        // after zooming in a very long way, the calculated range can end up
-        // with zero length...so we don't zoom anymore for that case
-        if (adjusted.getLength() > 0.0) {
-            setRange(adjusted);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -945,16 +592,7 @@ public class LogAxis extends ValueAxis {
      */
     @Override
     public void pan(double percent) {
-        Range range = getRange();
-        double lower = range.getLowerBound();
-        double upper = range.getUpperBound();
-        double log1 = calculateLog(lower);
-        double log2 = calculateLog(upper);
-        double length = log2 - log1;
-        double adj = length * percent;
-        log1 = log1 + adj;
-        log2 = log2 + adj;
-        setRange(calculateValueNoINF(log1), calculateValueNoINF(log2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -971,54 +609,33 @@ public class LogAxis extends ValueAxis {
      */
     @Override
     public void resizeRange(double percent) {
-        Range range = getRange();
-        double logMin = calculateLog(range.getLowerBound());
-        double logMax = calculateLog(range.getUpperBound());
-        double centralValue = calculateValueNoINF((logMin + logMax) / 2.0);
-        resizeRange(percent, centralValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void resizeRange(double percent, double anchorValue) {
-        resizeRange2(percent, anchorValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Resizes the axis length to the specified percentage of the current
-     * range and sends a change event to all registered listeners.  If 
+     * range and sends a change event to all registered listeners.  If
      * <code>percent</code> is greater than 1.0 (100 percent) then the axis
      * range is increased (which has the effect of zooming out), while if the
-     * <code>percent</code> is less than 1.0 the axis range is decreased 
-     * (which has the effect of zooming in).  The resize occurs around an 
+     * <code>percent</code> is less than 1.0 the axis range is decreased
+     * (which has the effect of zooming in).  The resize occurs around an
      * anchor value (which may not be in the center of the axis).  This is used
      * to support mouse wheel zooming around an arbitrary point on the plot.
      * <br><br>
      * This method is overridden to perform the percentage calculations on the
      * log values (which are linear for this axis).
-     * 
+     *
      * @param percent  the percentage (must be greater than zero).
      * @param anchorValue  the anchor value.
      */
     @Override
     public void resizeRange2(double percent, double anchorValue) {
-        if (percent > 0.0) {
-            double logAnchorValue = calculateLog(anchorValue);
-            Range range = getRange();
-            double logAxisMin = calculateLog(range.getLowerBound());
-            double logAxisMax = calculateLog(range.getUpperBound());
-
-            double left = percent * (logAnchorValue - logAxisMin);
-            double right = percent * (logAxisMax - logAnchorValue);
-            
-            double upperBound = calculateValueNoINF(logAnchorValue + right);
-            Range adjusted = new Range(calculateValueNoINF(
-                    logAnchorValue - left), upperBound);
-            if (adjusted.getLength() > 0.0) {
-                setRange(adjusted);
-            }
-        } else {
-            setAutoRange(true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1030,30 +647,7 @@ public class LogAxis extends ValueAxis {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LogAxis)) {
-            return false;
-        }
-        LogAxis that = (LogAxis) obj;
-        if (this.base != that.base) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.baseSymbol, that.baseSymbol)) {
-            return false;
-        }
-        if (!this.baseFormatter.equals(that.baseFormatter)) {
-            return false;
-        }
-        if (this.smallestValue != that.smallestValue) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.numberFormatOverride, 
-                that.numberFormatOverride)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1063,16 +657,6 @@ public class LogAxis extends ValueAxis {
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        long temp = Double.doubleToLongBits(this.base);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.smallestValue);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        if (this.numberFormatOverride != null) {
-            result = 37 * result + this.numberFormatOverride.hashCode();
-        }
-        result = 37 * result + this.tickUnit.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

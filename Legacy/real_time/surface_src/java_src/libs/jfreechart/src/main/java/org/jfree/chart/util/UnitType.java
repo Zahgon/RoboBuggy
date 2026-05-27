@@ -37,7 +37,6 @@
  * 11-Feb-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -45,13 +44,18 @@ package org.jfree.chart.util;
  */
 public enum UnitType {
 
-    /** Absolute. */
+    /**
+     * Absolute.
+     */
     ABSOLUTE("UnitType.ABSOLUTE"),
-
-    /** Relative. */
+    /**
+     * Relative.
+     */
     RELATIVE("UnitType.RELATIVE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -70,7 +74,6 @@ public enum UnitType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

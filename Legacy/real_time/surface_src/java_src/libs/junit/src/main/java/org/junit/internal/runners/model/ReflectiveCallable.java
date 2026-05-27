@@ -7,12 +7,9 @@ import java.lang.reflect.InvocationTargetException;
  * wrapping it in an InvocationTargetException.
  */
 public abstract class ReflectiveCallable {
+
     public Object run() throws Throwable {
-        try {
-            return runReflectiveCall();
-        } catch (InvocationTargetException e) {
-            throw e.getTargetException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract Object runReflectiveCall() throws Throwable;

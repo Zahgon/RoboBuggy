@@ -2,7 +2,6 @@ package org.junit.rules;
 
 import java.io.File;
 import java.io.IOException;
-
 import org.junit.Rule;
 
 /**
@@ -29,7 +28,9 @@ import org.junit.Rule;
  * @since 4.7
  */
 public class TemporaryFolder extends ExternalResource {
+
     private final File parentFolder;
+
     private File folder;
 
     public TemporaryFolder() {
@@ -42,40 +43,34 @@ public class TemporaryFolder extends ExternalResource {
 
     @Override
     protected void before() throws Throwable {
-        create();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void after() {
-        delete();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // testing purposes only
-
     /**
      * for testing purposes only. Do not use.
      */
     public void create() throws IOException {
-        folder = createTemporaryFolderIn(parentFolder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a new fresh file with the given name under the temporary folder.
      */
     public File newFile(String fileName) throws IOException {
-        File file = new File(getRoot(), fileName);
-        if (!file.createNewFile()) {
-            throw new IOException(
-                    "a file with the name \'" + fileName + "\' already exists in the test folder");
-        }
-        return file;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a new fresh file with a random name under the temporary folder.
      */
     public File newFile() throws IOException {
-        return File.createTempFile("junit", null, getRoot());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +78,7 @@ public class TemporaryFolder extends ExternalResource {
      * folder.
      */
     public File newFolder(String folder) throws IOException {
-        return newFolder(new String[]{folder});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,30 +86,19 @@ public class TemporaryFolder extends ExternalResource {
      * folder.
      */
     public File newFolder(String... folderNames) throws IOException {
-        File file = getRoot();
-        for (int i = 0; i < folderNames.length; i++) {
-            String folderName = folderNames[i];
-            validateFolderName(folderName);
-            file = new File(file, folderName);
-            if (!file.mkdir() && isLastElementInArray(i, folderNames)) {
-                throw new IOException(
-                        "a folder with the name \'" + folderName + "\' already exists");
-            }
-        }
-        return file;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Validates if multiple path components were used while creating a folder.
-     * 
+     *
      * @param folderName
      *            Name of the folder being created
      */
     private void validateFolderName(String folderName) throws IOException {
         File tempFile = new File(folderName);
         if (tempFile.getParent() != null) {
-            String errorMsg = "Folder name cannot consist of multiple path components separated by a file separator."
-                    + " Please use newFolder('MyParentFolder','MyFolder') to create hierarchies of folders";
+            String errorMsg = "Folder name cannot consist of multiple path components separated by a file separator." + " Please use newFolder('MyParentFolder','MyFolder') to create hierarchies of folders";
             throw new IOException(errorMsg);
         }
     }
@@ -127,7 +111,7 @@ public class TemporaryFolder extends ExternalResource {
      * Returns a new fresh folder with a random name under the temporary folder.
      */
     public File newFolder() throws IOException {
-        return createTemporaryFolderIn(getRoot());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private File createTemporaryFolderIn(File parentFolder) throws IOException {
@@ -141,11 +125,7 @@ public class TemporaryFolder extends ExternalResource {
      * @return the location of this temporary folder.
      */
     public File getRoot() {
-        if (folder == null) {
-            throw new IllegalStateException(
-                    "the temporary folder has not yet been created");
-        }
-        return folder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,9 +133,7 @@ public class TemporaryFolder extends ExternalResource {
      * called directly, since it is automatically applied by the {@link Rule}
      */
     public void delete() {
-        if (folder != null) {
-            recursiveDelete(folder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void recursiveDelete(File file) {

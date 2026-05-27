@@ -39,7 +39,6 @@
  * 16-Oct-2007 : Implemented equals() and clone() (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.io.IOException;
@@ -47,9 +46,7 @@ import java.io.ObjectInputStream;
 import java.util.Arrays;
 import java.util.EventListener;
 import java.util.List;
-
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.util.HashUtils;
 
 /**
@@ -60,10 +57,14 @@ import org.jfree.chart.util.HashUtils;
  */
 public abstract class AbstractDialLayer implements DialLayer {
 
-    /** A flag that controls whether or not the layer is visible. */
+    /**
+     * A flag that controls whether or not the layer is visible.
+     */
     private boolean visible;
 
-    /** Storage for registered listeners. */
+    /**
+     * Storage for registered listeners.
+     */
     private transient EventListenerList listenerList;
 
     /**
@@ -84,7 +85,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      */
     @Override
     public boolean isVisible() {
-        return this.visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,8 +98,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      * @see #isVisible()
      */
     public void setVisible(boolean visible) {
-        this.visible = visible;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,14 +110,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractDialLayer)) {
-            return false;
-        }
-        AbstractDialLayer that = (AbstractDialLayer) obj;
-        return this.visible == that.visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,9 +120,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      */
     @Override
     public int hashCode() {
-        int result = 23;
-        result = HashUtils.hashCode(result, this.visible);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,10 +133,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractDialLayer clone = (AbstractDialLayer) super.clone();
-        // we don't clone the listeners
-        clone.listenerList = new EventListenerList();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +145,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      */
     @Override
     public void addChangeListener(DialLayerChangeListener listener) {
-        this.listenerList.add(DialLayerChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +157,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      */
     @Override
     public void removeChangeListener(DialLayerChangeListener listener) {
-        this.listenerList.remove(DialLayerChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,8 +171,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      */
     @Override
     public boolean hasListener(EventListener listener) {
-        List<Object> list = Arrays.asList(this.listenerList.getListenerList());
-        return list.contains(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,13 +181,7 @@ public abstract class AbstractDialLayer implements DialLayer {
      * @param event  information about the change to the axis.
      */
     protected void notifyListeners(DialLayerChangeEvent event) {
-        Object[] listeners = this.listenerList.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == DialLayerChangeListener.class) {
-                ((DialLayerChangeListener) listeners[i + 1]).dialLayerChanged(
-                        event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,10 +192,8 @@ public abstract class AbstractDialLayer implements DialLayer {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.listenerList = new EventListenerList();
     }
-
 }

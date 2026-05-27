@@ -37,7 +37,6 @@
  * 25-Apr-2014 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 /**
@@ -45,16 +44,22 @@ package org.jfree.chart.renderer.xy;
  */
 public enum ScaleType {
 
-    /** Scale using the x-axis. */
+    /**
+     * Scale using the x-axis.
+     */
     X_AXIS("X_AXIS"),
-
-    /** Scale using the y-axis. */
+    /**
+     * Scale using the y-axis.
+     */
     Y_AXIS("Y_AXIS"),
-
-    /** Scale using both axes. */
+    /**
+     * Scale using both axes.
+     */
     BOTH_AXES("BOTH_AXES");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -73,7 +78,6 @@ public enum ScaleType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

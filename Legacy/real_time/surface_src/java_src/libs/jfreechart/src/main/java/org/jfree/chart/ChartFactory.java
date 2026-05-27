@@ -123,7 +123,6 @@
  * 19-Mar-2014 : Remove 3D effect charts (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.Color;
@@ -132,7 +131,6 @@ import java.text.DateFormat;
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
-
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.axis.DateAxis;
 import org.jfree.chart.axis.NumberAxis;
@@ -215,7 +213,9 @@ import org.jfree.data.xy.XYZDataset;
  */
 public abstract class ChartFactory {
 
-    /** The chart theme. */
+    /**
+     * The chart theme.
+     */
     private static ChartTheme currentTheme = new StandardChartTheme("JFree");
 
     /**
@@ -229,7 +229,7 @@ public abstract class ChartFactory {
      * @since 1.0.11
      */
     public static ChartTheme getChartTheme() {
-        return currentTheme;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,22 +244,7 @@ public abstract class ChartFactory {
      * @since 1.0.11
      */
     public static void setChartTheme(ChartTheme theme) {
-        ParamChecks.nullNotPermitted(theme, "theme");
-        currentTheme = theme;
-
-        // here we do a check to see if the user is installing the "Legacy"
-        // theme, and reset the bar painters in that case...
-        if (theme instanceof StandardChartTheme) {
-            StandardChartTheme sct = (StandardChartTheme) theme;
-            if (sct.getName().equals("Legacy")) {
-                BarRenderer.setDefaultBarPainter(new StandardBarPainter());
-                XYBarRenderer.setDefaultBarPainter(new StandardXYBarPainter());
-            }
-            else {
-                BarRenderer.setDefaultBarPainter(new GradientBarPainter());
-                XYBarRenderer.setDefaultBarPainter(new GradientXYBarPainter());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,17 +261,8 @@ public abstract class ChartFactory {
      *
      * @since 1.0.7
      */
-    public static JFreeChart createPieChart(String title, PieDataset dataset,
-            Locale locale) {
-
-        PiePlot plot = new PiePlot(dataset);
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator(locale));
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator(locale));
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createPieChart(String title, PieDataset dataset, Locale locale) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,14 +277,7 @@ public abstract class ChartFactory {
      * @return A pie chart.
      */
     public static JFreeChart createPieChart(String title, PieDataset dataset) {
-
-        PiePlot plot = new PiePlot(dataset);
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator());
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator());
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,78 +318,8 @@ public abstract class ChartFactory {
      *
      * @since 1.0.7
      */
-    public static JFreeChart createPieChart(String title, PieDataset dataset,
-            PieDataset previousDataset, int percentDiffForMaxScale,
-            boolean greenForIncrease, Locale locale, boolean subTitle,
-            boolean showDifference) {
-
-        PiePlot plot = new PiePlot(dataset);
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator(locale));
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator(locale));
-
-        List<Comparable> keys = dataset.getKeys();
-        DefaultPieDataset series = null;
-        if (showDifference) {
-            series = new DefaultPieDataset();
-        }
-
-        double colorPerPercent = 255.0 / percentDiffForMaxScale;
-        for (Comparable key : keys) {
-            Number newValue = dataset.getValue(key);
-            Number oldValue = previousDataset.getValue(key);
-
-            if (oldValue == null) {
-                if (greenForIncrease) {
-                    plot.setSectionPaint(key, Color.GREEN);
-                } else {
-                    plot.setSectionPaint(key, Color.RED);
-                }
-                if (showDifference) {
-                    assert series != null; // suppress compiler warning
-                    series.setValue(key + " (+100%)", newValue);
-                }
-            } else {
-                double percentChange = (newValue.doubleValue()
-                        / oldValue.doubleValue() - 1.0) * 100.0;
-                double shade = (Math.abs(percentChange) 
-                        >= percentDiffForMaxScale ? 255
-                        : Math.abs(percentChange) * colorPerPercent);
-                if (greenForIncrease
-                        && newValue.doubleValue() > oldValue.doubleValue()
-                        || !greenForIncrease && newValue.doubleValue()
-                        < oldValue.doubleValue()) {
-                    plot.setSectionPaint(key, new Color(0, (int) shade, 0));
-                } else {
-                    plot.setSectionPaint(key, new Color((int) shade, 0, 0));
-                }
-                if (showDifference) {
-                    assert series != null; // suppress compiler warning
-                    series.setValue(key + " (" + (percentChange >= 0 ? "+" : "")
-                            + NumberFormat.getPercentInstance().format(
-                            percentChange / 100.0) + ")", newValue);
-                }
-            }
-        }
-
-        if (showDifference) {
-            plot.setDataset(series);
-        }
-
-        JFreeChart chart =  new JFreeChart(title, plot);
-
-        if (subTitle) {
-            TextTitle subtitle = new TextTitle("Bright "
-                    + (greenForIncrease ? "red" : "green") + "=change >=-"
-                    + percentDiffForMaxScale
-                    + "%, Bright " + (!greenForIncrease ? "red" : "green")
-                    + "=change >=+" + percentDiffForMaxScale + "%",
-                    new Font("SansSerif", Font.PLAIN, 10));
-            chart.addSubtitle(subtitle);
-        }
-        currentTheme.apply(chart);
-        return chart;
+    public static JFreeChart createPieChart(String title, PieDataset dataset, PieDataset previousDataset, int percentDiffForMaxScale, boolean greenForIncrease, Locale locale, boolean subTitle, boolean showDifference) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,78 +357,8 @@ public abstract class ChartFactory {
      *
      * @return A pie chart.
      */
-    public static JFreeChart createPieChart(String title,
-            PieDataset dataset, PieDataset previousDataset,
-            int percentDiffForMaxScale, boolean greenForIncrease,
-            boolean subTitle, boolean showDifference) {
-
-        PiePlot plot = new PiePlot(dataset);
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator());
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator());
-
-        List<Comparable> keys = dataset.getKeys();
-        DefaultPieDataset series = null;
-        if (showDifference) {
-            series = new DefaultPieDataset();
-        }
-
-        double colorPerPercent = 255.0 / percentDiffForMaxScale;
-        for (Comparable key : keys) {
-            Number newValue = dataset.getValue(key);
-            Number oldValue = previousDataset.getValue(key);
-
-            if (oldValue == null) {
-                if (greenForIncrease) {
-                    plot.setSectionPaint(key, Color.GREEN);
-                } else {
-                    plot.setSectionPaint(key, Color.RED);
-                }
-                if (showDifference) {
-                    assert series != null; // suppresses compiler warning
-                    series.setValue(key + " (+100%)", newValue);
-                }
-            } else {
-                double percentChange = (newValue.doubleValue()
-                        / oldValue.doubleValue() - 1.0) * 100.0;
-                double shade
-                        = (Math.abs(percentChange) >= percentDiffForMaxScale ? 255
-                        : Math.abs(percentChange) * colorPerPercent);
-                if (greenForIncrease
-                        && newValue.doubleValue() > oldValue.doubleValue()
-                        || !greenForIncrease && newValue.doubleValue()
-                        < oldValue.doubleValue()) {
-                    plot.setSectionPaint(key, new Color(0, (int) shade, 0));
-                } else {
-                    plot.setSectionPaint(key, new Color((int) shade, 0, 0));
-                }
-                if (showDifference) {
-                    assert series != null; // suppresses compiler warning
-                    series.setValue(key + " (" + (percentChange >= 0 ? "+" : "")
-                            + NumberFormat.getPercentInstance().format(
-                            percentChange / 100.0) + ")", newValue);
-                }
-            }
-        }
-
-        if (showDifference) {
-            plot.setDataset(series);
-        }
-
-        JFreeChart chart =  new JFreeChart(title, plot);
-
-        if (subTitle) {
-            TextTitle subtitle;
-            subtitle = new TextTitle("Bright " + (greenForIncrease ? "red"
-                    : "green") + "=change >=-" + percentDiffForMaxScale
-                    + "%, Bright " + (!greenForIncrease ? "red" : "green")
-                    + "=change >=+" + percentDiffForMaxScale + "%",
-                    new Font("SansSerif", Font.PLAIN, 10));
-            chart.addSubtitle(subtitle);
-        }
-        currentTheme.apply(chart);
-        return chart;
+    public static JFreeChart createPieChart(String title, PieDataset dataset, PieDataset previousDataset, int percentDiffForMaxScale, boolean greenForIncrease, boolean subTitle, boolean showDifference) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -546,16 +375,8 @@ public abstract class ChartFactory {
      *
      * @since 1.0.7
      */
-    public static JFreeChart createRingChart(String title, PieDataset dataset,
-            Locale locale) {
-
-        RingPlot plot = new RingPlot(dataset);
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator(locale));
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator(locale));
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
+    public static JFreeChart createRingChart(String title, PieDataset dataset, Locale locale) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -570,15 +391,7 @@ public abstract class ChartFactory {
      * @return A ring chart.
      */
     public static JFreeChart createRingChart(String title, PieDataset dataset) {
-
-        RingPlot plot = new RingPlot(dataset);
-        plot.setLabelGenerator(new StandardPieSectionLabelGenerator());
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator());
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -593,24 +406,8 @@ public abstract class ChartFactory {
      *
      * @return A chart.
      */
-    public static JFreeChart createMultiplePieChart(String title,
-            CategoryDataset dataset, TableOrder order) {
-
-        ParamChecks.nullNotPermitted(order, "order");
-        MultiplePiePlot plot = new MultiplePiePlot(dataset);
-        plot.setDataExtractOrder(order);
-        plot.setBackgroundPainter(null);
-        plot.setBorderPainter(null);
-
-        PieToolTipGenerator tooltipGenerator
-                = new StandardPieToolTipGenerator();
-        PiePlot pp = (PiePlot) plot.getPieChart().getPlot();
-        pp.setToolTipGenerator(tooltipGenerator);
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createMultiplePieChart(String title, CategoryDataset dataset, TableOrder order) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -626,16 +423,8 @@ public abstract class ChartFactory {
      *
      * @since 1.0.7
      */
-    public static JFreeChart createPieChart3D(String title, PieDataset dataset,
-            Locale locale) {
-
-        PiePlot3D plot = new PiePlot3D(dataset);
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator(locale));
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createPieChart3D(String title, PieDataset dataset, Locale locale) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -648,16 +437,8 @@ public abstract class ChartFactory {
      *
      * @return A pie chart.
      */
-    public static JFreeChart createPieChart3D(String title,
-            PieDataset dataset) {
-
-        PiePlot3D plot = new PiePlot3D(dataset);
-        plot.setInsets(new RectangleInsets(0.0, 5.0, 5.0, 5.0));
-        plot.setToolTipGenerator(new StandardPieToolTipGenerator());
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createPieChart3D(String title, PieDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -672,33 +453,8 @@ public abstract class ChartFactory {
      *
      * @return A chart.
      */
-    public static JFreeChart createMultiplePieChart3D(String title,
-            CategoryDataset dataset, TableOrder order) {
-
-        ParamChecks.nullNotPermitted(order, "order");
-        MultiplePiePlot plot = new MultiplePiePlot(dataset);
-        plot.setDataExtractOrder(order);
-        plot.setBackgroundPainter(null);
-        plot.setBorderPainter(null);
-
-        JFreeChart pieChart = new JFreeChart(new PiePlot3D(null));
-        TextTitle seriesTitle = new TextTitle("Series Title",
-                new Font("SansSerif", Font.BOLD, 12));
-        seriesTitle.setPosition(RectangleEdge.BOTTOM);
-        pieChart.setTitle(seriesTitle);
-        pieChart.removeLegend();
-        pieChart.setBackgroundPainter(null);
-        plot.setPieChart(pieChart);
-
-        PieToolTipGenerator tooltipGenerator
-                = new StandardPieToolTipGenerator();
-        PiePlot pp = (PiePlot) plot.getPieChart().getPlot();
-            pp.setToolTipGenerator(tooltipGenerator);
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createMultiplePieChart3D(String title, CategoryDataset dataset, TableOrder order) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -709,37 +465,16 @@ public abstract class ChartFactory {
      * renderer.
      *
      * @param title  the chart title ({@code null} permitted).
-     * @param categoryAxisLabel  the label for the category axis ({@code null} 
+     * @param categoryAxisLabel  the label for the category axis ({@code null}
      *     permitted).
-     * @param valueAxisLabel  the label for the value axis ({@code null} 
+     * @param valueAxisLabel  the label for the value axis ({@code null}
      *     permitted).
      * @param dataset  the dataset for the chart ({@code null} permitted).
      *
      * @return A bar chart.
      */
-    public static JFreeChart createBarChart(String title,
-            String categoryAxisLabel, String valueAxisLabel,
-            CategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(categoryAxisLabel);
-        ValueAxis valueAxis = new NumberAxis(valueAxisLabel);
-
-        BarRenderer renderer = new BarRenderer();
-        ItemLabelPosition position1 = new ItemLabelPosition(
-                ItemLabelAnchor.OUTSIDE12, TextAnchor.BOTTOM_CENTER);
-        renderer.setDefaultPositiveItemLabelPosition(position1);
-        ItemLabelPosition position2 = new ItemLabelPosition(
-                ItemLabelAnchor.OUTSIDE6, TextAnchor.TOP_CENTER);
-        renderer.setDefaultNegativeItemLabelPosition(position2);
-        renderer.setDefaultToolTipGenerator(
-                    new StandardCategoryToolTipGenerator());
-
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, valueAxis,
-                renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createBarChart(String title, String categoryAxisLabel, String valueAxisLabel, CategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -758,23 +493,8 @@ public abstract class ChartFactory {
      *
      * @return A stacked bar chart.
      */
-    public static JFreeChart createStackedBarChart(String title,
-            String domainAxisLabel, String rangeAxisLabel,
-            CategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(domainAxisLabel);
-        ValueAxis valueAxis = new NumberAxis(rangeAxisLabel);
-
-        StackedBarRenderer renderer = new StackedBarRenderer();
-        renderer.setDefaultToolTipGenerator(
-                new StandardCategoryToolTipGenerator());
-
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, valueAxis,
-                renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createStackedBarChart(String title, String domainAxisLabel, String rangeAxisLabel, CategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -792,25 +512,8 @@ public abstract class ChartFactory {
      *
      * @return An area chart.
      */
-    public static JFreeChart createAreaChart(String title,
-            String categoryAxisLabel, String valueAxisLabel,
-            CategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(categoryAxisLabel);
-        categoryAxis.setCategoryMargin(0.0);
-
-        ValueAxis valueAxis = new NumberAxis(valueAxisLabel);
-
-        AreaRenderer renderer = new AreaRenderer();
-        renderer.setDefaultToolTipGenerator(
-                    new StandardCategoryToolTipGenerator());
-
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, valueAxis,
-                renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createAreaChart(String title, String categoryAxisLabel, String valueAxisLabel, CategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -829,24 +532,8 @@ public abstract class ChartFactory {
      *
      * @return A stacked area chart.
      */
-    public static JFreeChart createStackedAreaChart(String title,
-            String categoryAxisLabel, String valueAxisLabel,
-            CategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(categoryAxisLabel);
-        categoryAxis.setCategoryMargin(0.0);
-        ValueAxis valueAxis = new NumberAxis(valueAxisLabel);
-
-        StackedAreaRenderer renderer = new StackedAreaRenderer();
-        renderer.setDefaultToolTipGenerator(
-                    new StandardCategoryToolTipGenerator());
-
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, valueAxis,
-                renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createStackedAreaChart(String title, String categoryAxisLabel, String valueAxisLabel, CategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -864,22 +551,8 @@ public abstract class ChartFactory {
      *
      * @return A line chart.
      */
-    public static JFreeChart createLineChart(String title,
-            String categoryAxisLabel, String valueAxisLabel,
-            CategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(categoryAxisLabel);
-        ValueAxis valueAxis = new NumberAxis(valueAxisLabel);
-
-        LineAndShapeRenderer renderer = new LineAndShapeRenderer(true, false);
-        renderer.setDefaultToolTipGenerator(
-                new StandardCategoryToolTipGenerator());
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, valueAxis,
-                renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createLineChart(String title, String categoryAxisLabel, String valueAxisLabel, CategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -898,25 +571,8 @@ public abstract class ChartFactory {
      *
      * @return A Gantt chart.
      */
-    public static JFreeChart createGanttChart(String title,
-            String categoryAxisLabel, String dateAxisLabel,
-            IntervalCategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(categoryAxisLabel);
-        DateAxis dateAxis = new DateAxis(dateAxisLabel);
-
-        CategoryItemRenderer renderer = new GanttRenderer();
-        renderer.setDefaultToolTipGenerator(
-                new IntervalCategoryToolTipGenerator(
-                "{3} - {4}", DateFormat.getDateInstance()));
-
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, dateAxis,
-                renderer);
-        plot.setOrientation(PlotOrientation.HORIZONTAL);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createGanttChart(String title, String categoryAxisLabel, String dateAxisLabel, IntervalCategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -934,43 +590,8 @@ public abstract class ChartFactory {
      *
      * @return A waterfall chart.
      */
-    public static JFreeChart createWaterfallChart(String title,
-            String categoryAxisLabel, String valueAxisLabel,
-            CategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(categoryAxisLabel);
-        categoryAxis.setCategoryMargin(0.0);
-
-        ValueAxis valueAxis = new NumberAxis(valueAxisLabel);
-
-        WaterfallBarRenderer renderer = new WaterfallBarRenderer();
-        // FIXME create a new method for the horizontal version
-//        if (orientation == PlotOrientation.HORIZONTAL) {
-//            ItemLabelPosition position = new ItemLabelPosition(
-//                    ItemLabelAnchor.CENTER, TextAnchor.CENTER,
-//                    TextAnchor.CENTER, Math.PI / 2.0);
-//            renderer.setBasePositiveItemLabelPosition(position);
-//            renderer.setBaseNegativeItemLabelPosition(position);
-//         }
-        ItemLabelPosition position = new ItemLabelPosition(
-                ItemLabelAnchor.CENTER, TextAnchor.CENTER,
-                TextAnchor.CENTER, 0.0);
-        renderer.setDefaultPositiveItemLabelPosition(position);
-        renderer.setDefaultNegativeItemLabelPosition(position);
-        StandardCategoryToolTipGenerator generator
-                = new StandardCategoryToolTipGenerator();
-        renderer.setDefaultToolTipGenerator(generator);
-
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, valueAxis,
-                renderer);
-        plot.clearRangeMarkers();
-        Marker baseline = new ValueMarker(0.0);
-        baseline.setPaint(Color.BLACK);
-        plot.addRangeMarker(baseline, Layer.FOREGROUND);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createWaterfallChart(String title, String categoryAxisLabel, String valueAxisLabel, CategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -985,17 +606,7 @@ public abstract class ChartFactory {
      * @return A chart.
      */
     public static JFreeChart createPolarChart(String title, XYDataset dataset) {
-        PolarPlot plot = new PolarPlot();
-        plot.setDataset(dataset);
-        NumberAxis rangeAxis = new NumberAxis();
-        rangeAxis.setAxisLineVisible(false);
-        rangeAxis.setTickMarksVisible(false);
-        rangeAxis.setTickLabelInsets(new RectangleInsets(0.0, 0.0, 0.0, 0.0));
-        plot.setAxis(rangeAxis);
-        plot.setRenderer(new DefaultPolarItemRenderer());
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1012,24 +623,8 @@ public abstract class ChartFactory {
      *
      * @return A scatter plot.
      */
-    public static JFreeChart createScatterPlot(String title, String xAxisLabel,
-            String yAxisLabel, XYDataset dataset) {
-
-        NumberAxis xAxis = new NumberAxis(xAxisLabel);
-        xAxis.setAutoRangeIncludesZero(false);
-        NumberAxis yAxis = new NumberAxis(yAxisLabel);
-        yAxis.setAutoRangeIncludesZero(false);
-
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, null);
-        XYItemRenderer renderer = new XYLineAndShapeRenderer(false, true);
-        XYToolTipGenerator toolTipGenerator = new StandardXYToolTipGenerator();
-        renderer.setDefaultToolTipGenerator(toolTipGenerator);
-        plot.setRenderer(renderer);
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createScatterPlot(String title, String xAxisLabel, String yAxisLabel, XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1048,36 +643,8 @@ public abstract class ChartFactory {
      *
      * @return An XY bar chart.
      */
-    public static JFreeChart createXYBarChart(String title, String xAxisLabel,
-            boolean dateAxis, String yAxisLabel, IntervalXYDataset dataset) {
-
-        ValueAxis domainAxis;
-        if (dateAxis) {
-            domainAxis = new DateAxis(xAxisLabel);
-        }
-        else {
-            NumberAxis axis = new NumberAxis(xAxisLabel);
-            axis.setAutoRangeIncludesZero(false);
-            domainAxis = axis;
-        }
-        ValueAxis valueAxis = new NumberAxis(yAxisLabel);
-
-        XYBarRenderer renderer = new XYBarRenderer();
-        XYToolTipGenerator tt;
-        if (dateAxis) {
-            tt = StandardXYToolTipGenerator.getTimeSeriesInstance();
-        }
-        else {
-            tt = new StandardXYToolTipGenerator();
-        }
-        renderer.setDefaultToolTipGenerator(tt);
-
-        XYPlot plot = new XYPlot(dataset, domainAxis, valueAxis, renderer);
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createXYBarChart(String title, String xAxisLabel, boolean dateAxis, String yAxisLabel, IntervalXYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1095,22 +662,8 @@ public abstract class ChartFactory {
      *
      * @return An XY area chart.
      */
-    public static JFreeChart createXYAreaChart(String title,String xAxisLabel,
-            String yAxisLabel, XYDataset dataset) {
-
-        NumberAxis xAxis = new NumberAxis(xAxisLabel);
-        xAxis.setAutoRangeIncludesZero(false);
-        NumberAxis yAxis = new NumberAxis(yAxisLabel);
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, null);
-        plot.setForegroundAlpha(0.5f);
-
-        XYToolTipGenerator tipGenerator = new StandardXYToolTipGenerator();
-        plot.setRenderer(new XYAreaRenderer(XYAreaRenderer.AREA, tipGenerator,
-                null));
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createXYAreaChart(String title, String xAxisLabel, String yAxisLabel, XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1126,26 +679,8 @@ public abstract class ChartFactory {
      *
      * @return A stacked XY area chart.
      */
-    public static JFreeChart createStackedXYAreaChart(String title,
-            String xAxisLabel, String yAxisLabel, TableXYDataset dataset) {
-
-        NumberAxis xAxis = new NumberAxis(xAxisLabel);
-        xAxis.setAutoRangeIncludesZero(false);
-        xAxis.setLowerMargin(0.0);
-        xAxis.setUpperMargin(0.0);
-        NumberAxis yAxis = new NumberAxis(yAxisLabel);
-        XYToolTipGenerator toolTipGenerator = new StandardXYToolTipGenerator();
-        StackedXYAreaRenderer2 renderer = new StackedXYAreaRenderer2(
-                toolTipGenerator, null);
-        renderer.setOutline(true);
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, renderer);
-
-        plot.setRangeAxis(yAxis);  // forces recalculation of the axis range
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createStackedXYAreaChart(String title, String xAxisLabel, String yAxisLabel, TableXYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1159,20 +694,8 @@ public abstract class ChartFactory {
      *
      * @return The chart.
      */
-    public static JFreeChart createXYLineChart(String title,
-            String xAxisLabel, String yAxisLabel, XYDataset dataset) {
-
-        NumberAxis xAxis = new NumberAxis(xAxisLabel);
-        xAxis.setAutoRangeIncludesZero(false);
-        NumberAxis yAxis = new NumberAxis(yAxisLabel);
-        XYItemRenderer renderer = new XYLineAndShapeRenderer(true, false);
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, renderer);
-        renderer.setDefaultToolTipGenerator(new StandardXYToolTipGenerator());
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createXYLineChart(String title, String xAxisLabel, String yAxisLabel, XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1185,24 +708,8 @@ public abstract class ChartFactory {
      *
      * @return A chart.
      */
-    public static JFreeChart createXYStepChart(String title, String xAxisLabel,
-            String yAxisLabel, XYDataset dataset) {
-
-        DateAxis xAxis = new DateAxis(xAxisLabel);
-        NumberAxis yAxis = new NumberAxis(yAxisLabel);
-        yAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
-
-        XYToolTipGenerator toolTipGenerator = new StandardXYToolTipGenerator();
-        XYItemRenderer renderer = new XYStepRenderer(toolTipGenerator, null);
-
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, null);
-        plot.setRenderer(renderer);
-        plot.setDomainCrosshairVisible(false);
-        plot.setRangeCrosshairVisible(false);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createXYStepChart(String title, String xAxisLabel, String yAxisLabel, XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1215,25 +722,8 @@ public abstract class ChartFactory {
      *
      * @return A chart.
      */
-    public static JFreeChart createXYStepAreaChart(String title,
-            String xAxisLabel, String yAxisLabel, XYDataset dataset) {
-
-        NumberAxis xAxis = new NumberAxis(xAxisLabel);
-        xAxis.setAutoRangeIncludesZero(false);
-        NumberAxis yAxis = new NumberAxis(yAxisLabel);
-
-        XYToolTipGenerator toolTipGenerator = new StandardXYToolTipGenerator();
-        XYItemRenderer renderer = new XYStepAreaRenderer(
-                XYStepAreaRenderer.AREA_AND_SHAPES, toolTipGenerator,
-                null);
-
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, null);
-        plot.setRenderer(renderer);
-        plot.setDomainCrosshairVisible(false);
-        plot.setRangeCrosshairVisible(false);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
+    public static JFreeChart createXYStepAreaChart(String title, String xAxisLabel, String yAxisLabel, XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1254,28 +744,8 @@ public abstract class ChartFactory {
      *
      * @return A time series chart.
      */
-    public static JFreeChart createTimeSeriesChart(String title,
-            String timeAxisLabel, String valueAxisLabel, XYDataset dataset) {
-
-        ValueAxis timeAxis = new DateAxis(timeAxisLabel);
-        timeAxis.setLowerMargin(0.02);  // reduce the default margins
-        timeAxis.setUpperMargin(0.02);
-        NumberAxis valueAxis = new NumberAxis(valueAxisLabel);
-        valueAxis.setAutoRangeIncludesZero(false);  // override default
-        XYPlot plot = new XYPlot(dataset, timeAxis, valueAxis, null);
-
-        XYToolTipGenerator toolTipGenerator
-                = StandardXYToolTipGenerator.getTimeSeriesInstance();
-
-        XYLineAndShapeRenderer renderer = new XYLineAndShapeRenderer(true,
-                false);
-        renderer.setDefaultToolTipGenerator(toolTipGenerator);
-        plot.setRenderer(renderer);
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createTimeSeriesChart(String title, String timeAxisLabel, String valueAxisLabel, XYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1290,15 +760,8 @@ public abstract class ChartFactory {
      *
      * @return A candlestick chart.
      */
-    public static JFreeChart createCandlestickChart(String title,
-            String timeAxisLabel, String valueAxisLabel, OHLCDataset dataset) {
-        ValueAxis timeAxis = new DateAxis(timeAxisLabel);
-        NumberAxis valueAxis = new NumberAxis(valueAxisLabel);
-        XYPlot plot = new XYPlot(dataset, timeAxis, valueAxis, null);
-        plot.setRenderer(new CandlestickRenderer());
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
+    public static JFreeChart createCandlestickChart(String title, String timeAxisLabel, String valueAxisLabel, OHLCDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1312,18 +775,8 @@ public abstract class ChartFactory {
      *
      * @return A high-low-open-close chart.
      */
-    public static JFreeChart createHighLowChart(String title,
-            String timeAxisLabel, String valueAxisLabel, OHLCDataset dataset ) {
-
-        ValueAxis timeAxis = new DateAxis(timeAxisLabel);
-        NumberAxis valueAxis = new NumberAxis(valueAxisLabel);
-        HighLowRenderer renderer = new HighLowRenderer();
-        renderer.setDefaultToolTipGenerator(new HighLowItemLabelGenerator());
-        XYPlot plot = new XYPlot(dataset, timeAxis, valueAxis, renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createHighLowChart(String title, String timeAxisLabel, String valueAxisLabel, OHLCDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1331,26 +784,15 @@ public abstract class ChartFactory {
      *
      * @param title  the chart title ({@code null} permitted).
      * @param timeAxisLabel  a label for the time axis ({@code null} permitted).
-     * @param valueAxisLabel  a label for the value axis ({@code null} 
+     * @param valueAxisLabel  a label for the value axis ({@code null}
      *     permitted).
      * @param dataset  the dataset for the chart ({@code null} permitted).
      * @param legend  a flag specifying whether or not a legend is required.
      *
      * @return A high-low-open-close chart.
      */
-    public static JFreeChart createHighLowChart(String title,
-           String timeAxisLabel, String valueAxisLabel, OHLCDataset dataset,
-           boolean legend) {
-
-        DateAxis timeAxis = new DateAxis(timeAxisLabel);
-        NumberAxis valueAxis = new NumberAxis(valueAxisLabel);
-        HighLowRenderer renderer = new HighLowRenderer();
-        renderer.setDefaultToolTipGenerator(new HighLowItemLabelGenerator());
-        XYPlot plot = new XYPlot(dataset, timeAxis, valueAxis, renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createHighLowChart(String title, String timeAxisLabel, String valueAxisLabel, OHLCDataset dataset, boolean legend) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1366,24 +808,8 @@ public abstract class ChartFactory {
      *
      * @return A bubble chart.
      */
-    public static JFreeChart createBubbleChart(String title, String xAxisLabel,
-            String yAxisLabel, XYZDataset dataset) {
-
-        NumberAxis xAxis = new NumberAxis(xAxisLabel);
-        xAxis.setAutoRangeIncludesZero(false);
-        NumberAxis yAxis = new NumberAxis(yAxisLabel);
-        yAxis.setAutoRangeIncludesZero(false);
-
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, null);
-
-        XYItemRenderer renderer = new XYBubbleRenderer(ScaleType.Y_AXIS);
-        renderer.setDefaultToolTipGenerator(new StandardXYZToolTipGenerator());
-        plot.setRenderer(renderer);
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createBubbleChart(String title, String xAxisLabel, String yAxisLabel, XYZDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1398,23 +824,8 @@ public abstract class ChartFactory {
      *
      * @return The chart.
      */
-    public static JFreeChart createHistogram(String title,
-            String xAxisLabel, String yAxisLabel, IntervalXYDataset dataset) {
-
-        NumberAxis xAxis = new NumberAxis(xAxisLabel);
-        xAxis.setAutoRangeIncludesZero(false);
-        ValueAxis yAxis = new NumberAxis(yAxisLabel);
-
-        XYItemRenderer renderer = new XYBarRenderer();
-        renderer.setDefaultToolTipGenerator(new StandardXYToolTipGenerator());
-
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, renderer);
-        plot.setDomainZeroBaselineVisible(true);
-        plot.setRangeZeroBaselineVisible(true);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createHistogram(String title, String xAxisLabel, String yAxisLabel, IntervalXYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1432,22 +843,8 @@ public abstract class ChartFactory {
      *
      * @since 1.0.4
      */
-    public static JFreeChart createBoxAndWhiskerChart(String title,
-            String categoryAxisLabel, String valueAxisLabel,
-            BoxAndWhiskerCategoryDataset dataset) {
-
-        CategoryAxis categoryAxis = new CategoryAxis(categoryAxisLabel);
-        NumberAxis valueAxis = new NumberAxis(valueAxisLabel);
-        valueAxis.setAutoRangeIncludesZero(false);
-
-        BoxAndWhiskerRenderer renderer = new BoxAndWhiskerRenderer();
-        renderer.setDefaultToolTipGenerator(new BoxAndWhiskerToolTipGenerator());
-
-        CategoryPlot plot = new CategoryPlot(dataset, categoryAxis, valueAxis,
-                renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
+    public static JFreeChart createBoxAndWhiskerChart(String title, String categoryAxisLabel, String valueAxisLabel, BoxAndWhiskerCategoryDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1462,19 +859,8 @@ public abstract class ChartFactory {
      *
      * @return A box and whisker chart.
      */
-    public static JFreeChart createBoxAndWhiskerChart(String title,
-            String timeAxisLabel, String valueAxisLabel,
-            BoxAndWhiskerXYDataset dataset) {
-
-        ValueAxis timeAxis = new DateAxis(timeAxisLabel);
-        NumberAxis valueAxis = new NumberAxis(valueAxisLabel);
-        valueAxis.setAutoRangeIncludesZero(false);
-        XYBoxAndWhiskerRenderer renderer = new XYBoxAndWhiskerRenderer(10.0);
-        XYPlot plot = new XYPlot(dataset, timeAxis, valueAxis, renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createBoxAndWhiskerChart(String title, String timeAxisLabel, String valueAxisLabel, BoxAndWhiskerXYDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1487,20 +873,8 @@ public abstract class ChartFactory {
      *
      * @return A wind plot.
      */
-    public static JFreeChart createWindPlot(String title,
-            String xAxisLabel, String yAxisLabel, WindDataset dataset) {
-
-        ValueAxis xAxis = new DateAxis(xAxisLabel);
-        ValueAxis yAxis = new NumberAxis(yAxisLabel);
-        yAxis.setRange(-12.0, 12.0);
-
-        WindItemRenderer renderer = new WindItemRenderer();
-        renderer.setDefaultToolTipGenerator(new StandardXYToolTipGenerator());
-        XYPlot plot = new XYPlot(dataset, xAxis, yAxis, renderer);
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
-
+    public static JFreeChart createWindPlot(String title, String xAxisLabel, String yAxisLabel, WindDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1511,16 +885,7 @@ public abstract class ChartFactory {
      *
      * @return A wafer map chart.
      */
-    public static JFreeChart createWaferMapChart(String title,
-            WaferMapDataset dataset) {
-
-        WaferMapPlot plot = new WaferMapPlot(dataset);
-        WaferMapRenderer renderer = new WaferMapRenderer();
-        plot.setRenderer(renderer);
-
-        JFreeChart chart = new JFreeChart(title, plot);
-        currentTheme.apply(chart);
-        return chart;
+    public static JFreeChart createWaferMapChart(String title, WaferMapDataset dataset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

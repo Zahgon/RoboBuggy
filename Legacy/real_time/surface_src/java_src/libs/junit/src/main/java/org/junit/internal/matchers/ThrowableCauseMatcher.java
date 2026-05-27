@@ -11,8 +11,7 @@ import org.hamcrest.TypeSafeMatcher;
  *
  * @param <T> the type of the throwable being matched
  */
-public class ThrowableCauseMatcher<T extends Throwable> extends
-        TypeSafeMatcher<T> {
+public class ThrowableCauseMatcher<T extends Throwable> extends TypeSafeMatcher<T> {
 
     private final Matcher<? extends Throwable> causeMatcher;
 
@@ -21,19 +20,17 @@ public class ThrowableCauseMatcher<T extends Throwable> extends
     }
 
     public void describeTo(Description description) {
-        description.appendText("exception with cause ");
-        description.appendDescriptionOf(causeMatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean matchesSafely(T item) {
-        return causeMatcher.matches(item.getCause());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void describeMismatchSafely(T item, Description description) {
-        description.appendText("cause ");
-        causeMatcher.describeMismatch(item.getCause(), description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,6 +42,6 @@ public class ThrowableCauseMatcher<T extends Throwable> extends
      */
     @Factory
     public static <T extends Throwable> Matcher<T> hasCause(final Matcher<? extends Throwable> matcher) {
-        return new ThrowableCauseMatcher<T>(matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

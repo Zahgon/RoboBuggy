@@ -38,7 +38,6 @@
  * 03-Sep-2008 : Moved from experimental to main (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -48,22 +47,24 @@ package org.jfree.chart.util;
  */
 public enum XYCoordinateType {
 
-    /** The (x, y) coordinates represent a point in the data space. */
+    /**
+     * The (x, y) coordinates represent a point in the data space.
+     */
     DATA("XYCoordinateType.DATA"),
-
     /**
      * The (x, y) coordinates represent a relative position in the data space.
      * In this case, the values should be in the range (0.0 to 1.0).
      */
     RELATIVE("XYCoordinateType.RELATIVE"),
-
     /**
      * The (x, y) coordinates represent indices in a dataset.
      * In this case, the values should be in the range (0.0 to 1.0).
      */
     INDEX("XYCoordinateType.INDEX");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -82,7 +83,6 @@ public enum XYCoordinateType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

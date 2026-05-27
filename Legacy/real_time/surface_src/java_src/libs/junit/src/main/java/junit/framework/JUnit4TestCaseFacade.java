@@ -4,6 +4,7 @@ import org.junit.runner.Describable;
 import org.junit.runner.Description;
 
 public class JUnit4TestCaseFacade implements Test, Describable {
+
     private final Description fDescription;
 
     JUnit4TestCaseFacade(Description description) {
@@ -12,19 +13,18 @@ public class JUnit4TestCaseFacade implements Test, Describable {
 
     @Override
     public String toString() {
-        return getDescription().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int countTestCases() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void run(TestResult result) {
-        throw new RuntimeException(
-                "This test stub created only for informational purposes.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Description getDescription() {
-        return fDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

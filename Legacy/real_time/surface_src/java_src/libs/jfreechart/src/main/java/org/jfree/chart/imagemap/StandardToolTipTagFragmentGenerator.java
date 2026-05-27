@@ -38,14 +38,12 @@
  * 04-Dec-2007 : Escape tool tip text to fix bug 1400917 (DG);
  *
  */
-
 package org.jfree.chart.imagemap;
 
 /**
  * Generates tooltips using the HTML title attribute for image map area tags.
  */
-public class StandardToolTipTagFragmentGenerator
-        implements ToolTipTagFragmentGenerator {
+public class StandardToolTipTagFragmentGenerator implements ToolTipTagFragmentGenerator {
 
     /**
      * Creates a new instance.
@@ -63,8 +61,6 @@ public class StandardToolTipTagFragmentGenerator
      */
     @Override
     public String generateToolTipFragment(String toolTipText) {
-        return " title=\"" + ImageMapUtilities.htmlEscape(toolTipText)
-            + "\" alt=\"\"";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

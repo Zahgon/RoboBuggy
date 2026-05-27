@@ -37,7 +37,6 @@
  * 09-Apr-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.panel;
 
 import javax.swing.event.EventListenerList;
@@ -53,7 +52,9 @@ import org.jfree.chart.event.OverlayChangeListener;
  */
 public class AbstractOverlay {
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private transient EventListenerList changeListeners;
 
     /**
@@ -71,10 +72,7 @@ public class AbstractOverlay {
      * @see #removeChangeListener(OverlayChangeListener)
      */
     public void addChangeListener(OverlayChangeListener listener) {
-        if (listener == null) {
-            throw new IllegalArgumentException("Null 'listener' argument.");
-        }
-        this.changeListeners.add(OverlayChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,10 +83,7 @@ public class AbstractOverlay {
      * @see #addChangeListener(OverlayChangeListener)
      */
     public void removeChangeListener(OverlayChangeListener listener) {
-        if (listener == null) {
-            throw new IllegalArgumentException("Null 'listener' argument.");
-        }
-        this.changeListeners.remove(OverlayChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,8 +92,7 @@ public class AbstractOverlay {
      * This method is for convenience only.
      */
     public void fireOverlayChanged() {
-        OverlayChangeEvent event = new OverlayChangeEvent(this);
-        notifyListeners(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,14 +102,6 @@ public class AbstractOverlay {
      *               notification.
      */
     protected void notifyListeners(OverlayChangeEvent event) {
-       Object[] listeners = this.changeListeners.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == OverlayChangeListener.class) {
-                ((OverlayChangeListener) listeners[i + 1]).overlayChanged(
-                        event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

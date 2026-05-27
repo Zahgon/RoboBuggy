@@ -12,7 +12,9 @@ import java.util.TimerTask;
 public abstract class PeriodicNode extends BuggyDecoratorNode {
 
     private final int runPeriod;
+
     private TimerTask timerTask;
+
     private Timer timer;
 
     /**
@@ -30,16 +32,11 @@ public abstract class PeriodicNode extends BuggyDecoratorNode {
     }
 
     protected synchronized void pause() {
-        if (timer != null) {
-            timer.cancel();
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected synchronized void resume() {
-        timer = new Timer(true);
-        timer.scheduleAtFixedRate(timerTask, 0, runPeriod);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +51,7 @@ public abstract class PeriodicNode extends BuggyDecoratorNode {
 
         @Override
         public void run() {
-            update();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -3,7 +3,6 @@ package org.junit.rules;
 import org.junit.internal.runners.statements.FailOnTimeout;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
-
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -38,8 +37,11 @@ import java.util.concurrent.TimeUnit;
  * @since 4.7
  */
 public class Timeout implements TestRule {
+
     private final long timeout;
+
     private final TimeUnit timeUnit;
+
     private final boolean lookForStuckThread;
 
     /**
@@ -48,7 +50,7 @@ public class Timeout implements TestRule {
      * @since 4.12
      */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +104,7 @@ public class Timeout implements TestRule {
      * @since 4.12
      */
     public static Timeout millis(long millis) {
-        return new Timeout(millis, TimeUnit.MILLISECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +114,7 @@ public class Timeout implements TestRule {
      * @since 4.12
      */
     public static Timeout seconds(long seconds) {
-        return new Timeout(seconds, TimeUnit.SECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +123,7 @@ public class Timeout implements TestRule {
      * @since 4.12
      */
     protected final long getTimeout(TimeUnit unit) {
-        return unit.convert(timeout, timeUnit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +133,7 @@ public class Timeout implements TestRule {
      * @since 4.12
      */
     protected final boolean getLookingForStuckThread() {
-        return lookForStuckThread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,24 +144,12 @@ public class Timeout implements TestRule {
      *
      * @since 4.12
      */
-    protected Statement createFailOnTimeoutStatement(
-            Statement statement) throws Exception {
-        return FailOnTimeout.builder()
-            .withTimeout(timeout, timeUnit)
-            .withLookingForStuckThread(lookForStuckThread)
-            .build(statement);
+    protected Statement createFailOnTimeoutStatement(Statement statement) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Statement apply(Statement base, Description description) {
-        try {
-            return createFailOnTimeoutStatement(base);
-        } catch (final Exception e) {
-            return new Statement() {
-                @Override public void evaluate() throws Throwable {
-                    throw new RuntimeException("Invalid parameters for Timeout", e);
-                }
-            };
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,8 +158,11 @@ public class Timeout implements TestRule {
      * @since 4.12
      */
     public static class Builder {
+
         private boolean lookForStuckThread = false;
+
         private long timeout = 0;
+
         private TimeUnit timeUnit = TimeUnit.SECONDS;
 
         protected Builder() {
@@ -191,17 +184,15 @@ public class Timeout implements TestRule {
          * @return {@code this} for method chaining.
          */
         public Builder withTimeout(long timeout, TimeUnit unit) {
-            this.timeout = timeout;
-            this.timeUnit = unit;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected long getTimeout() {
-            return timeout;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        protected TimeUnit getTimeUnit()  {
-            return timeUnit;
+        protected TimeUnit getTimeUnit() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -214,20 +205,18 @@ public class Timeout implements TestRule {
          * @return {@code this} for method chaining.
          */
         public Builder withLookingForStuckThread(boolean enable) {
-            this.lookForStuckThread = enable;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected boolean getLookingForStuckThread() {
-            return lookForStuckThread;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
 
         /**
          * Builds a {@link Timeout} instance using the values in this builder.,
          */
         public Timeout build() {
-            return new Timeout(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

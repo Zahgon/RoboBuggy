@@ -38,11 +38,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.util.List;
-
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.ParamChecks;
 
@@ -53,16 +51,24 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class AxisCollection {
 
-    /** The axes that need to be drawn at the top of the plot area. */
+    /**
+     * The axes that need to be drawn at the top of the plot area.
+     */
     private List<Axis> axesAtTop;
 
-    /** The axes that need to be drawn at the bottom of the plot area. */
+    /**
+     * The axes that need to be drawn at the bottom of the plot area.
+     */
     private List<Axis> axesAtBottom;
 
-    /** The axes that need to be drawn at the left of the plot area. */
+    /**
+     * The axes that need to be drawn at the left of the plot area.
+     */
     private List<Axis> axesAtLeft;
 
-    /** The axes that need to be drawn at the right of the plot area. */
+    /**
+     * The axes that need to be drawn at the right of the plot area.
+     */
     private List<Axis> axesAtRight;
 
     /**
@@ -82,17 +88,17 @@ public class AxisCollection {
      * @return A list of axes.
      */
     public List<Axis> getAxesAtTop() {
-        return this.axesAtTop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-   /**
-    * Returns a list of the axes (if any) that need to be drawn at the bottom
-    * of the plot area.
-    *
-    * @return A list of axes.
-    */
-   public List<Axis> getAxesAtBottom() {
-        return this.axesAtBottom;
+    /**
+     * Returns a list of the axes (if any) that need to be drawn at the bottom
+     * of the plot area.
+     *
+     * @return A list of axes.
+     */
+    public List<Axis> getAxesAtBottom() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,17 +108,17 @@ public class AxisCollection {
      * @return A list of axes.
      */
     public List<Axis> getAxesAtLeft() {
-        return this.axesAtLeft;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-    * Returns a list of the axes (if any) that need to be drawn at the right
-    * of the plot area.
-    *
-    * @return A list of axes.
-    */
+     * Returns a list of the axes (if any) that need to be drawn at the right
+     * of the plot area.
+     *
+     * @return A list of axes.
+     */
     public List<Axis> getAxesAtRight() {
-        return this.axesAtRight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,20 +129,6 @@ public class AxisCollection {
      *              (<code>null</code> not permitted).
      */
     public void add(Axis axis, RectangleEdge edge) {
-        ParamChecks.nullNotPermitted(axis, "axis");
-        ParamChecks.nullNotPermitted(edge, "edge");
-        if (edge == RectangleEdge.TOP) {
-            this.axesAtTop.add(axis);
-        }
-        else if (edge == RectangleEdge.BOTTOM) {
-            this.axesAtBottom.add(axis);
-        }
-        else if (edge == RectangleEdge.LEFT) {
-            this.axesAtLeft.add(axis);
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            this.axesAtRight.add(axis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

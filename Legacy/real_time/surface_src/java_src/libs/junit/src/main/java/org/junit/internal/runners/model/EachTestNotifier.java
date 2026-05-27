@@ -7,6 +7,7 @@ import org.junit.runner.notification.RunNotifier;
 import org.junit.runners.model.MultipleFailureException;
 
 public class EachTestNotifier {
+
     private final RunNotifier notifier;
 
     private final Description description;
@@ -17,11 +18,7 @@ public class EachTestNotifier {
     }
 
     public void addFailure(Throwable targetException) {
-        if (targetException instanceof MultipleFailureException) {
-            addMultipleFailureException((MultipleFailureException) targetException);
-        } else {
-            notifier.fireTestFailure(new Failure(description, targetException));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addMultipleFailureException(MultipleFailureException mfe) {
@@ -31,18 +28,18 @@ public class EachTestNotifier {
     }
 
     public void addFailedAssumption(AssumptionViolatedException e) {
-        notifier.fireTestAssumptionFailed(new Failure(description, e));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void fireTestFinished() {
-        notifier.fireTestFinished(description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void fireTestStarted() {
-        notifier.fireTestStarted(description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void fireTestIgnored() {
-        notifier.fireTestIgnored(description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

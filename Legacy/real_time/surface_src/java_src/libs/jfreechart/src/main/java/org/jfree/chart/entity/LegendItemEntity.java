@@ -42,22 +42,21 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.general.Dataset;
 
 /**
  * An entity that represents an item within a legend.
  */
-public class LegendItemEntity extends ChartEntity
-                              implements Cloneable, Serializable {
+public class LegendItemEntity extends ChartEntity implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7435683933545666702L;
 
     /**
@@ -74,7 +73,9 @@ public class LegendItemEntity extends ChartEntity
      */
     private Comparable seriesKey;
 
-    /** The series index. */
+    /**
+     * The series index.
+     */
     private int seriesIndex;
 
     /**
@@ -97,7 +98,7 @@ public class LegendItemEntity extends ChartEntity
      * @see #setDataset(Dataset)
      */
     public Dataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +109,7 @@ public class LegendItemEntity extends ChartEntity
      * @since 1.0.6
      */
     public void setDataset(Dataset dataset) {
-        this.dataset = dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +122,7 @@ public class LegendItemEntity extends ChartEntity
      * @see #setSeriesKey(Comparable)
      */
     public Comparable getSeriesKey() {
-        return this.seriesKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +135,7 @@ public class LegendItemEntity extends ChartEntity
      * @see #getSeriesKey()
      */
     public void setSeriesKey(Comparable key) {
-        this.seriesKey = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,23 +147,7 @@ public class LegendItemEntity extends ChartEntity
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LegendItemEntity)) {
-            return false;
-        }
-        LegendItemEntity that = (LegendItemEntity) obj;
-        if (!ObjectUtils.equal(this.seriesKey, that.seriesKey)) {
-            return false;
-        }
-        if (this.seriesIndex != that.seriesIndex) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.dataset, that.dataset)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,7 +160,7 @@ public class LegendItemEntity extends ChartEntity
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,8 +171,6 @@ public class LegendItemEntity extends ChartEntity
      */
     @Override
     public String toString() {
-        return "LegendItemEntity: seriesKey=" + this.seriesKey
-                + ", dataset=" + this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

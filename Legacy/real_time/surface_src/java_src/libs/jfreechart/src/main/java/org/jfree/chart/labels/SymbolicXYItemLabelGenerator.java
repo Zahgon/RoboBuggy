@@ -47,11 +47,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.time.RegularTimePeriod;
 import org.jfree.data.time.TimeSeriesCollection;
@@ -63,10 +61,11 @@ import org.jfree.data.xy.YisSymbolic;
  * A standard item label generator for plots that use data from an
  * {@link XYDataset}.
  */
-public class SymbolicXYItemLabelGenerator implements XYItemLabelGenerator,
-        XYToolTipGenerator, Cloneable, PublicCloneable, Serializable {
+public class SymbolicXYItemLabelGenerator implements XYItemLabelGenerator, XYToolTipGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3963400354475494395L;
 
     /**
@@ -80,29 +79,7 @@ public class SymbolicXYItemLabelGenerator implements XYItemLabelGenerator,
      */
     @Override
     public String generateToolTip(XYDataset data, int series, int item) {
-
-        String xStr, yStr;
-        if (data instanceof YisSymbolic) {
-            yStr = ((YisSymbolic) data).getYSymbolicValue(series, item);
-        }
-        else {
-            double y = data.getYValue(series, item);
-            yStr = Double.toString(round(y, 2));
-        }
-        if (data instanceof XisSymbolic) {
-            xStr = ((XisSymbolic) data).getXSymbolicValue(series, item);
-        }
-        else if (data instanceof TimeSeriesCollection) {
-            RegularTimePeriod p
-                = ((TimeSeriesCollection) data).getSeries(series)
-                    .getTimePeriod(item);
-            xStr = p.toString();
-        }
-        else {
-            double x = data.getXValue(series, item);
-            xStr = Double.toString(round(x, 2));
-        }
-        return "X: " + xStr + ", Y: " + yStr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,17 +94,17 @@ public class SymbolicXYItemLabelGenerator implements XYItemLabelGenerator,
      */
     @Override
     public String generateLabel(XYDataset dataset, int series, int category) {
-        return null;  //TODO: implement this method properly
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-    * Round a double value.
-    *
-    * @param value  the value.
-    * @param nb  the exponent.
-    *
-    * @return The rounded value.
-    */
+     * Round a double value.
+     *
+     * @param value  the value.
+     * @param nb  the exponent.
+     *
+     * @return The rounded value.
+     */
     private static double round(double value, int nb) {
         if (nb <= 0) {
             return Math.floor(value + 0.5d);
@@ -146,7 +123,7 @@ public class SymbolicXYItemLabelGenerator implements XYItemLabelGenerator,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,13 +135,7 @@ public class SymbolicXYItemLabelGenerator implements XYItemLabelGenerator,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof SymbolicXYItemLabelGenerator) {
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,8 +145,6 @@ public class SymbolicXYItemLabelGenerator implements XYItemLabelGenerator,
      */
     @Override
     public int hashCode() {
-        int result = 127;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

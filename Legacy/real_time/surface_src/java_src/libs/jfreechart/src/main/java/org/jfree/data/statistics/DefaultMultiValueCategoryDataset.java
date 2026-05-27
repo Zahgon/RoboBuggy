@@ -39,13 +39,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.axis.NumberComparator;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.KeyedObjects2D;
@@ -59,8 +57,7 @@ import org.jfree.data.general.DatasetChangeEvent;
  *
  * @since 1.0.7
  */
-public class DefaultMultiValueCategoryDataset extends AbstractDataset
-        implements MultiValueCategoryDataset, RangeInfo, PublicCloneable {
+public class DefaultMultiValueCategoryDataset extends AbstractDataset implements MultiValueCategoryDataset, RangeInfo, PublicCloneable {
 
     /**
      * Storage for the data.
@@ -102,54 +99,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      * @param columnKey  the column key (<code>null</code> not permitted).
      */
     public void add(List<Number> values, Comparable rowKey, Comparable columnKey) {
-
-        if (values == null) {
-            throw new IllegalArgumentException("Null 'values' argument.");
-        }
-        if (rowKey == null) {
-            throw new IllegalArgumentException("Null 'rowKey' argument.");
-        }
-        if (columnKey == null) {
-            throw new IllegalArgumentException("Null 'columnKey' argument.");
-        }
-        List<Number> vlist = new ArrayList<Number>(values.size());
-        for (Number n : values) {
-            double v = n.doubleValue();
-            if (!Double.isNaN(v)) {
-                vlist.add(n);
-            }
-        }
-        Collections.sort(vlist, new NumberComparator());
-        this.data.addObject(vlist, rowKey, columnKey);
-
-        if (vlist.size() > 0) {
-            double maxval = Double.NEGATIVE_INFINITY;
-            double minval = Double.POSITIVE_INFINITY;
-            for (Number n : vlist) {
-                double v = n.doubleValue();
-                minval = Math.min(minval, v);
-                maxval = Math.max(maxval, v);
-            }
-
-            // update the cached range values...
-            if (this.maximumRangeValue == null) {
-                this.maximumRangeValue = maxval;
-            }
-            else if (maxval > this.maximumRangeValue.doubleValue()) {
-                this.maximumRangeValue = maxval;
-            }
-
-            if (this.minimumRangeValue == null) {
-                this.minimumRangeValue = minval;
-            }
-            else if (minval < this.minimumRangeValue.doubleValue()) {
-                this.minimumRangeValue = minval;
-            }
-            this.rangeBounds = new Range(this.minimumRangeValue.doubleValue(),
-                    this.maximumRangeValue.doubleValue());
-        }
-
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,13 +113,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Number> getValues(int row, int column) {
-        List<Number> values = (List<Number>) this.data.getObject(row, column);
-        if (values != null) {
-            return Collections.unmodifiableList(values);
-        }
-        else {
-            return Collections.EMPTY_LIST;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,8 +127,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Number> getValues(Comparable rowKey, Comparable columnKey) {
-        return Collections.unmodifiableList((List<Number>) this.data.getObject(rowKey,
-                columnKey));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,22 +140,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(Comparable row, Comparable column) {
-        List<Number> l = (List<Number>) this.data.getObject(row, column);
-        double average = 0.0d;
-        int count = 0;
-        if (l != null && l.size() > 0) {
-            for (Number n : l) {
-                average += n.doubleValue();
-                count += 1;
-            }
-            if (count > 0) {
-                average = average / count;
-            }
-        }
-        if (count == 0) {
-            return null;
-        }
-        return average;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,22 +153,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(int row, int column) {
-        List<Number> l = (List<Number>) this.data.getObject(row, column);
-        double average = 0.0d;
-        int count = 0;
-        if (l != null && l.size() > 0) {
-            for (Number n : l) {
-                average += n.doubleValue();
-                count += 1;
-            }
-            if (count > 0) {
-                average = average / count;
-            }
-        }
-        if (count == 0) {
-            return null;
-        }
-        return average;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,7 +165,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnIndex(Comparable key) {
-        return this.data.getColumnIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +177,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getColumnKey(int column) {
-        return this.data.getColumnKey(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,7 +187,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getColumnKeys() {
-        return this.data.getColumnKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,7 +199,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowIndex(Comparable key) {
-        return this.data.getRowIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -298,7 +211,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getRowKey(int row) {
-        return this.data.getRowKey(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,7 +221,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getRowKeys() {
-        return this.data.getRowKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,7 +231,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowCount() {
-        return this.data.getRowCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +241,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnCount() {
-        return this.data.getColumnCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,11 +254,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public double getRangeLowerBound(boolean includeInterval) {
-        double result = Double.NaN;
-        if (this.minimumRangeValue != null) {
-            result = this.minimumRangeValue.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,11 +267,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public double getRangeUpperBound(boolean includeInterval) {
-        double result = Double.NaN;
-        if (this.maximumRangeValue != null) {
-            result = this.maximumRangeValue.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -374,7 +279,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public Range getRangeBounds(boolean includeInterval) {
-        return this.rangeBounds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,15 +291,7 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultMultiValueCategoryDataset)) {
-            return false;
-        }
-        DefaultMultiValueCategoryDataset that
-                = (DefaultMultiValueCategoryDataset) obj;
-        return this.data.equals(that.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -406,9 +303,6 @@ public class DefaultMultiValueCategoryDataset extends AbstractDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultMultiValueCategoryDataset clone
-                = (DefaultMultiValueCategoryDataset) super.clone();
-        clone.data = (KeyedObjects2D) this.data.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

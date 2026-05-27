@@ -38,7 +38,6 @@
  * 01-Jan-2013 : Added requireInRange() method (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -62,24 +61,19 @@ public class ParamChecks {
      * @since 1.0.14
      */
     public static void nullNotPermitted(Object param, String name) {
-        if (param == null) {
-            throw new IllegalArgumentException("Null '" + name + "' argument.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Throws an {@code IllegalArgumentException} if param is not positive.
-     * 
+     *
      * @param value  the value.
      * @param name  the parameter name (to use in the exception message).
      */
     public static void requireNonNegative(int value, String name) {
-        if (value < 0) {
-            throw new IllegalArgumentException("Require '" + name + "' (" 
-                    + value + ") to be non-negative.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Throws an <code>IllegalArgumentException</code> if the supplied
      * <code>value</code> is not in the range <code>lowerBound</code> to
@@ -97,13 +91,7 @@ public class ParamChecks {
      *
      * @since 1.0.15
      */
-    public static void requireInRange(double value, String valueStr,
-            double lowerBound, double upperBound) {
-        if (value < lowerBound || value > upperBound || Double.isNaN(value)) {
-            throw new IllegalArgumentException("Requires '"
-                    + valueStr + "' in the range " + lowerBound + " to "
-                    + upperBound);
-        }
+    public static void requireInRange(double value, String valueStr, double lowerBound, double upperBound) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

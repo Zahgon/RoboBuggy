@@ -11,11 +11,10 @@ import java.util.Date;
  *          <p>
  *          DESCRIPTION: TODO
  */
-
-
 public class TeleopBrakeStateMessage extends BaseMessage {
 
     public static final String VERSION_ID = "teleopbrakeV0.1";
+
     private boolean down;
 
     /**
@@ -34,7 +33,7 @@ public class TeleopBrakeStateMessage extends BaseMessage {
      * @param brakeValue the current value of the brakes
      */
     public TeleopBrakeStateMessage(int brakeValue) {
-        switch (brakeValue) {
+        switch(brakeValue) {
             case 0:
                 this.down = false;
                 break;
@@ -46,7 +45,6 @@ public class TeleopBrakeStateMessage extends BaseMessage {
         }
         this.timestamp = new Date().getTime();
     }
-
 
     /**
      * Construct a new {@link TeleopBrakeStateMessage}
@@ -65,7 +63,7 @@ public class TeleopBrakeStateMessage extends BaseMessage {
      * @return The commanded brake state according to low level
      */
     public boolean getState() {
-        return this.down;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +72,6 @@ public class TeleopBrakeStateMessage extends BaseMessage {
      * @return The time the message was received
      */
     public long getTime() {
-        return this.timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

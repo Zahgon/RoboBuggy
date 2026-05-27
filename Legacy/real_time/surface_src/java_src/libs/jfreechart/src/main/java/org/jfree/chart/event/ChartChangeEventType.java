@@ -37,23 +37,29 @@
  * 18-Feb-2005 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.event;
+
 /**
  * Defines tokens used to indicate an event type.
  */
 public enum ChartChangeEventType {
 
-   /** GENERAL. */
+    /**
+     * GENERAL.
+     */
     GENERAL("ChartChangeEventType.GENERAL"),
-
-    /** NEW_DATASET. */
+    /**
+     * NEW_DATASET.
+     */
     NEW_DATASET("ChartChangeEventType.NEW_DATASET"),
-
-    /** DATASET_UPDATED. */
+    /**
+     * DATASET_UPDATED.
+     */
     DATASET_UPDATED("ChartChangeEventType.DATASET_UPDATED");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -72,7 +78,6 @@ public enum ChartChangeEventType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

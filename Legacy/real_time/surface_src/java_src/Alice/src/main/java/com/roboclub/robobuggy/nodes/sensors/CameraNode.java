@@ -15,7 +15,6 @@ import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
 import com.roboclub.robobuggy.ros.Subscriber;
 import org.jcodec.api.awt.SequenceEncoder;
-
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -29,9 +28,13 @@ import java.util.List;
  *         it to a message channel
  */
 public class CameraNode extends PeriodicNode {
+
     private Webcam webcam;
+
     private Publisher imagePublisher;
+
     private int count = 0;
+
     private SequenceEncoder videoEncoder;
 
     static {
@@ -44,11 +47,8 @@ public class CameraNode extends PeriodicNode {
      */
     public CameraNode(NodeChannel channel, int period) {
         super(new BuggyBaseNode(channel), period, "Camera_Node");
-
-
         //setup the webcam
         List<Webcam> webcams = Webcam.getWebcams();
-
         //TODO figure out a better way to select
         for (Webcam webcam : webcams) {
             if (webcam.getName().contains("Logitech")) {
@@ -58,7 +58,6 @@ public class CameraNode extends PeriodicNode {
                 break;
             }
         }
-
         if (this.webcam == null) {
             new RobobuggyLogicNotification("Couldn't find Logitech webcam!", RobobuggyMessageLevel.EXCEPTION);
             this.webcam = Webcam.getDefault();
@@ -66,81 +65,35 @@ public class CameraNode extends PeriodicNode {
             Webcam webcam = Webcam.getDefault();
             webcam.setCustomViewSizes(new Dimension[] { WebcamResolution.QVGA.getSize(), WebcamResolution.HD720.getSize() });
             webcam.setViewSize(WebcamResolution.QVGA.getSize());
-
         }
-
         //setup image publisher
         imagePublisher = new Publisher(channel.getMsgPath());
-
         setupLoggingTrigger();
         resume();
     }
 
     private void setupLoggingTrigger() {
-
         new Subscriber("cam", NodeChannel.NODE_STATUS.getMsgPath(), new MessageListener() {
+
             @Override
             public void actionPerformed(String topicName, Message m) {
-                try {
-                    NodeStatusMessage message = (NodeStatusMessage) m;
-                    INodeStatus status = message.getMessage();
-
-                    if (status.equals(LoggingNode.LoggingNodeStatus.STARTED_LOGGING)) {
-                        JsonObject params = message.getParams();
-                        String outputDir = params.get("outputDir").getAsString();
-
-                        if (!webcam.isOpen()) {
-                            webcam.open();
-                        }
-                        videoEncoder = new SequenceEncoder(new File(outputDir + "/webcam.mp4"));
-                        new RobobuggyLogicNotification("Camera ready", RobobuggyMessageLevel.NOTE);
-                    } else if (status.equals(LoggingNode.LoggingNodeStatus.STOPPED_LOGGING)) {
-                        if (webcam.isOpen()) {
-                            videoEncoder.finish();
-                            webcam.close();
-                        }
-
-                    } else {
-                        new RobobuggyLogicNotification("Status not recognized by CameraNode", RobobuggyMessageLevel.WARNING);
-                    }
-                } catch (IOException e) {
-                    new RobobuggyLogicNotification("Log directory doesn't exist!", RobobuggyMessageLevel.EXCEPTION);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
     }
-
 
     @Override
     protected boolean startDecoratorNode() {
-        // TODO Auto-generated method stub
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean shutdownDecoratorNode() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void update() {
-        try {
-            if (webcam != null && imagePublisher != null) {
-                if (webcam.isOpen()) {
-                    BufferedImage mostRecentImage = webcam.getImage();
-                    imagePublisher.publish(new ImageMessage(mostRecentImage, count));
-                    count = count + 1;
-
-                    if (videoEncoder != null) {
-                        videoEncoder.encodeImage(mostRecentImage);
-                    }
-                }
-            }
-        } catch (IOException e) {
-            new RobobuggyLogicNotification("Something went wrong trying to get image!", RobobuggyMessageLevel.EXCEPTION);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

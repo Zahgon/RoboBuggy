@@ -29,7 +29,6 @@
  * Original Author:  Michael Clarke;
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.io.Serializable;
@@ -39,15 +38,6 @@ public class NumberComparator implements Comparator<Number>, Serializable {
 
     @Override
     public int compare(Number o1, Number o2) {
-        if (o1 == null) {
-            if (o2 == null) {
-                return 0;
-            }
-            return 1;
-        }
-        if (o2 == null) {
-            return -1;
-        }
-        return ((Double) o1.doubleValue()).compareTo(o2.doubleValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

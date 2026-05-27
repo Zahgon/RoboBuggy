@@ -47,7 +47,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.geom.Rectangle2D;
@@ -55,7 +54,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.chart.entity.EntityCollection;
@@ -78,13 +76,19 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class ChartRenderingInfo implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2751952018173406822L;
 
-    /** The area in which the chart is drawn. */
+    /**
+     * The area in which the chart is drawn.
+     */
     private transient Rectangle2D chartArea;
 
-    /** Rendering info for the chart's plot (and subplots, if any). */
+    /**
+     * Rendering info for the chart's plot (and subplots, if any).
+     */
     private PlotRenderingInfo plotInfo;
 
     /**
@@ -125,7 +129,7 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      * @see #setChartArea(Rectangle2D)
      */
     public Rectangle2D getChartArea() {
-        return this.chartArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +140,7 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      * @see #getChartArea()
      */
     public void setChartArea(Rectangle2D area) {
-        this.chartArea.setRect(area);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +151,7 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      * @see #setEntityCollection(EntityCollection)
      */
     public EntityCollection getEntityCollection() {
-        return this.entities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,18 +162,14 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      * @see #getEntityCollection()
      */
     public void setEntityCollection(EntityCollection entities) {
-        this.entities = entities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears the information recorded by this object.
      */
     public void clear() {
-        this.chartArea.setRect(0.0, 0.0, 0.0, 0.0);
-        this.plotInfo = new PlotRenderingInfo(this);
-        if (this.entities != null) {
-            this.entities.clear();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +178,7 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      * @return The rendering info for the plot.
      */
     public PlotRenderingInfo getPlotInfo() {
-        return this.plotInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,23 +190,7 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ChartRenderingInfo)) {
-            return false;
-        }
-        ChartRenderingInfo that = (ChartRenderingInfo) obj;
-        if (!ObjectUtils.equal(this.chartArea, that.chartArea)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.plotInfo, that.plotInfo)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.entities, that.entities)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,15 +202,7 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        ChartRenderingInfo clone = (ChartRenderingInfo) super.clone();
-        if (this.chartArea != null) {
-            clone.chartArea = (Rectangle2D) this.chartArea.clone();
-        }
-        if (this.entities instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.entities;
-            clone.entities = (EntityCollection) pc.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,10 +225,8 @@ public class ChartRenderingInfo implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.chartArea = (Rectangle2D) SerialUtils.readShape(stream);
     }
-
 }

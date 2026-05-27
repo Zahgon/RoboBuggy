@@ -37,14 +37,12 @@
  * 24-Nov-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.io;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.List;
-
 import org.jfree.data.category.CategoryDataset;
 import org.jfree.data.category.DefaultCategoryDataset;
 
@@ -55,10 +53,14 @@ import org.jfree.data.category.DefaultCategoryDataset;
  */
 public class CSV {
 
-    /** The field delimiter. */
+    /**
+     * The field delimiter.
+     */
     private char fieldDelimiter;
 
-    /** The text delimiter. */
+    /**
+     * The text delimiter.
+     */
     private char textDelimiter;
 
     /**
@@ -92,24 +94,7 @@ public class CSV {
      * @throws IOException if there is an I/O problem.
      */
     public CategoryDataset readCategoryDataset(Reader in) throws IOException {
-
-        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
-        BufferedReader reader = new BufferedReader(in);
-        List<String> columnKeys = null;
-        int lineIndex = 0;
-        String line = reader.readLine();
-        while (line != null) {
-            if (lineIndex == 0) {  // first line contains column keys
-                columnKeys = extractColumnKeys(line);
-            }
-            else {  // remaining lines contain a row key and data values
-                extractRowKeyAndData(line, dataset, columnKeys);
-            }
-            line = reader.readLine();
-            lineIndex++;
-        }
-        return dataset;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,8 +110,9 @@ public class CSV {
         int start = 0;
         for (int i = 0; i < line.length(); i++) {
             if (line.charAt(i) == this.fieldDelimiter) {
-                if (fieldIndex > 0) {  // first field is ignored, since
-                                       // column 0 is for row keys
+                if (fieldIndex > 0) {
+                    // first field is ignored, since
+                    // column 0 is for row keys
                     String key = line.substring(start, i);
                     keys.add(removeStringDelimiters(key));
                 }
@@ -146,37 +132,27 @@ public class CSV {
      * @param dataset  the dataset to be populated.
      * @param columnKeys  the column keys.
      */
-    private void extractRowKeyAndData(String line,
-                                      DefaultCategoryDataset dataset,
-                                      List<String> columnKeys) {
+    private void extractRowKeyAndData(String line, DefaultCategoryDataset dataset, List<String> columnKeys) {
         Comparable rowKey = null;
         int fieldIndex = 0;
         int start = 0;
         for (int i = 0; i < line.length(); i++) {
             if (line.charAt(i) == this.fieldDelimiter) {
-                if (fieldIndex == 0) {  // first field contains the row key
+                if (fieldIndex == 0) {
+                    // first field contains the row key
                     String key = line.substring(start, i);
                     rowKey = removeStringDelimiters(key);
-                }
-                else {  // remaining fields contain values
-                    Double value = Double.valueOf(
-                        removeStringDelimiters(line.substring(start, i))
-                    );
-                    dataset.addValue(
-                        value, rowKey,
-                        columnKeys.get(fieldIndex - 1)
-                    );
+                } else {
+                    // remaining fields contain values
+                    Double value = Double.valueOf(removeStringDelimiters(line.substring(start, i)));
+                    dataset.addValue(value, rowKey, columnKeys.get(fieldIndex - 1));
                 }
                 start = i + 1;
                 fieldIndex++;
             }
         }
-        Double value = Double.valueOf(
-            removeStringDelimiters(line.substring(start, line.length()))
-        );
-        dataset.addValue(
-            value, rowKey, columnKeys.get(fieldIndex - 1)
-        );
+        Double value = Double.valueOf(removeStringDelimiters(line.substring(start, line.length())));
+        dataset.addValue(value, rowKey, columnKeys.get(fieldIndex - 1));
     }
 
     /**
@@ -197,5 +173,4 @@ public class CSV {
         }
         return k;
     }
-
 }

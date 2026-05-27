@@ -13,6 +13,7 @@ import org.junit.internal.matchers.StacktracePrintingMatcher;
  * @since 4.4
  */
 public class JUnitMatchers {
+
     /**
      * @return A matcher matching any collection containing element
      * @deprecated Please use {@link CoreMatchers#hasItem(Object)} instead.
@@ -100,7 +101,7 @@ public class JUnitMatchers {
      *         appends the stacktrace of the actual Throwable in case of a mismatch.
      */
     public static <T extends Throwable> Matcher<T> isThrowable(Matcher<T> throwableMatcher) {
-        return StacktracePrintingMatcher.isThrowable(throwableMatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,6 +109,6 @@ public class JUnitMatchers {
      *         appends the stacktrace of the actual Exception in case of a mismatch.
      */
     public static <T extends Exception> Matcher<T> isException(Matcher<T> exceptionMatcher) {
-        return StacktracePrintingMatcher.isException(exceptionMatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

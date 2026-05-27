@@ -40,7 +40,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.urls;
 
 import java.io.Serializable;
@@ -49,7 +48,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.chart.plot.MultiplePiePlot;
 import org.jfree.data.general.PieDataset;
@@ -57,13 +55,16 @@ import org.jfree.data.general.PieDataset;
 /**
  * A custom URL generator for pie charts.
  */
-public class CustomPieURLGenerator implements PieURLGenerator,
-        Cloneable, PublicCloneable, Serializable {
+public class CustomPieURLGenerator implements PieURLGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7100607670144900503L;
 
-    /** Storage for the URLs. */
+    /**
+     * Storage for the URLs.
+     */
     private List<Map<Comparable, String>> urls;
 
     /**
@@ -87,9 +88,8 @@ public class CustomPieURLGenerator implements PieURLGenerator,
      * @see #getURL(Comparable, int)
      */
     @Override
-    public String generateURL(PieDataset dataset, Comparable key,
-                              int pieIndex) {
-        return getURL(key, pieIndex);
+    public String generateURL(PieDataset dataset, Comparable key, int pieIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +100,7 @@ public class CustomPieURLGenerator implements PieURLGenerator,
      * @see #addURLs(Map)
      */
     public int getListCount() {
-        return this.urls.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,12 +114,7 @@ public class CustomPieURLGenerator implements PieURLGenerator,
      * @see #getListCount()
      */
     public int getURLCount(int list) {
-        int result = 0;
-        Map<Comparable, String> urlMap = this.urls.get(list);
-        if (urlMap != null) {
-            result = urlMap.size();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,14 +126,7 @@ public class CustomPieURLGenerator implements PieURLGenerator,
      * @return The URL.
      */
     public String getURL(Comparable key, int mapIndex) {
-        String result = null;
-        if (mapIndex < getListCount()) {
-            Map<Comparable, String> urlMap = this.urls.get(mapIndex);
-            if (urlMap != null) {
-                result = urlMap.get(key);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +141,7 @@ public class CustomPieURLGenerator implements PieURLGenerator,
      * @param urlMap  the URLs (<code>null</code> permitted).
      */
     public void addURLs(Map<Comparable, String> urlMap) {
-        this.urls.add(urlMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,31 +153,7 @@ public class CustomPieURLGenerator implements PieURLGenerator,
      */
     @Override
     public boolean equals(Object o) {
-
-        if (o == this) {
-            return true;
-        }
-
-        if (o instanceof CustomPieURLGenerator) {
-            CustomPieURLGenerator generator = (CustomPieURLGenerator) o;
-            if (getListCount() != generator.getListCount()) {
-                return false;
-            }
-            for (int pieItem = 0; pieItem < getListCount(); pieItem++) {
-                if (getURLCount(pieItem) != generator.getURLCount(pieItem)) {
-                    return false;
-                }
-                Set<Comparable> keySet = this.urls.get(pieItem).keySet();
-                for (Comparable key : keySet) {
-                    if (!getURL(key, pieItem).equals(
-                            generator.getURL(key, pieItem))) {
-                        return false;
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,20 +165,6 @@ public class CustomPieURLGenerator implements PieURLGenerator,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        CustomPieURLGenerator urlGen = (CustomPieURLGenerator) super.clone();
-        urlGen.urls = new ArrayList<Map<Comparable, String>>();
-
-        for (Map<Comparable, String> map : this.urls) {
-
-            Map<Comparable, String> newMap = new HashMap<Comparable, String>();
-            for (Map.Entry<Comparable, String> entry : map.entrySet()) {
-                newMap.put(entry.getKey(), entry.getValue());
-            }
-
-            urlGen.addURLs(newMap);
-        }
-
-        return urlGen;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -3,9 +3,7 @@ package org.junit.validator;
 import org.junit.runners.model.FrameworkField;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.TestClass;
-
 import static java.util.Collections.emptyList;
-
 import java.util.List;
 
 /**
@@ -30,7 +28,7 @@ public abstract class AnnotationValidator {
      * @since 4.12
      */
     public List<Exception> validateAnnotatedClass(TestClass testClass) {
-        return NO_VALIDATION_ERRORS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,8 +40,7 @@ public abstract class AnnotationValidator {
      * @since 4.12
      */
     public List<Exception> validateAnnotatedField(FrameworkField field) {
-        return NO_VALIDATION_ERRORS;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,6 +52,6 @@ public abstract class AnnotationValidator {
      * @since 4.12
      */
     public List<Exception> validateAnnotatedMethod(FrameworkMethod method) {
-        return NO_VALIDATION_ERRORS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

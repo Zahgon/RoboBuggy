@@ -42,23 +42,22 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.Size2D;
 import org.jfree.chart.util.PublicCloneable;
 
 /**
  * An empty block with a fixed size.
  */
-public class EmptyBlock extends AbstractBlock
-        implements Block, Cloneable, PublicCloneable, Serializable {
+public class EmptyBlock extends AbstractBlock implements Block, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4083197869412648579L;
 
     /**
@@ -83,9 +82,7 @@ public class EmptyBlock extends AbstractBlock
      */
     @Override
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        Size2D base = new Size2D(calculateTotalWidth(getWidth()),
-                calculateTotalHeight(getHeight()));
-        return constraint.calculateConstrainedSize(base);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +94,7 @@ public class EmptyBlock extends AbstractBlock
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        draw(g2, area, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,9 +109,7 @@ public class EmptyBlock extends AbstractBlock
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        area = trimMargin(area);
-        drawBorder(g2, area);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +121,6 @@ public class EmptyBlock extends AbstractBlock
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

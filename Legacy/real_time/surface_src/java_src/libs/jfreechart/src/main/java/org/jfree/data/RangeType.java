@@ -37,7 +37,6 @@
  * 24-Feb-2005 : Version 1 (DG);
  *
  */
-
 package org.jfree.data;
 
 /**
@@ -46,16 +45,22 @@ package org.jfree.data;
  */
 public enum RangeType {
 
-    /** Full range (positive and negative). */
+    /**
+     * Full range (positive and negative).
+     */
     FULL("RangeType.FULL"),
-
-    /** Positive range. */
+    /**
+     * Positive range.
+     */
     POSITIVE("RangeType.POSITIVE"),
-
-    /** Negative range. */
+    /**
+     * Negative range.
+     */
     NEGATIVE("RangeType.NEGATIVE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -74,7 +79,6 @@ public enum RangeType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

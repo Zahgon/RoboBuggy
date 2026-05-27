@@ -40,7 +40,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -49,7 +48,7 @@ package org.jfree.chart.util;
 public class StringUtils {
 
     /**
-     * Private constructor prevents object creation. 
+     * Private constructor prevents object creation.
      */
     private StringUtils() {
     }
@@ -63,10 +62,7 @@ public class StringUtils {
      * @return true, if the string starts with the given starting text.
      */
     public static boolean startsWithIgnoreCase(final String base, final String start) {
-        if (base.length() < start.length()) {
-            return false;
-        }
-        return base.regionMatches(true, 0, start, 0, start.length());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,10 +74,7 @@ public class StringUtils {
      * @return true, if the string ends with the given ending text.
      */
     public static boolean endsWithIgnoreCase(final String base, final String end) {
-        if (base.length() < end.length()) {
-            return false;
-        }
-        return base.regionMatches(true, base.length() - end.length(), end, 0, end.length());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,13 +84,6 @@ public class StringUtils {
      * @return the line separator.
      */
     public static String getLineSeparator() {
-        try {
-            return System.getProperty("line.separator", "\n");
-        }
-        catch (Exception e) {
-            return "\n";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

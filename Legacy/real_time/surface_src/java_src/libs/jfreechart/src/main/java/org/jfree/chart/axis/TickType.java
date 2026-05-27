@@ -37,7 +37,6 @@
  * 02-Aug-2007 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 /**
@@ -47,13 +46,18 @@ package org.jfree.chart.axis;
  */
 public enum TickType {
 
-    /** Major tick. */
+    /**
+     * Major tick.
+     */
     MAJOR("MAJOR"),
-
-    /** Minor tick. */
+    /**
+     * Minor tick.
+     */
     MINOR("MINOR");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -72,7 +76,6 @@ public enum TickType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -42,13 +42,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.category.CategoryDataset;
 
@@ -56,15 +54,16 @@ import org.jfree.data.category.CategoryDataset;
  * A standard label generator that can be used with a
  * {@link org.jfree.chart.renderer.category.CategoryItemRenderer}.
  */
-public class StandardCategoryItemLabelGenerator
-    extends AbstractCategoryItemLabelGenerator
-    implements CategoryItemLabelGenerator, Cloneable, PublicCloneable,
-               Serializable {
+public class StandardCategoryItemLabelGenerator extends AbstractCategoryItemLabelGenerator implements CategoryItemLabelGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3499701401211412882L;
 
-    /** The default format string. */
+    /**
+     * The default format string.
+     */
     public static final String DEFAULT_LABEL_FORMAT_STRING = "{2}";
 
     /**
@@ -81,8 +80,7 @@ public class StandardCategoryItemLabelGenerator
      *                     permitted).
      * @param formatter  the number formatter (<code>null</code> not permitted).
      */
-    public StandardCategoryItemLabelGenerator(String labelFormat,
-                                              NumberFormat formatter) {
+    public StandardCategoryItemLabelGenerator(String labelFormat, NumberFormat formatter) {
         super(labelFormat, formatter);
     }
 
@@ -97,8 +95,7 @@ public class StandardCategoryItemLabelGenerator
      *
      * @since 1.0.2
      */
-    public StandardCategoryItemLabelGenerator(String labelFormat,
-            NumberFormat formatter, NumberFormat percentFormatter) {
+    public StandardCategoryItemLabelGenerator(String labelFormat, NumberFormat formatter, NumberFormat percentFormatter) {
         super(labelFormat, formatter, percentFormatter);
     }
 
@@ -109,8 +106,7 @@ public class StandardCategoryItemLabelGenerator
      *                     permitted).
      * @param formatter  the date formatter (<code>null</code> not permitted).
      */
-    public StandardCategoryItemLabelGenerator(String labelFormat,
-                                              DateFormat formatter) {
+    public StandardCategoryItemLabelGenerator(String labelFormat, DateFormat formatter) {
         super(labelFormat, formatter);
     }
 
@@ -127,7 +123,7 @@ public class StandardCategoryItemLabelGenerator
      */
     @Override
     public String generateLabel(CategoryDataset dataset, int row, int column) {
-        return generateLabelString(dataset, row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,12 +136,6 @@ public class StandardCategoryItemLabelGenerator
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardCategoryItemLabelGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -58,7 +58,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -87,7 +86,6 @@ import java.util.Map.Entry;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.TreeMap;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.Axis;
 import org.jfree.chart.axis.AxisState;
@@ -121,16 +119,21 @@ import org.jfree.data.xy.XYDataset;
  * Plots data that is in (theta, radius) pairs where
  * theta equal to zero is due north and increases clockwise.
  */
-public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
-        RendererChangeListener, Cloneable, Serializable {
+public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable, RendererChangeListener, Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 3794383185924179525L;
 
-    /** The default margin. */
+    /**
+     * The default margin.
+     */
     private static final int DEFAULT_MARGIN = 20;
 
-    /** The annotation margin. */
+    /**
+     * The annotation margin.
+     */
     private static final double ANNOTATION_MARGIN = 7.0;
 
     /**
@@ -147,32 +150,44 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     public static final double DEFAULT_ANGLE_OFFSET = -90.0;
 
-    /** The default grid line stroke. */
-    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(
-            0.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL,
-            0.0f, new float[]{2.0f, 2.0f}, 0.0f);
+    /**
+     * The default grid line stroke.
+     */
+    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(0.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0.0f, new float[] { 2.0f, 2.0f }, 0.0f);
 
-    /** The default grid line paint. */
+    /**
+     * The default grid line paint.
+     */
     public static final Paint DEFAULT_GRIDLINE_PAINT = Color.GRAY;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
-    /** The angles that are marked with gridlines. */
+    /**
+     * The angles that are marked with gridlines.
+     */
     private List<ValueTick> angleTicks;
 
-    /** The range axis (used for the y-values). */
+    /**
+     * The range axis (used for the y-values).
+     */
     private Map<Integer, ValueAxis> axes;
 
-    /** The axis locations. */
+    /**
+     * The axis locations.
+     */
     private Map<Integer, PolarAxisLocation> axisLocations;
 
-    /** Storage for the datasets. */
+    /**
+     * Storage for the datasets.
+     */
     private Map<Integer, Dataset> datasets;
 
-    /** Storage for the renderers. */
+    /**
+     * Storage for the renderers.
+     */
     private Map<Integer, PolarItemRenderer> renderers;
 
     /**
@@ -197,31 +212,49 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     private boolean counterClockwise;
 
-    /** A flag that controls whether or not the angle labels are visible. */
+    /**
+     * A flag that controls whether or not the angle labels are visible.
+     */
     private boolean angleLabelsVisible = true;
 
-    /** The font used to display the angle labels - never null. */
+    /**
+     * The font used to display the angle labels - never null.
+     */
     private Font angleLabelFont = new Font("SansSerif", Font.PLAIN, 12);
 
-    /** The paint used to display the angle labels. */
+    /**
+     * The paint used to display the angle labels.
+     */
     private transient Paint angleLabelPaint = Color.BLACK;
 
-    /** A flag that controls whether the angular grid-lines are visible. */
+    /**
+     * A flag that controls whether the angular grid-lines are visible.
+     */
     private boolean angleGridlinesVisible;
 
-    /** The stroke used to draw the angular grid-lines. */
+    /**
+     * The stroke used to draw the angular grid-lines.
+     */
     private transient Stroke angleGridlineStroke;
 
-    /** The paint used to draw the angular grid-lines. */
+    /**
+     * The paint used to draw the angular grid-lines.
+     */
     private transient Paint angleGridlinePaint;
 
-    /** A flag that controls whether the radius grid-lines are visible. */
+    /**
+     * A flag that controls whether the radius grid-lines are visible.
+     */
     private boolean radiusGridlinesVisible;
 
-    /** The stroke used to draw the radius grid-lines. */
+    /**
+     * The stroke used to draw the radius grid-lines.
+     */
     private transient Stroke radiusGridlineStroke;
 
-    /** The paint used to draw the radius grid-lines. */
+    /**
+     * The paint used to draw the radius grid-lines.
+     */
     private transient Paint radiusGridlinePaint;
 
     /**
@@ -230,7 +263,9 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     private boolean radiusMinorGridlinesVisible;
 
-    /** The annotations for the plot. */
+    /**
+     * The annotations for the plot.
+     */
     private List<String> cornerTextItems = new ArrayList<String>();
 
     /**
@@ -263,25 +298,21 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
         this(null, null, null);
     }
 
-   /**
+    /**
      * Creates a new plot.
      *
      * @param dataset  the dataset (<code>null</code> permitted).
      * @param radiusAxis  the radius axis (<code>null</code> permitted).
      * @param renderer  the renderer (<code>null</code> permitted).
      */
-    public PolarPlot(XYDataset dataset, ValueAxis radiusAxis,
-                PolarItemRenderer renderer) {
-
+    public PolarPlot(XYDataset dataset, ValueAxis radiusAxis, PolarItemRenderer renderer) {
         super();
-
         this.datasets = new HashMap<Integer, Dataset>();
         this.datasets.put(0, dataset);
         if (dataset != null) {
             dataset.addChangeListener(this);
         }
         this.angleTickUnit = new NumberTickUnit(DEFAULT_ANGLE_TICK_UNIT_SIZE);
-
         this.axes = new HashMap<Integer, ValueAxis>();
         this.datasetToAxesMap = new TreeMap<Integer, List<Integer>>();
         this.axes.put(0, radiusAxis);
@@ -289,7 +320,6 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
             radiusAxis.setPlot(this);
             radiusAxis.addChangeListener(this);
         }
-
         // define the default locations for up to 8 axes...
         this.axisLocations = new HashMap<Integer, PolarAxisLocation>();
         this.axisLocations.put(0, PolarAxisLocation.EAST_ABOVE);
@@ -300,20 +330,17 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
         this.axisLocations.put(5, PolarAxisLocation.NORTH_RIGHT);
         this.axisLocations.put(6, PolarAxisLocation.WEST_ABOVE);
         this.axisLocations.put(7, PolarAxisLocation.SOUTH_LEFT);
-
         this.renderers = new HashMap<Integer, PolarItemRenderer>();
         this.renderers.put(0, renderer);
         if (renderer != null) {
             renderer.setPlot(this);
             renderer.addChangeListener(this);
         }
-
         this.angleOffset = DEFAULT_ANGLE_OFFSET;
         this.counterClockwise = false;
         this.angleGridlinesVisible = true;
         this.angleGridlineStroke = DEFAULT_GRIDLINE_STROKE;
         this.angleGridlinePaint = DEFAULT_GRIDLINE_PAINT;
-
         this.radiusGridlinesVisible = true;
         this.radiusMinorGridlinesVisible = true;
         this.radiusGridlineStroke = DEFAULT_GRIDLINE_STROKE;
@@ -328,7 +355,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public String getPlotType() {
-       return PolarPlot.localizationResources.getString("Polar_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +366,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setAxis(ValueAxis)
      */
     public ValueAxis getAxis() {
-        return getAxis(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,11 +381,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public ValueAxis getAxis(int index) {
-        ValueAxis result = null;
-        if (index < this.axes.size()) {
-            result = this.axes.get(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,7 +391,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param axis  the new primary axis (<code>null</code> permitted).
      */
     public void setAxis(ValueAxis axis) {
-        setAxis(0, axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,7 +406,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setAxis(int index, ValueAxis axis) {
-        setAxis(index, axis, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,21 +422,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setAxis(int index, ValueAxis axis, boolean notify) {
-        ValueAxis existing = getAxis(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        if (axis != null) {
-            axis.setPlot(this);
-        }
-        this.axes.put(index, axis);
-        if (axis != null) {
-            axis.configure();
-            axis.addChangeListener(this);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -426,7 +435,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public PolarAxisLocation getAxisLocation() {
-        return getAxisLocation(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -441,11 +450,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public PolarAxisLocation getAxisLocation(int index) {
-        PolarAxisLocation result = null;
-        if (index < this.axisLocations.size()) {
-            result = this.axisLocations.get(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -459,8 +464,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setAxisLocation(PolarAxisLocation location) {
-        // delegate...
-        setAxisLocation(0, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -475,8 +479,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setAxisLocation(PolarAxisLocation location, boolean notify) {
-        // delegate...
-        setAxisLocation(0, location, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -491,8 +494,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setAxisLocation(int index, PolarAxisLocation location) {
-        // delegate...
-        setAxisLocation(index, location, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -505,13 +507,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      *
      * @since 1.0.14
      */
-    public void setAxisLocation(int index, PolarAxisLocation location,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(location, "location");
-        this.axisLocations.put(index, location);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setAxisLocation(int index, PolarAxisLocation location, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -520,9 +517,9 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @return The axis count.
      *
      * @since 1.0.14
-     **/
+     */
     public int getAxisCount() {
-        return this.axes.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -533,7 +530,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setDataset(XYDataset)
      */
     public XYDataset getDataset() {
-        return getDataset(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -548,11 +545,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public XYDataset getDataset(int index) {
-        XYDataset result = null;
-        if (index < this.datasets.size()) {
-            result = (XYDataset) this.datasets.get(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -565,7 +558,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getDataset()
      */
     public void setDataset(XYDataset dataset) {
-        setDataset(0, dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -581,18 +574,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setDataset(int index, XYDataset dataset) {
-        XYDataset existing = getDataset(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.datasets.put(index, dataset);
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self...
-        DatasetChangeEvent event = new DatasetChangeEvent(this, dataset);
-        datasetChanged(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -603,7 +585,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public int getDatasetCount() {
-        return this.datasets.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -617,14 +599,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public int indexOf(XYDataset dataset) {
-        int result = -1;
-        for (int i = 0; i < this.datasets.size(); i++) {
-            if (dataset == this.datasets.get(i)) {
-                result = i;
-                break;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -635,7 +610,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setRenderer(PolarItemRenderer)
      */
     public PolarItemRenderer getRenderer() {
-        return getRenderer(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -650,11 +625,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public PolarItemRenderer getRenderer(int index) {
-        PolarItemRenderer result = null;
-        if (index < this.renderers.size()) {
-            result = this.renderers.get(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -667,7 +638,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getRenderer()
      */
     public void setRenderer(PolarItemRenderer renderer) {
-        setRenderer(0, renderer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -682,7 +653,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setRenderer(int index, PolarItemRenderer renderer) {
-        setRenderer(index, renderer, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -697,20 +668,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      *
      * @since 1.0.14
      */
-    public void setRenderer(int index, PolarItemRenderer renderer,
-                            boolean notify) {
-        PolarItemRenderer existing = getRenderer(index);
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-        this.renderers.put(index, renderer);
-        if (renderer != null) {
-            renderer.setPlot(this);
-            renderer.addChangeListener(this);
-        }
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setRenderer(int index, PolarItemRenderer renderer, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -722,7 +681,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.10
      */
     public TickUnit getAngleTickUnit() {
-        return this.angleTickUnit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -734,9 +693,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.10
      */
     public void setAngleTickUnit(TickUnit unit) {
-        ParamChecks.nullNotPermitted(unit, "unit");
-        this.angleTickUnit = unit;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -746,7 +703,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public double getAngleOffset() {
-        return this.angleOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -760,8 +717,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setAngleOffset(double offset) {
-        this.angleOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -772,7 +728,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public boolean isCounterClockwise() {
-        return this.counterClockwise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,9 +740,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param counterClockwise The flag.
      * @since 1.0.14
      */
-    public void setCounterClockwise(boolean counterClockwise)
-    {
-        this.counterClockwise = counterClockwise;
+    public void setCounterClockwise(boolean counterClockwise) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -797,7 +752,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setAngleLabelsVisible(boolean)
      */
     public boolean isAngleLabelsVisible() {
-        return this.angleLabelsVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -809,10 +764,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #isAngleLabelsVisible()
      */
     public void setAngleLabelsVisible(boolean visible) {
-        if (this.angleLabelsVisible != visible) {
-            this.angleLabelsVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -823,7 +775,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setAngleLabelFont(Font)
      */
     public Font getAngleLabelFont() {
-        return this.angleLabelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -835,11 +787,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getAngleLabelFont()
      */
     public void setAngleLabelFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.angleLabelFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -850,7 +798,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setAngleLabelPaint(Paint)
      */
     public Paint getAngleLabelPaint() {
-        return this.angleLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -860,9 +808,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param paint  the paint (<code>null</code> not permitted).
      */
     public void setAngleLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.angleLabelPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -874,7 +820,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setAngleGridlinesVisible(boolean)
      */
     public boolean isAngleGridlinesVisible() {
-        return this.angleGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -889,10 +835,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #isAngleGridlinesVisible()
      */
     public void setAngleGridlinesVisible(boolean visible) {
-        if (this.angleGridlinesVisible != visible) {
-            this.angleGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -904,7 +847,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setAngleGridlineStroke(Stroke)
      */
     public Stroke getAngleGridlineStroke() {
-        return this.angleGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -918,8 +861,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getAngleGridlineStroke()
      */
     public void setAngleGridlineStroke(Stroke stroke) {
-        this.angleGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -931,7 +873,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setAngleGridlinePaint(Paint)
      */
     public Paint getAngleGridlinePaint() {
-        return this.angleGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -944,8 +886,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getAngleGridlinePaint()
      */
     public void setAngleGridlinePaint(Paint paint) {
-        this.angleGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -957,7 +898,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setRadiusGridlinesVisible(boolean)
      */
     public boolean isRadiusGridlinesVisible() {
-        return this.radiusGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -972,10 +913,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #isRadiusGridlinesVisible()
      */
     public void setRadiusGridlinesVisible(boolean visible) {
-        if (this.radiusGridlinesVisible != visible) {
-            this.radiusGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -987,7 +925,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setRadiusGridlineStroke(Stroke)
      */
     public Stroke getRadiusGridlineStroke() {
-        return this.radiusGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1001,8 +939,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getRadiusGridlineStroke()
      */
     public void setRadiusGridlineStroke(Stroke stroke) {
-        this.radiusGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1014,7 +951,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #setRadiusGridlinePaint(Paint)
      */
     public Paint getRadiusGridlinePaint() {
-        return this.radiusGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1028,8 +965,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getRadiusGridlinePaint()
      */
     public void setRadiusGridlinePaint(Paint paint) {
-        this.radiusGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1040,7 +976,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.15
      */
     public boolean isRadiusMinorGridlinesVisible() {
-        return this.radiusMinorGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1052,8 +988,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.15
      */
     public void setRadiusMinorGridlinesVisible(boolean flag) {
-        this.radiusMinorGridlinesVisible = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1064,7 +999,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public int getMargin() {
-        return this.margin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1076,20 +1011,19 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void setMargin(int margin) {
-        this.margin = margin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the fixed legend items, if any.  The default value is 
+     * Returns the fixed legend items, if any.  The default value is
      * <code>null</code>.
      *
      * @return The legend items (possibly <code>null</code>).
      *
-     * @see #setFixedLegendItems(java.util.List) 
+     * @see #setFixedLegendItems(java.util.List)
      */
     public List<LegendItem> getFixedLegendItems() {
-        return this.fixedLegendItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1102,8 +1036,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #getFixedLegendItems()
      */
     public void setFixedLegendItems(List<LegendItem> items) {
-        this.fixedLegendItems = items;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1115,11 +1048,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #removeCornerTextItem(String)
      */
     public void addCornerTextItem(String text) {
-        if (text == null) {
-            throw new IllegalArgumentException("Null 'text' argument.");
-        }
-        this.cornerTextItems.add(text);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1131,10 +1060,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #addCornerTextItem(String)
      */
     public void removeCornerTextItem(String text) {
-        boolean removed = this.cornerTextItems.remove(text);
-        if (removed) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1145,10 +1071,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @see #removeCornerTextItem(String)
      */
     public void clearCornerTextItems() {
-        if (this.cornerTextItems.size() > 0) {
-            this.cornerTextItems.clear();
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1159,66 +1082,19 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.10
      */
     protected List<ValueTick> refreshAngleTicks() {
-        List<ValueTick> ticks = new ArrayList<ValueTick>();
-        for (double currentTickVal = 0.0; currentTickVal < 360.0;
-                currentTickVal += this.angleTickUnit.getSize()) {
-
-            TextAnchor ta = calculateTextAnchor(currentTickVal);
-            NumberTick tick = new NumberTick(currentTickVal,
-                this.angleTickUnit.valueToString(currentTickVal),
-                ta, TextAnchor.CENTER, 0.0);
-            ticks.add(tick);
-        }
-        return ticks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Calculate the text position for the given degrees.
      *
      * @param angleDegrees  the angle in degrees.
-     * 
+     *
      * @return The optimal text anchor.
      * @since 1.0.14
      */
     protected TextAnchor calculateTextAnchor(double angleDegrees) {
-        TextAnchor ta = TextAnchor.CENTER;
-
-        // normalize angle
-        double offset = this.angleOffset;
-        while (offset < 0.0) {
-            offset += 360.0;
-        }
-        double normalizedAngle = (((this.counterClockwise ? -1 : 1)
-                * angleDegrees) + offset) % 360;
-        while (this.counterClockwise && (normalizedAngle < 0.0)) {
-            normalizedAngle += 360.0;
-        }
-
-        if (normalizedAngle == 0.0) {
-            ta = TextAnchor.CENTER_LEFT;
-        }
-        else if (normalizedAngle > 0.0 && normalizedAngle < 90.0) {
-            ta = TextAnchor.TOP_LEFT;
-        }
-        else if (normalizedAngle == 90.0) {
-            ta = TextAnchor.TOP_CENTER;
-        }
-        else if (normalizedAngle > 90.0 && normalizedAngle < 180.0) {
-            ta = TextAnchor.TOP_RIGHT;
-        }
-        else if (normalizedAngle == 180) {
-            ta = TextAnchor.CENTER_RIGHT;
-        }
-        else if (normalizedAngle > 180.0 && normalizedAngle < 270.0) {
-            ta = TextAnchor.BOTTOM_RIGHT;
-        }
-        else if (normalizedAngle == 270) {
-            ta = TextAnchor.BOTTOM_CENTER;
-        }
-        else if (normalizedAngle > 270.0 && normalizedAngle < 360.0) {
-            ta = TextAnchor.BOTTOM_LEFT;
-        }
-        return ta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1231,9 +1107,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void mapDatasetToAxis(int index, int axisIndex) {
-        List<Integer> axisIndices = new java.util.ArrayList<Integer>(1);
-        axisIndices.add(axisIndex);
-        mapDatasetToAxes(index, axisIndices);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1247,14 +1121,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public void mapDatasetToAxes(int index, List<Integer> axisIndices) {
-        if (index < 0) {
-            throw new IllegalArgumentException("Requires 'index' >= 0.");
-        }
-        checkAxisIndices(axisIndices);
-        Integer key = index;
-        this.datasetToAxesMap.put(key, new ArrayList<Integer>(axisIndices));
-        // fake a dataset change event to update axes...
-        datasetChanged(new DatasetChangeEvent(this, getDataset(index)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1268,7 +1135,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
         // 1.  null;
         // 2.  non-empty, containing only Integer objects that are unique.
         if (indices == null) {
-            return;  // OK
+            // OK
+            return;
         }
         int count = indices.size();
         if (count == 0) {
@@ -1293,18 +1161,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public ValueAxis getAxisForDataset(int index) {
-        ValueAxis valueAxis;
-        List<Integer> axisIndices = this.datasetToAxesMap.get(
-                index);
-        if (axisIndices != null) {
-            // the first axis in the list is used for data <--> Java2D
-            Integer axisIndex = axisIndices.get(0);
-            valueAxis = getAxis(axisIndex);
-        }
-        else {
-            valueAxis = getAxis(0);
-        }
-        return valueAxis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int findAxisIndex(ValueAxis axis) {
@@ -1312,10 +1169,10 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
             if (entry.getValue() == axis) {
                 return entry.getKey();
             }
-        }    
+        }
         return -1;
     }
-    
+
     /**
      * Returns the index of the given axis.
      *
@@ -1326,16 +1183,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public int getAxisIndex(ValueAxis axis) {
-        int result = findAxisIndex(axis);
-        if (result < 0) {
-            // try the parent plot
-            Plot parent = getParent();
-            if (parent instanceof PolarPlot) {
-                PolarPlot p = (PolarPlot) parent;
-                result = p.getAxisIndex(axis);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1349,13 +1197,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.14
      */
     public int getIndexOf(PolarItemRenderer renderer) {
-        for (Entry<Integer, PolarItemRenderer> entry 
-                : this.renderers.entrySet()) {
-            if (entry.getValue() == renderer) {
-                return entry.getKey();
-            }
-        }    
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1379,61 +1221,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      *              permitted).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        // if the plot area is too small, just return...
-        boolean b1 = (area.getWidth() <= MINIMUM_WIDTH_TO_DRAW);
-        boolean b2 = (area.getHeight() <= MINIMUM_HEIGHT_TO_DRAW);
-        if (b1 || b2) {
-            return;
-        }
-
-        // record the plot area...
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust the drawing area for the plot insets (if any)...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        Rectangle2D dataArea = area;
-        if (info != null) {
-            info.setDataArea(dataArea);
-        }
-
-        // draw the plot background and axes...
-        drawBackground(g2, dataArea);
-        int axisCount = this.axes.size();
-        AxisState state = null;
-        for (int i = 0; i < axisCount; i++) {
-            ValueAxis axis = getAxis(i);
-            if (axis != null) {
-                PolarAxisLocation location
-                        = this.axisLocations.get(i);
-                AxisState s = this.drawAxis(axis, location, g2, dataArea);
-                if (i == 0) {
-                    state = s;
-                }
-            }
-        }
-
-        // now for each dataset, get the renderer and the appropriate axis
-        // and render the dataset...
-        Shape originalClip = g2.getClip();
-        Composite originalComposite = g2.getComposite();
-
-        g2.clip(dataArea);
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                getForegroundAlpha()));
-        this.angleTicks = refreshAngleTicks();
-        drawGridlines(g2, dataArea, this.angleTicks, state.getTicks());
-        render(g2, dataArea, info);
-        g2.setClip(originalClip);
-        g2.setComposite(originalComposite);
-        drawOutline(g2, dataArea);
-        drawCornerTextItems(g2, dataArea);
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1443,35 +1232,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param area  the area.
      */
     protected void drawCornerTextItems(Graphics2D g2, Rectangle2D area) {
-        if (this.cornerTextItems.isEmpty()) {
-            return;
-        }
-
-        g2.setColor(Color.BLACK);
-        double width = 0.0;
-        double height = 0.0;
-        for (String s : this.cornerTextItems) {
-            FontMetrics fm = g2.getFontMetrics();
-            Rectangle2D bounds = TextUtilities.getTextBounds(s, g2, fm);
-            width = Math.max(width, bounds.getWidth());
-            height += bounds.getHeight();
-        }
-
-        double xadj = ANNOTATION_MARGIN * 2.0;
-        double yadj = ANNOTATION_MARGIN;
-        width += xadj;
-        height += yadj;
-
-        double x = area.getMaxX() - width;
-        double y = area.getMaxY() - height;
-        g2.drawRect((int) x, (int) y, (int) width, (int) height);
-        x += ANNOTATION_MARGIN;
-        for (String s : this.cornerTextItems) {
-            Rectangle2D bounds = TextUtilities.getTextBounds(s, g2,
-                    g2.getFontMetrics());
-            y += bounds.getHeight();
-            g2.drawString(s, (int) x, (int) y);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1486,60 +1247,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      *
      * @since 1.0.14
      */
-    protected AxisState drawAxis(ValueAxis axis, PolarAxisLocation location,
-            Graphics2D g2, Rectangle2D plotArea) {
-
-        double centerX = plotArea.getCenterX();
-        double centerY = plotArea.getCenterY();
-        double r = Math.min(plotArea.getWidth() / 2.0,
-                plotArea.getHeight() / 2.0) - this.margin;
-        double x = centerX - r;
-        double y = centerY - r;
-
-        Rectangle2D dataArea;
-        AxisState result = null;
-        if (location == PolarAxisLocation.NORTH_RIGHT) {
-            dataArea = new Rectangle2D.Double(x, y, r, r);
-            result = axis.draw(g2, centerX, plotArea, dataArea,
-                    RectangleEdge.RIGHT, null);
-        }
-        else if (location == PolarAxisLocation.NORTH_LEFT) {
-            dataArea = new Rectangle2D.Double(centerX, y, r, r);
-            result = axis.draw(g2, centerX, plotArea, dataArea,
-                    RectangleEdge.LEFT, null);
-        }
-        else if (location == PolarAxisLocation.SOUTH_LEFT) {
-            dataArea = new Rectangle2D.Double(centerX, centerY, r, r);
-            result = axis.draw(g2, centerX, plotArea, dataArea,
-                    RectangleEdge.LEFT, null);
-        }
-        else if (location == PolarAxisLocation.SOUTH_RIGHT) {
-            dataArea = new Rectangle2D.Double(x, centerY, r, r);
-            result = axis.draw(g2, centerX, plotArea, dataArea,
-                    RectangleEdge.RIGHT, null);
-        }
-        else if (location == PolarAxisLocation.EAST_ABOVE) {
-            dataArea = new Rectangle2D.Double(centerX, centerY, r, r);
-            result = axis.draw(g2, centerY, plotArea, dataArea,
-                    RectangleEdge.TOP, null);
-        }
-        else if (location == PolarAxisLocation.EAST_BELOW) {
-            dataArea = new Rectangle2D.Double(centerX, y, r, r);
-            result = axis.draw(g2, centerY, plotArea, dataArea,
-                    RectangleEdge.BOTTOM, null);
-        }
-        else if (location == PolarAxisLocation.WEST_ABOVE) {
-            dataArea = new Rectangle2D.Double(x, centerY, r, r);
-            result = axis.draw(g2, centerY, plotArea, dataArea,
-                    RectangleEdge.TOP, null);
-        }
-        else if (location == PolarAxisLocation.WEST_BELOW) {
-            dataArea = new Rectangle2D.Double(x, y, r, r);
-            result = axis.draw(g2, centerY, plotArea, dataArea,
-                    RectangleEdge.BOTTOM, null);
-        }
-
-        return result;
+    protected AxisState drawAxis(ValueAxis axis, PolarAxisLocation location, Graphics2D g2, Rectangle2D plotArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1551,34 +1260,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param info  an optional object for collection dimension
      *              information (<code>null</code> permitted).
      */
-    protected void render(Graphics2D g2, Rectangle2D dataArea,
-            PlotRenderingInfo info) {
-
-        // now get the data and plot it (the visual representation will depend
-        // on the m_Renderer that has been set)...
-        boolean hasData = false;
-        int datasetCount = this.datasets.size();
-        for (int i = datasetCount - 1; i >= 0; i--) {
-            XYDataset dataset = getDataset(i);
-            if (dataset == null) {
-                continue;
-            }
-            PolarItemRenderer renderer = getRenderer(i);
-            if (renderer == null) {
-                continue;
-            }
-            if (!DatasetUtilities.isEmptyOrNull(dataset)) {
-                hasData = true;
-                int seriesCount = dataset.getSeriesCount();
-                for (int series = 0; series < seriesCount; series++) {
-                    renderer.drawSeries(g2, dataArea, info, this, dataset,
-                            series);
-                }
-            }
-        }
-        if (!hasData) {
-            drawNoDataMessage(g2, dataArea);
-        }
+    protected void render(Graphics2D g2, Rectangle2D dataArea, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1589,35 +1272,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param angularTicks  the ticks for the angular axis.
      * @param radialTicks  the ticks for the radial axis.
      */
-    protected void drawGridlines(Graphics2D g2, Rectangle2D dataArea,
-            List<ValueTick> angularTicks, List<ValueTick> radialTicks) {
-
-        PolarItemRenderer renderer = getRenderer();
-        // no renderer, no gridlines...
-        if (renderer == null) {
-            return;
-        }
-
-        // draw the domain grid lines, if any...
-        if (isAngleGridlinesVisible()) {
-            Stroke gridStroke = getAngleGridlineStroke();
-            Paint gridPaint = getAngleGridlinePaint();
-            if ((gridStroke != null) && (gridPaint != null)) {
-                renderer.drawAngularGridLines(g2, this, angularTicks,
-                        dataArea);
-            }
-        }
-
-        // draw the radius grid lines, if any...
-        if (isRadiusGridlinesVisible()) {
-            Stroke gridStroke = getRadiusGridlineStroke();
-            Paint gridPaint = getRadiusGridlinePaint();
-            if ((gridStroke != null) && (gridPaint != null)) {
-                List<ValueTick> ticks = buildRadialTicks(radialTicks);
-                renderer.drawRadialGridLines(g2, this, getAxis(),
-                        ticks, dataArea);
-            }
-        }
+    protected void drawGridlines(Graphics2D g2, Rectangle2D dataArea, List<ValueTick> angularTicks, List<ValueTick> radialTicks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1630,14 +1286,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.15
      */
     protected List<ValueTick> buildRadialTicks(List<ValueTick> allTicks) {
-        List<ValueTick> ticks = new ArrayList<ValueTick>();
-        for (ValueTick tick : allTicks) {
-            if (isRadiusMinorGridlinesVisible() ||
-                    TickType.MAJOR.equals(tick.getTickType())) {
-                ticks.add(tick);
-            }
-        }
-        return ticks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1647,20 +1296,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public void zoom(double percent) {
-        for (int axisIdx = 0; axisIdx < getAxisCount(); axisIdx++) {
-            final ValueAxis axis = getAxis(axisIdx);
-            if (axis != null) {
-                if (percent > 0.0) {
-                    double radius = axis.getUpperBound();
-                    double scaledRadius = radius * percent;
-                    axis.setUpperBound(scaledRadius);
-                    axis.setAutoRange(false);
-                }
-                else {
-                    axis.setAutoRange(true);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1684,8 +1320,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
                 if (axisIndex.equals(ZERO)) {
                     result.add(this.datasets.get(i));
                 }
-            }
-            else {
+            } else {
                 if (mappedAxes.contains(axisIndex)) {
                     result.add(this.datasets.get(i));
                 }
@@ -1703,26 +1338,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public Range getDataRange(ValueAxis axis) {
-        Range result = null;
-        int axisIdx = getAxisIndex(axis);
-        List<Dataset> mappedDatasets = new ArrayList<Dataset>();
-
-        if (axisIdx >= 0) {
-            mappedDatasets = getDatasetsMappedToAxis(axisIdx);
-        }
-
-        // iterate through the datasets that map to the axis and get the union
-        // of the ranges.
-        for (Dataset mappedDataset : mappedDatasets) {
-            XYDataset d = (XYDataset) mappedDataset;
-            if (d != null) {
-                // FIXME better ask the renderer instead of DatasetUtilities
-                result = Range.combine(result,
-                        DatasetUtilities.findRangeBounds(d));
-            }
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1734,18 +1350,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        for (int i = 0; i < this.axes.size(); i++) {
-            final ValueAxis axis = this.axes.get(i);
-            if (axis != null) {
-                axis.configure();
-            }
-        }
-        if (getParent() != null) {
-            getParent().datasetChanged(event);
-        }
-        else {
-            super.datasetChanged(event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1757,7 +1362,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public void rendererChanged(RendererChangeEvent event) {
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1769,23 +1374,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        if (this.fixedLegendItems != null) {
-            return new ArrayList<LegendItem>(this.fixedLegendItems);
-        }
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        int count = this.datasets.size();
-        for (int datasetIndex = 0; datasetIndex < count; datasetIndex++) {
-            XYDataset dataset = getDataset(datasetIndex);
-            PolarItemRenderer renderer = getRenderer(datasetIndex);
-            if (dataset != null && renderer != null) {
-                int seriesCount = dataset.getSeriesCount();
-                for (int i = 0; i < seriesCount; i++) {
-                    LegendItem item = renderer.getLegendItem(i);
-                    result.add(item);
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1798,80 +1387,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof PolarPlot)) {
-            return false;
-        }
-        PolarPlot that = (PolarPlot) obj;
-        if (!this.axes.equals(that.axes)) {
-            return false;
-        }
-        if (!this.axisLocations.equals(that.axisLocations)) {
-            return false;
-        }
-        if (!this.renderers.equals(that.renderers)) {
-            return false;
-        }
-        if (!this.angleTickUnit.equals(that.angleTickUnit)) {
-            return false;
-        }
-        if (this.angleGridlinesVisible != that.angleGridlinesVisible) {
-            return false;
-        }
-        if (this.angleOffset != that.angleOffset)
-        {
-            return false;
-        }
-        if (this.counterClockwise != that.counterClockwise)
-        {
-            return false;
-        }
-        if (this.angleLabelsVisible != that.angleLabelsVisible) {
-            return false;
-        }
-        if (!this.angleLabelFont.equals(that.angleLabelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.angleLabelPaint, that.angleLabelPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.angleGridlineStroke,
-                that.angleGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(
-            this.angleGridlinePaint, that.angleGridlinePaint
-        )) {
-            return false;
-        }
-        if (this.radiusGridlinesVisible != that.radiusGridlinesVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.radiusGridlineStroke,
-                that.radiusGridlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.radiusGridlinePaint,
-                that.radiusGridlinePaint)) {
-            return false;
-        }
-        if (this.radiusMinorGridlinesVisible !=
-            that.radiusMinorGridlinesVisible) {
-            return false;
-        }
-        if (!this.cornerTextItems.equals(that.cornerTextItems)) {
-            return false;
-        }
-        if (this.margin != that.margin) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fixedLegendItems,
-                that.fixedLegendItems)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1884,43 +1400,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-
-        PolarPlot clone = (PolarPlot) super.clone();
-        clone.axes = ObjectUtils.clone(this.axes);
-        for (ValueAxis axis : this.axes.values()) {
-            if (axis != null) {
-                int i = findAxisIndex(axis);
-                ValueAxis clonedAxis = (ValueAxis) axis.clone();
-                clone.axes.put(i, clonedAxis);
-                clonedAxis.setPlot(clone);
-                clonedAxis.addChangeListener(clone);
-            }
-        }
-
-        // the datasets are not cloned, but listeners need to be added...
-        clone.datasets = ObjectUtils.clone(this.datasets);
-        for (int i = 0; i < clone.datasets.size(); ++i) {
-            XYDataset d = getDataset(i);
-            if (d != null) {
-                d.addChangeListener(clone);
-            }
-        }
-
-        clone.renderers = ObjectUtils.clone(this.renderers);
-        for (int i = 0; i < this.renderers.size(); i++) {
-            PolarItemRenderer renderer2 = this.renderers.get(i);
-            if (renderer2 instanceof PublicCloneable) {
-                PublicCloneable pc = (PublicCloneable) renderer2;
-                PolarItemRenderer rc = (PolarItemRenderer) pc.clone();
-                clone.renderers.put(i, rc);
-                rc.setPlot(clone);
-                rc.addChangeListener(clone);
-            }
-        }
-
-        clone.cornerTextItems = new ArrayList<String>(this.cornerTextItems);
-        // FIXME : after cloning, the old items won't be in the clone
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1947,16 +1427,13 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
-
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.angleGridlineStroke = SerialUtils.readStroke(stream);
         this.angleGridlinePaint = SerialUtils.readPaint(stream);
         this.radiusGridlineStroke = SerialUtils.readStroke(stream);
         this.radiusGridlinePaint = SerialUtils.readPaint(stream);
         this.angleLabelPaint = SerialUtils.readPaint(stream);
-
         int rangeAxisCount = this.axes.size();
         for (int i = 0; i < rangeAxisCount; i++) {
             Axis axis = this.axes.get(i);
@@ -1990,9 +1467,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param source  the source point (in Java2D coordinates).
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo state,
-                               Point2D source) {
-        // do nothing
+    public void zoomDomainAxes(double factor, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2007,9 +1483,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.7
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo state,
-                               Point2D source, boolean useAnchor) {
-        // do nothing
+    public void zoomDomainAxes(double factor, PlotRenderingInfo state, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2022,9 +1497,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param source  the source point (in Java2D coordinates).
      */
     @Override
-    public void zoomDomainAxes(double lowerPercent, double upperPercent,
-                               PlotRenderingInfo state, Point2D source) {
-        // do nothing
+    public void zoomDomainAxes(double lowerPercent, double upperPercent, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2035,9 +1509,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param source  the source point (in Java2D coordinates).
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo state,
-                              Point2D source) {
-        zoom(factor);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2053,25 +1526,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @since 1.0.7
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-                              Point2D source, boolean useAnchor) {
-        // get the source coordinate - this plot has always a VERTICAL
-        // orientation
-        final double sourceX = source.getX();
-
-        for (int axisIdx = 0; axisIdx < getAxisCount(); axisIdx++) {
-            final ValueAxis axis = getAxis(axisIdx);
-            if (axis != null) {
-                if (useAnchor) {
-                    double anchorX = axis.java2DToValue(sourceX,
-                            info.getDataArea(), RectangleEdge.BOTTOM);
-                    axis.resizeRange(factor, anchorX);
-                }
-                else {
-                    axis.resizeRange(factor);
-                }
-            }
-        }
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2083,9 +1539,8 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      * @param source  the source point (in Java2D coordinates).
      */
     @Override
-    public void zoomRangeAxes(double lowerPercent, double upperPercent,
-                              PlotRenderingInfo state, Point2D source) {
-        zoom((upperPercent + lowerPercent) / 2.0);
+    public void zoomRangeAxes(double lowerPercent, double upperPercent, PlotRenderingInfo state, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2095,7 +1550,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public boolean isDomainZoomable() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2105,7 +1560,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public boolean isRangeZoomable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2115,7 +1570,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      */
     @Override
     public PlotOrientation getOrientation() {
-        return PlotOrientation.HORIZONTAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2132,41 +1587,7 @@ public class PolarPlot extends Plot implements ValueAxisPlot, Zoomable,
      *
      * @since 1.0.14
      */
-    public Point translateToJava2D(double angleDegrees, double radius,
-            ValueAxis axis, Rectangle2D dataArea) {
-
-        if (counterClockwise) {
-            angleDegrees = -angleDegrees;
-        }
-        double radians = Math.toRadians(angleDegrees + this.angleOffset);
-
-        double minx = dataArea.getMinX() + this.margin;
-        double maxx = dataArea.getMaxX() - this.margin;
-        double miny = dataArea.getMinY() + this.margin;
-        double maxy = dataArea.getMaxY() - this.margin;
-
-        double halfWidth = (maxx - minx) / 2.0;
-        double halfHeight = (maxy - miny) / 2.0;
-
-        double midX = minx + halfWidth;
-        double midY = miny + halfHeight;
-
-        double l = Math.min(halfWidth, halfHeight);
-        Rectangle2D quadrant = new Rectangle2D.Double(midX, midY, l, l);
-
-        double axisMin = axis.getLowerBound();
-        double adjustedRadius = Math.max(radius, axisMin);
-
-        double length = axis.valueToJava2D(adjustedRadius, quadrant, RectangleEdge.BOTTOM) - midX;
-        float x = (float) (midX + Math.cos(radians) * length);
-        float y = (float) (midY + Math.sin(radians) * length);
-
-        int ix = Math.round(x);
-        int iy = Math.round(y);
-
-        Point p = new Point(ix, iy);
-        return p;
-
+    public Point translateToJava2D(double angleDegrees, double radius, ValueAxis axis, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

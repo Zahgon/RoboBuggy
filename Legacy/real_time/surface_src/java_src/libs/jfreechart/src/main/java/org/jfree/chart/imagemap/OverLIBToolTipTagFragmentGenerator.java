@@ -40,15 +40,13 @@
  * 19-Mar-2009 : Escape apostrophes - see bug 2690293 with fix by FH (DG);
  *
  */
-
 package org.jfree.chart.imagemap;
 
 /**
  * Generates tooltips using the OverLIB library
  * (http://www.bosrup.com/web/overlib/).
  */
-public class OverLIBToolTipTagFragmentGenerator
-        implements ToolTipTagFragmentGenerator {
+public class OverLIBToolTipTagFragmentGenerator implements ToolTipTagFragmentGenerator {
 
     /**
      * Creates a new instance.
@@ -66,9 +64,6 @@ public class OverLIBToolTipTagFragmentGenerator
      */
     @Override
     public String generateToolTipFragment(String toolTipText) {
-        return " onMouseOver=\"return overlib('"
-                + ImageMapUtilities.javascriptEscape(toolTipText)
-                + "');\" onMouseOut=\"return nd();\"";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

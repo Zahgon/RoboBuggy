@@ -41,7 +41,6 @@
  * 02-Feb-2007 : Removed author tags from all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 import java.awt.geom.Point2D;
@@ -64,10 +63,14 @@ import java.util.List;
  */
 public class OutlierList {
 
-    /** Storage for the outliers. */
+    /**
+     * Storage for the outliers.
+     */
     private List<Outlier> outliers;
 
-    /** The averaged outlier. */
+    /**
+     * The averaged outlier.
+     */
     private Outlier averagedOutlier;
 
     /**
@@ -94,7 +97,7 @@ public class OutlierList {
      * @return A boolean.
      */
     public boolean add(Outlier outlier) {
-        return this.outliers.add(outlier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +106,7 @@ public class OutlierList {
      * @return The item count.
      */
     public int getItemCount() {
-        return this.outliers.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +115,7 @@ public class OutlierList {
      * @return The averaged outlier.
      */
     public Outlier getAveragedOutlier() {
-        return this.averagedOutlier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +124,7 @@ public class OutlierList {
      * @param averagedOutlier  the averaged outlier.
      */
     public void setAveragedOutlier(Outlier averagedOutlier) {
-        this.averagedOutlier = averagedOutlier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +134,7 @@ public class OutlierList {
      * @return A boolean.
      */
     public boolean isMultiple() {
-        return this.multiple;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +144,7 @@ public class OutlierList {
      * @param multiple  the flag.
      */
     public void setMultiple(boolean multiple) {
-        this.multiple = multiple;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,30 +156,13 @@ public class OutlierList {
      * @return A boolean.
      */
     public boolean isOverlapped(Outlier other) {
-
-        if (other == null) {
-            return false;
-        }
-
-        boolean result = other.overlaps(getAveragedOutlier());
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Updates the averaged outlier.
-     *
      */
     public void updateAveragedOutlier() {
-        double totalXCoords = 0.0;
-        double totalYCoords = 0.0;
-        int size = getItemCount();
-        for (Outlier o : this.outliers) {
-            totalXCoords += o.getX();
-            totalYCoords += o.getY();
-        }
-        getAveragedOutlier().getPoint().setLocation(
-                new Point2D.Double(totalXCoords / size, totalYCoords / size));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -2,7 +2,6 @@ package org.junit.runners;
 
 import static org.junit.internal.runners.rules.RuleMemberValidator.CLASS_RULE_METHOD_VALIDATOR;
 import static org.junit.internal.runners.rules.RuleMemberValidator.CLASS_RULE_VALIDATOR;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -12,7 +11,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -55,24 +53,25 @@ import org.junit.validator.TestClassValidator;
  *
  * @since 4.5
  */
-public abstract class ParentRunner<T> extends Runner implements Filterable,
-        Sortable {
-    private static final List<TestClassValidator> VALIDATORS = Arrays.asList(
-            new AnnotationsValidator(), new PublicClassValidator());
+public abstract class ParentRunner<T> extends Runner implements Filterable, Sortable {
+
+    private static final List<TestClassValidator> VALIDATORS = Arrays.asList(new AnnotationsValidator(), new PublicClassValidator());
 
     private final Object childrenLock = new Object();
+
     private final TestClass testClass;
 
     // Guarded by childrenLock
     private volatile Collection<T> filteredChildren = null;
 
     private volatile RunnerScheduler scheduler = new RunnerScheduler() {
+
         public void schedule(Runnable childStatement) {
-            childStatement.run();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void finished() {
-            // do nothing
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -85,13 +84,12 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
     }
 
     protected TestClass createTestClass(Class<?> testClass) {
-        return new TestClass(testClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Must be overridden
     //
-
     /**
      * Returns a list of objects that define the children of this Runner.
      */
@@ -114,7 +112,6 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
     //
     // May be overridden
     //
-
     /**
      * Adds to {@code errors} a throwable for each problem noted with the test class (available from {@link #getTestClass()}).
      * Default implementation adds an error for each method annotated with
@@ -122,10 +119,7 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * {@code public static void} with no arguments.
      */
     protected void collectInitializationErrors(List<Throwable> errors) {
-        validatePublicVoidNoArgMethods(BeforeClass.class, true, errors);
-        validatePublicVoidNoArgMethods(AfterClass.class, true, errors);
-        validateClassRules(errors);
-        applyValidators(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void applyValidators(List<Throwable> errors) {
@@ -147,13 +141,8 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * <li>is not static (given {@code isStatic is true}).
      * </ul>
      */
-    protected void validatePublicVoidNoArgMethods(Class<? extends Annotation> annotation,
-            boolean isStatic, List<Throwable> errors) {
-        List<FrameworkMethod> methods = getTestClass().getAnnotatedMethods(annotation);
-
-        for (FrameworkMethod eachTestMethod : methods) {
-            eachTestMethod.validatePublicVoidNoArg(isStatic, errors);
-        }
+    protected void validatePublicVoidNoArgMethods(Class<? extends Annotation> annotation, boolean isStatic, List<Throwable> errors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateClassRules(List<Throwable> errors) {
@@ -187,13 +176,7 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * @return {@code Statement}
      */
     protected Statement classBlock(final RunNotifier notifier) {
-        Statement statement = childrenInvoker(notifier);
-        if (!areAllChildrenIgnored()) {
-            statement = withBeforeClasses(statement);
-            statement = withAfterClasses(statement);
-            statement = withClassRules(statement);
-        }
-        return statement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean areAllChildrenIgnored() {
@@ -211,10 +194,7 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * Exception, stop execution and pass the exception on.
      */
     protected Statement withBeforeClasses(Statement statement) {
-        List<FrameworkMethod> befores = testClass
-                .getAnnotatedMethods(BeforeClass.class);
-        return befores.isEmpty() ? statement :
-                new RunBefores(statement, befores, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,10 +205,7 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * {@link org.junit.runners.model.MultipleFailureException}.
      */
     protected Statement withAfterClasses(Statement statement) {
-        List<FrameworkMethod> afters = testClass
-                .getAnnotatedMethods(AfterClass.class);
-        return afters.isEmpty() ? statement :
-                new RunAfters(statement, afters, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,8 +219,7 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      */
     private Statement withClassRules(Statement statement) {
         List<TestRule> classRules = classRules();
-        return classRules.isEmpty() ? statement :
-                new RunRules(statement, classRules, getDescription());
+        return classRules.isEmpty() ? statement : new RunRules(statement, classRules, getDescription());
     }
 
     /**
@@ -251,9 +227,7 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      *         each method in the tested class.
      */
     protected List<TestRule> classRules() {
-        List<TestRule> result = testClass.getAnnotatedMethodValues(null, ClassRule.class, TestRule.class);
-        result.addAll(testClass.getAnnotatedFieldValues(null, ClassRule.class, TestRule.class));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,23 +236,18 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * filter and sort)
      */
     protected Statement childrenInvoker(final RunNotifier notifier) {
-        return new Statement() {
-            @Override
-            public void evaluate() {
-                runChildren(notifier);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Evaluates whether a child is ignored. The default implementation always
      * returns <code>false</code>.
-     * 
+     *
      * <p>{@link BlockJUnit4ClassRunner}, for example, overrides this method to
      * filter tests based on the {@link Ignore} annotation.
      */
     protected boolean isIgnored(T child) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void runChildren(final RunNotifier notifier) {
@@ -286,8 +255,9 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
         try {
             for (final T each : getFilteredChildren()) {
                 currentScheduler.schedule(new Runnable() {
+
                     public void run() {
-                        ParentRunner.this.runChild(each, notifier);
+                        throw new UnsupportedOperationException("STUB: not implemented");
                     }
                 });
             }
@@ -300,36 +270,24 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * Returns a name used to describe this Runner
      */
     protected String getName() {
-        return testClass.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Available for subclasses
     //
-
     /**
      * Returns a {@link TestClass} object wrapping the class to be executed.
      */
     public final TestClass getTestClass() {
-        return testClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Runs a {@link Statement} that represents a leaf (aka atomic) test.
      */
-    protected final void runLeaf(Statement statement, Description description,
-            RunNotifier notifier) {
-        EachTestNotifier eachNotifier = new EachTestNotifier(notifier, description);
-        eachNotifier.fireTestStarted();
-        try {
-            statement.evaluate();
-        } catch (AssumptionViolatedException e) {
-            eachNotifier.addFailedAssumption(e);
-        } catch (Throwable e) {
-            eachNotifier.addFailure(e);
-        } finally {
-            eachNotifier.fireTestFinished();
-        }
+    protected final void runLeaf(Statement statement, Description description, RunNotifier notifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,80 +295,36 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      *         description.
      */
     protected Annotation[] getRunnerAnnotations() {
-        return testClass.getAnnotations();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Implementation of Runner
     //
-
     @Override
     public Description getDescription() {
-        Description description = Description.createSuiteDescription(getName(),
-                getRunnerAnnotations());
-        for (T child : getFilteredChildren()) {
-            description.addChild(describeChild(child));
-        }
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(final RunNotifier notifier) {
-        EachTestNotifier testNotifier = new EachTestNotifier(notifier,
-                getDescription());
-        try {
-            Statement statement = classBlock(notifier);
-            statement.evaluate();
-        } catch (AssumptionViolatedException e) {
-            testNotifier.addFailedAssumption(e);
-        } catch (StoppedByUserException e) {
-            throw e;
-        } catch (Throwable e) {
-            testNotifier.addFailure(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Implementation of Filterable and Sortable
     //
-
     public void filter(Filter filter) throws NoTestsRemainException {
-        synchronized (childrenLock) {
-            List<T> children = new ArrayList<T>(getFilteredChildren());
-            for (Iterator<T> iter = children.iterator(); iter.hasNext(); ) {
-                T each = iter.next();
-                if (shouldRun(filter, each)) {
-                    try {
-                        filter.apply(each);
-                    } catch (NoTestsRemainException e) {
-                        iter.remove();
-                    }
-                } else {
-                    iter.remove();
-                }
-            }
-            filteredChildren = Collections.unmodifiableCollection(children);
-            if (filteredChildren.isEmpty()) {
-                throw new NoTestsRemainException();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void sort(Sorter sorter) {
-        synchronized (childrenLock) {
-            for (T each : getFilteredChildren()) {
-                sorter.apply(each);
-            }
-            List<T> sortedChildren = new ArrayList<T>(getFilteredChildren());
-            Collections.sort(sortedChildren, comparator(sorter));
-            filteredChildren = Collections.unmodifiableCollection(sortedChildren);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //
     // Private implementation
     //
-
     private void validate() throws InitializationError {
         List<Throwable> errors = new ArrayList<Throwable>();
         collectInitializationErrors(errors);
@@ -436,8 +350,9 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
 
     private Comparator<? super T> comparator(final Sorter sorter) {
         return new Comparator<T>() {
+
             public int compare(T o1, T o2) {
-                return sorter.compare(describeChild(o1), describeChild(o2));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -447,6 +362,6 @@ public abstract class ParentRunner<T> extends Runner implements Filterable,
      * of children.  Highly experimental feature that may change.
      */
     public void setScheduler(RunnerScheduler scheduler) {
-        this.scheduler = scheduler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

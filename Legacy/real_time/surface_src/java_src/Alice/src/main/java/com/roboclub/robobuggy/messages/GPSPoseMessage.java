@@ -2,7 +2,6 @@ package com.roboclub.robobuggy.messages;
 
 import com.roboclub.robobuggy.nodes.localizers.LocalizerUtil;
 import com.roboclub.robobuggy.ros.Message;
-
 import java.util.Date;
 
 /**
@@ -15,8 +14,11 @@ public class GPSPoseMessage extends BaseMessage {
     public static final String VERSION_ID = "pose_message";
 
     private final double latitude;
+
     private final double longitude;
+
     private final double velocity;
+
     private final double heading;
 
     /**
@@ -54,7 +56,7 @@ public class GPSPoseMessage extends BaseMessage {
      * @return the latitude of the {@link GPSPoseMessage} (negative is South)
      */
     public double getLatitude() {
-        return latitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +65,7 @@ public class GPSPoseMessage extends BaseMessage {
      * @return the longitude of the {@link GPSPoseMessage} (negative is West)
      */
     public double getLongitude() {
-        return longitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,14 +74,14 @@ public class GPSPoseMessage extends BaseMessage {
      * @return the heading of the {@link GPSPoseMessage} (in RADIANS from North)
      */
     public double getHeading() {
-        return heading;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the current estimated velocity (m/s)
      */
     public double getVelocity() {
-        return velocity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,9 +92,6 @@ public class GPSPoseMessage extends BaseMessage {
      * @return the distance in meters
      */
     public static double getDistance(GPSPoseMessage a, GPSPoseMessage b) {
-        double dx = LocalizerUtil.convertLonToMeters(a.getLongitude() - b.getLongitude());
-        double dy = LocalizerUtil.convertLatToMeters(a.getLatitude() - b.getLatitude());
-        return Math.sqrt(dx * dx + dy * dy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

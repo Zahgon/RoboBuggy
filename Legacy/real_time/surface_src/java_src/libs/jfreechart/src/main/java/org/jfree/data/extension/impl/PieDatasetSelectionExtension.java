@@ -37,11 +37,9 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.data.extension.impl;
 
 import java.util.HashMap;
-
 import org.jfree.data.UnknownKeyException;
 import org.jfree.data.extension.DatasetCursor;
 import org.jfree.data.extension.DatasetIterator;
@@ -52,29 +50,31 @@ import org.jfree.data.general.PieDataset;
 import org.jfree.data.general.SelectionChangeListener;
 
 /**
- * Extends a pie dataset with a selection state for each data item. 
- * 
+ * Extends a pie dataset with a selection state for each data item.
+ *
  * @author zinsmaie
  */
-public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>>
-       extends AbstractDatasetSelectionExtension<PieCursor<KEY>, PieDataset>
-       implements IterableSelection<PieCursor<KEY>> {
+public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>> extends AbstractDatasetSelectionExtension<PieCursor<KEY>, PieDataset> implements IterableSelection<PieCursor<KEY>> {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = -1735271052194147081L;
 
-    /** 
-     * private ref to the stored dataset to avoid casting same as 
+    /**
+     * private ref to the stored dataset to avoid casting same as
      * ({@link AbstractDatasetSelectionExtension#dataset})
      */
     private PieDataset dataset;
-    
-    /** Storage for the selection attributes of the data items. */
+
+    /**
+     * Storage for the selection attributes of the data items.
+     */
     private HashMap<KEY, Boolean> selectionData;
 
     /**
      * Creates a separate selection extension for the specified dataset.
-     * 
+     *
      * @param dataset  the underlying dataset ({@code null} not permitted).
      */
     public PieDatasetSelectionExtension(PieDataset dataset) {
@@ -82,17 +82,16 @@ public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>>
         this.dataset = dataset;
         initSelection();
     }
-    
+
     /**
-     * Creates a separate selection extension for the specified dataset. And 
-     * adds an initial selection change listener, e.g. a plot that should be 
+     * Creates a separate selection extension for the specified dataset. And
+     * adds an initial selection change listener, e.g. a plot that should be
      * redrawn on selection changes.
-     * 
+     *
      * @param dataset  the underlying dataset ({@code null} not permitted).
      * @param initialListener  the initial listener.
      */
-    public PieDatasetSelectionExtension(PieDataset dataset, 
-            SelectionChangeListener initialListener) {
+    public PieDatasetSelectionExtension(PieDataset dataset, SelectionChangeListener initialListener) {
         super(dataset);
         addChangeListener(initialListener);
     }
@@ -102,11 +101,7 @@ public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>>
      */
     @Override
     public boolean isSelected(PieCursor<KEY> cursor) {
-        Boolean b = this.selectionData.get(cursor.key);
-        if (b == null) {
-            throw new UnknownKeyException("Unrecognised key " + cursor.key);
-        }
-        return Boolean.TRUE.equals(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,8 +109,7 @@ public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>>
      */
     @Override
     public void setSelected(PieCursor<KEY> cursor, boolean selected) {
-        this.selectionData.put(cursor.key, Boolean.valueOf(selected));
-        notifyIfRequired();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,106 +117,101 @@ public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>>
      */
     @Override
     public void clearSelection() {
-        initSelection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * A change of the underlying dataset clears the selection and reinitializes
      * it.
-     * 
+     *
      * @param event  event information.
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        initSelection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Inits the selection attribute storage and sets all data items to 
+     * Inits the selection attribute storage and sets all data items to
      * unselected.
      */
     private void initSelection() {
         this.selectionData = new HashMap<KEY, Boolean>();
-
-        // pie datasets are not yet typed therefore the cast is necessary 
+        // pie datasets are not yet typed therefore the cast is necessary
         // (and may fail)
         for (Comparable key : this.dataset.getKeys()) {
             this.selectionData.put((KEY) key, Boolean.FALSE);
         }
-
         notifyIfRequired();
     }
-    
-    
+
     //ITERATOR IMPLEMENTATION
-    
     /**
      * {@link IterableSelection#getIterator()}
      */
     @Override
     public DatasetIterator<PieCursor<KEY>> getIterator() {
-        return new PieDatasetSelectionIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * {@link IterableSelection#getSelectionIterator(boolean)}
      */
     @Override
-    public DatasetIterator<PieCursor<KEY>> getSelectionIterator(
-            boolean selected) {
-        return new PieDatasetSelectionIterator(selected);
+    public DatasetIterator<PieCursor<KEY>> getSelectionIterator(boolean selected) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
     /**
-     * Allows to iterate over all data items or the selected / unselected data 
-     * items.  Provides on each iteration step a DatasetCursor that defines 
+     * Allows to iterate over all data items or the selected / unselected data
+     * items.  Provides on each iteration step a DatasetCursor that defines
      * the position of the data item.
-     * 
+     *
      * @author zinsmaie
      */
-    private class PieDatasetSelectionIterator 
-            implements DatasetIterator<PieCursor<KEY>> {
+    private class PieDatasetSelectionIterator implements DatasetIterator<PieCursor<KEY>> {
 
-        // could be improved wtr speed by storing selected elements directly for 
+        // could be improved wtr speed by storing selected elements directly for
         // faster access however storage efficiency would decrease
-        
-        /** a generated serial id */
+        /**
+         * a generated serial id
+         */
         private static final long serialVersionUID = -9037547822331524470L;
-        
-        /** current section initialized before the start of the dataset */
+
+        /**
+         * current section initialized before the start of the dataset
+         */
         private int section = -1;
-        
-        /** 
-         * return all data item positions (null), only the selected (true) or 
-         * only the unselected (false) 
+
+        /**
+         * return all data item positions (null), only the selected (true) or
+         * only the unselected (false)
          */
         private Boolean filter = null;
-        
+
         /**
          * creates an iterator over all data item positions
          */
         public PieDatasetSelectionIterator() {
         }
-        
-        /** 
-         * Creates an iterator that iterates either over all selected or all 
+
+        /**
+         * Creates an iterator that iterates either over all selected or all
          * unselected data item positions.
-         * 
-         * @param selected if true the iterator will iterate over the selected 
+         *
+         * @param selected if true the iterator will iterate over the selected
          *     data item positions
          */
         public PieDatasetSelectionIterator(boolean selected) {
             filter = selected;
         }
 
-        /** {@link Iterator#hasNext() */
+        /**
+         * {@link Iterator#hasNext()
+         */
         @Override
         public boolean hasNext() {
-            if (nextPosition() != -1) {
-                return true;
-            }             
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -230,11 +219,7 @@ public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>>
          */
         @Override
         public PieCursor<KEY> next() {
-            this.section = nextPosition();
-            //pie datasets are not yet typed therefore the cast is necessary 
-            //(and may fail)
-            KEY key = (KEY)dataset.getKey(this.section);
-            return new PieCursor<KEY>(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -242,29 +227,27 @@ public class PieDatasetSelectionExtension<KEY extends Comparable<KEY>>
          */
         @Override
         public void remove() {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         /**
          * Calculates the next position based on the current position
          * and the filter status.
-         * @return an array holding the next position section 
+         * @return an array holding the next position section
          */
         private int nextPosition() {
             int pSection = this.section;
-            while ((pSection+1) < dataset.getItemCount()) {
+            while ((pSection + 1) < dataset.getItemCount()) {
                 if (filter != null) {
-                    Comparable<?> key = dataset.getKey((pSection+1));
+                    Comparable<?> key = dataset.getKey((pSection + 1));
                     if (!(filter.equals(selectionData.get(key)))) {
                         pSection++;
                         continue;
-                    }                
+                    }
                 }
-
                 //success
-                return (pSection+1);
+                return (pSection + 1);
             }
-
             return -1;
         }
     }

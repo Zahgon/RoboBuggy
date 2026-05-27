@@ -85,7 +85,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.BasicStroke;
@@ -108,9 +107,7 @@ import java.text.AttributedString;
 import java.util.Arrays;
 import java.util.EventListener;
 import java.util.List;
-
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.ui.TextAnchor;
@@ -134,86 +131,134 @@ import org.jfree.chart.util.SerialUtils;
  */
 public abstract class Axis implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7719289504573298271L;
 
-    /** The default axis visibility. */
+    /**
+     * The default axis visibility.
+     */
     public static final boolean DEFAULT_AXIS_VISIBLE = true;
 
-    /** The default axis label font. */
-    public static final Font DEFAULT_AXIS_LABEL_FONT = new Font(
-            "SansSerif", Font.PLAIN, 12);
+    /**
+     * The default axis label font.
+     */
+    public static final Font DEFAULT_AXIS_LABEL_FONT = new Font("SansSerif", Font.PLAIN, 12);
 
-    /** The default axis label paint. */
+    /**
+     * The default axis label paint.
+     */
     public static final Paint DEFAULT_AXIS_LABEL_PAINT = Color.BLACK;
 
-    /** The default axis label insets. */
-    public static final RectangleInsets DEFAULT_AXIS_LABEL_INSETS
-            = new RectangleInsets(3.0, 3.0, 3.0, 3.0);
+    /**
+     * The default axis label insets.
+     */
+    public static final RectangleInsets DEFAULT_AXIS_LABEL_INSETS = new RectangleInsets(3.0, 3.0, 3.0, 3.0);
 
-    /** The default axis line paint. */
+    /**
+     * The default axis line paint.
+     */
     public static final Paint DEFAULT_AXIS_LINE_PAINT = Color.GRAY;
 
-    /** The default axis line stroke. */
+    /**
+     * The default axis line stroke.
+     */
     public static final Stroke DEFAULT_AXIS_LINE_STROKE = new BasicStroke(1.0f);
 
-    /** The default tick labels visibility. */
+    /**
+     * The default tick labels visibility.
+     */
     public static final boolean DEFAULT_TICK_LABELS_VISIBLE = true;
 
-    /** The default tick label font. */
-    public static final Font DEFAULT_TICK_LABEL_FONT = new Font("SansSerif",
-            Font.PLAIN, 10);
+    /**
+     * The default tick label font.
+     */
+    public static final Font DEFAULT_TICK_LABEL_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
-    /** The default tick label paint. */
+    /**
+     * The default tick label paint.
+     */
     public static final Paint DEFAULT_TICK_LABEL_PAINT = Color.BLACK;
 
-    /** The default tick label insets. */
-    public static final RectangleInsets DEFAULT_TICK_LABEL_INSETS
-            = new RectangleInsets(2.0, 4.0, 2.0, 4.0);
+    /**
+     * The default tick label insets.
+     */
+    public static final RectangleInsets DEFAULT_TICK_LABEL_INSETS = new RectangleInsets(2.0, 4.0, 2.0, 4.0);
 
-    /** The default tick marks visible. */
+    /**
+     * The default tick marks visible.
+     */
     public static final boolean DEFAULT_TICK_MARKS_VISIBLE = true;
 
-    /** The default tick stroke. */
+    /**
+     * The default tick stroke.
+     */
     public static final Stroke DEFAULT_TICK_MARK_STROKE = new BasicStroke(1);
 
-    /** The default tick paint. */
+    /**
+     * The default tick paint.
+     */
     public static final Paint DEFAULT_TICK_MARK_PAINT = Color.GRAY;
 
-    /** The default tick mark inside length. */
+    /**
+     * The default tick mark inside length.
+     */
     public static final float DEFAULT_TICK_MARK_INSIDE_LENGTH = 0.0f;
 
-    /** The default tick mark outside length. */
+    /**
+     * The default tick mark outside length.
+     */
     public static final float DEFAULT_TICK_MARK_OUTSIDE_LENGTH = 2.0f;
 
-    /** A flag indicating whether or not the axis is visible. */
+    /**
+     * A flag indicating whether or not the axis is visible.
+     */
     private boolean visible;
 
-    /** The label for the axis. */
+    /**
+     * The label for the axis.
+     */
     private transient AttributedString label;
 
-    /** The font for displaying the axis label. */
+    /**
+     * The font for displaying the axis label.
+     */
     private Font labelFont;
 
-    /** The paint for drawing the axis label. */
+    /**
+     * The paint for drawing the axis label.
+     */
     private transient Paint labelPaint;
 
-    /** The insets for the axis label. */
+    /**
+     * The insets for the axis label.
+     */
     private RectangleInsets labelInsets;
 
-    /** The label angle. */
+    /**
+     * The label angle.
+     */
     private double labelAngle;
 
-    /** The axis label location. */
+    /**
+     * The axis label location.
+     */
     private AxisLabelLocation labelLocation;
 
-    /** A flag that controls whether or not the axis line is visible. */
+    /**
+     * A flag that controls whether or not the axis line is visible.
+     */
     private boolean axisLineVisible;
 
-    /** The stroke used for the axis line. */
+    /**
+     * The stroke used for the axis line.
+     */
     private transient Stroke axisLineStroke;
 
-    /** The paint used for the axis line. */
+    /**
+     * The paint used for the axis line.
+     */
     private transient Paint axisLinePaint;
 
     /**
@@ -222,13 +267,19 @@ public abstract class Axis implements Cloneable, Serializable {
      */
     private boolean tickLabelsVisible;
 
-    /** The font used to display the tick labels. */
+    /**
+     * The font used to display the tick labels.
+     */
     private Font tickLabelFont;
 
-    /** The color used to display the tick labels. */
+    /**
+     * The color used to display the tick labels.
+     */
     private transient Paint tickLabelPaint;
 
-    /** The blank space around each tick label. */
+    /**
+     * The blank space around each tick label.
+     */
     private RectangleInsets tickLabelInsets;
 
     /**
@@ -271,13 +322,19 @@ public abstract class Axis implements Cloneable, Serializable {
      */
     private float minorTickMarkOutsideLength;
 
-    /** The stroke used to draw tick marks. */
+    /**
+     * The stroke used to draw tick marks.
+     */
     private transient Stroke tickMarkStroke;
 
-    /** The paint used to draw tick marks. */
+    /**
+     * The paint used to draw tick marks.
+     */
     private transient Paint tickMarkPaint;
 
-    /** The fixed (horizontal or vertical) dimension for the axis. */
+    /**
+     * The fixed (horizontal or vertical) dimension for the axis.
+     */
     private double fixedDimension;
 
     /**
@@ -286,7 +343,9 @@ public abstract class Axis implements Cloneable, Serializable {
      */
     private transient Plot plot;
 
-    /** Storage for registered listeners. */
+    /**
+     * Storage for registered listeners.
+     */
     private transient EventListenerList listenerList;
 
     /**
@@ -306,28 +365,22 @@ public abstract class Axis implements Cloneable, Serializable {
         this.labelInsets = DEFAULT_AXIS_LABEL_INSETS;
         this.labelAngle = 0.0;
         this.labelLocation = AxisLabelLocation.MIDDLE;
-
         this.axisLineVisible = true;
         this.axisLinePaint = DEFAULT_AXIS_LINE_PAINT;
         this.axisLineStroke = DEFAULT_AXIS_LINE_STROKE;
-
         this.tickLabelsVisible = DEFAULT_TICK_LABELS_VISIBLE;
         this.tickLabelFont = DEFAULT_TICK_LABEL_FONT;
         this.tickLabelPaint = DEFAULT_TICK_LABEL_PAINT;
         this.tickLabelInsets = DEFAULT_TICK_LABEL_INSETS;
-
         this.tickMarksVisible = DEFAULT_TICK_MARKS_VISIBLE;
         this.tickMarkStroke = DEFAULT_TICK_MARK_STROKE;
         this.tickMarkPaint = DEFAULT_TICK_MARK_PAINT;
         this.tickMarkInsideLength = DEFAULT_TICK_MARK_INSIDE_LENGTH;
         this.tickMarkOutsideLength = DEFAULT_TICK_MARK_OUTSIDE_LENGTH;
-
         this.minorTickMarksVisible = false;
         this.minorTickMarkInsideLength = 0.0f;
         this.minorTickMarkOutsideLength = 2.0f;
-
         this.plot = null;
-
         this.listenerList = new EventListenerList();
     }
 
@@ -340,7 +393,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setVisible(boolean)
      */
     public boolean isVisible() {
-        return this.visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,14 +405,11 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #isVisible()
      */
     public void setVisible(boolean flag) {
-        if (flag != this.visible) {
-            this.visible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the label for the axis (the returned value is a copy, so 
+     * Returns the label for the axis (the returned value is a copy, so
      * modifying it will not impact the state of the axis).
      *
      * @return The label for the axis ({@code null} possible).
@@ -369,11 +419,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setLabel(String)
      */
     public AttributedString getLabel() {
-        if (this.label != null) {
-            return new AttributedString(this.label.getIterator());
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,46 +433,35 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setLabelPaint(Paint)
      */
     public void setLabel(AttributedString label) {
-        if (label != null) {
-            this.label = new AttributedString(label.getIterator());
-        } else {
-            this.label = null;
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the label for the axis and sends an {@link AxisChangeEvent} to
      * all registered listeners.  Note that this is a convenience method that
-     * converts the <code>String</code> argument to an 
+     * converts the <code>String</code> argument to an
      * <code>AttributedString</code> (which is the actual type for the label).
-     * 
+     *
      * @param label  the label (<code>null</code> permitted).
-     * 
-     * @see #setLabel(java.text.AttributedString) 
+     *
+     * @see #setLabel(java.text.AttributedString)
      */
     public void setLabel(String label) {
-        this.label = createLabel(label);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Creates and returns an <code>AttributedString</code> with the specified
      * text and the labelFont attributes applied.
-     * 
+     *
      * @param label  the label ({@code null} permitted).
-     * 
+     *
      * @return An attributed string or {@code null}.
      */
     public AttributedString createLabel(String label) {
-        if (label == null) {
-            return null;
-        }
-        AttributedString s = new AttributedString(label);
-        s.addAttributes(this.labelFont.getAttributes(), 0, label.length());
-        return s;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the font for the axis label.
      *
@@ -435,7 +470,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setLabelFont(Font)
      */
     public Font getLabelFont() {
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -447,13 +482,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getLabelFont()
      */
     public void setLabelFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.labelFont = font;
-        if (this.label != null) {
-            this.label.addAttributes(font.getAttributes(), 0, 
-                    this.label.getIterator().getEndIndex());
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,7 +493,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setLabelPaint(Paint)
      */
     public Paint getLabelPaint() {
-        return this.labelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -476,9 +505,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getLabelPaint()
      */
     public void setLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.labelPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,7 +517,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setLabelInsets(RectangleInsets)
      */
     public RectangleInsets getLabelInsets() {
-        return this.labelInsets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -502,7 +529,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getLabelInsets()
      */
     public void setLabelInsets(RectangleInsets insets) {
-        setLabelInsets(insets, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,13 +542,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.10
      */
     public void setLabelInsets(RectangleInsets insets, boolean notify) {
-        ParamChecks.nullNotPermitted(insets, "insets");
-        if (!insets.equals(this.labelInsets)) {
-            this.labelInsets = insets;
-            if (notify) {
-                fireChangeEvent();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -532,7 +553,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setLabelAngle(double)
      */
     public double getLabelAngle() {
-        return this.labelAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -544,34 +565,31 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getLabelAngle()
      */
     public void setLabelAngle(double angle) {
-        this.labelAngle = angle;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the location of the axis label.  The default is
      * {@link AxisLabelLocation#MIDDLE}.
-     * 
-     * @return The location of the axis label (never {@code null}). 
-     * 
+     *
+     * @return The location of the axis label (never {@code null}).
+     *
      * @since 1.0.16
      */
     public AxisLabelLocation getLabelLocation() {
-        return this.labelLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the axis label location and sends an {@link AxisChangeEvent} to
      * all registered listeners.
-     * 
+     *
      * @param location  the new location ({@code null} not permitted).
-     * 
+     *
      * @since 1.0.16
      */
     public void setLabelLocation(AxisLabelLocation location) {
-        ParamChecks.nullNotPermitted(location, "location");
-        this.labelLocation = location;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -584,7 +602,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setAxisLineVisible(boolean)
      */
     public boolean isAxisLineVisible() {
-        return this.axisLineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,8 +616,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setAxisLineStroke(Stroke)
      */
     public void setAxisLineVisible(boolean visible) {
-        this.axisLineVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -610,7 +627,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setAxisLinePaint(Paint)
      */
     public Paint getAxisLinePaint() {
-        return this.axisLinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -622,9 +639,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getAxisLinePaint()
      */
     public void setAxisLinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.axisLinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -635,7 +650,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setAxisLineStroke(Stroke)
      */
     public Stroke getAxisLineStroke() {
-        return this.axisLineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -647,9 +662,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getAxisLineStroke()
      */
     public void setAxisLineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.axisLineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -662,7 +675,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickLabelsVisible(boolean)
      */
     public boolean isTickLabelsVisible() {
-        return this.tickLabelsVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -677,10 +690,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickLabelPaint(Paint)
      */
     public void setTickLabelsVisible(boolean flag) {
-        if (flag != this.tickLabelsVisible) {
-            this.tickLabelsVisible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -695,11 +705,11 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public boolean isMinorTickMarksVisible() {
-        return this.minorTickMarksVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the flag that indicates whether or not the minor tick marks are 
+     * Sets the flag that indicates whether or not the minor tick marks are
      * showing and sends an {@link AxisChangeEvent} to all registered
      * listeners.
      *
@@ -710,10 +720,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public void setMinorTickMarksVisible(boolean flag) {
-        if (flag != this.minorTickMarksVisible) {
-            this.minorTickMarksVisible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -724,7 +731,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickLabelFont(Font)
      */
     public Font getTickLabelFont() {
-        return this.tickLabelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -736,11 +743,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getTickLabelFont()
      */
     public void setTickLabelFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        if (!this.tickLabelFont.equals(font)) {
-            this.tickLabelFont = font;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -751,7 +754,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickLabelPaint(Paint)
      */
     public Paint getTickLabelPaint() {
-        return this.tickLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -763,9 +766,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getTickLabelPaint()
      */
     public void setTickLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.tickLabelPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -776,7 +777,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickLabelInsets(RectangleInsets)
      */
     public RectangleInsets getTickLabelInsets() {
-        return this.tickLabelInsets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -788,11 +789,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getTickLabelInsets()
      */
     public void setTickLabelInsets(RectangleInsets insets) {
-        ParamChecks.nullNotPermitted(insets, "insets");
-        if (!this.tickLabelInsets.equals(insets)) {
-            this.tickLabelInsets = insets;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -805,7 +802,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickMarksVisible(boolean)
      */
     public boolean isTickMarksVisible() {
-        return this.tickMarksVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -817,10 +814,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #isTickMarksVisible()
      */
     public void setTickMarksVisible(boolean flag) {
-        if (flag != this.tickMarksVisible) {
-            this.tickMarksVisible = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -832,7 +826,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickMarkInsideLength(float)
      */
     public float getTickMarkInsideLength() {
-        return this.tickMarkInsideLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -844,8 +838,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getTickMarkInsideLength()
      */
     public void setTickMarkInsideLength(float length) {
-        this.tickMarkInsideLength = length;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -857,7 +850,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickMarkOutsideLength(float)
      */
     public float getTickMarkOutsideLength() {
-        return this.tickMarkOutsideLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -869,8 +862,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getTickMarkInsideLength()
      */
     public void setTickMarkOutsideLength(float length) {
-        this.tickMarkOutsideLength = length;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -881,7 +873,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickMarkStroke(Stroke)
      */
     public Stroke getTickMarkStroke() {
-        return this.tickMarkStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -893,11 +885,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getTickMarkStroke()
      */
     public void setTickMarkStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        if (!this.tickMarkStroke.equals(stroke)) {
-            this.tickMarkStroke = stroke;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -908,7 +896,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setTickMarkPaint(Paint)
      */
     public Paint getTickMarkPaint() {
-        return this.tickMarkPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -920,9 +908,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getTickMarkPaint()
      */
     public void setTickMarkPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.tickMarkPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -936,7 +922,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public float getMinorTickMarkInsideLength() {
-        return this.minorTickMarkInsideLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -950,8 +936,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public void setMinorTickMarkInsideLength(float length) {
-        this.minorTickMarkInsideLength = length;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -965,7 +950,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public float getMinorTickMarkOutsideLength() {
-        return this.minorTickMarkOutsideLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -979,8 +964,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public void setMinorTickMarkOutsideLength(float length) {
-        this.minorTickMarkOutsideLength = length;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -992,7 +976,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setPlot(Plot)
      */
     public Plot getPlot() {
-        return this.plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1005,8 +989,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getPlot()
      */
     public void setPlot(Plot plot) {
-        this.plot = plot;
-        configure();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1017,7 +1000,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #setFixedDimension(double)
      */
     public double getFixedDimension() {
-        return this.fixedDimension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1034,7 +1017,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #getFixedDimension()
      */
     public void setFixedDimension(double dimension) {
-        this.fixedDimension = dimension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1056,8 +1039,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @return The space required to draw the axis (including pre-reserved
      *         space).
      */
-    public abstract AxisSpace reserveSpace(Graphics2D g2, Plot plot,
-            Rectangle2D plotArea, RectangleEdge edge, AxisSpace space);
+    public abstract AxisSpace reserveSpace(Graphics2D g2, Plot plot, Rectangle2D plotArea, RectangleEdge edge, AxisSpace space);
 
     /**
      * Draws the axis on a Java 2D graphics device (such as the screen or a
@@ -1073,9 +1055,7 @@ public abstract class Axis implements Cloneable, Serializable {
      *
      * @return The axis state (never {@code null}).
      */
-    public abstract AxisState draw(Graphics2D g2, double cursor,
-            Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge,
-            PlotRenderingInfo plotState);
+    public abstract AxisState draw(Graphics2D g2, double cursor, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge, PlotRenderingInfo plotState);
 
     /**
      * Calculates the positions of the ticks for the axis, storing the results
@@ -1088,8 +1068,7 @@ public abstract class Axis implements Cloneable, Serializable {
      *
      * @return The list of ticks.
      */
-    public abstract List<? extends Tick> refreshTicks(Graphics2D g2, 
-            AxisState state, Rectangle2D dataArea, RectangleEdge edge);
+    public abstract List<? extends Tick> refreshTicks(Graphics2D g2, AxisState state, Rectangle2D dataArea, RectangleEdge edge);
 
     /**
      * Created an entity for the axis.
@@ -1104,36 +1083,8 @@ public abstract class Axis implements Cloneable, Serializable {
      *
      * @since 1.0.13
      */
-    protected void createAndAddEntity(double cursor, AxisState state,
-            Rectangle2D dataArea, RectangleEdge edge,
-            PlotRenderingInfo plotState) {
-
-        if (plotState == null || plotState.getOwner() == null) {
-            return;  // no need to create entity if we can't save it anyways...
-        }
-        Rectangle2D hotspot = null;
-        if (edge.equals(RectangleEdge.TOP)) {
-            hotspot = new Rectangle2D.Double(dataArea.getX(),
-                    state.getCursor(), dataArea.getWidth(),
-                    cursor - state.getCursor());
-        }
-        else if (edge.equals(RectangleEdge.BOTTOM)) {
-            hotspot = new Rectangle2D.Double(dataArea.getX(), cursor,
-                    dataArea.getWidth(), state.getCursor() - cursor);
-        }
-        else if (edge.equals(RectangleEdge.LEFT)) {
-            hotspot = new Rectangle2D.Double(state.getCursor(),
-                    dataArea.getY(), cursor - state.getCursor(),
-                    dataArea.getHeight());
-        }
-        else if (edge.equals(RectangleEdge.RIGHT)) {
-            hotspot = new Rectangle2D.Double(cursor, dataArea.getY(),
-                    state.getCursor() - cursor, dataArea.getHeight());
-        }
-        EntityCollection e = plotState.getOwner().getEntityCollection();
-        if (e != null) {
-            e.add(new AxisEntity(hotspot, this));
-        }
+    protected void createAndAddEntity(double cursor, AxisState state, Rectangle2D dataArea, RectangleEdge edge, PlotRenderingInfo plotState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1144,7 +1095,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #removeChangeListener(AxisChangeListener)
      */
     public void addChangeListener(AxisChangeListener listener) {
-        this.listenerList.add(AxisChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1155,7 +1106,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @see #addChangeListener(AxisChangeListener)
      */
     public void removeChangeListener(AxisChangeListener listener) {
-        this.listenerList.remove(AxisChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1168,8 +1119,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean hasListener(EventListener listener) {
-        List<Object> list = Arrays.asList(this.listenerList.getListenerList());
-        return list.contains(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1179,12 +1129,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @param event  information about the change to the axis.
      */
     protected void notifyListeners(AxisChangeEvent event) {
-        Object[] listeners = this.listenerList.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == AxisChangeListener.class) {
-                ((AxisChangeListener) listeners[i + 1]).axisChanged(event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1193,7 +1138,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @since 1.0.12
      */
     protected void fireChangeEvent() {
-        notifyListeners(new AxisChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1206,27 +1151,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @return The enclosing rectangle.
      */
     protected Rectangle2D getLabelEnclosure(Graphics2D g2, RectangleEdge edge) {
-        Rectangle2D result = new Rectangle2D.Double();
-        AttributedString axisLabel = getLabel();
-        if (axisLabel != null) {
-            TextLayout layout = new TextLayout(axisLabel.getIterator(), 
-                    g2.getFontRenderContext());
-            Rectangle2D bounds = layout.getBounds();
-            RectangleInsets insets = getLabelInsets();
-            bounds = insets.createOutsetRectangle(bounds);
-            double angle = getLabelAngle();
-            if (edge == RectangleEdge.LEFT || edge == RectangleEdge.RIGHT) {
-                angle = angle - Math.PI / 2.0;
-            }
-            double x = bounds.getCenterX();
-            double y = bounds.getCenterY();
-            AffineTransform transformer
-                = AffineTransform.getRotateInstance(angle, x, y);
-            Shape labelBounds = transformer.createTransformedShape(bounds);
-            result = labelBounds.getBounds2D();
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1241,90 +1166,8 @@ public abstract class Axis implements Cloneable, Serializable {
      *
      * @return Information about the axis.
      */
-    protected AxisState drawLabel(AttributedString label, Graphics2D g2,
-            Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge,
-            AxisState state) {
-
-        // it is unlikely that 'state' will be null, but check anyway...
-        ParamChecks.nullNotPermitted(state, "state");
-
-        if (label == null) {
-            return state;
-        }
-
-        RectangleInsets insets = getLabelInsets();
-        g2.setFont(getLabelFont());
-        g2.setPaint(getLabelPaint());
-        TextLayout layout = new TextLayout(label.getIterator(), 
-                g2.getFontRenderContext());
-        Rectangle2D labelBounds = layout.getBounds();
-
-        if (edge == RectangleEdge.TOP) {
-            AffineTransform t = AffineTransform.getRotateInstance(
-                    getLabelAngle(), labelBounds.getCenterX(),
-                    labelBounds.getCenterY());
-            Shape rotatedLabelBounds = t.createTransformedShape(labelBounds);
-            labelBounds = rotatedLabelBounds.getBounds2D();
-            double labelx = this.labelLocation.labelLocationX(dataArea);
-            double labely = state.getCursor() - insets.getBottom()
-                            - labelBounds.getHeight() / 2.0;
-            TextAnchor anchor = this.labelLocation.labelAnchorH();
-            TextUtilities.drawRotatedString(label, g2, (float) labelx,
-                    (float) labely, anchor, getLabelAngle(), TextAnchor.CENTER);
-            state.cursorUp(insets.getTop() + labelBounds.getHeight()
-                    + insets.getBottom());
-        }
-        else if (edge == RectangleEdge.BOTTOM) {
-            AffineTransform t = AffineTransform.getRotateInstance(
-                    getLabelAngle(), labelBounds.getCenterX(),
-                    labelBounds.getCenterY());
-            Shape rotatedLabelBounds = t.createTransformedShape(labelBounds);
-            labelBounds = rotatedLabelBounds.getBounds2D();
-            double labelx = this.labelLocation.labelLocationX(dataArea);
-            double labely = state.getCursor()
-                            + insets.getTop() + labelBounds.getHeight() / 2.0;
-            TextAnchor anchor = this.labelLocation.labelAnchorH();
-            TextUtilities.drawRotatedString(label, g2, (float) labelx,
-                    (float) labely, anchor, getLabelAngle(), TextAnchor.CENTER);
-            state.cursorDown(insets.getTop() + labelBounds.getHeight()
-                    + insets.getBottom());
-        }
-        else if (edge == RectangleEdge.LEFT) {
-            AffineTransform t = AffineTransform.getRotateInstance(
-                    getLabelAngle() - Math.PI / 2.0, labelBounds.getCenterX(),
-                    labelBounds.getCenterY());
-            Shape rotatedLabelBounds = t.createTransformedShape(labelBounds);
-            labelBounds = rotatedLabelBounds.getBounds2D();
-            double labelx = state.getCursor()
-                            - insets.getRight() - labelBounds.getWidth() / 2.0;
-            double labely = this.labelLocation.labelLocationY(dataArea);
-            TextAnchor anchor = this.labelLocation.labelAnchorV();
-            TextUtilities.drawRotatedString(label, g2, (float) labelx,
-                    (float) labely, anchor, getLabelAngle() - Math.PI / 2.0, 
-                    anchor);
-            state.cursorLeft(insets.getLeft() + labelBounds.getWidth()
-                    + insets.getRight());
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            AffineTransform t = AffineTransform.getRotateInstance(
-                    getLabelAngle() + Math.PI / 2.0,
-                    labelBounds.getCenterX(), labelBounds.getCenterY());
-            Shape rotatedLabelBounds = t.createTransformedShape(labelBounds);
-            labelBounds = rotatedLabelBounds.getBounds2D();
-            double labelx = state.getCursor()
-                            + insets.getLeft() + labelBounds.getWidth() / 2.0;
-            double labely = this.labelLocation.labelLocationY(dataArea);
-            TextAnchor anchor = this.labelLocation.labelAnchorV();
-            TextUtilities.drawRotatedString(label, g2, (float) labelx,
-                    (float) labely, anchor, getLabelAngle() + Math.PI / 2.0, 
-                    anchor);
-            state.cursorRight(insets.getLeft() + labelBounds.getWidth()
-                    + insets.getRight());
-
-        }
-
-        return state;
-
+    protected AxisState drawLabel(AttributedString label, Graphics2D g2, Rectangle2D plotArea, Rectangle2D dataArea, RectangleEdge edge, AxisState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1335,27 +1178,8 @@ public abstract class Axis implements Cloneable, Serializable {
      * @param dataArea  the data area.
      * @param edge  the edge.
      */
-    protected void drawAxisLine(Graphics2D g2, double cursor,
-            Rectangle2D dataArea, RectangleEdge edge) {
-        Line2D axisLine = null;
-        double x = dataArea.getX();
-        double y = dataArea.getY();
-        if (edge == RectangleEdge.TOP) {
-            axisLine = new Line2D.Double(x, cursor, dataArea.getMaxX(), cursor);
-        } else if (edge == RectangleEdge.BOTTOM) {
-            axisLine = new Line2D.Double(x, cursor, dataArea.getMaxX(), cursor);
-        } else if (edge == RectangleEdge.LEFT) {
-            axisLine = new Line2D.Double(cursor, y, cursor, dataArea.getMaxY());
-        } else if (edge == RectangleEdge.RIGHT) {
-            axisLine = new Line2D.Double(cursor, y, cursor, dataArea.getMaxY());
-        }
-        g2.setPaint(this.axisLinePaint);
-        g2.setStroke(this.axisLineStroke);
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        g2.draw(axisLine);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    protected void drawAxisLine(Graphics2D g2, double cursor, Rectangle2D dataArea, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1368,11 +1192,7 @@ public abstract class Axis implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        Axis clone = (Axis) super.clone();
-        // It's up to the plot which clones up to restore the correct references
-        clone.plot = null;
-        clone.listenerList = new EventListenerList();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1384,86 +1204,7 @@ public abstract class Axis implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Axis)) {
-            return false;
-        }
-        Axis that = (Axis) obj;
-        if (this.visible != that.visible) {
-            return false;
-        }
-        if (!AttributedStringUtils.equal(this.label, that.label)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelFont, that.labelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelPaint, that.labelPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelInsets, that.labelInsets)) {
-            return false;
-        }
-        if (this.labelAngle != that.labelAngle) {
-            return false;
-        }
-        if (!this.labelLocation.equals(that.labelLocation)) {
-            return false;
-        }
-        if (this.axisLineVisible != that.axisLineVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.axisLineStroke, that.axisLineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.axisLinePaint, that.axisLinePaint)) {
-            return false;
-        }
-        if (this.tickLabelsVisible != that.tickLabelsVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.tickLabelFont, that.tickLabelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.tickLabelPaint, that.tickLabelPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(
-            this.tickLabelInsets, that.tickLabelInsets
-        )) {
-            return false;
-        }
-        if (this.tickMarksVisible != that.tickMarksVisible) {
-            return false;
-        }
-        if (this.tickMarkInsideLength != that.tickMarkInsideLength) {
-            return false;
-        }
-        if (this.tickMarkOutsideLength != that.tickMarkOutsideLength) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.tickMarkPaint, that.tickMarkPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.tickMarkStroke, that.tickMarkStroke)) {
-            return false;
-        }
-        if (this.minorTickMarksVisible != that.minorTickMarksVisible) {
-            return false;
-        }
-        if (this.minorTickMarkInsideLength != that.minorTickMarkInsideLength) {
-            return false;
-        }
-        if (this.minorTickMarkOutsideLength
-                != that.minorTickMarkOutsideLength) {
-            return false;
-        }
-        if (this.fixedDimension != that.fixedDimension) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1473,12 +1214,7 @@ public abstract class Axis implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        if (getLabel() != null) {
-            String s = AttributedStringUtils.toString(
-                    getLabel().getIterator());
-            return s.hashCode();
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1507,8 +1243,7 @@ public abstract class Axis implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.label = SerialUtils.readAttributedString(stream);
         this.labelPaint = SerialUtils.readPaint(stream);
@@ -1519,5 +1254,4 @@ public abstract class Axis implements Cloneable, Serializable {
         this.tickMarkPaint = SerialUtils.readPaint(stream);
         this.listenerList = new EventListenerList();
     }
-
 }

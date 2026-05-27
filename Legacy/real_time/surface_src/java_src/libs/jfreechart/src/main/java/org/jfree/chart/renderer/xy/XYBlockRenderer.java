@@ -43,7 +43,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.BasicStroke;
@@ -51,7 +50,6 @@ import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleAnchor;
 import org.jfree.chart.util.PublicCloneable;
@@ -81,8 +79,7 @@ import org.jfree.data.xy.XYZDataset;
  *
  * @since 1.0.4
  */
-public class XYBlockRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
+public class XYBlockRenderer extends AbstractXYItemRenderer implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
 
     /**
      * The block width (defaults to 1.0).
@@ -100,13 +97,19 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      */
     private RectangleAnchor blockAnchor = RectangleAnchor.CENTER;
 
-    /** Temporary storage for the x-offset used to align the block anchor. */
+    /**
+     * Temporary storage for the x-offset used to align the block anchor.
+     */
     private double xOffset;
 
-    /** Temporary storage for the y-offset used to align the block anchor. */
+    /**
+     * Temporary storage for the y-offset used to align the block anchor.
+     */
     private double yOffset;
 
-    /** The paint scale. */
+    /**
+     * The paint scale.
+     */
     private PaintScale paintScale;
 
     /**
@@ -126,7 +129,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @see #setBlockWidth(double)
      */
     public double getBlockWidth() {
-        return this.blockWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,13 +141,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @see #getBlockWidth()
      */
     public void setBlockWidth(double width) {
-        if (width <= 0.0) {
-            throw new IllegalArgumentException(
-                    "The 'width' argument must be > 0.0");
-        }
-        this.blockWidth = width;
-        updateOffsets();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +152,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @see #setBlockHeight(double)
      */
     public double getBlockHeight() {
-        return this.blockHeight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,13 +164,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @see #getBlockHeight()
      */
     public void setBlockHeight(double height) {
-        if (height <= 0.0) {
-            throw new IllegalArgumentException(
-                    "The 'height' argument must be > 0.0");
-        }
-        this.blockHeight = height;
-        updateOffsets();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,7 +176,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @see #setBlockAnchor(RectangleAnchor)
      */
     public RectangleAnchor getBlockAnchor() {
-        return this.blockAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,13 +188,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @see #getBlockAnchor()
      */
     public void setBlockAnchor(RectangleAnchor anchor) {
-        ParamChecks.nullNotPermitted(anchor, "anchor");
-        if (this.blockAnchor.equals(anchor)) {
-            return;  // no change
-        }
-        this.blockAnchor = anchor;
-        updateOffsets();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +200,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @since 1.0.4
      */
     public PaintScale getPaintScale() {
-        return this.paintScale;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,11 +213,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @since 1.0.4
      */
     public void setPaintScale(PaintScale scale) {
-        if (scale == null) {
-            throw new IllegalArgumentException("Null 'scale' argument.");
-        }
-        this.paintScale = scale;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,36 +224,28 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
         if (this.blockAnchor.equals(RectangleAnchor.BOTTOM_LEFT)) {
             this.xOffset = 0.0;
             this.yOffset = 0.0;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.BOTTOM)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.BOTTOM)) {
             this.xOffset = -this.blockWidth / 2.0;
             this.yOffset = 0.0;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.BOTTOM_RIGHT)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.BOTTOM_RIGHT)) {
             this.xOffset = -this.blockWidth;
             this.yOffset = 0.0;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.LEFT)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.LEFT)) {
             this.xOffset = 0.0;
             this.yOffset = -this.blockHeight / 2.0;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.CENTER)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.CENTER)) {
             this.xOffset = -this.blockWidth / 2.0;
             this.yOffset = -this.blockHeight / 2.0;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.RIGHT)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.RIGHT)) {
             this.xOffset = -this.blockWidth;
             this.yOffset = -this.blockHeight / 2.0;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.TOP_LEFT)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.TOP_LEFT)) {
             this.xOffset = 0.0;
             this.yOffset = -this.blockHeight;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.TOP)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.TOP)) {
             this.xOffset = -this.blockWidth / 2.0;
             this.yOffset = -this.blockHeight;
-        }
-        else if (this.blockAnchor.equals(RectangleAnchor.TOP_RIGHT)) {
+        } else if (this.blockAnchor.equals(RectangleAnchor.TOP_RIGHT)) {
             this.xOffset = -this.blockWidth;
             this.yOffset = -this.blockHeight;
         }
@@ -291,15 +264,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Range findDomainBounds(XYDataset dataset) {
-        if (dataset == null) {
-            return null;
-        }
-        Range r = DatasetUtilities.findDomainBounds(dataset, false);
-        if (r == null) {
-            return null;
-        }
-        return new Range(r.getLowerBound() + this.xOffset,
-                         r.getUpperBound() + this.blockWidth + this.xOffset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,19 +280,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        if (dataset != null) {
-            Range r = DatasetUtilities.findRangeBounds(dataset, false);
-            if (r == null) {
-                return null;
-            }
-            else {
-                return new Range(r.getLowerBound() + this.yOffset,
-                        r.getUpperBound() + this.blockHeight + this.yOffset);
-            }
-        }
-        else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,48 +300,8 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state,
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot,
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        double x = dataset.getXValue(series, item);
-        double y = dataset.getYValue(series, item);
-        double z = 0.0;
-        if (dataset instanceof XYZDataset) {
-            z = ((XYZDataset) dataset).getZValue(series, item);
-        }
-        Paint p = this.paintScale.getPaint(z);
-        double xx0 = domainAxis.valueToJava2D(x + this.xOffset, dataArea,
-                plot.getDomainAxisEdge());
-        double yy0 = rangeAxis.valueToJava2D(y + this.yOffset, dataArea,
-                plot.getRangeAxisEdge());
-        double xx1 = domainAxis.valueToJava2D(x + this.blockWidth
-                + this.xOffset, dataArea, plot.getDomainAxisEdge());
-        double yy1 = rangeAxis.valueToJava2D(y + this.blockHeight
-                + this.yOffset, dataArea, plot.getRangeAxisEdge());
-        Rectangle2D block;
-        PlotOrientation orientation = plot.getOrientation();
-        if (orientation.equals(PlotOrientation.HORIZONTAL)) {
-            block = new Rectangle2D.Double(Math.min(yy0, yy1),
-                    Math.min(xx0, xx1), Math.abs(yy1 - yy0),
-                    Math.abs(xx0 - xx1));
-        }
-        else {
-            block = new Rectangle2D.Double(Math.min(xx0, xx1),
-                    Math.min(yy0, yy1), Math.abs(xx1 - xx0),
-                    Math.abs(yy1 - yy0));
-        }
-        g2.setPaint(p);
-        g2.fill(block);
-        g2.setStroke(new BasicStroke(1.0f));
-        g2.draw(block);
-
-        EntityCollection entities = state.getEntityCollection();
-        if (entities != null) {
-            addEntity(entities, block, dataset, series, item, 0.0, 0.0);
-        }
-
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -407,26 +320,7 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYBlockRenderer)) {
-            return false;
-        }
-        XYBlockRenderer that = (XYBlockRenderer) obj;
-        if (this.blockHeight != that.blockHeight) {
-            return false;
-        }
-        if (this.blockWidth != that.blockWidth) {
-            return false;
-        }
-        if (!this.blockAnchor.equals(that.blockAnchor)) {
-            return false;
-        }
-        if (!this.paintScale.equals(that.paintScale)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -439,12 +333,6 @@ public class XYBlockRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYBlockRenderer clone = (XYBlockRenderer) super.clone();
-        if (this.paintScale instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.paintScale;
-            clone.paintScale = (PaintScale) pc.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

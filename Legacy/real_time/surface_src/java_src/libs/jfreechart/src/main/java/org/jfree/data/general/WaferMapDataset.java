@@ -40,12 +40,10 @@
  * 02-Feb-2007 : Removed author tags from all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.data.general;
 
 import java.util.Set;
 import java.util.TreeSet;
-
 import org.jfree.data.DefaultKeyedValues2D;
 
 /**
@@ -60,22 +58,34 @@ public class WaferMapDataset extends AbstractDataset {
      */
     private DefaultKeyedValues2D data;
 
-    /** wafer x dimension */
+    /**
+     * wafer x dimension
+     */
     private int maxChipX;
 
-    /** wafer y dimension */
+    /**
+     * wafer y dimension
+     */
     private int maxChipY;
 
-    /** space to draw between chips */
+    /**
+     * space to draw between chips
+     */
     private double chipSpace;
 
-    /** maximum value in this dataset */
+    /**
+     * maximum value in this dataset
+     */
     private Double maxValue;
 
-    /** minimum value in this dataset */
+    /**
+     * minimum value in this dataset
+     */
     private Double minValue;
 
-    /** default chip spacing */
+    /**
+     * default chip spacing
+     */
     private static final double DEFAULT_CHIP_SPACE = 1d;
 
     /**
@@ -96,20 +106,16 @@ public class WaferMapDataset extends AbstractDataset {
      * @param chipSpace  the space between chips.
      */
     public WaferMapDataset(int maxChipX, int maxChipY, Number chipSpace) {
-
         this.maxValue = Double.NEGATIVE_INFINITY;
         this.minValue = Double.POSITIVE_INFINITY;
         this.data = new DefaultKeyedValues2D();
-
         this.maxChipX = maxChipX;
         this.maxChipY = maxChipY;
         if (chipSpace == null) {
             this.chipSpace = DEFAULT_CHIP_SPACE;
-        }
-        else {
+        } else {
             this.chipSpace = chipSpace.doubleValue();
         }
-
     }
 
     /**
@@ -120,7 +126,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @param chipy  the y-index for the chip.
      */
     public void addValue(Number value, Comparable chipx, Comparable chipy) {
-        setValue(value, chipx, chipy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +137,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @param y  the y-index.
      */
     public void addValue(int v, int x, int y) {
-        setValue((double) v, x, y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,13 +148,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @param chipy  the y-index.
      */
     public void setValue(Number value, Comparable chipx, Comparable chipy) {
-        this.data.setValue(value, chipx, chipy);
-        if (isMaxValue(value)) {
-            this.maxValue = (Double) value;
-        }
-        if (isMinValue(value)) {
-            this.minValue = (Double) value;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +157,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The number of unique values.
      */
     public int getUniqueValueCount() {
-        return getUniqueValues().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,17 +166,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The set of unique values.
      */
     public Set<Number> getUniqueValues() {
-        Set<Number> unique = new TreeSet<Number>();
-        //step through all the values and add them to the hash
-        for (int r = 0; r < this.data.getRowCount(); r++) {
-            for (int c = 0; c < this.data.getColumnCount(); c++) {
-                Number value = this.data.getValue(r, c);
-                if (value != null) {
-                    unique.add(value);
-                }
-            }
-        }
-        return unique;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +178,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The data value.
      */
     public Number getChipValue(int chipx, int chipy) {
-        return getChipValue(Integer.valueOf(chipx), Integer.valueOf(chipy));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,15 +190,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The data value.
      */
     public Number getChipValue(Comparable chipx, Comparable chipy) {
-        int rowIndex = this.data.getRowIndex(chipx);
-        if (rowIndex < 0) {
-            return null;
-        }
-        int colIndex = this.data.getColumnIndex(chipy);
-        if (colIndex < 0) {
-            return null;
-        }
-        return this.data.getValue(rowIndex, colIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,10 +201,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return A boolean.
      */
     public boolean isMaxValue(Number check) {
-        if (check.doubleValue() > this.maxValue) {
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,10 +212,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return A boolean.
      */
     public boolean isMinValue(Number check) {
-        if (check.doubleValue() < this.minValue) {
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,7 +221,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The maximum value.
      */
     public Number getMaxValue() {
-        return this.maxValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,7 +230,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The minimum value.
      */
     public Number getMinValue() {
-        return this.minValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,7 +239,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The number of chips in the x-dimension.
      */
     public int getMaxChipX() {
-        return this.maxChipX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,7 +248,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @param maxChipX  the number of chips in the x-dimension.
      */
     public void setMaxChipX(int maxChipX) {
-        this.maxChipX = maxChipX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,7 +257,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The number of chips.
      */
     public int getMaxChipY() {
-        return this.maxChipY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +266,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @param maxChipY  the number of chips.
      */
     public void setMaxChipY(int maxChipY) {
-        this.maxChipY = maxChipY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,7 +275,7 @@ public class WaferMapDataset extends AbstractDataset {
      * @return The space.
      */
     public double getChipSpace() {
-        return this.chipSpace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,7 +284,6 @@ public class WaferMapDataset extends AbstractDataset {
      * @param space  the space.
      */
     public void setChipSpace(double space) {
-        this.chipSpace = space;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

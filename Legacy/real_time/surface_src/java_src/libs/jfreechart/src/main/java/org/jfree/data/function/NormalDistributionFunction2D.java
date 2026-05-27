@@ -42,11 +42,9 @@
  *               support (DG);
  *
  */
-
 package org.jfree.data.function;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 
 /**
@@ -55,16 +53,24 @@ import org.jfree.chart.util.HashUtils;
  */
 public class NormalDistributionFunction2D implements Function2D, Serializable {
 
-    /** The mean. */
+    /**
+     * The mean.
+     */
     private double mean;
 
-    /** The standard deviation. */
+    /**
+     * The standard deviation.
+     */
     private double std;
 
-    /** Precomputed factor for the function value. */
+    /**
+     * Precomputed factor for the function value.
+     */
     private double factor;
 
-    /** Precomputed denominator for the function value. */
+    /**
+     * Precomputed denominator for the function value.
+     */
     private double denominator;
 
     /**
@@ -90,7 +96,7 @@ public class NormalDistributionFunction2D implements Function2D, Serializable {
      * @return The mean.
      */
     public double getMean() {
-        return this.mean;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +105,7 @@ public class NormalDistributionFunction2D implements Function2D, Serializable {
      * @return The standard deviation.
      */
     public double getStandardDeviation() {
-        return this.std;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,8 +117,7 @@ public class NormalDistributionFunction2D implements Function2D, Serializable {
      */
     @Override
     public double getValue(double x) {
-        double z = x - this.mean;
-        return this.factor * Math.exp(-z * z / this.denominator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,17 +129,7 @@ public class NormalDistributionFunction2D implements Function2D, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof NormalDistributionFunction2D)) {
-            return false;
-        }
-        NormalDistributionFunction2D that = (NormalDistributionFunction2D) obj;
-        if (this.mean != that.mean) {
-            return false;
-        }
-        if (this.std != that.std) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,10 +139,6 @@ public class NormalDistributionFunction2D implements Function2D, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 29;
-        result = HashUtils.hashCode(result, this.mean);
-        result = HashUtils.hashCode(result, this.std);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

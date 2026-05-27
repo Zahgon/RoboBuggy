@@ -37,7 +37,6 @@
  * 20-Jun-2009 : Version 1 (PK);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.io.IOException;
@@ -47,9 +46,7 @@ import java.io.Serializable;
 import java.util.Arrays;
 import java.util.EventListener;
 import java.util.List;
-
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.event.AnnotationChangeEvent;
 import org.jfree.chart.event.AnnotationChangeListener;
 
@@ -59,10 +56,11 @@ import org.jfree.chart.event.AnnotationChangeListener;
  *
  * @since 1.0.14
  */
-public abstract class AbstractAnnotation implements Annotation, Cloneable,
-        Serializable {
+public abstract class AbstractAnnotation implements Annotation, Cloneable, Serializable {
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private transient EventListenerList listenerList;
 
     /**
@@ -88,7 +86,7 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      */
     @Override
     public void addChangeListener(AnnotationChangeListener listener) {
-        this.listenerList.add(AnnotationChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +99,7 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      */
     @Override
     public void removeChangeListener(AnnotationChangeListener listener) {
-        this.listenerList.remove(AnnotationChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,8 +115,7 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      * @see #removeChangeListener(AnnotationChangeListener)
      */
     public boolean hasListener(EventListener listener) {
-        List<Object> list = Arrays.asList(this.listenerList.getListenerList());
-        return list.contains(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,9 +124,7 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      * @see #addChangeListener(AnnotationChangeListener)
      */
     protected void fireAnnotationChanged() {
-        if (notify) {
-            notifyListeners(new AnnotationChangeEvent(this, this));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,15 +137,7 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      * @see #removeChangeListener(AnnotationChangeListener)
      */
     protected void notifyListeners(AnnotationChangeEvent event) {
-
-        Object[] listeners = this.listenerList.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == AnnotationChangeListener.class) {
-                ((AnnotationChangeListener) listeners[i + 1]).annotationChanged(
-                        event);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,8 +148,8 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      *
      * @see #setNotify(boolean)
      */
-    public boolean getNotify(){
-        return this.notify;
+    public boolean getNotify() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,11 +160,8 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      *
      * @see #getNotify()
      */
-    public void setNotify(boolean flag){
-        this.notify = flag;
-        if (notify) {
-            fireAnnotationChanged();
-        }
+    public void setNotify(boolean flag) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,9 +176,7 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractAnnotation clone = (AbstractAnnotation) super.clone();
-        clone.listenerList = new EventListenerList();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,10 +198,8 @@ public abstract class AbstractAnnotation implements Annotation, Cloneable,
      * @throws IOException if there is an I/O problem.
      * @throws ClassNotFoundException if there is a problem loading a class.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.listenerList = new EventListenerList();
     }
-
 }

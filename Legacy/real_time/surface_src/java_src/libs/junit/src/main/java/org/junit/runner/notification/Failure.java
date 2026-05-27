@@ -3,7 +3,6 @@ package org.junit.runner.notification;
 import java.io.PrintWriter;
 import java.io.Serializable;
 import java.io.StringWriter;
-
 import org.junit.runner.Description;
 
 /**
@@ -16,6 +15,7 @@ import org.junit.runner.Description;
  * @since 4.0
  */
 public class Failure implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     /*
@@ -24,6 +24,7 @@ public class Failure implements Serializable {
      * See https://github.com/junit-team/junit/issues/976
      */
     private final Description fDescription;
+
     private final Throwable fThrownException;
 
     /**
@@ -41,27 +42,26 @@ public class Failure implements Serializable {
      * @return a user-understandable label for the test
      */
     public String getTestHeader() {
-        return fDescription.getDisplayName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the raw description of the context of the failure.
      */
     public Description getDescription() {
-        return fDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the exception thrown
      */
-
     public Throwable getException() {
-        return fThrownException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getTestHeader() + ": " + fThrownException.getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,10 +70,7 @@ public class Failure implements Serializable {
      * @return the printed form of the exception
      */
     public String getTrace() {
-        StringWriter stringWriter = new StringWriter();
-        PrintWriter writer = new PrintWriter(stringWriter);
-        getException().printStackTrace(writer);
-        return stringWriter.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,6 +79,6 @@ public class Failure implements Serializable {
      * @return the message of the thrown exception
      */
     public String getMessage() {
-        return getException().getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

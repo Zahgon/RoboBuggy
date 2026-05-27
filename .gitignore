@@ -55,3 +55,8 @@ gradle-wrapper.jar
 # Rolls logs
 Software/logs
 *.swp
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

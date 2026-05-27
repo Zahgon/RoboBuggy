@@ -18,25 +18,6 @@ public class JNISetup {
      * @throws IllegalAccessException   reflected method didn't exist
      */
     public static boolean setupJNI() throws NoSuchFieldException, SecurityException, IllegalArgumentException, IllegalAccessException {
-        final String pathToAdd = "library";
-        final Field usrPathsField = ClassLoader.class.getDeclaredField("usr_paths");
-        usrPathsField.setAccessible(true);
-
-        //get array of paths
-        final String[] paths = (String[]) usrPathsField.get(null);
-        //check if the path to add is already present
-        for (final String path : paths) {
-            if (path.equals(pathToAdd)) {
-                return true;
-            }
-        }
-
-        //add the new path
-        final String[] newPaths = Arrays.copyOf(paths, paths.length + 1);
-        newPaths[newPaths.length - 1] = pathToAdd;
-        usrPathsField.set(null, newPaths);
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

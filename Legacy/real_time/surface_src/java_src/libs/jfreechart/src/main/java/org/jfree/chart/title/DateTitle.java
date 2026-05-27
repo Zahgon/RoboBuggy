@@ -45,7 +45,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.title;
 
 import java.awt.Color;
@@ -55,7 +54,6 @@ import java.io.Serializable;
 import java.text.DateFormat;
 import java.util.Date;
 import java.util.Locale;
-
 import org.jfree.chart.ui.HorizontalAlignment;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.ui.RectangleInsets;
@@ -75,7 +73,9 @@ import org.jfree.chart.ui.VerticalAlignment;
  */
 public class DateTitle extends TextTitle implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -465434812763159881L;
 
     /**
@@ -94,20 +94,19 @@ public class DateTitle extends TextTitle implements Serializable {
      * Creates a new chart title that displays the current date with the
      * specified style (for the default locale).
      * <P>
-     * The date style should be one of:  {@code SHORT}, {@code MEDIUM}, 
+     * The date style should be one of:  {@code SHORT}, {@code MEDIUM},
      * {@code LONG} or {@code FULL} (defined in {@code java.util.DateFormat}).
      *
      * @param style  the date style.
      */
     public DateTitle(int style) {
-        this(style, Locale.getDefault(), new Font("Dialog", Font.PLAIN, 12),
-                Color.BLACK);
+        this(style, Locale.getDefault(), new Font("Dialog", Font.PLAIN, 12), Color.BLACK);
     }
 
     /**
      * Creates a new chart title that displays the current date.
      * <p>
-     * The date style should be one of:  {@code SHORT}, {@code MEDIUM}, 
+     * The date style should be one of:  {@code SHORT}, {@code MEDIUM},
      * {@code LONG} or {@code FULL} (defined in {@code java.util.DateFormat}).
      * <P>
      * For the locale, you can use {@code Locale.getDefault()} for the
@@ -119,15 +118,13 @@ public class DateTitle extends TextTitle implements Serializable {
      * @param paint  the text color.
      */
     public DateTitle(int style, Locale locale, Font font, Paint paint) {
-        this(style, locale, font, paint, RectangleEdge.BOTTOM,
-                HorizontalAlignment.RIGHT, VerticalAlignment.CENTER,
-                Title.DEFAULT_PADDING);
+        this(style, locale, font, paint, RectangleEdge.BOTTOM, HorizontalAlignment.RIGHT, VerticalAlignment.CENTER, Title.DEFAULT_PADDING);
     }
 
     /**
      * Creates a new chart title that displays the current date.
      * <p>
-     * The date style should be one of:  {@code SHORT}, {@code MEDIUM}, 
+     * The date style should be one of:  {@code SHORT}, {@code MEDIUM},
      * {@code LONG} or {@code FULL} (defined in {@code java.util.DateFormat}).
      * <P>
      * For the locale, you can use {@code Locale.getDefault()} for the
@@ -146,18 +143,14 @@ public class DateTitle extends TextTitle implements Serializable {
      * @param padding  determines the blank space around the outside of the
      *                 title (not null).
      */
-    public DateTitle(int style, Locale locale, Font font, Paint paint,
-            RectangleEdge position, HorizontalAlignment horizontalAlignment,
-            VerticalAlignment verticalAlignment, RectangleInsets padding) {
-        super(DateFormat.getDateInstance(style, locale).format(new Date()),
-                font, paint, position, horizontalAlignment, verticalAlignment,
-                padding);
+    public DateTitle(int style, Locale locale, Font font, Paint paint, RectangleEdge position, HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment, RectangleInsets padding) {
+        super(DateFormat.getDateInstance(style, locale).format(new Date()), font, paint, position, horizontalAlignment, verticalAlignment, padding);
     }
 
     /**
      * Set the format of the date.
      * <P>
-     * The date style should be one of:  {@code SHORT}, {@code MEDIUM}, 
+     * The date style should be one of:  {@code SHORT}, {@code MEDIUM},
      * {@code LONG} or {@code FULL} (defined in {@code java.util.DateFormat}).
      * <P>
      * For the locale, you can use {@code Locale.getDefault()} for the
@@ -167,7 +160,6 @@ public class DateTitle extends TextTitle implements Serializable {
      * @param locale  the locale.
      */
     public void setDateFormat(int style, Locale locale) {
-        setText(DateFormat.getDateInstance(style, locale).format(new Date()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

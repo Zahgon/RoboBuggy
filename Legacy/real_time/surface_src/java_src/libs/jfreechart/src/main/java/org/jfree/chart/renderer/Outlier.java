@@ -42,7 +42,6 @@
  * 21-Nov-2007 : Implemented equals() to shut up FindBugs (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 import java.awt.geom.Point2D;
@@ -59,7 +58,9 @@ public class Outlier implements Comparable {
      */
     private Point2D point;
 
-    /** The radius of the ellipse */
+    /**
+     * The radius of the ellipse
+     */
     private double radius;
 
     /**
@@ -82,7 +83,7 @@ public class Outlier implements Comparable {
      * @return The location of the outlier ellipse.
      */
     public Point2D getPoint() {
-        return this.point;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +93,7 @@ public class Outlier implements Comparable {
      * @param point  the location.
      */
     public void setPoint(Point2D point) {
-        this.point = point;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +103,7 @@ public class Outlier implements Comparable {
      * @return The x coordinate.
      */
     public double getX() {
-        return getPoint().getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +113,7 @@ public class Outlier implements Comparable {
      * @return The y coordinate.
      */
     public double getY() {
-        return getPoint().getY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +122,7 @@ public class Outlier implements Comparable {
      * @return The radius.
      */
     public double getRadius() {
-        return this.radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +131,7 @@ public class Outlier implements Comparable {
      * @param radius  the new radius.
      */
     public void setRadius(double radius) {
-        this.radius = radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,22 +141,10 @@ public class Outlier implements Comparable {
      * @param   o the Object to be compared.
      * @return A negative integer, zero, or a positive integer as this object
      *      is less than, equal to, or greater than the specified object.
-     *
      */
     @Override
     public int compareTo(Object o) {
-        Outlier outlier = (Outlier) o;
-        Point2D p1 = getPoint();
-        Point2D p2 = outlier.getPoint();
-        if (p1.equals(p2)) {
-            return 0;
-        }
-        else if ((p1.getX() < p2.getX()) || (p1.getY() < p2.getY())) {
-            return -1;
-        }
-        else {
-            return 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,10 +158,7 @@ public class Outlier implements Comparable {
      *         occurred.
      */
     public boolean overlaps(Outlier other) {
-        return ((other.getX() >= getX() - (this.radius * 1.1))
-                && (other.getX() <= getX() + (this.radius * 1.1))
-                && (other.getY() >= getY() - (this.radius * 1.1))
-                && (other.getY() <= getY() + (this.radius * 1.1)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,20 +170,7 @@ public class Outlier implements Comparable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Outlier)) {
-            return false;
-        }
-        Outlier that = (Outlier) obj;
-        if (!this.point.equals(that.point)) {
-            return false;
-        }
-        if (this.radius != that.radius) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +180,6 @@ public class Outlier implements Comparable {
      */
     @Override
     public String toString() {
-        return "{" + getX() + "," + getY() + "}";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

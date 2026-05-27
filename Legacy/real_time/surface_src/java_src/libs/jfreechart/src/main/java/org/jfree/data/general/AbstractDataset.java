@@ -54,7 +54,6 @@
  * 01-Jun-2005 : Added hasListener() method for unit testing (DG);
  *
  */
-
 package org.jfree.data.general;
 
 import java.io.IOException;
@@ -66,20 +65,22 @@ import java.io.Serializable;
 import java.util.Arrays;
 import java.util.EventListener;
 import java.util.List;
-
 import javax.swing.event.EventListenerList;
 
 /**
  * An abstract implementation of the {@link Dataset} interface, containing a
  * mechanism for registering change listeners.
  */
-public abstract class AbstractDataset implements Dataset, Cloneable,
-        Serializable, ObjectInputValidation {
+public abstract class AbstractDataset implements Dataset, Cloneable, Serializable, ObjectInputValidation {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1918768939869230744L;
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private transient EventListenerList listenerList;
 
     /**
@@ -99,7 +100,7 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      */
     @Override
     public void addChangeListener(DatasetChangeListener listener) {
-        this.listenerList.add(DatasetChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +113,7 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      */
     @Override
     public void removeChangeListener(DatasetChangeListener listener) {
-        this.listenerList.remove(DatasetChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,8 +129,7 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      * @see #removeChangeListener(DatasetChangeListener)
      */
     public boolean hasListener(EventListener listener) {
-        List<Object> list = Arrays.asList(this.listenerList.getListenerList());
-        return list.contains(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +138,7 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      * @see #addChangeListener(DatasetChangeListener)
      */
     protected void fireDatasetChanged() {
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,15 +151,7 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      * @see #removeChangeListener(DatasetChangeListener)
      */
     protected void notifyListeners(DatasetChangeEvent event) {
-
-        Object[] listeners = this.listenerList.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == DatasetChangeListener.class) {
-                ((DatasetChangeListener) listeners[i + 1]).datasetChanged(
-                        event);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,9 +166,7 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractDataset clone = (AbstractDataset) super.clone();
-        clone.listenerList = new EventListenerList();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,12 +188,12 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      * @throws IOException if there is an I/O problem.
      * @throws ClassNotFoundException if there is a problem loading a class.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.listenerList = new EventListenerList();
-        stream.registerValidation(this, 10);  // see comments about priority of
-                                              // 10 in validateObject()
+        // see comments about priority of
+        stream.registerValidation(this, 10);
+        // 10 in validateObject()
     }
 
     /**
@@ -225,7 +215,6 @@ public abstract class AbstractDataset implements Dataset, Cloneable,
      */
     @Override
     public void validateObject() throws InvalidObjectException {
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

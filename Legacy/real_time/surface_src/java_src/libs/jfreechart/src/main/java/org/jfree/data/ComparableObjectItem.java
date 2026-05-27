@@ -38,11 +38,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 
 /**
@@ -51,16 +49,21 @@ import org.jfree.chart.util.ObjectUtils;
  *
  * @since 1.0.3
  */
-public class ComparableObjectItem implements Cloneable, Comparable<ComparableObjectItem>,
-        Serializable {
+public class ComparableObjectItem implements Cloneable, Comparable<ComparableObjectItem>, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2751513470325494890L;
 
-    /** The x-value. */
+    /**
+     * The x-value.
+     */
     private Comparable x;
 
-    /** The y-value. */
+    /**
+     * The y-value.
+     */
     private Object obj;
 
     /**
@@ -83,7 +86,7 @@ public class ComparableObjectItem implements Cloneable, Comparable<ComparableObj
      * @return The x-value (never <code>null</code>).
      */
     protected Comparable getComparable() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +95,7 @@ public class ComparableObjectItem implements Cloneable, Comparable<ComparableObj
      * @return The y-value (possibly <code>null</code>).
      */
     protected Object getObject() {
-        return this.obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +105,7 @@ public class ComparableObjectItem implements Cloneable, Comparable<ComparableObj
      * @param y  the new y-value (<code>null</code> permitted).
      */
     protected void setObject(Object y) {
-        this.obj = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +122,7 @@ public class ComparableObjectItem implements Cloneable, Comparable<ComparableObj
      */
     @Override
     public int compareTo(ComparableObjectItem that) {
-       return this.x.compareTo(that.x);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +135,7 @@ public class ComparableObjectItem implements Cloneable, Comparable<ComparableObj
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,20 +148,7 @@ public class ComparableObjectItem implements Cloneable, Comparable<ComparableObj
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ComparableObjectItem)) {
-            return false;
-        }
-        ComparableObjectItem that = (ComparableObjectItem) obj;
-        if (!this.x.equals(that.x)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.obj, that.obj)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,10 +158,6 @@ public class ComparableObjectItem implements Cloneable, Comparable<ComparableObj
      */
     @Override
     public int hashCode() {
-        int result;
-        result = this.x.hashCode();
-        result = 29 * result + (this.obj != null ? this.obj.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

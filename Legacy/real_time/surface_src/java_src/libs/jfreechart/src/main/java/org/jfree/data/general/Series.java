@@ -53,7 +53,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  * 
  */
-
 package org.jfree.data.general;
 
 import java.beans.PropertyChangeListener;
@@ -62,9 +61,7 @@ import java.beans.PropertyVetoException;
 import java.beans.VetoableChangeListener;
 import java.beans.VetoableChangeSupport;
 import java.io.Serializable;
-
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 
@@ -80,25 +77,39 @@ import org.jfree.chart.util.ParamChecks;
  */
 public abstract class Series implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6906561437538683581L;
 
-    /** The key for the series. */
+    /**
+     * The key for the series.
+     */
     private Comparable key;
 
-    /** A description of the series. */
+    /**
+     * A description of the series.
+     */
     private String description;
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private EventListenerList listeners;
 
-    /** Object to support property change notification. */
+    /**
+     * Object to support property change notification.
+     */
     private PropertyChangeSupport propertyChangeSupport;
 
-    /** Object to support property change notification. */
+    /**
+     * Object to support property change notification.
+     */
     private VetoableChangeSupport vetoableChangeSupport;
 
-    /** A flag that controls whether or not changes are notified. */
+    /**
+     * A flag that controls whether or not changes are notified.
+     */
     private boolean notify;
 
     /**
@@ -117,7 +128,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @param description  the series description (<code>null</code> permitted).
      */
     protected Series(Comparable key, String description) {
-        ParamChecks.nullNotPermitted(key, "key");       
+        ParamChecks.nullNotPermitted(key, "key");
         this.key = key;
         this.description = description;
         this.listeners = new EventListenerList();
@@ -134,13 +145,13 @@ public abstract class Series implements Cloneable, Serializable {
      * @see #setKey(Comparable)
      */
     public Comparable getKey() {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the key for the series and sends a <code>VetoableChangeEvent</code>
      * (with the property name "Key") to all registered listeners.  If the
-     * change is vetoed by a listener, this method will throw an 
+     * change is vetoed by a listener, this method will throw an
      * IllegalArgumentException.
      *
      * @param key  the key (<code>null</code> not permitted).
@@ -148,17 +159,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @see #getKey()
      */
     public void setKey(Comparable key) {
-        ParamChecks.nullNotPermitted(key, "key");
-        Comparable old = this.key;
-        try {
-            // if this series belongs to a dataset, the dataset might veto the
-            // change if it results in two series within the dataset having the
-            // same key
-            this.vetoableChangeSupport.fireVetoableChange("Key", old, key);
-            this.key = key;
-        } catch (PropertyVetoException e) {
-            throw new IllegalArgumentException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +170,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @see #setDescription(String)
      */
     public String getDescription() {
-        return this.description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,10 +182,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @see #getDescription()
      */
     public void setDescription(String description) {
-        String old = this.description;
-        this.description = description;
-        this.propertyChangeSupport.firePropertyChange("Description", old,
-                description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +194,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @see #setNotify(boolean)
      */
     public boolean getNotify() {
-        return this.notify;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,10 +206,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @see #getNotify()
      */
     public void setNotify(boolean notify) {
-        if (this.notify != notify) {
-            this.notify = notify;
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,7 +218,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @since 1.0.7
      */
     public boolean isEmpty() {
-        return (getItemCount() == 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,11 +247,7 @@ public abstract class Series implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        Series clone = (Series) super.clone();
-        clone.listeners = new EventListenerList();
-        clone.propertyChangeSupport = new PropertyChangeSupport(clone);
-        clone.vetoableChangeSupport = new VetoableChangeSupport(clone);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,20 +259,7 @@ public abstract class Series implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Series)) {
-            return false;
-        }
-        Series that = (Series) obj;
-        if (!getKey().equals(that.getKey())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(getDescription(), that.getDescription())) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,11 +269,7 @@ public abstract class Series implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result;
-        result = this.key.hashCode();
-        result = 29 * result + (this.description != null
-                ? this.description.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,7 +282,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @param listener  the listener to register.
      */
     public void addChangeListener(SeriesChangeListener listener) {
-        this.listeners.add(SeriesChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,7 +292,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @param listener  the listener to deregister.
      */
     public void removeChangeListener(SeriesChangeListener listener) {
-        this.listeners.remove(SeriesChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -326,9 +300,7 @@ public abstract class Series implements Cloneable, Serializable {
      * has been changed.
      */
     public void fireSeriesChanged() {
-        if (this.notify) {
-            notifyListeners(new SeriesChangeEvent(this));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,15 +310,7 @@ public abstract class Series implements Cloneable, Serializable {
      *               notification.
      */
     protected void notifyListeners(SeriesChangeEvent event) {
-
-        Object[] listenerList = this.listeners.getListenerList();
-        for (int i = listenerList.length - 2; i >= 0; i -= 2) {
-            if (listenerList[i] == SeriesChangeListener.class) {
-                ((SeriesChangeListener) listenerList[i + 1]).seriesChanged(
-                        event);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,7 +319,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @param listener  the listener.
      */
     public void addPropertyChangeListener(PropertyChangeListener listener) {
-        this.propertyChangeSupport.addPropertyChangeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,7 +328,7 @@ public abstract class Series implements Cloneable, Serializable {
      * @param listener  the listener.
      */
     public void removePropertyChangeListener(PropertyChangeListener listener) {
-        this.propertyChangeSupport.removePropertyChangeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -374,33 +338,31 @@ public abstract class Series implements Cloneable, Serializable {
      * @param oldValue  the old value.
      * @param newValue  the new value.
      */
-    protected void firePropertyChange(String property, Object oldValue,
-            Object newValue) {
-        this.propertyChangeSupport.firePropertyChange(property, oldValue,
-                newValue);
+    protected void firePropertyChange(String property, Object oldValue, Object newValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Adds a vetoable property change listener to the series.
      *
      * @param listener  the listener.
-     * 
+     *
      * @since 1.0.14
      */
     public void addVetoableChangeListener(VetoableChangeListener listener) {
-        this.vetoableChangeSupport.addVetoableChangeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Removes a vetoable property change listener from the series.
      *
      * @param listener  the listener.
-     * 
-     * @since 1.0.14 
+     *
+     * @since 1.0.14
      */
     public void removeVetoableChangeListener(VetoableChangeListener listener) {
-        this.vetoableChangeSupport.removeVetoableChangeListener(listener);
-    }    
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Fires a vetoable property change event.
@@ -408,13 +370,10 @@ public abstract class Series implements Cloneable, Serializable {
      * @param property  the property key.
      * @param oldValue  the old value.
      * @param newValue  the new value.
-     * 
+     *
      * @throws PropertyVetoException if a listener vetoes the change.
      */
-    protected void fireVetoableChange(String property, Object oldValue,
-            Object newValue) throws PropertyVetoException {
-        this.vetoableChangeSupport.fireVetoableChange(property, oldValue,
-                newValue);
+    protected void fireVetoableChange(String property, Object oldValue, Object newValue) throws PropertyVetoException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

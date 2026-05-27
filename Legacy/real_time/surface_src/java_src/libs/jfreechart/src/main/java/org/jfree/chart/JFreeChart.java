@@ -150,7 +150,6 @@
  * 29-Jun-2009 : Check visibility flag in main title (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.AlphaComposite;
@@ -171,7 +170,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.block.BlockParams;
 import org.jfree.chart.block.EntityBlockResult;
 import org.jfree.chart.block.LengthConstraintType;
@@ -226,63 +224,78 @@ import org.jfree.data.Range;
  * @see Title
  * @see Plot
  */
-public class JFreeChart implements Drawable, TitleChangeListener,
-        PlotChangeListener, Serializable, Cloneable {
+public class JFreeChart implements Drawable, TitleChangeListener, PlotChangeListener, Serializable, Cloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -3470703747817429120L;
 
-    /** The default font for titles. */
-    public static final Font DEFAULT_TITLE_FONT
-            = new Font("SansSerif", Font.BOLD, 18);
+    /**
+     * The default font for titles.
+     */
+    public static final Font DEFAULT_TITLE_FONT = new Font("SansSerif", Font.BOLD, 18);
 
-    /** The default font for titles. */
-    public static final Font DEFAULT_SUBTITLE_FONT
-            = new Font("SansSerif", Font.PLAIN, 12);
+    /**
+     * The default font for titles.
+     */
+    public static final Font DEFAULT_SUBTITLE_FONT = new Font("SansSerif", Font.PLAIN, 12);
 
-    /** The default background image. */
+    /**
+     * The default background image.
+     */
     public static final Image DEFAULT_BACKGROUND_IMAGE = null;
 
-    /** The default background image alignment. */
+    /**
+     * The default background image alignment.
+     */
     public static final int DEFAULT_BACKGROUND_IMAGE_ALIGNMENT = Align.FIT;
 
-    /** The default background image alpha. */
+    /**
+     * The default background image alpha.
+     */
     public static final float DEFAULT_BACKGROUND_IMAGE_ALPHA = 0.5f;
 
     /**
-     * The key for a rendering hint that can suppress the generation of a 
-     * shadow effect when drawing the chart.  The hint value must be a 
+     * The key for a rendering hint that can suppress the generation of a
+     * shadow effect when drawing the chart.  The hint value must be a
      * Boolean.
-     * 
+     *
      * @since 1.0.16
      */
-    public static final RenderingHints.Key KEY_SUPPRESS_SHADOW_GENERATION
-            = new RenderingHints.Key(0) {
+    public static final RenderingHints.Key KEY_SUPPRESS_SHADOW_GENERATION = new RenderingHints.Key(0) {
+
         @Override
         public boolean isCompatibleValue(Object val) {
-            return val instanceof Boolean;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
-    
+
     /**
      * Rendering hints that will be used for chart drawing.  This should never
      * be <code>null</code>.
      */
     private transient RenderingHints renderingHints;
 
-    /** The border painter (if <code>null</code> no border will be drawn). */
+    /**
+     * The border painter (if <code>null</code> no border will be drawn).
+     */
     private Drawable borderPainter;
 
-    /** 
-     * The background painter (if <code>null</code> no background will be 
-     * drawn. 
+    /**
+     * The background painter (if <code>null</code> no background will be
+     * drawn.
      */
     private Drawable backgroundPainter;
 
-    /** The padding between the chart border and the chart drawing area. */
+    /**
+     * The padding between the chart border and the chart drawing area.
+     */
     private RectangleInsets padding;
-    
-    /** The chart title (optional). */
+
+    /**
+     * The chart title (optional).
+     */
     private TextTitle title;
 
     /**
@@ -291,25 +304,36 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      */
     private List<Title> subtitles;
 
-    /** 
+    /**
      * Draws the visual representation of the data (cannot be null, it is
-     * required in the constructor). 
+     * required in the constructor).
      */
     private Plot plot;
 
-    /** An optional background image for the chart. */
-    private transient Image backgroundImage;  // todo: not serialized yet
+    /**
+     * An optional background image for the chart.
+     */
+    // todo: not serialized yet
+    private transient Image backgroundImage;
 
-    /** The alignment for the background image. */
+    /**
+     * The alignment for the background image.
+     */
     private int backgroundImageAlignment = Align.FIT;
 
-    /** The alpha transparency for the background image. */
+    /**
+     * The alpha transparency for the background image.
+     */
     private float backgroundImageAlpha = 0.5f;
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private transient EventListenerList changeListeners;
 
-    /** Storage for registered progress listeners. */
+    /**
+     * Storage for registered progress listeners.
+     */
     private transient EventListenerList progressListeners;
 
     /**
@@ -366,33 +390,24 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @param createLegend  a flag indicating whether or not a legend should
      *                      be created for the chart.
      */
-    public JFreeChart(String title, Font titleFont, Plot plot,
-                      boolean createLegend) {
-
+    public JFreeChart(String title, Font titleFont, Plot plot, boolean createLegend) {
         ParamChecks.nullNotPermitted(plot, "plot");
-
         // create storage for listeners...
         this.progressListeners = new EventListenerList();
         this.changeListeners = new EventListenerList();
-        this.notify = true;  // default is to notify listeners when the
-                             // chart changes
-
-        this.renderingHints = new RenderingHints(
-                RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON);
-        // added the following hint because of 
+        // default is to notify listeners when the
+        this.notify = true;
+        // chart changes
+        this.renderingHints = new RenderingHints(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        // added the following hint because of
         // http://stackoverflow.com/questions/7785082/
-        this.renderingHints.put(RenderingHints.KEY_STROKE_CONTROL,
-                RenderingHints.VALUE_STROKE_PURE);
-
+        this.renderingHints.put(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
         this.borderPainter = null;
         this.backgroundPainter = new ColorPainter();
         this.padding = new RectangleInsets(4, 4, 4, 4);
         this.plot = plot;
         plot.addChangeListener(this);
-
         this.subtitles = new ArrayList<Title>();
-
         // create a legend, if requested...
         if (createLegend) {
             LegendTitle legend = new LegendTitle(this.plot);
@@ -403,7 +418,6 @@ public class JFreeChart implements Drawable, TitleChangeListener,
             this.subtitles.add(legend);
             legend.addChangeListener(this);
         }
-
         // add the chart title, if one has been specified...
         if (title != null) {
             if (titleFont == null) {
@@ -412,7 +426,6 @@ public class JFreeChart implements Drawable, TitleChangeListener,
             this.title = new TextTitle(title, titleFont);
             this.title.addChangeListener(this);
         }
-
         this.backgroundImage = DEFAULT_BACKGROUND_IMAGE;
         this.backgroundImageAlignment = DEFAULT_BACKGROUND_IMAGE_ALIGNMENT;
         this.backgroundImageAlpha = DEFAULT_BACKGROUND_IMAGE_ALPHA;
@@ -426,7 +439,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setRenderingHints(RenderingHints)
      */
     public RenderingHints getRenderingHints() {
-        return this.renderingHints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -439,64 +452,60 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getRenderingHints()
      */
     public void setRenderingHints(RenderingHints hints) {
-        ParamChecks.nullNotPermitted(hints, "hints");
-        this.renderingHints = hints;
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the border painter (an object responsible for drawing a border
      * around the chart area).  The default value is <code>null</code>.
-     * 
+     *
      * @return The border painter (possibly <code>null</code>).
      */
     public Drawable getBorderPainter() {
-        return this.borderPainter;
-    }
-    
-    /**
-     * Sets the border painter and sends a change event to all registered 
-     * listeners.  If you set this to <code>null</code>, no border will be
-     * drawn.  The border painter can be any implementation of the 
-     * {@link Drawable} interface, for example {@link BorderPainter}.
-     * <br><br>
-     * Note that for cloning, it is <em>assumed</em> that the painter is 
-     * immutable (in other words, the painter will not be cloned).
-     * 
-     * @param painter  the new painter (<code>null</code> permitted).
-     */
-    public void setBorderPainter(Drawable painter) {
-        this.borderPainter = painter;
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the background painter.  The default value is an instance of 
+     * Sets the border painter and sends a change event to all registered
+     * listeners.  If you set this to <code>null</code>, no border will be
+     * drawn.  The border painter can be any implementation of the
+     * {@link Drawable} interface, for example {@link BorderPainter}.
+     * <br><br>
+     * Note that for cloning, it is <em>assumed</em> that the painter is
+     * immutable (in other words, the painter will not be cloned).
+     *
+     * @param painter  the new painter (<code>null</code> permitted).
+     */
+    public void setBorderPainter(Drawable painter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns the background painter.  The default value is an instance of
      * {@link StandardBarPainter} (created via the default constructor).
-     * 
-     * @return The background painter (possibly <code>null</code>). 
+     *
+     * @return The background painter (possibly <code>null</code>).
      */
     public Drawable getBackgroundPainter() {
-        return this.backgroundPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the background painter and sends a change event to all registered
      * listeners.  If you set this to <code>null</code>, no background will
-     * be drawn for the chart.  The border painter can be any implementation of 
-     * the {@link Drawable} interface, for example 
+     * be drawn for the chart.  The border painter can be any implementation of
+     * the {@link Drawable} interface, for example
      * {@link ColorPainter}.
      * <br><br>
-     * Note that for cloning, it is <em>assumed</em> that the painter is 
+     * Note that for cloning, it is <em>assumed</em> that the painter is
      * immutable (in other words, the painter will not be cloned).
-     * 
+     *
      * @param painter  the new painter (<code>null</code> permitted).
      */
     public void setBackgroundPainter(Drawable painter) {
-        this.backgroundPainter = painter;
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the padding between the chart border and the chart drawing area.
      *
@@ -505,7 +514,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setPadding(RectangleInsets)
      */
     public RectangleInsets getPadding() {
-        return this.padding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -517,9 +526,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getPadding()
      */
     public void setPadding(RectangleInsets padding) {
-        ParamChecks.nullNotPermitted(padding, "padding");
-        this.padding = padding;
-        notifyListeners(new ChartChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -533,7 +540,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setTitle(TextTitle)
      */
     public TextTitle getTitle() {
-        return this.title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -547,14 +554,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getTitle()
      */
     public void setTitle(TextTitle title) {
-        if (this.title != null) {
-            this.title.removeChangeListener(this);
-        }
-        this.title = title;
-        if (title != null) {
-            title.addChangeListener(this);
-        }
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -570,17 +570,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getTitle()
      */
     public void setTitle(String text) {
-        if (text != null) {
-            if (this.title == null) {
-                setTitle(new TextTitle(text, JFreeChart.DEFAULT_TITLE_FONT));
-            }
-            else {
-                this.title.setText(text);
-            }
-        }
-        else {
-            setTitle((TextTitle) null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -592,7 +582,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #removeLegend()
      */
     public void addLegend(LegendTitle legend) {
-        addSubtitle(legend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -604,7 +594,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getLegend(int)
      */
     public LegendTitle getLegend() {
-        return getLegend(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -617,17 +607,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #addLegend(LegendTitle)
      */
     public LegendTitle getLegend(int index) {
-        int seen = 0;
-        for (Title subtitle : this.subtitles) {
-            if (subtitle instanceof LegendTitle) {
-                if (seen == index) {
-                    return (LegendTitle) subtitle;
-                } else {
-                    seen++;
-                }
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -637,7 +617,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getLegend()
      */
     public void removeLegend() {
-        removeSubtitle(getLegend());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -648,7 +628,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setSubtitles(List)
      */
     public List<Title> getSubtitles() {
-        return new ArrayList<Title>(this.subtitles);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -662,17 +642,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getSubtitles()
      */
     public void setSubtitles(List<? extends Title> subtitles) {
-        if (subtitles == null) {
-            throw new NullPointerException("Null 'subtitles' argument.");
-        }
-        setNotify(false);
-        clearSubtitles();
-        for (Title t : subtitles) {
-            if (t != null) {
-                addSubtitle(t);
-            }
-        }
-        setNotify(true);  // this fires a ChartChangeEvent
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -683,7 +653,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getSubtitles()
      */
     public int getSubtitleCount() {
-        return this.subtitles.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -696,22 +666,19 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #addSubtitle(Title)
      */
     public Title getSubtitle(int index) {
-        if ((index < 0) || (index >= getSubtitleCount())) {
-            throw new IllegalArgumentException("Index out of range.");
-        }
-        return this.subtitles.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Adds a subtitle to the chart and sends a change event to all 
+     * Adds a subtitle to the chart and sends a change event to all
      * registered listeners.
-     * 
-     * @param subtitle  the subtitle (<code>null</code> not permitted). 
+     *
+     * @param subtitle  the subtitle (<code>null</code> not permitted).
      */
     public void addSubtitle(String subtitle) {
-        addSubtitle(new TextTitle(subtitle, DEFAULT_SUBTITLE_FONT));    
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Adds a chart subtitle, and notifies registered listeners that the chart
      * has been modified.
@@ -721,10 +688,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getSubtitle(int)
      */
     public void addSubtitle(Title subtitle) {
-        ParamChecks.nullNotPermitted(subtitle, "subtitle");
-        this.subtitles.add(subtitle);
-        subtitle.addChangeListener(this);
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -737,14 +701,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @since 1.0.6
      */
     public void addSubtitle(int index, Title subtitle) {
-        if (index < 0 || index > getSubtitleCount()) {
-            throw new IllegalArgumentException(
-                    "The 'index' argument is out of range.");
-        }
-        ParamChecks.nullNotPermitted(subtitle, "subtitle");
-        this.subtitles.add(index, subtitle);
-        subtitle.addChangeListener(this);
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -754,11 +711,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #addSubtitle(Title)
      */
     public void clearSubtitles() {
-        for (Title t : this.subtitles) {
-            t.removeChangeListener(this);
-        }
-        this.subtitles.clear();
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -770,8 +723,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #addSubtitle(Title)
      */
     public void removeSubtitle(Title title) {
-        this.subtitles.remove(title);
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,7 +736,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @return The plot.
      */
     public Plot getPlot() {
-        return this.plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -796,8 +748,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setAntiAlias(boolean)
      */
     public boolean getAntiAlias() {
-        Object val = this.renderingHints.get(RenderingHints.KEY_ANTIALIASING);
-        return RenderingHints.VALUE_ANTIALIAS_ON.equals(val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -811,10 +762,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getAntiAlias()
      */
     public void setAntiAlias(boolean flag) {
-        Object hint = flag ? RenderingHints.VALUE_ANTIALIAS_ON 
-                : RenderingHints.VALUE_ANTIALIAS_OFF;
-        this.renderingHints.put(RenderingHints.KEY_ANTIALIASING, hint);
-        fireChartChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -828,7 +776,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setTextAntiAlias(Object)
      */
     public Object getTextAntiAlias() {
-        return this.renderingHints.get(RenderingHints.KEY_TEXT_ANTIALIASING);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -846,12 +794,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setTextAntiAlias(Object)
      */
     public void setTextAntiAlias(boolean flag) {
-        if (flag) {
-            setTextAntiAlias(RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        }
-        else {
-            setTextAntiAlias(RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -867,8 +810,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setTextAntiAlias(boolean)
      */
     public void setTextAntiAlias(Object val) {
-        this.renderingHints.put(RenderingHints.KEY_TEXT_ANTIALIASING, val);
-        notifyListeners(new ChartChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -880,7 +822,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setBackgroundImage(Image)
      */
     public Image getBackgroundImage() {
-        return this.backgroundImage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -892,20 +834,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getBackgroundImage()
      */
     public void setBackgroundImage(Image image) {
-
-        if (this.backgroundImage != null) {
-            if (!this.backgroundImage.equals(image)) {
-                this.backgroundImage = image;
-                fireChartChanged();
-            }
-        }
-        else {
-            if (image != null) {
-                this.backgroundImage = image;
-                fireChartChanged();
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -918,7 +847,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setBackgroundImageAlignment(int)
      */
     public int getBackgroundImageAlignment() {
-        return this.backgroundImageAlignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -930,10 +859,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getBackgroundImageAlignment()
      */
     public void setBackgroundImageAlignment(int alignment) {
-        if (this.backgroundImageAlignment != alignment) {
-            this.backgroundImageAlignment = alignment;
-            fireChartChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -944,7 +870,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setBackgroundImageAlpha(float)
      */
     public float getBackgroundImageAlpha() {
-        return this.backgroundImageAlpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -956,10 +882,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #getBackgroundImageAlpha()
      */
     public void setBackgroundImageAlpha(float alpha) {
-        if (this.backgroundImageAlpha != alpha) {
-            this.backgroundImageAlpha = alpha;
-            fireChartChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -971,7 +894,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #setNotify(boolean)
      */
     public boolean isNotify() {
-        return this.notify;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -983,16 +906,12 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #isNotify()
      */
     public void setNotify(boolean notify) {
-        this.notify = notify;
-        // if the flag is being set to true, there may be queued up changes...
-        if (notify) {
-            notifyListeners(new ChartChangeEvent(this));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Draws the chart on a Java 2D graphics device (such as the screen or a
-     * printer).  This method is the focal point of the entire JFreeChart 
+     * printer).  This method is the focal point of the entire JFreeChart
      * library.
      *
      * @param g2  the graphics device.
@@ -1000,12 +919,12 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        draw(g2, area, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Draws the chart on a Java 2D graphics device (such as the screen or a
-     * printer).  This method is the focal point of the entire JFreeChart 
+     * printer).  This method is the focal point of the entire JFreeChart
      * library.
      *
      * @param g2  the graphics device.
@@ -1013,12 +932,12 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @param info  records info about the drawing (null means collect no info).
      */
     public void draw(Graphics2D g2, Rectangle2D area, ChartRenderingInfo info) {
-        draw(g2, area, null, info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Draws the chart on a Java 2D graphics device (such as the screen or a
-     * printer).  This method is the focal point of the entire JFreeChart 
+     * printer).  This method is the focal point of the entire JFreeChart
      * library.
      *
      * @param g2  the graphics device.
@@ -1027,93 +946,8 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *                (<code>null</code> permitted).
      * @param info  records info about the drawing (null means collect no info).
      */
-    public void draw(Graphics2D g2, Rectangle2D chartArea, Point2D anchor,
-                     ChartRenderingInfo info) {
-
-        notifyListeners(new ChartProgressEvent(this, this,
-                ChartProgressEvent.DRAWING_STARTED, 0));
-
-        EntityCollection entities = null;
-        // record the chart area, if info is requested...
-        if (info != null) {
-            info.clear();
-            info.setChartArea(chartArea);
-            entities = info.getEntityCollection();
-        }
-        if (entities != null) {
-            entities.add(new JFreeChartEntity((Rectangle2D) chartArea.clone(),
-                    this));
-        }
-
-        // ensure no drawing occurs outside chart area...
-        Shape savedClip = g2.getClip();
-        g2.clip(chartArea);
-
-        g2.addRenderingHints(this.renderingHints);
-
-        // draw the chart background...
-        if (this.backgroundPainter != null) {
-            this.backgroundPainter.draw(g2, chartArea);
-        }
-
-        if (this.backgroundImage != null) {
-            Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                    this.backgroundImageAlpha));
-            Rectangle2D dest = new Rectangle2D.Double(0.0, 0.0,
-                    this.backgroundImage.getWidth(null),
-                    this.backgroundImage.getHeight(null));
-            Align.align(dest, chartArea, this.backgroundImageAlignment);
-            g2.drawImage(this.backgroundImage, (int) dest.getX(),
-                    (int) dest.getY(), (int) dest.getWidth(),
-                    (int) dest.getHeight(), null);
-            g2.setComposite(originalComposite);
-        }
-
-        if (this.borderPainter != null) {
-            this.borderPainter.draw(g2, chartArea);
-        }
-
-        // draw the title and subtitles...
-        Rectangle2D nonTitleArea = new Rectangle2D.Double();
-        nonTitleArea.setRect(chartArea);
-        this.padding.trim(nonTitleArea);
-
-        if (this.title != null && this.title.isVisible()) {
-            EntityCollection e = drawTitle(this.title, g2, nonTitleArea,
-                    (entities != null));
-            if (e != null && entities != null) {
-                entities.addAll(e);
-            }
-        }
-
-        // the legend is the first item drawn that requires a lookup of 
-        // series or item colors for the chart, and it is drawn as a chart
-        // title...
-
-        for (Title currentTitle : this.subtitles) {
-            if (currentTitle.isVisible()) {
-                EntityCollection e = drawTitle(currentTitle, g2, nonTitleArea,
-                        (entities != null));
-                if (e != null && entities != null) {
-                    entities.addAll(e);
-                }
-            }
-        }
-
-        Rectangle2D plotArea = nonTitleArea;
-
-        // draw the plot (axes and data visualisation)
-        PlotRenderingInfo plotInfo = null;
-        if (info != null) {
-            plotInfo = info.getPlotInfo();
-        }
-        this.plot.draw(g2, plotArea, anchor, null, plotInfo);
-
-        g2.setClip(savedClip);
-
-        notifyListeners(new ChartProgressEvent(this, this,
-                ChartProgressEvent.DRAWING_FINISHED, 100));
+    public void draw(Graphics2D g2, Rectangle2D chartArea, Point2D anchor, ChartRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1126,32 +960,24 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *
      * @return A rectangle.
      */
-    private Rectangle2D createAlignedRectangle2D(Size2D dimensions,
-            Rectangle2D frame, HorizontalAlignment hAlign,
-            VerticalAlignment vAlign) {
+    private Rectangle2D createAlignedRectangle2D(Size2D dimensions, Rectangle2D frame, HorizontalAlignment hAlign, VerticalAlignment vAlign) {
         double x = Double.NaN;
         double y = Double.NaN;
         if (hAlign == HorizontalAlignment.LEFT) {
             x = frame.getX();
-        }
-        else if (hAlign == HorizontalAlignment.CENTER) {
+        } else if (hAlign == HorizontalAlignment.CENTER) {
             x = frame.getCenterX() - (dimensions.width / 2.0);
-        }
-        else if (hAlign == HorizontalAlignment.RIGHT) {
+        } else if (hAlign == HorizontalAlignment.RIGHT) {
             x = frame.getMaxX() - dimensions.width;
         }
         if (vAlign == VerticalAlignment.TOP) {
             y = frame.getY();
-        }
-        else if (vAlign == VerticalAlignment.CENTER) {
+        } else if (vAlign == VerticalAlignment.CENTER) {
             y = frame.getCenterY() - (dimensions.height / 2.0);
-        }
-        else if (vAlign == VerticalAlignment.BOTTOM) {
+        } else if (vAlign == VerticalAlignment.BOTTOM) {
             y = frame.getMaxY() - dimensions.height;
         }
-
-        return new Rectangle2D.Double(x, y, dimensions.width,
-                dimensions.height);
+        return new Rectangle2D.Double(x, y, dimensions.width, dimensions.height);
     }
 
     /**
@@ -1168,70 +994,8 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *
      * @return An entity collection for the title (possibly <code>null</code>).
      */
-    protected EntityCollection drawTitle(Title t, Graphics2D g2,
-                                         Rectangle2D area, boolean entities) {
-
-        ParamChecks.nullNotPermitted(t, "t");
-        ParamChecks.nullNotPermitted(area, "area");
-        Rectangle2D titleArea;
-        RectangleEdge position = t.getPosition();
-        double ww = area.getWidth();
-        if (ww <= 0.0) {
-            return null;
-        }
-        double hh = area.getHeight();
-        if (hh <= 0.0) {
-            return null;
-        }
-        RectangleConstraint constraint = new RectangleConstraint(ww,
-                new Range(0.0, ww), LengthConstraintType.RANGE, hh,
-                new Range(0.0, hh), LengthConstraintType.RANGE);
-        Object retValue;
-        BlockParams p = new BlockParams();
-        p.setGenerateEntities(entities);
-        if (position == RectangleEdge.TOP) {
-            Size2D size = t.arrange(g2, constraint);
-            titleArea = createAlignedRectangle2D(size, area,
-                    t.getHorizontalAlignment(), VerticalAlignment.TOP);
-            retValue = t.draw(g2, titleArea, p);
-            area.setRect(area.getX(), Math.min(area.getY() + size.height,
-                    area.getMaxY()), area.getWidth(), Math.max(area.getHeight()
-                    - size.height, 0));
-        }
-        else if (position == RectangleEdge.BOTTOM) {
-            Size2D size = t.arrange(g2, constraint);
-            titleArea = createAlignedRectangle2D(size, area,
-                    t.getHorizontalAlignment(), VerticalAlignment.BOTTOM);
-            retValue = t.draw(g2, titleArea, p);
-            area.setRect(area.getX(), area.getY(), area.getWidth(),
-                    area.getHeight() - size.height);
-        }
-        else if (position == RectangleEdge.RIGHT) {
-            Size2D size = t.arrange(g2, constraint);
-            titleArea = createAlignedRectangle2D(size, area,
-                    HorizontalAlignment.RIGHT, t.getVerticalAlignment());
-            retValue = t.draw(g2, titleArea, p);
-            area.setRect(area.getX(), area.getY(), area.getWidth()
-                    - size.width, area.getHeight());
-        }
-
-        else if (position == RectangleEdge.LEFT) {
-            Size2D size = t.arrange(g2, constraint);
-            titleArea = createAlignedRectangle2D(size, area,
-                    HorizontalAlignment.LEFT, t.getVerticalAlignment());
-            retValue = t.draw(g2, titleArea, p);
-            area.setRect(area.getX() + size.width, area.getY(), area.getWidth()
-                    - size.width, area.getHeight());
-        }
-        else {
-            throw new RuntimeException("Unrecognised title position.");
-        }
-        EntityCollection result = null;
-        if (retValue instanceof EntityBlockResult) {
-            EntityBlockResult ebr = (EntityBlockResult) retValue;
-            result = ebr.getEntityCollection();
-        }
-        return result;
+    protected EntityCollection drawTitle(Title t, Graphics2D g2, Rectangle2D area, boolean entities) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1243,7 +1007,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @return A buffered image.
      */
     public BufferedImage createBufferedImage(int width, int height) {
-        return createBufferedImage(width, height, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1256,10 +1020,8 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *
      * @return A buffered image.
      */
-    public BufferedImage createBufferedImage(int width, int height,
-                                             ChartRenderingInfo info) {
-        return createBufferedImage(width, height, BufferedImage.TYPE_INT_ARGB,
-                info);
+    public BufferedImage createBufferedImage(int width, int height, ChartRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1273,14 +1035,8 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *
      * @return A buffered image.
      */
-    public BufferedImage createBufferedImage(int width, int height,
-                                             int imageType,
-                                             ChartRenderingInfo info) {
-        BufferedImage image = new BufferedImage(width, height, imageType);
-        Graphics2D g2 = image.createGraphics();
-        draw(g2, new Rectangle2D.Double(0, 0, width, height), null, info);
-        g2.dispose();
-        return image;
+    public BufferedImage createBufferedImage(int width, int height, int imageType, ChartRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1297,24 +1053,8 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *
      * @return A buffered image.
      */
-    public BufferedImage createBufferedImage(int imageWidth,
-                                             int imageHeight,
-                                             double drawWidth,
-                                             double drawHeight,
-                                             ChartRenderingInfo info) {
-
-        BufferedImage image = new BufferedImage(imageWidth, imageHeight,
-                BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2 = image.createGraphics();
-        double scaleX = imageWidth / drawWidth;
-        double scaleY = imageHeight / drawHeight;
-        AffineTransform st = AffineTransform.getScaleInstance(scaleX, scaleY);
-        g2.transform(st);
-        draw(g2, new Rectangle2D.Double(0, 0, drawWidth, drawHeight), null,
-                info);
-        g2.dispose();
-        return image;
-
+    public BufferedImage createBufferedImage(int imageWidth, int imageHeight, double drawWidth, double drawHeight, ChartRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1330,11 +1070,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *              (<code>null</code> not permitted).
      */
     public void handleClick(int x, int y, ChartRenderingInfo info) {
-
-        // pass the click on to the plot...
-        // rely on the plot to post a plot change event and redraw the chart...
-        this.plot.handleClick(x, y, info.getPlotInfo());
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1345,8 +1081,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #removeChangeListener(ChartChangeListener)
      */
     public void addChangeListener(ChartChangeListener listener) {
-        ParamChecks.nullNotPermitted(listener, "listener");
-        this.changeListeners.add(ChartChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1357,8 +1092,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #addChangeListener(ChartChangeListener)
      */
     public void removeChangeListener(ChartChangeListener listener) {
-        ParamChecks.nullNotPermitted(listener, "listener");
-        this.changeListeners.remove(ChartChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1367,8 +1101,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * This method is for convenience only.
      */
     public void fireChartChanged() {
-        ChartChangeEvent event = new ChartChangeEvent(this);
-        notifyListeners(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1378,15 +1111,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *               notification.
      */
     protected void notifyListeners(ChartChangeEvent event) {
-        if (this.notify) {
-            Object[] listeners = this.changeListeners.getListenerList();
-            for (int i = listeners.length - 2; i >= 0; i -= 2) {
-                if (listeners[i] == ChartChangeListener.class) {
-                    ((ChartChangeListener) listeners[i + 1]).chartChanged(
-                            event);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1398,7 +1123,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #removeProgressListener(ChartProgressListener)
      */
     public void addProgressListener(ChartProgressListener listener) {
-        this.progressListeners.add(ChartProgressListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1409,7 +1134,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @see #addProgressListener(ChartProgressListener)
      */
     public void removeProgressListener(ChartProgressListener listener) {
-        this.progressListeners.remove(ChartProgressListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1419,14 +1144,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      *               notification.
      */
     protected void notifyListeners(ChartProgressEvent event) {
-
-        Object[] listeners = this.progressListeners.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == ChartProgressListener.class) {
-                ((ChartProgressListener) listeners[i + 1]).chartProgress(event);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1437,8 +1155,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      */
     @Override
     public void titleChanged(TitleChangeEvent event) {
-        event.setChart(this);
-        notifyListeners(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1449,8 +1166,7 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      */
     @Override
     public void plotChanged(PlotChangeEvent event) {
-        event.setChart(this);
-        notifyListeners(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1462,51 +1178,8 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof JFreeChart)) {
-            return false;
-        }
-        JFreeChart that = (JFreeChart) obj;
-        if (!this.renderingHints.equals(that.renderingHints)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.borderPainter, that.borderPainter)) {
-            return false;
-        }
-        if (!this.padding.equals(that.padding)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.title, that.title)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.subtitles, that.subtitles)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.plot, that.plot)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundPainter, 
-                that.backgroundPainter)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundImage,
-                that.backgroundImage)) {
-            return false;
-        }
-        if (this.backgroundImageAlignment != that.backgroundImageAlignment) {
-            return false;
-        }
-        if (this.backgroundImageAlpha != that.backgroundImageAlpha) {
-            return false;
-        }
-        if (this.notify != that.notify) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Provides serialization support.
@@ -1516,22 +1189,16 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream) throws IOException, 
-            ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.progressListeners = new EventListenerList();
         this.changeListeners = new EventListenerList();
-        this.renderingHints = new RenderingHints(
-                RenderingHints.KEY_ANTIALIASING,
-                RenderingHints.VALUE_ANTIALIAS_ON);
-        this.renderingHints.put(RenderingHints.KEY_STROKE_CONTROL,
-                RenderingHints.VALUE_STROKE_PURE);
-
+        this.renderingHints = new RenderingHints(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        this.renderingHints.put(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
         // register as a listener with sub-components...
         if (this.title != null) {
             this.title.addChangeListener(this);
         }
-
         for (int i = 0; i < getSubtitleCount(); i++) {
             getSubtitle(i).addChangeListener(this);
         }
@@ -1548,29 +1215,6 @@ public class JFreeChart implements Drawable, TitleChangeListener,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        JFreeChart chart = (JFreeChart) super.clone();
-
-        chart.renderingHints = (RenderingHints) this.renderingHints.clone();
-        if (this.title != null) {
-            chart.title = (TextTitle) this.title.clone();
-            chart.title.addChangeListener(chart);
-        }
-
-        chart.subtitles = new ArrayList<Title>();
-        for (int i = 0; i < getSubtitleCount(); i++) {
-            Title subtitle = (Title) getSubtitle(i).clone();
-            chart.subtitles.add(subtitle);
-            subtitle.addChangeListener(chart);
-        }
-
-        if (this.plot != null) {
-            chart.plot = (Plot) this.plot.clone();
-            chart.plot.addChangeListener(chart);
-        }
-
-        chart.progressListeners = new EventListenerList();
-        chart.changeListeners = new EventListenerList();
-        return chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

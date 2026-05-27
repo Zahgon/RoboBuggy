@@ -54,11 +54,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.KeyedObjects2D;
@@ -71,16 +69,21 @@ import org.jfree.data.general.DatasetChangeEvent;
  * A convenience class that provides a default implementation of the
  * {@link BoxAndWhiskerCategoryDataset} interface.
  */
-public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
-        implements BoxAndWhiskerCategoryDataset, RangeInfo, PublicCloneable {
+public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset implements BoxAndWhiskerCategoryDataset, RangeInfo, PublicCloneable {
 
-    /** Storage for the data. */
+    /**
+     * Storage for the data.
+     */
     protected KeyedObjects2D data;
 
-    /** The minimum range value. */
+    /**
+     * The minimum range value.
+     */
     private double minimumRangeValue;
 
-    /** The row index for the cell that the minimum range value comes from. */
+    /**
+     * The row index for the cell that the minimum range value comes from.
+     */
     private int minimumRangeValueRow;
 
     /**
@@ -88,10 +91,14 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     private int minimumRangeValueColumn;
 
-    /** The maximum range value. */
+    /**
+     * The maximum range value.
+     */
     private double maximumRangeValue;
 
-    /** The row index for the cell that the maximum range value comes from. */
+    /**
+     * The row index for the cell that the maximum range value comes from.
+     */
     private int maximumRangeValueRow;
 
     /**
@@ -124,9 +131,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @see #add(BoxAndWhiskerItem, Comparable, Comparable)
      */
     public void add(List<Number> list, Comparable rowKey, Comparable columnKey) {
-        BoxAndWhiskerItem item = BoxAndWhiskerCalculator
-                .calculateBoxAndWhiskerStatistics(list);
-        add(item, rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,55 +144,8 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      *
      * @see #add(List, Comparable, Comparable)
      */
-    public void add(BoxAndWhiskerItem item, Comparable rowKey,
-            Comparable columnKey) {
-
-        this.data.addObject(item, rowKey, columnKey);
-
-        // update cached min and max values
-        int r = this.data.getRowIndex(rowKey);
-        int c = this.data.getColumnIndex(columnKey);
-        if ((this.maximumRangeValueRow == r && this.maximumRangeValueColumn
-                == c) || (this.minimumRangeValueRow == r
-                && this.minimumRangeValueColumn == c))  {
-            updateBounds();
-        }
-        else {
-
-            double minval = Double.NaN;
-            if (item.getMinOutlier() != null) {
-                minval = item.getMinOutlier().doubleValue();
-            }
-            double maxval = Double.NaN;
-            if (item.getMaxOutlier() != null) {
-                maxval = item.getMaxOutlier().doubleValue();
-            }
-
-            if (Double.isNaN(this.maximumRangeValue)) {
-                this.maximumRangeValue = maxval;
-                this.maximumRangeValueRow = r;
-                this.maximumRangeValueColumn = c;
-            }
-            else if (maxval > this.maximumRangeValue) {
-                this.maximumRangeValue = maxval;
-                this.maximumRangeValueRow = r;
-                this.maximumRangeValueColumn = c;
-            }
-
-            if (Double.isNaN(this.minimumRangeValue)) {
-                this.minimumRangeValue = minval;
-                this.minimumRangeValueRow = r;
-                this.minimumRangeValueColumn = c;
-            }
-            else if (minval < this.minimumRangeValue) {
-                this.minimumRangeValue = minval;
-                this.minimumRangeValueRow = r;
-                this.minimumRangeValueColumn = c;
-            }
-        }
-
-        fireDatasetChanged();
-
+    public void add(BoxAndWhiskerItem item, Comparable rowKey, Comparable columnKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,20 +160,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void remove(Comparable rowKey, Comparable columnKey) {
-        // defer null argument checks
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        this.data.removeObject(rowKey, columnKey);
-
-        // if this cell held a maximum and/or minimum value, we'll need to
-        // update the cached bounds...
-        if ((this.maximumRangeValueRow == r && this.maximumRangeValueColumn
-                == c) || (this.minimumRangeValueRow == r
-                && this.minimumRangeValueColumn == c))  {
-            updateBounds();
-        }
-
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,9 +174,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeRow(int rowIndex) {
-        this.data.removeRow(rowIndex);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,9 +188,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeRow(Comparable rowKey) {
-        this.data.removeRow(rowKey);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,9 +202,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeColumn(int columnIndex) {
-        this.data.removeColumn(columnIndex);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,9 +216,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void removeColumn(Comparable columnKey) {
-        this.data.removeColumn(columnKey);
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -289,9 +226,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @since 1.0.7
      */
     public void clear() {
-        this.data.clear();
-        updateBounds();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,7 +238,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      * @return The item.
      */
     public BoxAndWhiskerItem getItem(int row, int column) {
-        return (BoxAndWhiskerItem) this.data.getObject(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,7 +254,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(int row, int column) {
-        return getMedianValue(row, column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,7 +270,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(Comparable rowKey, Comparable columnKey) {
-        return getMedianValue(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,15 +285,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMeanValue(int row, int column) {
-
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(row,
-                column);
-        if (item != null) {
-            result = item.getMean();
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,13 +300,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMeanValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getMean();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,13 +315,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMedianValue(int row, int column) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(row,
-                column);
-        if (item != null) {
-            result = item.getMedian();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -415,13 +330,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMedianValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getMedian();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -436,13 +345,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getQ1Value(int row, int column) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                row, column);
-        if (item != null) {
-            result = item.getQ1();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -457,13 +360,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getQ1Value(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getQ1();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,13 +375,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getQ3Value(int row, int column) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                row, column);
-        if (item != null) {
-            result = item.getQ3();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -499,13 +390,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getQ3Value(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getQ3();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,7 +404,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnIndex(Comparable key) {
-        return this.data.getColumnIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -533,7 +418,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getColumnKey(int column) {
-        return this.data.getColumnKey(column);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -545,7 +430,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getColumnKeys() {
-        return this.data.getColumnKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -559,8 +444,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowIndex(Comparable key) {
-        // defer null argument check
-        return this.data.getRowIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,7 +458,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getRowKey(int row) {
-        return this.data.getRowKey(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -586,7 +470,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getRowKeys() {
-        return this.data.getRowKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,7 +482,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowCount() {
-        return this.data.getRowCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -610,7 +494,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnCount() {
-        return this.data.getColumnCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -625,7 +509,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public double getRangeLowerBound(boolean includeInterval) {
-        return this.minimumRangeValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -640,7 +524,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public double getRangeUpperBound(boolean includeInterval) {
-        return this.maximumRangeValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -653,7 +537,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Range getRangeBounds(boolean includeInterval) {
-        return new Range(this.minimumRangeValue, this.maximumRangeValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -668,13 +552,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMinRegularValue(int row, int column) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                row, column);
-        if (item != null) {
-            result = item.getMinRegularValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -689,13 +567,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMinRegularValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getMinRegularValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -710,13 +582,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMaxRegularValue(int row, int column) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                row, column);
-        if (item != null) {
-            result = item.getMaxRegularValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -731,13 +597,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMaxRegularValue(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getMaxRegularValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -752,13 +612,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMinOutlier(int row, int column) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                row, column);
-        if (item != null) {
-            result = item.getMinOutlier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -773,13 +627,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMinOutlier(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getMinOutlier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -794,13 +642,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMaxOutlier(int row, int column) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                row, column);
-        if (item != null) {
-            result = item.getMaxOutlier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -815,13 +657,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getMaxOutlier(Comparable rowKey, Comparable columnKey) {
-        Number result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getMaxOutlier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -836,13 +672,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Number> getOutliers(int row, int column) {
-        List<Number> result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                row, column);
-        if (item != null) {
-            result = item.getOutliers();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -857,13 +687,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Number> getOutliers(Comparable rowKey, Comparable columnKey) {
-        List<Number> result = null;
-        BoxAndWhiskerItem item = (BoxAndWhiskerItem) this.data.getObject(
-                rowKey, columnKey);
-        if (item != null) {
-            result = item.getOutliers();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -887,8 +711,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
                     if (min != null) {
                         double minv = min.doubleValue();
                         if (!Double.isNaN(minv)) {
-                            if (minv < this.minimumRangeValue || Double.isNaN(
-                                    this.minimumRangeValue)) {
+                            if (minv < this.minimumRangeValue || Double.isNaN(this.minimumRangeValue)) {
                                 this.minimumRangeValue = minv;
                                 this.minimumRangeValueRow = r;
                                 this.minimumRangeValueColumn = c;
@@ -899,8 +722,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
                     if (max != null) {
                         double maxv = max.doubleValue();
                         if (!Double.isNaN(maxv)) {
-                            if (maxv > this.maximumRangeValue || Double.isNaN(
-                                    this.maximumRangeValue)) {
+                            if (maxv > this.maximumRangeValue || Double.isNaN(this.maximumRangeValue)) {
                                 this.maximumRangeValue = maxv;
                                 this.maximumRangeValueRow = r;
                                 this.maximumRangeValueColumn = c;
@@ -921,15 +743,7 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof DefaultBoxAndWhiskerCategoryDataset) {
-            DefaultBoxAndWhiskerCategoryDataset dataset
-                    = (DefaultBoxAndWhiskerCategoryDataset) obj;
-            return ObjectUtils.equal(this.data, dataset.data);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -941,10 +755,6 @@ public class DefaultBoxAndWhiskerCategoryDataset extends AbstractDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultBoxAndWhiskerCategoryDataset clone
-                = (DefaultBoxAndWhiskerCategoryDataset) super.clone();
-        clone.data = (KeyedObjects2D) this.data.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

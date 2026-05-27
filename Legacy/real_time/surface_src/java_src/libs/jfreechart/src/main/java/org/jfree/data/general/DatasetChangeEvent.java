@@ -44,7 +44,6 @@
  * 05-Oct-2004 : Minor Javadoc updates (DG);
  *
  */
-
 package org.jfree.data.general;
 
 /**
@@ -80,7 +79,6 @@ public class DatasetChangeEvent extends java.util.EventObject {
      * @return The dataset (possibly <code>null</code>).
      */
     public Dataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

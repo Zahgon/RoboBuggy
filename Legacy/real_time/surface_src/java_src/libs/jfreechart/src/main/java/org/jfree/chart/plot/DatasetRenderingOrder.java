@@ -39,7 +39,6 @@
  * 21-Nov-2007 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 /**
@@ -54,14 +53,15 @@ public enum DatasetRenderingOrder {
      * of datasets.
      */
     FORWARD("DatasetRenderingOrder.FORWARD"),
-
     /**
      * Render datasets in the order N-1, N-2, ..., 2, 1, 0, where N is the
      * number of datasets.
      */
     REVERSE("DatasetRenderingOrder.REVERSE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -80,7 +80,6 @@ public enum DatasetRenderingOrder {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

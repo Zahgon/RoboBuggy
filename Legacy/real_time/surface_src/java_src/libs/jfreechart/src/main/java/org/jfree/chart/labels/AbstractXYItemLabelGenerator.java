@@ -52,7 +52,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
@@ -60,7 +59,6 @@ import java.text.DateFormat;
 import java.text.MessageFormat;
 import java.text.NumberFormat;
 import java.util.Date;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.xy.XYDataset;
@@ -70,33 +68,46 @@ import org.jfree.data.xy.XYDataset;
  */
 public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 5869744396278660636L;
 
-    /** The item label format string. */
+    /**
+     * The item label format string.
+     */
     private String formatString;
 
-    /** A number formatter for the x value. */
+    /**
+     * A number formatter for the x value.
+     */
     private NumberFormat xFormat;
 
-    /** A date formatter for the x value. */
+    /**
+     * A date formatter for the x value.
+     */
     private DateFormat xDateFormat;
 
-    /** A formatter for the y value. */
+    /**
+     * A formatter for the y value.
+     */
     private NumberFormat yFormat;
 
-    /** A date formatter for the y value. */
+    /**
+     * A date formatter for the y value.
+     */
     private DateFormat yDateFormat;
 
-    /** The string used to represent 'null' for the y-value. */
+    /**
+     * The string used to represent 'null' for the y-value.
+     */
     private String nullYString = "null";
 
     /**
      * Creates an item label generator using default number formatters.
      */
     protected AbstractXYItemLabelGenerator() {
-        this("{2}", NumberFormat.getNumberInstance(),
-                NumberFormat.getNumberInstance());
+        this("{2}", NumberFormat.getNumberInstance(), NumberFormat.getNumberInstance());
     }
 
     /**
@@ -109,10 +120,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @param yFormat  the format object for the y values (<code>null</code>
      *                 not permitted).
      */
-    protected AbstractXYItemLabelGenerator(String formatString,
-                                           NumberFormat xFormat,
-                                           NumberFormat yFormat) {
-
+    protected AbstractXYItemLabelGenerator(String formatString, NumberFormat xFormat, NumberFormat yFormat) {
         if (formatString == null) {
             throw new IllegalArgumentException("Null 'formatString' argument.");
         }
@@ -125,7 +133,6 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
         this.formatString = formatString;
         this.xFormat = xFormat;
         this.yFormat = yFormat;
-
     }
 
     /**
@@ -138,13 +145,9 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @param yFormat  the format object for the y values (<code>null</code>
      *                 not permitted).
      */
-    protected AbstractXYItemLabelGenerator(String formatString,
-                                           DateFormat xFormat,
-                                           NumberFormat yFormat) {
-
+    protected AbstractXYItemLabelGenerator(String formatString, DateFormat xFormat, NumberFormat yFormat) {
         this(formatString, NumberFormat.getInstance(), yFormat);
         this.xDateFormat = xFormat;
-
     }
 
     /**
@@ -161,9 +164,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      *
      * @since 1.0.4
      */
-    protected AbstractXYItemLabelGenerator(String formatString,
-            NumberFormat xFormat, DateFormat yFormat) {
-
+    protected AbstractXYItemLabelGenerator(String formatString, NumberFormat xFormat, DateFormat yFormat) {
         this(formatString, xFormat, NumberFormat.getInstance());
         this.yDateFormat = yFormat;
     }
@@ -178,15 +179,10 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @param yFormat  the format object for the y values (<code>null</code>
      *                 not permitted).
      */
-    protected AbstractXYItemLabelGenerator(String formatString,
-                                           DateFormat xFormat,
-                                           DateFormat yFormat) {
-
-        this(formatString, NumberFormat.getInstance(),
-                NumberFormat.getInstance());
+    protected AbstractXYItemLabelGenerator(String formatString, DateFormat xFormat, DateFormat yFormat) {
+        this(formatString, NumberFormat.getInstance(), NumberFormat.getInstance());
         this.xDateFormat = xFormat;
         this.yDateFormat = yFormat;
-
     }
 
     /**
@@ -196,7 +192,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @return The format string (never <code>null</code>).
      */
     public String getFormatString() {
-        return this.formatString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,7 +201,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @return The number formatter (possibly <code>null</code>).
      */
     public NumberFormat getXFormat() {
-        return this.xFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +210,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @return The date formatter (possibly <code>null</code>).
      */
     public DateFormat getXDateFormat() {
-        return this.xDateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,7 +219,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @return The number formatter (possibly <code>null</code>).
      */
     public NumberFormat getYFormat() {
-        return this.yFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +228,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @return The date formatter (possibly <code>null</code>).
      */
     public DateFormat getYDateFormat() {
-        return this.yDateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,8 +241,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @return The label (possibly <code>null</code>).
      */
     public String generateLabelString(XYDataset dataset, int series, int item) {
-        Object[] items = createItemArray(dataset, series, item);
-        return MessageFormat.format(this.formatString, items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,7 +252,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @since 1.0.10
      */
     public String getNullYString() {
-        return this.nullYString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,32 +266,8 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      * @return An array of three items from the dataset formatted as
      *         <code>String</code> objects (never <code>null</code>).
      */
-    protected Object[] createItemArray(XYDataset dataset, int series,
-                                       int item) {
-        Object[] result = new Object[3];
-        result[0] = dataset.getSeriesKey(series).toString();
-
-        double x = dataset.getXValue(series, item);
-        if (this.xDateFormat != null) {
-            result[1] = this.xDateFormat.format(new Date((long) x));
-        }
-        else {
-            result[1] = this.xFormat.format(x);
-        }
-
-        double y = dataset.getYValue(series, item);
-        if (Double.isNaN(y) && dataset.getY(series, item) == null) {
-            result[2] = this.nullYString;
-        }
-        else {
-            if (this.yDateFormat != null) {
-                result[2] = this.yDateFormat.format(new Date((long) y));
-            }
-            else {
-                result[2] = this.yFormat.format(y);
-            }
-        }
-        return result;
+    protected Object[] createItemArray(XYDataset dataset, int series, int item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,32 +279,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractXYItemLabelGenerator)) {
-            return false;
-        }
-        AbstractXYItemLabelGenerator that = (AbstractXYItemLabelGenerator) obj;
-        if (!this.formatString.equals(that.formatString)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.xFormat, that.xFormat)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.xDateFormat, that.xDateFormat)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.yFormat, that.yFormat)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.yDateFormat, that.yDateFormat)) {
-            return false;
-        }
-        if (!this.nullYString.equals(that.nullYString)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -343,13 +289,7 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 127;
-        result = HashUtils.hashCode(result, this.formatString);
-        result = HashUtils.hashCode(result, this.xFormat);
-        result = HashUtils.hashCode(result, this.xDateFormat);
-        result = HashUtils.hashCode(result, this.yFormat);
-        result = HashUtils.hashCode(result, this.yDateFormat);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,21 +301,6 @@ public class AbstractXYItemLabelGenerator implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractXYItemLabelGenerator clone
-                = (AbstractXYItemLabelGenerator) super.clone();
-        if (this.xFormat != null) {
-            clone.xFormat = (NumberFormat) this.xFormat.clone();
-        }
-        if (this.yFormat != null) {
-            clone.yFormat = (NumberFormat) this.yFormat.clone();
-        }
-        if (this.xDateFormat != null) {
-            clone.xDateFormat = (DateFormat) this.xDateFormat.clone();
-        }
-        if (this.yDateFormat != null) {
-            clone.yDateFormat = (DateFormat) this.yDateFormat.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

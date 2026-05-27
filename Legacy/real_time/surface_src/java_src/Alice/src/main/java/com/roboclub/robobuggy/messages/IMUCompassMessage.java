@@ -30,7 +30,6 @@ public class IMUCompassMessage extends BaseMessage {
      * @return the compassHeading value of the {@link IMUCompassMessage}
      */
     public double getCompassHeading() {
-        return this.compassHeading;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

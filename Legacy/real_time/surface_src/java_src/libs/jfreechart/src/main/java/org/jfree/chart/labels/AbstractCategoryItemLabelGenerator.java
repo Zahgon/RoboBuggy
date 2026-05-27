@@ -43,14 +43,12 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.text.MessageFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -62,10 +60,11 @@ import org.jfree.data.category.CategoryDataset;
  * can be assigned to a
  * {@link org.jfree.chart.renderer.category.CategoryItemRenderer}.
  */
-public abstract class AbstractCategoryItemLabelGenerator
-        implements PublicCloneable, Cloneable, Serializable {
+public abstract class AbstractCategoryItemLabelGenerator implements PublicCloneable, Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7108591260223293197L;
 
     /**
@@ -75,7 +74,9 @@ public abstract class AbstractCategoryItemLabelGenerator
      */
     private String labelFormat;
 
-    /** The string used to represent a null value. */
+    /**
+     * The string used to represent a null value.
+     */
     private String nullValueString;
 
     /**
@@ -103,8 +104,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      *                     permitted).
      * @param formatter  the number formatter (<code>null</code> not permitted).
      */
-    protected AbstractCategoryItemLabelGenerator(String labelFormat,
-                                                 NumberFormat formatter) {
+    protected AbstractCategoryItemLabelGenerator(String labelFormat, NumberFormat formatter) {
         this(labelFormat, formatter, NumberFormat.getPercentInstance());
     }
 
@@ -119,8 +119,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      *
      * @since 1.0.2
      */
-    protected AbstractCategoryItemLabelGenerator(String labelFormat,
-            NumberFormat formatter, NumberFormat percentFormatter) {
+    protected AbstractCategoryItemLabelGenerator(String labelFormat, NumberFormat formatter, NumberFormat percentFormatter) {
         if (labelFormat == null) {
             throw new IllegalArgumentException("Null 'labelFormat' argument.");
         }
@@ -128,8 +127,7 @@ public abstract class AbstractCategoryItemLabelGenerator
             throw new IllegalArgumentException("Null 'formatter' argument.");
         }
         if (percentFormatter == null) {
-            throw new IllegalArgumentException(
-                    "Null 'percentFormatter' argument.");
+            throw new IllegalArgumentException("Null 'percentFormatter' argument.");
         }
         this.labelFormat = labelFormat;
         this.numberFormat = formatter;
@@ -145,8 +143,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      *                     permitted).
      * @param formatter  the date formatter (<code>null</code> not permitted).
      */
-    protected AbstractCategoryItemLabelGenerator(String labelFormat,
-                                                 DateFormat formatter) {
+    protected AbstractCategoryItemLabelGenerator(String labelFormat, DateFormat formatter) {
         if (labelFormat == null) {
             throw new IllegalArgumentException("Null 'labelFormat' argument.");
         }
@@ -169,7 +166,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      * @return The label.
      */
     public String generateRowLabel(CategoryDataset dataset, int row) {
-        return dataset.getRowKey(row).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +178,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      * @return The label.
      */
     public String generateColumnLabel(CategoryDataset dataset, int column) {
-        return dataset.getColumnKey(column).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,7 +187,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      * @return The label format string (never <code>null</code>).
      */
     public String getLabelFormat() {
-        return this.labelFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,7 +196,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      * @return The number formatter (possibly <code>null</code>).
      */
     public NumberFormat getNumberFormat() {
-        return this.numberFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +205,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      * @return The date formatter (possibly <code>null</code>).
      */
     public DateFormat getDateFormat() {
-        return this.dateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,16 +217,8 @@ public abstract class AbstractCategoryItemLabelGenerator
      *
      * @return The label (possibly <code>null</code>).
      */
-    protected String generateLabelString(CategoryDataset dataset,
-                                         int row, int column) {
-        if (dataset == null) {
-            throw new IllegalArgumentException("Null 'dataset' argument.");
-        }
-        String result = null;
-        Object[] items = createItemArray(dataset, row, column);
-        result = MessageFormat.format(this.labelFormat, items);
-        return result;
-
+    protected String generateLabelString(CategoryDataset dataset, int row, int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,30 +231,8 @@ public abstract class AbstractCategoryItemLabelGenerator
      *
      * @return The items (never <code>null</code>).
      */
-    protected Object[] createItemArray(CategoryDataset dataset,
-                                       int row, int column) {
-        Object[] result = new Object[4];
-        result[0] = dataset.getRowKey(row).toString();
-        result[1] = dataset.getColumnKey(column).toString();
-        Number value = dataset.getValue(row, column);
-        if (value != null) {
-            if (this.numberFormat != null) {
-                result[2] = this.numberFormat.format(value);
-            }
-            else if (this.dateFormat != null) {
-                result[2] = this.dateFormat.format(value);
-            }
-        }
-        else {
-            result[2] = this.nullValueString;
-        }
-        if (value != null) {
-            double total = DataUtilities.calculateColumnTotal(dataset, column);
-            double percent = value.doubleValue() / total;
-            result[3] = this.percentFormat.format(percent);
-        }
-
-        return result;
+    protected Object[] createItemArray(CategoryDataset dataset, int row, int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,25 +244,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractCategoryItemLabelGenerator)) {
-            return false;
-        }
-
-        AbstractCategoryItemLabelGenerator that
-            = (AbstractCategoryItemLabelGenerator) obj;
-        if (!this.labelFormat.equals(that.labelFormat)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.dateFormat, that.dateFormat)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.numberFormat, that.numberFormat)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,13 +254,7 @@ public abstract class AbstractCategoryItemLabelGenerator
      */
     @Override
     public int hashCode() {
-        int result = 127;
-        result = HashUtils.hashCode(result, this.labelFormat);
-        result = HashUtils.hashCode(result, this.nullValueString);
-        result = HashUtils.hashCode(result, this.dateFormat);
-        result = HashUtils.hashCode(result, this.numberFormat);
-        result = HashUtils.hashCode(result, this.percentFormat);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -323,15 +266,6 @@ public abstract class AbstractCategoryItemLabelGenerator
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractCategoryItemLabelGenerator clone
-            = (AbstractCategoryItemLabelGenerator) super.clone();
-        if (this.numberFormat != null) {
-            clone.numberFormat = (NumberFormat) this.numberFormat.clone();
-        }
-        if (this.dateFormat != null) {
-            clone.dateFormat = (DateFormat) this.dateFormat.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

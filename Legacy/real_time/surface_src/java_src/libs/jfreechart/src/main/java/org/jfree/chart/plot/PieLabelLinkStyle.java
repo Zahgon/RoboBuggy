@@ -37,7 +37,6 @@
  * 31-Mar-2008 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 /**
@@ -48,16 +47,22 @@ package org.jfree.chart.plot;
  */
 public enum PieLabelLinkStyle {
 
-    /** STANDARD. */
-   STANDARD("PieLabelLinkStyle.STANDARD"),
+    /**
+     * STANDARD.
+     */
+    STANDARD("PieLabelLinkStyle.STANDARD"),
+    /**
+     * QUAD_CURVE.
+     */
+    QUAD_CURVE("PieLabelLinkStyle.QUAD_CURVE"),
+    /**
+     * CUBIC_CURVE.
+     */
+    CUBIC_CURVE("PieLabelLinkStyle.CUBIC_CURVE");
 
-    /** QUAD_CURVE. */
-   QUAD_CURVE("PieLabelLinkStyle.QUAD_CURVE"),
-
-    /** CUBIC_CURVE. */
-   CUBIC_CURVE("PieLabelLinkStyle.CUBIC_CURVE");
-
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -76,7 +81,6 @@ public enum PieLabelLinkStyle {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

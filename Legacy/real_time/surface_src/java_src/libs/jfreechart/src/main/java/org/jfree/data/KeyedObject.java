@@ -40,11 +40,9 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 
@@ -53,13 +51,19 @@ import org.jfree.chart.util.PublicCloneable;
  */
 public class KeyedObject implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2677930479256885863L;
 
-    /** The key. */
+    /**
+     * The key.
+     */
     private Comparable key;
 
-    /** The object. */
+    /**
+     * The object.
+     */
     private Object object;
 
     /**
@@ -79,7 +83,7 @@ public class KeyedObject implements Cloneable, PublicCloneable, Serializable {
      * @return The key.
      */
     public Comparable getKey() {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +92,7 @@ public class KeyedObject implements Cloneable, PublicCloneable, Serializable {
      * @return The object (possibly <code>null</code>).
      */
     public Object getObject() {
-        return this.object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +101,7 @@ public class KeyedObject implements Cloneable, PublicCloneable, Serializable {
      * @param object  the object (<code>null</code> permitted).
      */
     public void setObject(Object object) {
-        this.object = object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,12 +116,7 @@ public class KeyedObject implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        KeyedObject clone = (KeyedObject) super.clone();
-        if (this.object instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.object;
-            clone.object = pc.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,24 +128,6 @@ public class KeyedObject implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) {
-            return true;
-        }
-
-        if (!(obj instanceof KeyedObject)) {
-            return false;
-        }
-        KeyedObject that = (KeyedObject) obj;
-        if (!ObjectUtils.equal(this.key, that.key)) {
-            return false;
-        }
-
-        if (!ObjectUtils.equal(this.object, that.object)) {
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -58,13 +58,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.Range;
 import org.jfree.data.RangeInfo;
@@ -75,25 +73,36 @@ import org.jfree.data.xy.AbstractXYDataset;
  * A simple implementation of the {@link BoxAndWhiskerXYDataset} interface.
  * This dataset implementation can hold only one series.
  */
-public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
-            implements BoxAndWhiskerXYDataset, RangeInfo {
+public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset implements BoxAndWhiskerXYDataset, RangeInfo {
 
-    /** The series key. */
+    /**
+     * The series key.
+     */
     private Comparable seriesKey;
 
-    /** Storage for the dates. */
+    /**
+     * Storage for the dates.
+     */
     private List<Date> dates;
 
-    /** Storage for the box and whisker statistics. */
+    /**
+     * Storage for the box and whisker statistics.
+     */
     private List<BoxAndWhiskerItem> items;
 
-    /** The minimum range value. */
+    /**
+     * The minimum range value.
+     */
     private Number minimumRangeValue;
 
-    /** The maximum range value. */
+    /**
+     * The maximum range value.
+     */
     private Number maximumRangeValue;
 
-    /** The range of values. */
+    /**
+     * The range of values.
+     */
     private Range rangeBounds;
 
     /**
@@ -143,7 +152,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public double getOutlierCoefficient() {
-        return this.outlierCoefficient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +164,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      * @see #getOutlierCoefficient()
      */
     public void setOutlierCoefficient(double outlierCoefficient) {
-        this.outlierCoefficient = outlierCoefficient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +178,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public double getFaroutCoefficient() {
-        return this.faroutCoefficient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,15 +191,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      * @see #getFaroutCoefficient()
      */
     public void setFaroutCoefficient(double faroutCoefficient) {
-
-        if (faroutCoefficient > getOutlierCoefficient()) {
-            this.faroutCoefficient = faroutCoefficient;
-        }
-        else {
-            throw new IllegalArgumentException("Farout value must be greater "
-                + "than the outlier value, which is currently set at: ("
-                + getOutlierCoefficient() + ")");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +203,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +215,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return this.dates.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,29 +226,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      * @param item  the item (<code>null</code> not permitted).
      */
     public void add(Date date, BoxAndWhiskerItem item) {
-        this.dates.add(date);
-        this.items.add(item);
-        if (this.minimumRangeValue == null) {
-            this.minimumRangeValue = item.getMinRegularValue();
-        }
-        else {
-            if (item.getMinRegularValue().doubleValue()
-                    < this.minimumRangeValue.doubleValue()) {
-                this.minimumRangeValue = item.getMinRegularValue();
-            }
-        }
-        if (this.maximumRangeValue == null) {
-            this.maximumRangeValue = item.getMaxRegularValue();
-        }
-        else {
-            if (item.getMaxRegularValue().doubleValue()
-                    > this.maximumRangeValue.doubleValue()) {
-                this.maximumRangeValue = item.getMaxRegularValue();
-            }
-        }
-        this.rangeBounds = new Range(this.minimumRangeValue.doubleValue(),
-                this.maximumRangeValue.doubleValue());
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,7 +238,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Comparable getSeriesKey(int i) {
-        return this.seriesKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,7 +251,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      * @return The item.
      */
     public BoxAndWhiskerItem getItem(int series, int item) {
-        return this.items.get(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,7 +267,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return this.dates.get(item).getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,7 +281,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      * @return The x-value as a Date.
      */
     public Date getXDate(int series, int item) {
-        return this.dates.get(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,7 +297,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return getMeanValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,12 +310,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getMeanValue(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getMean();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,12 +323,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getMedianValue(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getMedian();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,12 +336,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getQ1Value(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getQ1();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,12 +349,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getQ3Value(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getQ3();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -403,12 +362,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getMinRegularValue(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getMinRegularValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -421,12 +375,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getMaxRegularValue(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getMaxRegularValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,12 +387,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getMinOutlier(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getMinOutlier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -457,12 +401,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getMaxOutlier(int series, int item) {
-        Number result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getMaxOutlier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -476,12 +415,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public List<Number> getOutliers(int series, int item) {
-        List<Number> result = null;
-        BoxAndWhiskerItem stats = this.items.get(item);
-        if (stats != null) {
-            result = stats.getOutliers();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,11 +428,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public double getRangeLowerBound(boolean includeInterval) {
-        double result = Double.NaN;
-        if (this.minimumRangeValue != null) {
-            result = this.minimumRangeValue.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -511,11 +441,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public double getRangeUpperBound(boolean includeInterval) {
-        double result = Double.NaN;
-        if (this.maximumRangeValue != null) {
-            result = this.maximumRangeValue.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,7 +454,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Range getRangeBounds(boolean includeInterval) {
-        return this.rangeBounds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -540,24 +466,7 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultBoxAndWhiskerXYDataset)) {
-            return false;
-        }
-        DefaultBoxAndWhiskerXYDataset that
-                = (DefaultBoxAndWhiskerXYDataset) obj;
-        if (!ObjectUtils.equal(this.seriesKey, that.seriesKey)) {
-            return false;
-        }
-        if (!this.dates.equals(that.dates)) {
-            return false;
-        }
-        if (!this.items.equals(that.items)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -569,11 +478,6 @@ public class DefaultBoxAndWhiskerXYDataset extends AbstractXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultBoxAndWhiskerXYDataset clone
-                = (DefaultBoxAndWhiskerXYDataset) super.clone();
-        clone.dates = new java.util.ArrayList<Date>(this.dates);
-        clone.items = new java.util.ArrayList<BoxAndWhiskerItem>(this.items);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

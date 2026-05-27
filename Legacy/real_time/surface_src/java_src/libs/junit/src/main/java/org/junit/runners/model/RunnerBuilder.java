@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import org.junit.internal.runners.ErrorReportingRunner;
 import org.junit.runner.Runner;
 
@@ -37,6 +36,7 @@ import org.junit.runner.Runner;
  * @since 4.5
  */
 public abstract class RunnerBuilder {
+
     private final Set<Class<?>> parents = new HashSet<Class<?>>();
 
     /**
@@ -55,22 +55,15 @@ public abstract class RunnerBuilder {
      * @return a Runner
      */
     public Runner safeRunnerForClass(Class<?> testClass) {
-        try {
-            return runnerForClass(testClass);
-        } catch (Throwable e) {
-            return new ErrorReportingRunner(testClass, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Class<?> addParent(Class<?> parent) throws InitializationError {
-        if (!parents.add(parent)) {
-            throw new InitializationError(String.format("class '%s' (possibly indirectly) contains itself as a SuiteClass", parent.getName()));
-        }
-        return parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void removeParent(Class<?> klass) {
-        parents.remove(klass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,20 +72,12 @@ public abstract class RunnerBuilder {
      * this builder will throw an exception if it is requested for another
      * runner for {@code parent} before this call completes.
      */
-    public List<Runner> runners(Class<?> parent, Class<?>[] children)
-            throws InitializationError {
-        addParent(parent);
-
-        try {
-            return runners(children);
-        } finally {
-            removeParent(parent);
-        }
+    public List<Runner> runners(Class<?> parent, Class<?>[] children) throws InitializationError {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public List<Runner> runners(Class<?> parent, List<Class<?>> children)
-            throws InitializationError {
-        return runners(parent, children.toArray(new Class<?>[0]));
+    public List<Runner> runners(Class<?> parent, List<Class<?>> children) throws InitializationError {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Runner> runners(Class<?>[] children) {

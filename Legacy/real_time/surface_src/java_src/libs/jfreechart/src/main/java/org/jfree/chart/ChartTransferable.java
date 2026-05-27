@@ -39,7 +39,6 @@
  *               class (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.Graphics2D;
@@ -58,17 +57,24 @@ import java.io.IOException;
  */
 public class ChartTransferable implements Transferable {
 
-    /** The data flavor. */
-    final DataFlavor imageFlavor = new DataFlavor(
-            "image/x-java-image; class=java.awt.Image", "Image");
+    /**
+     * The data flavor.
+     */
+    final DataFlavor imageFlavor = new DataFlavor("image/x-java-image; class=java.awt.Image", "Image");
 
-    /** The chart. */
+    /**
+     * The chart.
+     */
     private JFreeChart chart;
 
-    /** The width of the chart on the clipboard. */
+    /**
+     * The width of the chart on the clipboard.
+     */
     private int width;
 
-    /** The height of the chart on the clipboard. */
+    /**
+     * The height of the chart on the clipboard.
+     */
     private int height;
 
     /**
@@ -122,10 +128,8 @@ public class ChartTransferable implements Transferable {
      * @param height  the chart height.
      * @param cloneData  clone the dataset(s)?
      */
-    public ChartTransferable(JFreeChart chart, int width, int height,
-            boolean cloneData) {
-        this(chart, width, height, 0, 0, Integer.MAX_VALUE, Integer.MAX_VALUE,
-                true);
+    public ChartTransferable(JFreeChart chart, int width, int height, boolean cloneData) {
+        this(chart, width, height, 0, 0, Integer.MAX_VALUE, Integer.MAX_VALUE, true);
     }
 
     /**
@@ -144,17 +148,13 @@ public class ChartTransferable implements Transferable {
      *
      * @since 1.0.14
      */
-    public ChartTransferable(JFreeChart chart, int width, int height,
-            int minDrawW, int minDrawH, int maxDrawW, int maxDrawH,
-            boolean cloneData) {
-
+    public ChartTransferable(JFreeChart chart, int width, int height, int minDrawW, int minDrawH, int maxDrawW, int maxDrawH, boolean cloneData) {
         // we clone the chart because presumably there can be some delay
         // between putting this instance on the system clipboard and
         // actually having the getTransferData() method called...
         try {
             this.chart = (JFreeChart) chart.clone();
-        }
-        catch (CloneNotSupportedException e) {
+        } catch (CloneNotSupportedException e) {
             this.chart = chart;
         }
         // FIXME: we've cloned the chart, but the dataset(s) aren't cloned
@@ -174,7 +174,7 @@ public class ChartTransferable implements Transferable {
      */
     @Override
     public DataFlavor[] getTransferDataFlavors() {
-        return new DataFlavor[] {this.imageFlavor};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +186,7 @@ public class ChartTransferable implements Transferable {
      */
     @Override
     public boolean isDataFlavorSupported(DataFlavor flavor) {
-        return this.imageFlavor.equals(flavor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,17 +201,8 @@ public class ChartTransferable implements Transferable {
      * @throws java.io.IOException if there is an IO problem.
      */
     @Override
-    public Object getTransferData(DataFlavor flavor)
-            throws UnsupportedFlavorException, IOException {
-
-        if (this.imageFlavor.equals(flavor)) {
-            return createBufferedImage(this.chart, this.width, this.height,
-                    this.minDrawWidth, this.minDrawHeight, this.maxDrawWidth,
-                    this.maxDrawHeight);
-        }
-        else {
-            throw new UnsupportedFlavorException(flavor);
-        }
+    public Object getTransferData(DataFlavor flavor) throws UnsupportedFlavorException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,13 +220,9 @@ public class ChartTransferable implements Transferable {
      *
      * @since 1.0.14
      */
-    private BufferedImage createBufferedImage(JFreeChart chart, int w, int h,
-            int minDrawW, int minDrawH, int maxDrawW, int maxDrawH) {
-
-        BufferedImage image = new BufferedImage(w, h,
-                BufferedImage.TYPE_INT_ARGB);
+    private BufferedImage createBufferedImage(JFreeChart chart, int w, int h, int minDrawW, int minDrawH, int maxDrawW, int maxDrawH) {
+        BufferedImage image = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
-
         // work out if scaling is required...
         boolean scale = false;
         double drawWidth = w;
@@ -246,8 +233,7 @@ public class ChartTransferable implements Transferable {
             scaleX = drawWidth / minDrawW;
             drawWidth = minDrawW;
             scale = true;
-        }
-        else if (drawWidth > maxDrawW) {
+        } else if (drawWidth > maxDrawW) {
             scaleX = drawWidth / maxDrawW;
             drawWidth = maxDrawW;
             scale = true;
@@ -256,24 +242,18 @@ public class ChartTransferable implements Transferable {
             scaleY = drawHeight / minDrawH;
             drawHeight = minDrawH;
             scale = true;
-        }
-        else if (drawHeight > maxDrawH) {
+        } else if (drawHeight > maxDrawH) {
             scaleY = drawHeight / maxDrawH;
             drawHeight = maxDrawH;
             scale = true;
         }
-
-        Rectangle2D chartArea = new Rectangle2D.Double(0.0, 0.0, drawWidth,
-                drawHeight);
+        Rectangle2D chartArea = new Rectangle2D.Double(0.0, 0.0, drawWidth, drawHeight);
         if (scale) {
-            AffineTransform st = AffineTransform.getScaleInstance(scaleX,
-                    scaleY);
+            AffineTransform st = AffineTransform.getScaleInstance(scaleX, scaleY);
             g2.transform(st);
         }
         chart.draw(g2, chartArea, null, null);
         g2.dispose();
         return image;
-
     }
-
 }

@@ -54,13 +54,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.general;
 
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.chart.util.SortOrder;
 import org.jfree.data.DefaultKeyedValues;
@@ -70,13 +68,16 @@ import org.jfree.data.UnknownKeyException;
 /**
  * A default implementation of the {@link PieDataset} interface.
  */
-public class DefaultPieDataset extends AbstractDataset
-        implements PieDataset, Cloneable, PublicCloneable, Serializable {
+public class DefaultPieDataset extends AbstractDataset implements PieDataset, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2904745139106540618L;
 
-    /** Storage for the data. */
+    /**
+     * Storage for the data.
+     */
     private DefaultKeyedValues data;
 
     /**
@@ -109,7 +110,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public int getItemCount() {
-        return this.data.getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +121,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getKeys() {
-        return Collections.unmodifiableList(this.data.getKeys());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +137,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public Comparable getKey(int item) {
-        return this.data.getKey(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +152,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public int getIndex(Comparable key) {
-        return this.data.getIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,13 +164,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public Number getValue(int item) {
-
-        Number result = null;
-        if (getItemCount() > item) {
-            result = this.data.getValue(item);
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,10 +178,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public Number getValue(Comparable key) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        return this.data.getValue(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,8 +192,7 @@ public class DefaultPieDataset extends AbstractDataset
      *     <code>null</code>.
      */
     public void setValue(Comparable key, Number value) {
-        this.data.setValue(key, value);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +206,7 @@ public class DefaultPieDataset extends AbstractDataset
      *     <code>null</code>.
      */
     public void setValue(Comparable key, double value) {
-        setValue(key, new Double(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +223,7 @@ public class DefaultPieDataset extends AbstractDataset
      * @since 1.0.6
      */
     public void insertValue(int position, Comparable key, double value) {
-        insertValue(position, key, new Double(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,8 +240,7 @@ public class DefaultPieDataset extends AbstractDataset
      * @since 1.0.6
      */
     public void insertValue(int position, Comparable key, Number value) {
-        this.data.insertValue(position, key, value);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,8 +253,7 @@ public class DefaultPieDataset extends AbstractDataset
      *     <code>null</code>.
      */
     public void remove(Comparable key) {
-        this.data.removeValue(key);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,10 +263,7 @@ public class DefaultPieDataset extends AbstractDataset
      * @since 1.0.2
      */
     public void clear() {
-        if (getItemCount() > 0) {
-            this.data.clear();
-            fireDatasetChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -289,8 +275,7 @@ public class DefaultPieDataset extends AbstractDataset
      * @since 1.0.3
      */
     public void sortByKeys(SortOrder order) {
-        this.data.sortByKeys(order);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,8 +287,7 @@ public class DefaultPieDataset extends AbstractDataset
      * @since 1.0.3
      */
     public void sortByValues(SortOrder order) {
-        this.data.sortByValues(order);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,41 +299,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-
-        if (!(obj instanceof PieDataset)) {
-            return false;
-        }
-        PieDataset that = (PieDataset) obj;
-        int count = getItemCount();
-        if (that.getItemCount() != count) {
-            return false;
-        }
-
-        for (int i = 0; i < count; i++) {
-            Comparable k1 = getKey(i);
-            Comparable k2 = that.getKey(i);
-            if (!k1.equals(k2)) {
-                return false;
-            }
-
-            Number v1 = getValue(i);
-            Number v2 = that.getValue(i);
-            if (v1 == null) {
-                if (v2 != null) {
-                    return false;
-                }
-            }
-            else {
-                if (!v1.equals(v2)) {
-                    return false;
-                }
-            }
-        }
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +309,7 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public int hashCode() {
-        return this.data.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,9 +322,6 @@ public class DefaultPieDataset extends AbstractDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultPieDataset clone = (DefaultPieDataset) super.clone();
-        clone.data = (DefaultKeyedValues) this.data.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -67,7 +67,6 @@
  * 19-Mar-2014 : Renamed WindowUtils (DG);
  * 
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.Container;
@@ -90,39 +89,32 @@ public class WindowUtils {
      * @param frame  the frame to be centered on the screen.
      */
     public static void centerFrameOnScreen(Window frame) {
-        positionFrameOnScreen(frame, 0.5, 0.5);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Positions the specified frame at a relative position in the screen, 
+     * Positions the specified frame at a relative position in the screen,
      * where 50% is considered to be the center of the screen.
      *
      * @param frame  the frame.
-     * @param horizontalPercent  the relative horizontal position of the frame 
+     * @param horizontalPercent  the relative horizontal position of the frame
      *     (0.0 to 1.0, where 0.5 is the center of the screen).
-     * @param verticalPercent  the relative vertical position of the frame 
+     * @param verticalPercent  the relative vertical position of the frame
      *     (0.0 to 1.0, where 0.5 is the center of the screen).
      */
-    public static void positionFrameOnScreen(Window frame, 
-            double horizontalPercent, double verticalPercent) {
-        Rectangle s = frame.getGraphicsConfiguration().getBounds();
-        Dimension f = frame.getSize();
-        int w = Math.max(s.width - f.width, 0);
-        int h = Math.max(s.height - f.height, 0);
-        int x = (int) (horizontalPercent * w) + s.x;
-        int y = (int) (verticalPercent * h) + s.y;
-        frame.setBounds(x, y, f.width, f.height);
+    public static void positionFrameOnScreen(Window frame, double horizontalPercent, double verticalPercent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Positions the specified frame at a random location on the screen while 
-     * ensuring that the entire frame is visible (provided that the frame is 
+     * Positions the specified frame at a random location on the screen while
+     * ensuring that the entire frame is visible (provided that the frame is
      * smaller than the screen).
      *
      * @param frame  the frame.
      */
     public static void positionFrameRandomly(Window frame) {
-        positionFrameOnScreen(frame, Math.random(), Math.random());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +123,7 @@ public class WindowUtils {
      * @param dialog  the dialog to be positioned on the screen.
      */
     public static void centerDialogInParent(Dialog dialog) {
-        positionDialogRelativeToParent(dialog, 0.5, 0.5);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,27 +133,7 @@ public class WindowUtils {
      * @param horizontalPercent  the relative location.
      * @param verticalPercent  the relative location.
      */
-    public static void positionDialogRelativeToParent(Dialog dialog, 
-            double horizontalPercent, double verticalPercent) {
-        Container parent = dialog.getParent();
-        if (parent == null) {
-            centerFrameOnScreen(dialog);
-            return;
-        }
-
-        Dimension d = dialog.getSize();
-        Dimension p = parent.getSize();
-
-        int baseX = parent.getX();
-        int baseY = parent.getY();
-
-        int x = baseX + (int) (horizontalPercent * p.width);
-        int y = baseY + (int) (verticalPercent * p.height);
-
-      // make sure the dialog fits completely on the screen...
-        Rectangle s = parent.getGraphicsConfiguration().getBounds();
-        Rectangle r = new Rectangle(x, y, d.width, d.height);
-        dialog.setBounds(r.intersection(s));
+    public static void positionDialogRelativeToParent(Dialog dialog, double horizontalPercent, double verticalPercent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

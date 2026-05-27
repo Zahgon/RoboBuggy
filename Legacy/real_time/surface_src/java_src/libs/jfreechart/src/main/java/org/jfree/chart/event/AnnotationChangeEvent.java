@@ -37,7 +37,6 @@
  * 20-Jun-2009 : Version 1 (PK);
  *
  */
-
 package org.jfree.chart.event;
 
 import org.jfree.chart.annotations.Annotation;
@@ -51,7 +50,9 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class AnnotationChangeEvent extends ChartChangeEvent {
 
-    /** The annotation that generated the event. */
+    /**
+     * The annotation that generated the event.
+     */
     private Annotation annotation;
 
     /**
@@ -77,7 +78,6 @@ public class AnnotationChangeEvent extends ChartChangeEvent {
      * @since 1.0.14
      */
     public Annotation getAnnotation() {
-        return this.annotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

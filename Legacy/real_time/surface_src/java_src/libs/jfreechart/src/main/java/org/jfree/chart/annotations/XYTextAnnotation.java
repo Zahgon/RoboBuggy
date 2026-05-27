@@ -53,7 +53,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  * 
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.BasicStroke;
@@ -68,7 +67,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -87,50 +85,76 @@ import org.jfree.chart.util.SerialUtils;
  * A text annotation that can be placed at a particular (x, y) location on an
  * {@link XYPlot}.
  */
-public class XYTextAnnotation extends AbstractXYAnnotation
-        implements Cloneable, PublicCloneable, Serializable {
+public class XYTextAnnotation extends AbstractXYAnnotation implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -2946063342782506328L;
 
-    /** The default font. */
-    public static final Font DEFAULT_FONT = new Font("SansSerif", Font.PLAIN,
-            10);
+    /**
+     * The default font.
+     */
+    public static final Font DEFAULT_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
-    /** The default paint. */
+    /**
+     * The default paint.
+     */
     public static final Paint DEFAULT_PAINT = Color.BLACK;
 
-    /** The default text anchor. */
+    /**
+     * The default text anchor.
+     */
     public static final TextAnchor DEFAULT_TEXT_ANCHOR = TextAnchor.CENTER;
 
-    /** The default rotation anchor. */
+    /**
+     * The default rotation anchor.
+     */
     public static final TextAnchor DEFAULT_ROTATION_ANCHOR = TextAnchor.CENTER;
 
-    /** The default rotation angle. */
+    /**
+     * The default rotation angle.
+     */
     public static final double DEFAULT_ROTATION_ANGLE = 0.0;
 
-    /** The text. */
+    /**
+     * The text.
+     */
     private String text;
 
-    /** The font. */
+    /**
+     * The font.
+     */
     private Font font;
 
-    /** The paint. */
+    /**
+     * The paint.
+     */
     private transient Paint paint;
 
-    /** The x-coordinate. */
+    /**
+     * The x-coordinate.
+     */
     private double x;
 
-    /** The y-coordinate. */
+    /**
+     * The y-coordinate.
+     */
     private double y;
 
-    /** The text anchor (to be aligned with (x, y)). */
+    /**
+     * The text anchor (to be aligned with (x, y)).
+     */
     private TextAnchor textAnchor;
 
-    /** The rotation anchor. */
+    /**
+     * The rotation anchor.
+     */
     private TextAnchor rotationAnchor;
 
-    /** The rotation angle. */
+    /**
+     * The rotation angle.
+     */
     private double rotationAngle;
 
     /**
@@ -183,7 +207,6 @@ public class XYTextAnnotation extends AbstractXYAnnotation
         this.textAnchor = DEFAULT_TEXT_ANCHOR;
         this.rotationAnchor = DEFAULT_ROTATION_ANCHOR;
         this.rotationAngle = DEFAULT_ROTATION_ANGLE;
-
         // by default the outline and background won't be visible
         this.backgroundPaint = null;
         this.outlineVisible = false;
@@ -199,7 +222,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setText(String)
      */
     public String getText() {
-        return this.text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,10 +233,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getText()
      */
     public void setText(String text) {
-        if (text == null) {
-            throw new IllegalArgumentException("Null 'text' argument.");
-        }
-        this.text = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +244,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setFont(Font)
      */
     public Font getFont() {
-        return this.font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,11 +256,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getFont()
      */
     public void setFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.font = font;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,7 +267,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,11 +279,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.paint = paint;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,7 +290,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setTextAnchor(TextAnchor)
      */
     public TextAnchor getTextAnchor() {
-        return this.textAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,11 +303,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getTextAnchor()
      */
     public void setTextAnchor(TextAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.textAnchor = anchor;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +314,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setRotationAnchor(TextAnchor)
      */
     public TextAnchor getRotationAnchor() {
-        return this.rotationAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,11 +326,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getRotationAnchor()
      */
     public void setRotationAnchor(TextAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.rotationAnchor = anchor;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,7 +337,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setRotationAngle(double)
      */
     public double getRotationAngle() {
-        return this.rotationAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,8 +349,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getRotationAngle()
      */
     public void setRotationAngle(double angle) {
-        this.rotationAngle = angle;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,7 +361,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setX(double)
      */
     public double getX() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,8 +374,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getX()
      */
     public void setX(double x) {
-        this.x = x;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -384,7 +386,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #setY(double)
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,8 +399,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @see #getY()
      */
     public void setY(double y) {
-        this.y = y;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -411,7 +412,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,8 +426,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public void setBackgroundPaint(Paint paint) {
-        this.backgroundPaint = paint;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -439,7 +439,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -453,11 +453,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public void setOutlinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.outlinePaint = paint;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -470,7 +466,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -484,11 +480,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public void setOutlineStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.outlineStroke = stroke;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -499,7 +491,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public boolean isOutlineVisible() {
-        return this.outlineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -511,8 +503,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @since 1.0.13
      */
     public void setOutlineVisible(boolean visible) {
-        this.outlineVisible = visible;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,51 +519,8 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      *              entity information.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex,
-                     PlotRenderingInfo info) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                plot.getDomainAxisLocation(), orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-                plot.getRangeAxisLocation(), orientation);
-
-        float anchorX = (float) domainAxis.valueToJava2D(
-                this.x, dataArea, domainEdge);
-        float anchorY = (float) rangeAxis.valueToJava2D(
-                this.y, dataArea, rangeEdge);
-
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            float tempAnchor = anchorX;
-            anchorX = anchorY;
-            anchorY = tempAnchor;
-        }
-
-        g2.setFont(getFont());
-        Shape hotspot = TextUtilities.calculateRotatedStringBounds(
-                getText(), g2, anchorX, anchorY, getTextAnchor(),
-                getRotationAngle(), getRotationAnchor());
-        if (this.backgroundPaint != null) {
-            g2.setPaint(this.backgroundPaint);
-            g2.fill(hotspot);
-        }
-        g2.setPaint(getPaint());
-        TextUtilities.drawRotatedString(getText(), g2, anchorX, anchorY,
-                getTextAnchor(), getRotationAngle(), getRotationAnchor());
-        if (this.outlineVisible) {
-            g2.setStroke(this.outlineStroke);
-            g2.setPaint(this.outlinePaint);
-            g2.draw(hotspot);
-        }
-
-        String toolTip = getToolTipText();
-        String url = getURL();
-        if (toolTip != null || url != null) {
-            addEntity(info, hotspot, rendererIndex, toolTip, url);
-        }
-
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -584,50 +532,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYTextAnnotation)) {
-            return false;
-        }
-        XYTextAnnotation that = (XYTextAnnotation) obj;
-        if (!this.text.equals(that.text)) {
-            return false;
-        }
-        if (this.x != that.x) {
-            return false;
-        }
-        if (this.y != that.y) {
-            return false;
-        }
-        if (!this.font.equals(that.font)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!this.rotationAnchor.equals(that.rotationAnchor)) {
-            return false;
-        }
-        if (this.rotationAngle != that.rotationAngle) {
-            return false;
-        }
-        if (!this.textAnchor.equals(that.textAnchor)) {
-            return false;
-        }
-        if (this.outlineVisible != that.outlineVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!(this.outlineStroke.equals(that.outlineStroke))) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -637,19 +542,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * this.text.hashCode();
-        result = 37 * this.font.hashCode();
-        result = 37 * result + HashUtils.hashCodeForPaint(this.paint);
-        long temp = Double.doubleToLongBits(this.x);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.y);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = 37 * result + this.textAnchor.hashCode();
-        result = 37 * result + this.rotationAnchor.hashCode();
-        temp = Double.doubleToLongBits(this.rotationAngle);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -661,7 +554,7 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -687,13 +580,11 @@ public class XYTextAnnotation extends AbstractXYAnnotation
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
         this.backgroundPaint = SerialUtils.readPaint(stream);
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.outlineStroke = SerialUtils.readStroke(stream);
     }
-
 }

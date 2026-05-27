@@ -22,6 +22,7 @@ import org.junit.internal.InexactComparisonCriteria;
  * @since 4.0
  */
 public class Assert {
+
     /**
      * Protect constructor since it is a static only class
      */
@@ -37,9 +38,7 @@ public class Assert {
      * @param condition condition to be checked
      */
     static public void assertTrue(String message, boolean condition) {
-        if (!condition) {
-            fail(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,7 +48,7 @@ public class Assert {
      * @param condition condition to be checked
      */
     static public void assertTrue(boolean condition) {
-        assertTrue(null, condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +60,7 @@ public class Assert {
      * @param condition condition to be checked
      */
     static public void assertFalse(String message, boolean condition) {
-        assertTrue(message, !condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +70,7 @@ public class Assert {
      * @param condition condition to be checked
      */
     static public void assertFalse(boolean condition) {
-        assertFalse(null, condition);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,17 +81,14 @@ public class Assert {
      * @see AssertionError
      */
     static public void fail(String message) {
-        if (message == null) {
-            throw new AssertionError();
-        }
-        throw new AssertionError(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Fails a test with no message.
      */
     static public void fail() {
-        fail(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,24 +102,14 @@ public class Assert {
      * @param expected expected value
      * @param actual actual value
      */
-    static public void assertEquals(String message, Object expected,
-            Object actual) {
-        if (equalsRegardingNull(expected, actual)) {
-            return;
-        } else if (expected instanceof String && actual instanceof String) {
-            String cleanMessage = message == null ? "" : message;
-            throw new ComparisonFailure(cleanMessage, (String) expected,
-                    (String) actual);
-        } else {
-            failNotEquals(message, expected, actual);
-        }
+    static public void assertEquals(String message, Object expected, Object actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean equalsRegardingNull(Object expected, Object actual) {
         if (expected == null) {
             return actual == null;
         }
-
         return isEquals(expected, actual);
     }
 
@@ -141,7 +127,7 @@ public class Assert {
      * @param actual the value to check against <code>expected</code>
      */
     static public void assertEquals(Object expected, Object actual) {
-        assertEquals(null, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,11 +141,8 @@ public class Assert {
      * @param unexpected unexpected value to check
      * @param actual the value to check against <code>unexpected</code>
      */
-    static public void assertNotEquals(String message, Object unexpected,
-            Object actual) {
-        if (equalsRegardingNull(unexpected, actual)) {
-            failEquals(message, actual);
-        }
+    static public void assertNotEquals(String message, Object unexpected, Object actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,7 +155,7 @@ public class Assert {
      * @param actual the value to check against <code>unexpected</code>
      */
     static public void assertNotEquals(Object unexpected, Object actual) {
-        assertNotEquals(null, unexpected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void failEquals(String message, Object actual) {
@@ -180,7 +163,6 @@ public class Assert {
         if (message != null) {
             formatted = message + ". ";
         }
-
         formatted += "Actual: " + actual;
         fail(formatted);
     }
@@ -195,9 +177,7 @@ public class Assert {
      * @param actual the value to check against <code>unexpected</code>
      */
     static public void assertNotEquals(String message, long unexpected, long actual) {
-        if (unexpected == actual) {
-            failEquals(message, Long.valueOf(actual));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +188,7 @@ public class Assert {
      * @param actual the value to check against <code>unexpected</code>
      */
     static public void assertNotEquals(long unexpected, long actual) {
-        assertNotEquals(null, unexpected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,11 +206,8 @@ public class Assert {
      * <code>actual</code> for which both numbers are still
      * considered equal.
      */
-    static public void assertNotEquals(String message, double unexpected,
-            double actual, double delta) {
-        if (!doubleIsDifferent(unexpected, actual, delta)) {
-            failEquals(message, Double.valueOf(actual));
-        }
+    static public void assertNotEquals(String message, double unexpected, double actual, double delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,7 +223,7 @@ public class Assert {
      * considered equal.
      */
     static public void assertNotEquals(double unexpected, double actual, double delta) {
-        assertNotEquals(null, unexpected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,7 +239,7 @@ public class Assert {
      * considered equal.
      */
     static public void assertNotEquals(float unexpected, float actual, float delta) {
-        assertNotEquals(null, unexpected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,9 +255,8 @@ public class Assert {
      * @param actuals Object array or array of arrays (multi-dimensional array) with
      * actual values
      */
-    public static void assertArrayEquals(String message, Object[] expecteds,
-            Object[] actuals) throws ArrayComparisonFailure {
-        internalArrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, Object[] expecteds, Object[] actuals) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,9 +271,9 @@ public class Assert {
      * actual values
      */
     public static void assertArrayEquals(Object[] expecteds, Object[] actuals) {
-        assertArrayEquals(null, expecteds, actuals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Asserts that two boolean arrays are equal. If they are not, an
      * {@link AssertionError} is thrown with the given message. If
@@ -309,11 +285,10 @@ public class Assert {
      * @param expecteds boolean array with expected values.
      * @param actuals boolean array with expected values.
      */
-    public static void assertArrayEquals(String message, boolean[] expecteds,
-            boolean[] actuals) throws ArrayComparisonFailure {
-        internalArrayEquals(message, expecteds, actuals);
-    }    
-    
+    public static void assertArrayEquals(String message, boolean[] expecteds, boolean[] actuals) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
      * Asserts that two boolean arrays are equal. If they are not, an
      * {@link AssertionError} is thrown. If <code>expected</code> and
@@ -324,7 +299,7 @@ public class Assert {
      * @param actuals boolean array with expected values.
      */
     public static void assertArrayEquals(boolean[] expecteds, boolean[] actuals) {
-        assertArrayEquals(null, expecteds, actuals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,9 +311,8 @@ public class Assert {
      * @param expecteds byte array with expected values.
      * @param actuals byte array with actual values
      */
-    public static void assertArrayEquals(String message, byte[] expecteds,
-            byte[] actuals) throws ArrayComparisonFailure {
-        internalArrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, byte[] expecteds, byte[] actuals) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,7 +323,7 @@ public class Assert {
      * @param actuals byte array with actual values
      */
     public static void assertArrayEquals(byte[] expecteds, byte[] actuals) {
-        assertArrayEquals(null, expecteds, actuals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,9 +335,8 @@ public class Assert {
      * @param expecteds char array with expected values.
      * @param actuals char array with actual values
      */
-    public static void assertArrayEquals(String message, char[] expecteds,
-            char[] actuals) throws ArrayComparisonFailure {
-        internalArrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, char[] expecteds, char[] actuals) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -374,7 +347,7 @@ public class Assert {
      * @param actuals char array with actual values
      */
     public static void assertArrayEquals(char[] expecteds, char[] actuals) {
-        assertArrayEquals(null, expecteds, actuals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,9 +359,8 @@ public class Assert {
      * @param expecteds short array with expected values.
      * @param actuals short array with actual values
      */
-    public static void assertArrayEquals(String message, short[] expecteds,
-            short[] actuals) throws ArrayComparisonFailure {
-        internalArrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, short[] expecteds, short[] actuals) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,7 +371,7 @@ public class Assert {
      * @param actuals short array with actual values
      */
     public static void assertArrayEquals(short[] expecteds, short[] actuals) {
-        assertArrayEquals(null, expecteds, actuals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -411,9 +383,8 @@ public class Assert {
      * @param expecteds int array with expected values.
      * @param actuals int array with actual values
      */
-    public static void assertArrayEquals(String message, int[] expecteds,
-            int[] actuals) throws ArrayComparisonFailure {
-        internalArrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, int[] expecteds, int[] actuals) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -424,7 +395,7 @@ public class Assert {
      * @param actuals int array with actual values
      */
     public static void assertArrayEquals(int[] expecteds, int[] actuals) {
-        assertArrayEquals(null, expecteds, actuals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -436,9 +407,8 @@ public class Assert {
      * @param expecteds long array with expected values.
      * @param actuals long array with actual values
      */
-    public static void assertArrayEquals(String message, long[] expecteds,
-            long[] actuals) throws ArrayComparisonFailure {
-        internalArrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, long[] expecteds, long[] actuals) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,7 +419,7 @@ public class Assert {
      * @param actuals long array with actual values
      */
     public static void assertArrayEquals(long[] expecteds, long[] actuals) {
-        assertArrayEquals(null, expecteds, actuals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,9 +434,8 @@ public class Assert {
      * <code>actuals[i]</code> for which both numbers are still
      * considered equal.
      */
-    public static void assertArrayEquals(String message, double[] expecteds,
-            double[] actuals, double delta) throws ArrayComparisonFailure {
-        new InexactComparisonCriteria(delta).arrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, double[] expecteds, double[] actuals, double delta) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,7 +449,7 @@ public class Assert {
      * considered equal.
      */
     public static void assertArrayEquals(double[] expecteds, double[] actuals, double delta) {
-        assertArrayEquals(null, expecteds, actuals, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -495,9 +464,8 @@ public class Assert {
      * <code>actuals[i]</code> for which both numbers are still
      * considered equal.
      */
-    public static void assertArrayEquals(String message, float[] expecteds,
-            float[] actuals, float delta) throws ArrayComparisonFailure {
-        new InexactComparisonCriteria(delta).arrayEquals(message, expecteds, actuals);
+    public static void assertArrayEquals(String message, float[] expecteds, float[] actuals, float delta) throws ArrayComparisonFailure {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -511,7 +479,7 @@ public class Assert {
      * considered equal.
      */
     public static void assertArrayEquals(float[] expecteds, float[] actuals, float delta) {
-        assertArrayEquals(null, expecteds, actuals, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -527,8 +495,7 @@ public class Assert {
      * @param actuals Object array or array of arrays (multi-dimensional array) with
      * actual values
      */
-    private static void internalArrayEquals(String message, Object expecteds,
-            Object actuals) throws ArrayComparisonFailure {
+    private static void internalArrayEquals(String message, Object expecteds, Object actuals) throws ArrayComparisonFailure {
         new ExactComparisonCriteria().arrayEquals(message, expecteds, actuals);
     }
 
@@ -547,11 +514,8 @@ public class Assert {
      * <code>actual</code> for which both numbers are still
      * considered equal.
      */
-    static public void assertEquals(String message, double expected,
-            double actual, double delta) {
-        if (doubleIsDifferent(expected, actual, delta)) {
-            failNotEquals(message, Double.valueOf(expected), Double.valueOf(actual));
-        }
+    static public void assertEquals(String message, double expected, double actual, double delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -569,11 +533,8 @@ public class Assert {
      * <code>actual</code> for which both numbers are still
      * considered equal.
      */
-    static public void assertEquals(String message, float expected,
-            float actual, float delta) {
-        if (floatIsDifferent(expected, actual, delta)) {
-            failNotEquals(message, Float.valueOf(expected), Float.valueOf(actual));
-        }
+    static public void assertEquals(String message, float expected, float actual, float delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -591,11 +552,8 @@ public class Assert {
      * <code>actual</code> for which both numbers are still
      * considered equal.
      */
-    static public void assertNotEquals(String message, float unexpected,
-            float actual, float delta) {
-        if (!floatIsDifferent(unexpected, actual, delta)) {
-            failEquals(message, Float.valueOf(actual));
-        }
+    static public void assertNotEquals(String message, float unexpected, float actual, float delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static private boolean doubleIsDifferent(double d1, double d2, double delta) {
@@ -605,7 +563,6 @@ public class Assert {
         if ((Math.abs(d1 - d2) <= delta)) {
             return false;
         }
-
         return true;
     }
 
@@ -616,7 +573,6 @@ public class Assert {
         if ((Math.abs(f1 - f2) <= delta)) {
             return false;
         }
-
         return true;
     }
 
@@ -628,7 +584,7 @@ public class Assert {
      * @param actual actual long value
      */
     static public void assertEquals(long expected, long actual) {
-        assertEquals(null, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -641,9 +597,7 @@ public class Assert {
      * @param actual long actual value
      */
     static public void assertEquals(String message, long expected, long actual) {
-        if (expected != actual) {
-            failNotEquals(message, Long.valueOf(expected), Long.valueOf(actual));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -662,8 +616,7 @@ public class Assert {
      *             instead
      */
     @Deprecated
-    static public void assertEquals(String message, double expected,
-            double actual) {
+    static public void assertEquals(String message, double expected, double actual) {
         fail("Use assertEquals(expected, actual, delta) to compare floating-point numbers");
     }
 
@@ -680,7 +633,7 @@ public class Assert {
      * considered equal.
      */
     static public void assertEquals(double expected, double actual, double delta) {
-        assertEquals(null, expected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -695,9 +648,8 @@ public class Assert {
      * <code>actual</code> for which both numbers are still
      * considered equal.
      */
-
     static public void assertEquals(float expected, float actual, float delta) {
-        assertEquals(null, expected, actual, delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -709,7 +661,7 @@ public class Assert {
      * @param object Object to check or <code>null</code>
      */
     static public void assertNotNull(String message, Object object) {
-        assertTrue(message, object != null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -719,7 +671,7 @@ public class Assert {
      * @param object Object to check or <code>null</code>
      */
     static public void assertNotNull(Object object) {
-        assertNotNull(null, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -731,10 +683,7 @@ public class Assert {
      * @param object Object to check or <code>null</code>
      */
     static public void assertNull(String message, Object object) {
-        if (object == null) {
-            return;
-        }
-        failNotNull(message, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -744,7 +693,7 @@ public class Assert {
      * @param object Object to check or <code>null</code>
      */
     static public void assertNull(Object object) {
-        assertNull(null, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static private void failNotNull(String message, Object actual) {
@@ -765,10 +714,7 @@ public class Assert {
      * @param actual the object to compare to <code>expected</code>
      */
     static public void assertSame(String message, Object expected, Object actual) {
-        if (expected == actual) {
-            return;
-        }
-        failNotSame(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -779,7 +725,7 @@ public class Assert {
      * @param actual the object to compare to <code>expected</code>
      */
     static public void assertSame(Object expected, Object actual) {
-        assertSame(null, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -792,11 +738,8 @@ public class Assert {
      * @param unexpected the object you don't expect
      * @param actual the object to compare to <code>unexpected</code>
      */
-    static public void assertNotSame(String message, Object unexpected,
-            Object actual) {
-        if (unexpected == actual) {
-            failSame(message);
-        }
+    static public void assertNotSame(String message, Object unexpected, Object actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -808,7 +751,7 @@ public class Assert {
      * @param actual the object to compare to <code>unexpected</code>
      */
     static public void assertNotSame(Object unexpected, Object actual) {
-        assertNotSame(null, unexpected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static private void failSame(String message) {
@@ -819,36 +762,20 @@ public class Assert {
         fail(formatted + "expected not same");
     }
 
-    static private void failNotSame(String message, Object expected,
-            Object actual) {
+    static private void failNotSame(String message, Object expected, Object actual) {
         String formatted = "";
         if (message != null) {
             formatted = message + " ";
         }
-        fail(formatted + "expected same:<" + expected + "> was not:<" + actual
-                + ">");
+        fail(formatted + "expected same:<" + expected + "> was not:<" + actual + ">");
     }
 
-    static private void failNotEquals(String message, Object expected,
-            Object actual) {
+    static private void failNotEquals(String message, Object expected, Object actual) {
         fail(format(message, expected, actual));
     }
 
     static String format(String message, Object expected, Object actual) {
-        String formatted = "";
-        if (message != null && !message.equals("")) {
-            formatted = message + " ";
-        }
-        String expectedString = String.valueOf(expected);
-        String actualString = String.valueOf(actual);
-        if (expectedString.equals(actualString)) {
-            return formatted + "expected: "
-                    + formatClassAndValue(expected, expectedString)
-                    + " but was: " + formatClassAndValue(actual, actualString);
-        } else {
-            return formatted + "expected:<" + expectedString + "> but was:<"
-                    + actualString + ">";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String formatClassAndValue(Object value, String valueString) {
@@ -871,8 +798,7 @@ public class Assert {
      * @deprecated use assertArrayEquals
      */
     @Deprecated
-    public static void assertEquals(String message, Object[] expecteds,
-            Object[] actuals) {
+    public static void assertEquals(String message, Object[] expecteds, Object[] actuals) {
         assertArrayEquals(message, expecteds, actuals);
     }
 
@@ -920,7 +846,7 @@ public class Assert {
      * @see org.hamcrest.MatcherAssert
      */
     public static <T> void assertThat(T actual, Matcher<? super T> matcher) {
-        assertThat("", actual, matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -951,8 +877,7 @@ public class Assert {
      * @see org.hamcrest.CoreMatchers
      * @see org.hamcrest.MatcherAssert
      */
-    public static <T> void assertThat(String reason, T actual,
-            Matcher<? super T> matcher) {
-        MatcherAssert.assertThat(reason, actual, matcher);
+    public static <T> void assertThat(String reason, T actual, Matcher<? super T> matcher) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

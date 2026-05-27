@@ -13,6 +13,7 @@ import org.hamcrest.StringDescription;
  * @see org.junit.Assume
  */
 public class AssumptionViolatedException extends RuntimeException implements SelfDescribing {
+
     private static final long serialVersionUID = 2L;
 
     /*
@@ -21,8 +22,11 @@ public class AssumptionViolatedException extends RuntimeException implements Sel
      * See https://github.com/junit-team/junit/issues/976
      */
     private final String fAssumption;
+
     private final boolean fValueMatcher;
+
     private final Object fValue;
+
     private final Matcher<?> fMatcher;
 
     /**
@@ -34,9 +38,8 @@ public class AssumptionViolatedException extends RuntimeException implements Sel
         this.fValue = value;
         this.fMatcher = matcher;
         this.fValueMatcher = hasValue;
-
         if (value instanceof Throwable) {
-          initCause((Throwable) value);
+            initCause((Throwable) value);
         }
     }
 
@@ -85,27 +88,10 @@ public class AssumptionViolatedException extends RuntimeException implements Sel
 
     @Override
     public String getMessage() {
-        return StringDescription.asString(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void describeTo(Description description) {
-        if (fAssumption != null) {
-            description.appendText(fAssumption);
-        }
-
-        if (fValueMatcher) {
-            // a value was passed in when this instance was constructed; print it
-            if (fAssumption != null) {
-                description.appendText(": ");
-            }
-
-            description.appendText("got: ");
-            description.appendValue(fValue);
-
-            if (fMatcher != null) {
-                description.appendText(", expected: ");
-                description.appendDescriptionOf(fMatcher);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

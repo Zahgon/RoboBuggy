@@ -6,7 +6,9 @@ import java.util.Date;
  * Message for passing steering angle measurements over BuggyROS
  */
 public class SteeringMeasurement extends BaseMessage {
+
     public static final String VERSION_ID = "steering";
+
     private double angle;
 
     /**
@@ -25,7 +27,6 @@ public class SteeringMeasurement extends BaseMessage {
      * @return the angle of the {@link SteeringMeasurement}
      */
     public double getAngle() {
-        return angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

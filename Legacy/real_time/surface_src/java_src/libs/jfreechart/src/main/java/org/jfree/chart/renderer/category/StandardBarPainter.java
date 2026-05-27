@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Remove JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import java.awt.Color;
@@ -50,7 +49,6 @@ import java.awt.Stroke;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RectangularShape;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.GradientPaintTransformer;
 import org.jfree.chart.ui.RectangleEdge;
 
@@ -83,29 +81,8 @@ public class StandardBarPainter implements BarPainter, Serializable {
      *              bar.
      */
     @Override
-    public void paintBar(Graphics2D g2, BarRenderer renderer, int row,
-            int column, RectangularShape bar, RectangleEdge base) {
-
-        Paint itemPaint = renderer.getItemPaint(row, column);
-        GradientPaintTransformer t = renderer.getGradientPaintTransformer();
-        if (t != null && itemPaint instanceof GradientPaint) {
-            itemPaint = t.transform((GradientPaint) itemPaint, bar);
-        }
-        g2.setPaint(itemPaint);
-        g2.fill(bar);
-
-        // draw the outline...
-        if (renderer.isDrawBarOutline()) {
-               // && state.getBarWidth() > BAR_OUTLINE_WIDTH_THRESHOLD) {
-            Stroke stroke = renderer.getItemOutlineStroke(row, column);
-            Paint paint = renderer.getItemOutlinePaint(row, column);
-            if (stroke != null && paint != null) {
-                g2.setStroke(stroke);
-                g2.setPaint(paint);
-                g2.draw(bar);
-            }
-        }
-
+    public void paintBar(Graphics2D g2, BarRenderer renderer, int row, int column, RectangularShape bar, RectangleEdge base) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,25 +98,8 @@ public class StandardBarPainter implements BarPainter, Serializable {
      * @param pegShadow  peg the shadow to the base of the bar?
      */
     @Override
-    public void paintBarShadow(Graphics2D g2, BarRenderer renderer, int row,
-            int column, RectangularShape bar, RectangleEdge base,
-            boolean pegShadow) {
-
-        // handle a special case - if the bar colour has alpha == 0, it is
-        // invisible so we shouldn't draw any shadow
-        Paint itemPaint = renderer.getItemPaint(row, column);
-        if (itemPaint instanceof Color) {
-            Color c = (Color) itemPaint;
-            if (c.getAlpha() == 0) {
-                return;
-            }
-        }
-
-        RectangularShape shadow = createShadow(bar, renderer.getShadowXOffset(),
-                renderer.getShadowYOffset(), base, pegShadow);
-        g2.setPaint(renderer.getShadowPaint());
-        g2.fill(shadow);
-
+    public void paintBarShadow(Graphics2D g2, BarRenderer renderer, int row, int column, RectangularShape bar, RectangleEdge base, boolean pegShadow) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,8 +113,7 @@ public class StandardBarPainter implements BarPainter, Serializable {
      *
      * @return A rectangle for the shadow.
      */
-    private Rectangle2D createShadow(RectangularShape bar, double xOffset,
-            double yOffset, RectangleEdge base, boolean pegShadow) {
+    private Rectangle2D createShadow(RectangularShape bar, double xOffset, double yOffset, RectangleEdge base, boolean pegShadow) {
         double x0 = bar.getMinX();
         double x1 = bar.getMaxX();
         double y0 = bar.getMinY();
@@ -166,24 +125,21 @@ public class StandardBarPainter implements BarPainter, Serializable {
                 y0 += yOffset;
             }
             y1 += yOffset;
-        }
-        else if (base == RectangleEdge.BOTTOM) {
+        } else if (base == RectangleEdge.BOTTOM) {
             x0 += xOffset;
             x1 += xOffset;
             y0 += yOffset;
             if (!pegShadow) {
                 y1 += yOffset;
             }
-        }
-        else if (base == RectangleEdge.LEFT) {
+        } else if (base == RectangleEdge.LEFT) {
             if (!pegShadow) {
                 x0 += xOffset;
             }
             x1 += xOffset;
             y0 += yOffset;
             y1 += yOffset;
-        }
-        else if (base == RectangleEdge.RIGHT) {
+        } else if (base == RectangleEdge.RIGHT) {
             x0 += xOffset;
             if (!pegShadow) {
                 x1 += xOffset;
@@ -203,13 +159,7 @@ public class StandardBarPainter implements BarPainter, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardBarPainter)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,9 +169,6 @@ public class StandardBarPainter implements BarPainter, Serializable {
      */
     @Override
     public int hashCode() {
-        int hash = 37;
-        // no fields to compute...
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -7,7 +7,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Collections;
 import java.util.List;
-
 import org.junit.internal.builders.AllDefaultPossibilitiesBuilder;
 import org.junit.runner.Description;
 import org.junit.runner.Runner;
@@ -25,15 +24,12 @@ import org.junit.runners.model.RunnerBuilder;
  * @since 4.0
  */
 public class Suite extends ParentRunner<Runner> {
+
     /**
      * Returns an empty suite.
      */
     public static Runner emptySuite() {
-        try {
-            return new Suite((Class<?>) null, new Class<?>[0]);
-        } catch (InitializationError e) {
-            throw new RuntimeException("This shouldn't be possible");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,6 +40,7 @@ public class Suite extends ParentRunner<Runner> {
     @Target(ElementType.TYPE)
     @Inherited
     public @interface SuiteClasses {
+
         /**
          * @return the classes to be run
          */
@@ -115,16 +112,16 @@ public class Suite extends ParentRunner<Runner> {
 
     @Override
     protected List<Runner> getChildren() {
-        return runners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Description describeChild(Runner child) {
-        return child.getDescription();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void runChild(Runner runner, final RunNotifier notifier) {
-        runner.run(notifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

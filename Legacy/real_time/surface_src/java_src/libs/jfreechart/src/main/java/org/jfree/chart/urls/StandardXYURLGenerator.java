@@ -46,11 +46,9 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.urls;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.xy.XYDataset;
 
@@ -59,25 +57,39 @@ import org.jfree.data.xy.XYDataset;
  */
 public class StandardXYURLGenerator implements XYURLGenerator, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -1771624523496595382L;
 
-    /** The default prefix. */
+    /**
+     * The default prefix.
+     */
     public static final String DEFAULT_PREFIX = "index.html";
 
-    /** The default series parameter. */
+    /**
+     * The default series parameter.
+     */
     public static final String DEFAULT_SERIES_PARAMETER = "series";
 
-    /** The default item parameter. */
+    /**
+     * The default item parameter.
+     */
     public static final String DEFAULT_ITEM_PARAMETER = "item";
 
-    /** Prefix to the URL */
+    /**
+     * Prefix to the URL
+     */
     private String prefix;
 
-    /** Series parameter name to go in each URL */
+    /**
+     * Series parameter name to go in each URL
+     */
     private String seriesParameterName;
 
-    /** Item parameter name to go in each URL */
+    /**
+     * Item parameter name to go in each URL
+     */
     private String itemParameterName;
 
     /**
@@ -109,19 +121,15 @@ public class StandardXYURLGenerator implements XYURLGenerator, Serializable {
      * @param itemParameterName  the name of the item parameter to go in each
      *                           URL (<code>null</code> not permitted).
      */
-    public StandardXYURLGenerator(String prefix,
-                                  String seriesParameterName,
-                                  String itemParameterName) {
+    public StandardXYURLGenerator(String prefix, String seriesParameterName, String itemParameterName) {
         if (prefix == null) {
             throw new IllegalArgumentException("Null 'prefix' argument.");
         }
         if (seriesParameterName == null) {
-            throw new IllegalArgumentException(
-                    "Null 'seriesParameterName' argument.");
+            throw new IllegalArgumentException("Null 'seriesParameterName' argument.");
         }
         if (itemParameterName == null) {
-            throw new IllegalArgumentException(
-                    "Null 'itemParameterName' argument.");
+            throw new IllegalArgumentException("Null 'itemParameterName' argument.");
         }
         this.prefix = prefix;
         this.seriesParameterName = seriesParameterName;
@@ -139,13 +147,7 @@ public class StandardXYURLGenerator implements XYURLGenerator, Serializable {
      */
     @Override
     public String generateURL(XYDataset dataset, int series, int item) {
-        // TODO: URLEncode?
-        String url = this.prefix;
-        boolean firstParameter = url.indexOf("?") == -1;
-        url += firstParameter ? "?" : "&amp;";
-        url += this.seriesParameterName + "=" + series
-                + "&amp;" + this.itemParameterName + "=" + item;
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,25 +159,6 @@ public class StandardXYURLGenerator implements XYURLGenerator, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardXYURLGenerator)) {
-            return false;
-        }
-        StandardXYURLGenerator that = (StandardXYURLGenerator) obj;
-        if (!ObjectUtils.equal(that.prefix, this.prefix)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(that.seriesParameterName,
-                this.seriesParameterName)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(that.itemParameterName,
-                this.itemParameterName)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

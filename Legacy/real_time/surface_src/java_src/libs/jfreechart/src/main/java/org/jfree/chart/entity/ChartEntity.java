@@ -71,7 +71,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
@@ -81,7 +80,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -95,16 +93,24 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4445994133561919083L;
 
-    /** The area occupied by the entity (in Java 2D space). */
+    /**
+     * The area occupied by the entity (in Java 2D space).
+     */
     private transient Shape area;
 
-    /** The tool tip text for the entity. */
+    /**
+     * The tool tip text for the entity.
+     */
     private String toolTipText;
 
-    /** The URL text for the entity. */
+    /**
+     * The URL text for the entity.
+     */
     private String urlText;
 
     /**
@@ -151,7 +157,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @return The area (never <code>null</code>).
      */
     public Shape getArea() {
-        return this.area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,10 +170,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @param area  the area (<code>null</code> not permitted).
      */
     public void setArea(Shape area) {
-        if (area == null) {
-            throw new IllegalArgumentException("Null 'area' argument.");
-        }
-        this.area = area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +182,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @return The tool tip text (possibly <code>null</code>).
      */
     public String getToolTipText() {
-        return this.toolTipText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +191,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @param text  the text (<code>null</code> permitted).
      */
     public void setToolTipText(String text) {
-        this.toolTipText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,7 +202,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @return The URL text (possibly <code>null</code>).
      */
     public String getURLText() {
-        return this.urlText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +211,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @param text the text (<code>null</code> permitted).
      */
     public void setURLText(String text) {
-        this.urlText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,12 +221,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @return The shape type (never <code>null</code>).
      */
     public String getShapeType() {
-        if (this.area instanceof Rectangle2D) {
-            return "rect";
-        }
-        else {
-            return "poly";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,12 +230,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @return The shape coordinates (never <code>null</code>).
      */
     public String getShapeCoords() {
-        if (this.area instanceof Rectangle2D) {
-            return getRectCoords((Rectangle2D) this.area);
-        }
-        else {
-            return getPolyCoords(this.area);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -289,8 +282,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
                 first = false;
                 result.append((int) coords[0]);
                 result.append(",").append((int) coords[1]);
-            }
-            else {
+            } else {
                 result.append(",");
                 result.append((int) coords[0]);
                 result.append(",");
@@ -314,37 +306,8 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      *
      * @return The HTML tag.
      */
-    public String getImageMapAreaTag(
-            ToolTipTagFragmentGenerator toolTipTagFragmentGenerator,
-            URLTagFragmentGenerator urlTagFragmentGenerator) {
-
-        StringBuilder tag = new StringBuilder();
-        boolean hasURL = (this.urlText == null ? false
-                : !this.urlText.equals(""));
-        boolean hasToolTip = (this.toolTipText == null ? false
-                : !this.toolTipText.equals(""));
-        if (hasURL || hasToolTip) {
-            tag.append("<area shape=\"" + getShapeType() + "\"" + " coords=\""
-                    + getShapeCoords() + "\"");
-            if (hasToolTip) {
-                tag.append(toolTipTagFragmentGenerator.generateToolTipFragment(
-                        this.toolTipText));
-            }
-            if (hasURL) {
-                tag.append(urlTagFragmentGenerator.generateURLFragment(
-                        this.urlText));
-            }
-            else {
-                tag.append(" nohref=\"nohref\"");
-            }
-            // if there is a tool tip, we expect it to generate the title and
-            // alt values, so we only add an empty alt if there is no tooltip
-            if (!hasToolTip) {
-                tag.append(" alt=\"\"");
-            }
-            tag.append("/>");
-        }
-        return tag.toString();
+    public String getImageMapAreaTag(ToolTipTagFragmentGenerator toolTipTagFragmentGenerator, URLTagFragmentGenerator urlTagFragmentGenerator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,10 +318,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public String toString() {
-        StringBuilder buf = new StringBuilder("ChartEntity: ");
-        buf.append("tooltip = ");
-        buf.append(this.toolTipText);
-        return buf.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,23 +330,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ChartEntity)) {
-            return false;
-        }
-        ChartEntity that = (ChartEntity) obj;
-        if (!this.area.equals(that.area)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.toolTipText, that.toolTipText)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlText, that.urlText)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,10 +340,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 37;
-        result = HashUtils.hashCode(result, this.toolTipText);
-        result = HashUtils.hashCode(result, this.urlText);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -412,7 +353,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,7 +366,7 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
     private void writeObject(ObjectOutputStream stream) throws IOException {
         stream.defaultWriteObject();
         SerialUtils.writeShape(this.area, stream);
-     }
+    }
 
     /**
      * Provides serialization support.
@@ -435,10 +376,8 @@ public class ChartEntity implements Cloneable, PublicCloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.area = SerialUtils.readShape(stream);
     }
-
 }

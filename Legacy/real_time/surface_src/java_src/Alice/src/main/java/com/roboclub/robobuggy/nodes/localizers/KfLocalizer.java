@@ -12,23 +12,31 @@ import com.roboclub.robobuggy.ros.MessageListener;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import java.util.Date;
-
 
 /**
  * localizes using a kalman filter
  */
 public class KfLocalizer extends PeriodicNode {
+
     private Publisher posePub;
+
     private Matrix state;
+
     private double lastEncoderReading;
+
     private long lastEncoderReadingTime;
+
     private Matrix covariance;
+
     private UTMTuple lastGPS;
+
     private Matrix motionMatrix;
+
     private Date mostRecentUpdateTime;
+
     private Matrix predictCovariance;
+
     private double wheelBase;
 
     /**
@@ -40,17 +48,16 @@ public class KfLocalizer extends PeriodicNode {
     public KfLocalizer(int period) {
         super(new BuggyBaseNode(NodeChannel.POSE), period, "KF");
         posePub = new Publisher(NodeChannel.POSE.getMsgPath());
-        wheelBase = 1.13; // meters
-
-        double[][] startCovariance = {
-                { 1, 0, 0, 0, 0, 0, 0 }, // x
-                { 0, 1, 0, 0, 0, 0, 0 }, // y
-                { 0, 0, 1, 0, 0, 0, 0 }, // x_b
-                { 0, 0, 0, 1, 0, 0, 0 }, // y_b
-                { 0, 0, 0, 0, 1, 0, 0 }, // th
-                { 0, 0, 0, 0, 0, 1, 0 }, // th_dot
-                { 0, 0, 0, 0, 0, 0, 1 } // heading
-        };
+        // meters
+        wheelBase = 1.13;
+        double[][] startCovariance = { // x
+        { 1, 0, 0, 0, 0, 0, 0 }, // y
+        { 0, 1, 0, 0, 0, 0, 0 }, // x_b
+        { 0, 0, 1, 0, 0, 0, 0 }, // y_b
+        { 0, 0, 0, 1, 0, 0, 0 }, // th
+        { 0, 0, 0, 0, 1, 0, 0 }, // th_dot
+        { 0, 0, 0, 0, 0, 1, 0 }, // heading
+        { 0, 0, 0, 0, 0, 0, 1 } };
         covariance = new Matrix(startCovariance);
         // state [x,y,x_b_dot,y_b_dot,th,th_dot,gamma]
         LocTuple startLatLng = new LocTuple(40.441670, -79.9416362);
@@ -59,176 +66,57 @@ public class KfLocalizer extends PeriodicNode {
         lastEncoderReadingTime = new Date().getTime();
         mostRecentUpdateTime = new Date();
         double startAngle = 250;
-
-        double[][] start = { { startUTM.getEasting() }, // X meters 0
-                { startUTM.getNorthing() }, // Y meters 1
-                { 0 }, // x_b_dot 2
-                { 0 }, // y_b_dot 3
-                { startAngle }, // th degree 4
-                { 0 }, // th_dot degrees/second 5
-                { 0 } // heading degree 6
-        };
+        double[][] start = { // X meters 0
+        { startUTM.getEasting() }, // Y meters 1
+        { startUTM.getNorthing() }, // x_b_dot 2
+        { 0 }, // y_b_dot 3
+        { 0 }, // th degree 4
+        { startAngle }, // th_dot degrees/second 5
+        { 0 }, // heading degree 6
+        { 0 } };
         state = new Matrix(start);
-
-        double[][] predictCovarianceArray = {
-                { 1, 0, 0, 0, 0, 0, 0 }, // x
-                { 0, 1, 0, 0, 0, 0, 0 }, // y
-                { 0, 0, 1, 0, 0, 0, 0 }, // x_b
-                { 0, 0, 0, 1, 0, 0, 0 }, // y_b
-                { 0, 0, 0, 0, 1, 0, 0 }, // th
-                { 0, 0, 0, 0, 0, 1, 0 }, // th_dot
-                { 0, 0, 0, 0, 0, 0, 1 } // heading
-        };
+        double[][] predictCovarianceArray = { // x
+        { 1, 0, 0, 0, 0, 0, 0 }, // y
+        { 0, 1, 0, 0, 0, 0, 0 }, // x_b
+        { 0, 0, 1, 0, 0, 0, 0 }, // y_b
+        { 0, 0, 0, 1, 0, 0, 0 }, // th
+        { 0, 0, 0, 0, 1, 0, 0 }, // th_dot
+        { 0, 0, 0, 0, 0, 1, 0 }, // heading
+        { 0, 0, 0, 0, 0, 0, 1 } };
         predictCovariance = new Matrix(predictCovarianceArray);
-
         // Initialize subscriber to GPS measurements
-        new Subscriber("htGpsLoc", NodeChannel.GPS.getMsgPath(),
-            new MessageListener() {
-                @Override
-                public synchronized void actionPerformed(String topicName, Message m) {
-                    GpsMeasurement newGPSData = (GpsMeasurement) m;
-                    LocTuple gpsLatLng = new LocTuple(newGPSData
-                            .getLatitude(), newGPSData.getLongitude());
-                    UTMTuple gpsUTM = LocalizerUtil.deg2UTM(gpsLatLng);
-                    double dx = gpsUTM.getEasting() - lastGPS.getEasting();
-                    double dy = gpsUTM.getNorthing() - lastGPS.getNorthing();
-                    double th = Math.toDegrees(Math.atan2(dy, dx));
-                    lastGPS = gpsUTM;
+        new Subscriber("htGpsLoc", NodeChannel.GPS.getMsgPath(), new MessageListener() {
 
-                    double[][] observationModel = {
-                            { 1, 0, 0, 0, 0, 0, 0 }, // x
-                            { 0, 1, 0, 0, 0, 0, 0 }, // y
-                            { 0, 0, 0, 0, 0, 0, 0 }, // x_dot_b
-                            { 0, 0, 0, 0, 0, 0, 0 }, // y_dot_b
-                            { 0, 0, 0, 0, 1, 0, 0 }, // th
-                            { 0, 0, 0, 0, 0, 0, 0 }, // th_dot
-                            { 0, 0, 0, 0, 0, 0, 0 }  // Heading
-                    };
-
-                    // don't update angle if we did not move a lot
-                    if (Math.sqrt(dx * dx + dy * dy) < .5) {// ||
-                        // Math.abs(th-
-                        // state.get(4,
-                        // 0)) > 90){
-                        observationModel[4][4] = 0;
-                    }
-
-                    if (Math.abs(gpsUTM.getEasting() - startUTM.getEasting())
-                            + Math.abs(gpsUTM.getNorthing() - startUTM.getNorthing()) < 10.0) {
-                        th = startAngle;
-                    }
-
-                    double[][] meassurement = { { gpsUTM.getEasting() },
-                            { gpsUTM.getNorthing() }, { 0 }, { 0 }, { th },
-                            { 0 }, { 0 } };
-                    double[][] updateCovariance = {
-                            { 1, 0, 0, 0, 0, 0, 0 }, // x
-                            { 0, 1, 0, 0, 0, 0, 0 }, // y
-                            { 0, 0, 1, 0, 0, 0, 0 }, // x_dot
-                            { 0, 0, 0, 1, 0, 0, 0 }, // y_dot
-                            { 0, 0, 0, 0, 1, 0, 0 }, // th
-                            { 0, 0, 0, 0, 0, 1, 0 }, // th_dot
-                            { 0, 0, 0, 0, 0, 0, 1 } // heading
-                    };
-                    updateStep(new Matrix(observationModel), new Matrix(
-                            meassurement), new Matrix(updateCovariance));
-                }
-            });
-
+            @Override
+            public synchronized void actionPerformed(String topicName, Message m) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
         // TODO note that we will probably run into precision errors since the
         // changes are so small
         // would be good to batch up the encoder updates until we get a margin
         // that we know can be represented proeprly
-        new Subscriber("htGpsLoc", NodeChannel.ENCODER.getMsgPath(),
-            new MessageListener() {
-                @Override
-                public synchronized void actionPerformed(String topicName,
-                                                         Message m) {
-                    EncoderMeasurement measurement = (EncoderMeasurement) m;
+        new Subscriber("htGpsLoc", NodeChannel.ENCODER.getMsgPath(), new MessageListener() {
 
-                    // convert the feet from the last message into a delta
-                    // degree, and update our position
-                    double currentEncoderMeasurement = measurement
-                            .getDistance();
-                    double deltaDistance = currentEncoderMeasurement
-                            - lastEncoderReading;
-                    long currentTime = new Date().getTime();
-                    long dt = currentTime - lastEncoderReadingTime;
-                    if (dt > 1) { // to remove numeric instability
-                        double bodySpeed = deltaDistance / (dt / 1000.0);
-                        lastEncoderReadingTime = currentTime;
-                        lastEncoderReading = currentEncoderMeasurement;
+            @Override
+            public synchronized void actionPerformed(String topicName, Message m) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+        new Subscriber("htGpsLoc", NodeChannel.STEERING.getMsgPath(), new MessageListener() {
 
-                        double[][] observationModel = {
-                                { 0, 0, 0, 0, 0, 0, 0 }, // x
-                                { 0, 0, 0, 0, 0, 0, 0 }, // y
-                                { 0, 0, 1, 0, 0, 0, 0 }, // x_dot_b
-                                { 0, 0, 0, 0, 0, 0, 0 }, // y_dot_b
-                                { 0, 0, 0, 0, 0, 0, 0 }, // th
-                                { 0, 0, 0, 0, 0, 0, 0 }, // th_dot
-                                { 0, 0, 0, 0, 0, 0, 0 } // Heading
-                        };
-
-                        double[][] meassurement = { { 0 }, { 0 },
-                                { bodySpeed }, { 0 }, { 0 }, { 0 }, { 0 } };
-                        double[][] updateCovariance = {
-                                { 1, 0, 0, 0, 0, 0, 0 }, // x
-                                { 0, 1, 0, 0, 0, 0, 0 }, // y
-                                { 0, 0, 1, 0, 0, 0, 0 }, // x_dot
-                                { 0, 0, 0, 1, 0, 0, 0 }, // y_dot
-                                { 0, 0, 0, 0, 1, 0, 0 }, // th
-                                { 0, 0, 0, 0, 0, 1, 0 }, // th_dot
-                                { 0, 0, 0, 0, 0, 0, 1 } // heading
-                        };
-                        updateStep(new Matrix(observationModel),
-                                new Matrix(meassurement), new Matrix(
-                                        updateCovariance));
-                    }
-                }
-            });
-
-        new Subscriber("htGpsLoc", NodeChannel.STEERING.getMsgPath(),
-            new MessageListener() {
-
-                @Override
-                public synchronized void actionPerformed(String topicName,
-                                                         Message m) {
-                    SteeringMeasurement steerM = (SteeringMeasurement) m;
-                    double[][] observationModel = {
-                            { 0, 0, 0, 0, 0, 0, 0 }, // x
-                            { 0, 0, 0, 0, 0, 0, 0 }, // y
-                            { 0, 0, 0, 0, 0, 0, 0 }, // x_dot_b
-                            { 0, 0, 0, 0, 0, 0, 0 }, // y_dot_b
-                            { 0, 0, 0, 0, 0, 0, 0 }, // th
-                            { 0, 0, 0, 0, 0, 0, 0 }, // th_dot
-                            { 0, 0, 0, 0, 0, 0, 1 } // Heading
-                    };
-                    double[][] meassurement = { { 0 }, { 0 }, { 0 }, { 0 },
-                            { 0 }, { 0 }, { steerM.getAngle() } };
-                    double[][] updateCovariance = {
-                            { 1, 0, 0, 0, 0, 0, 0 }, // x
-                            { 0, 1, 0, 0, 0, 0, 0 }, // y
-                            { 0, 0, 1, 0, 0, 0, 0 }, // x_dot
-                            { 0, 0, 0, 1, 0, 0, 0 }, // y_dot
-                            { 0, 0, 0, 0, 1, 0, 0 }, // th
-                            { 0, 0, 0, 0, 0, 1, 0 }, // th_dot
-                            { 0, 0, 0, 0, 0, 0, 1 } // heading
-                    };
-                    updateStep(new Matrix(observationModel), new Matrix(
-                            meassurement), new Matrix(updateCovariance));
-                }
-            });
+            @Override
+            public synchronized void actionPerformed(String topicName, Message m) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
         resume();
-
     }
 
-    private synchronized void updateStep(Matrix observationMatrix,
-                                         Matrix measurement, Matrix updateCovariance) {
+    private synchronized void updateStep(Matrix observationMatrix, Matrix measurement, Matrix updateCovariance) {
         predictStep();
-
         // Matrix update = observationMatrix.times(state);
         Matrix inovation = measurement.minus(observationMatrix.times(state));
-
         for (int i = 4; i < 7; i++) {
             if (inovation.get(i, 0) > 180) {
                 inovation.set(i, 0, -360 + inovation.get(i, 0));
@@ -236,43 +124,29 @@ public class KfLocalizer extends PeriodicNode {
                 inovation.set(i, 0, 360 + inovation.get(i, 0));
             }
         }
-
         // Matrix innovation2 =
         // observationMatrix.minus(measurement.times(state));
         // Matrix inovation = (innovation.normF() > innovation2.normF()) ?
         // innovation2 : innovation;
-        Matrix innovationCovariance = observationMatrix.times(covariance)
-                .times(observationMatrix.transpose()).plus(updateCovariance);
-        Matrix kalmanGain = covariance.times(observationMatrix.transpose())
-                .times(innovationCovariance.inverse());
+        Matrix innovationCovariance = observationMatrix.times(covariance).times(observationMatrix.transpose()).plus(updateCovariance);
+        Matrix kalmanGain = covariance.times(observationMatrix.transpose()).times(innovationCovariance.inverse());
         state = state.plus(kalmanGain.times(inovation));
-        covariance = (Matrix.identity(covariance.getRowDimension(),
-                covariance.getColumnDimension()).minus(kalmanGain
-                .times(observationMatrix)));
-
+        covariance = (Matrix.identity(covariance.getRowDimension(), covariance.getColumnDimension()).minus(kalmanGain.times(observationMatrix)));
     }
 
     @Override
     protected synchronized void update() {
-        predictStep();
-        // publish state
-        UTMTuple currentLatLng = new UTMTuple(17, 'T', state.get(0, 0),
-                state.get(1, 0));
-        LocTuple latLng = LocalizerUtil.utm2Deg(currentLatLng);
-        posePub.publish(new GPSPoseMessage(new Date(), latLng.getLatitude(),
-                latLng.getLongitude(), state.get(4, 0)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean startDecoratorNode() {
-        // TODO Auto-generated method stub
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean shutdownDecoratorNode() {
-        // TODO Auto-generated method stub
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,21 +159,18 @@ public class KfLocalizer extends PeriodicNode {
         mostRecentUpdateTime = now;
         double th = Math.toRadians(state.get(4, 0));
         double heading = Math.toRadians(state.get(6, 0));
-        double[][] motionModel = {
-                // x y x_b y_b th th_dot heading
-                { 1, 0, Math.cos(th) * diff, -Math.sin(th) * diff, 0, 0, 0 }, // x
-                { 0, 1, Math.sin(th) * diff, Math.cos(th) * diff, 0, 0, 0 }, // y
-                { 0, 0, 1, 0, 0, 0, 0 }, // x_b
-                { 0, 0, 0, 1, 0, 0, 0 }, // y_b
-                { 0, 0, 0, 0, 1, diff, 0 }, // th
-                { 0, 0, 180 / (Math.PI * (wheelBase / Math.sin(heading))), 0,
-                        0, 0, 0 }, // th_dot
-                { 0, 0, 0, 0, 0, 0, 1 } // heading
-        };
+        double[][] motionModel = { // x y x_b y_b th th_dot heading
+        // x
+        { 1, 0, Math.cos(th) * diff, -Math.sin(th) * diff, 0, 0, 0 }, // y
+        { 0, 1, Math.sin(th) * diff, Math.cos(th) * diff, 0, 0, 0 }, // x_b
+        { 0, 0, 1, 0, 0, 0, 0 }, // y_b
+        { 0, 0, 0, 1, 0, 0, 0 }, // th
+        { 0, 0, 0, 0, 1, diff, 0 }, { 0, 0, 180 / (Math.PI * (wheelBase / Math.sin(heading))), 0, 0, 0, // th_dot
+        0 }, // heading
+        { 0, 0, 0, 0, 0, 0, 1 } };
         motionMatrix = new Matrix(motionModel);
         state = motionMatrix.times(state);
-        covariance = predictCovariance.times(covariance).times(
-                predictCovariance.transpose());
+        covariance = predictCovariance.times(covariance).times(predictCovariance.transpose());
         for (int i = 4; i < 7; i++) {
             while (state.get(i, 0) < -180) {
                 state.set(i, 0, state.get(i, 0) + 360);
@@ -309,5 +180,4 @@ public class KfLocalizer extends PeriodicNode {
             }
         }
     }
-
 }

@@ -2,15 +2,17 @@ package com.roboclub.robobuggy.messages;
 
 import com.roboclub.robobuggy.main.RobobuggyLogicNotification;
 import com.roboclub.robobuggy.main.RobobuggyMessageLevel;
-
 import java.util.Date;
 
 /**
  * Message for passing logic exceptions over BuggyRos
  */
 public class RobobuggyLogicNotificationMeasurement extends BaseMessage {
+
     public static final String VERSION_ID = "logic_notification";
+
     private String message;
+
     private RobobuggyMessageLevel level;
 
     /**
@@ -31,7 +33,7 @@ public class RobobuggyLogicNotificationMeasurement extends BaseMessage {
      * @return the {@link String} representing the contents of the {@link RobobuggyLogicNotification}
      */
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,8 +42,6 @@ public class RobobuggyLogicNotificationMeasurement extends BaseMessage {
      * @return the {@link RobobuggyMessageLevel} of the {@link RobobuggyLogicNotification}
      */
     public RobobuggyMessageLevel getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

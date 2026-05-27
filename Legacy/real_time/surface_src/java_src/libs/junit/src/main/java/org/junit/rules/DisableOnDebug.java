@@ -3,7 +3,6 @@ package org.junit.rules;
 import java.lang.management.ManagementFactory;
 import java.lang.management.RuntimeMXBean;
 import java.util.List;
-
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
@@ -26,13 +25,13 @@ import org.junit.runners.model.Statement;
  * debugging and may make this less useful in such circumstances.
  * <p>
  * Example usage:
- * 
+ *
  * <pre>
  * public static class DisableTimeoutOnDebugSampleTest {
- * 
+ *
  *     &#064;Rule
  *     public TestRule timeout = new DisableOnDebug(new Timeout(20));
- * 
+ *
  *     &#064;Test
  *     public void myTest() {
  *         int i = 0;
@@ -40,27 +39,28 @@ import org.junit.runners.model.Statement;
  *     }
  * }
  * </pre>
- * 
+ *
  * @since 4.12
  */
 public class DisableOnDebug implements TestRule {
+
     private final TestRule rule;
+
     private final boolean debugging;
 
     /**
      * Create a {@code DisableOnDebug} instance with the timeout specified in
      * milliseconds.
-     * 
+     *
      * @param rule to disable during debugging
      */
     public DisableOnDebug(TestRule rule) {
-        this(rule, ManagementFactory.getRuntimeMXBean()
-                .getInputArguments());
+        this(rule, ManagementFactory.getRuntimeMXBean().getInputArguments());
     }
 
     /**
      * Visible for testing purposes only.
-     * 
+     *
      * @param rule the rule to disable during debugging
      * @param inputArguments
      *            arguments provided to the Java runtime
@@ -74,11 +74,7 @@ public class DisableOnDebug implements TestRule {
      * @see TestRule#apply(Statement, Description)
      */
     public Statement apply(Statement base, Description description) {
-        if (debugging) {
-            return base;
-        } else {
-            return rule.apply(base, description);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,8 +89,7 @@ public class DisableOnDebug implements TestRule {
      * >javase-7</a></li>
      * <li><a href="http://docs.oracle.com/javase/8/docs/technotes/guides/jpda/conninv.html#Invocation"
      * >javase-8</a></li>
-     * 
-     * 
+     *
      * @param arguments
      *            the arguments passed to the runtime environment, usually this
      *            will be {@link RuntimeMXBean#getInputArguments()}
@@ -116,12 +111,11 @@ public class DisableOnDebug implements TestRule {
      * Returns {@code true} if the JVM is in debug mode. This method may be used
      * by test classes to take additional action to disable code paths that
      * interfere with debugging if required.
-     * 
+     *
      * @return {@code true} if the current JVM is in debug mode, {@code false}
      *         otherwise
      */
     public boolean isDebugging() {
-        return debugging;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

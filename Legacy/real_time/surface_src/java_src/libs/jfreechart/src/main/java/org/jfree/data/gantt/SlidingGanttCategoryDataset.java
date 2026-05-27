@@ -38,12 +38,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.gantt;
 
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.UnknownKeyException;
 import org.jfree.data.general.AbstractDataset;
@@ -57,16 +55,21 @@ import org.jfree.data.general.DatasetChangeEvent;
  *
  * @since 1.0.10
  */
-public class SlidingGanttCategoryDataset extends AbstractDataset
-        implements GanttCategoryDataset {
+public class SlidingGanttCategoryDataset extends AbstractDataset implements GanttCategoryDataset {
 
-    /** The underlying dataset. */
+    /**
+     * The underlying dataset.
+     */
     private GanttCategoryDataset underlying;
 
-    /** The index of the first category to present. */
+    /**
+     * The index of the first category to present.
+     */
     private int firstCategoryIndex;
 
-    /** The maximum number of categories to present. */
+    /**
+     * The maximum number of categories to present.
+     */
     private int maximumCategoryCount;
 
     /**
@@ -78,8 +81,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      *     underlying dataset.
      * @param maxColumns  the maximumColumnCount.
      */
-    public SlidingGanttCategoryDataset(GanttCategoryDataset underlying,
-            int firstColumn, int maxColumns) {
+    public SlidingGanttCategoryDataset(GanttCategoryDataset underlying, int firstColumn, int maxColumns) {
         this.underlying = underlying;
         this.firstCategoryIndex = firstColumn;
         this.maximumCategoryCount = maxColumns;
@@ -91,7 +93,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @return The underlying dataset (never <code>null</code>).
      */
     public GanttCategoryDataset getUnderlyingDataset() {
-        return this.underlying;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +104,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @see #setFirstCategoryIndex(int)
      */
     public int getFirstCategoryIndex() {
-        return this.firstCategoryIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,11 +117,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @see #getFirstCategoryIndex()
      */
     public void setFirstCategoryIndex(int first) {
-        if (first < 0 || first >= this.underlying.getColumnCount()) {
-            throw new IllegalArgumentException("Invalid index.");
-        }
-        this.firstCategoryIndex = first;
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +128,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @see #setMaximumCategoryCount(int)
      */
     public int getMaximumCategoryCount() {
-        return this.maximumCategoryCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,11 +140,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @see #getMaximumCategoryCount()
      */
     public void setMaximumCategoryCount(int max) {
-        if (max < 0) {
-            throw new IllegalArgumentException("Requires 'max' >= 0.");
-        }
-        this.maximumCategoryCount = max;
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,8 +152,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
         if (this.maximumCategoryCount == 0) {
             return -1;
         }
-        return Math.min(this.firstCategoryIndex + this.maximumCategoryCount,
-                this.underlying.getColumnCount()) - 1;
+        return Math.min(this.firstCategoryIndex + this.maximumCategoryCount, this.underlying.getColumnCount()) - 1;
     }
 
     /**
@@ -171,11 +164,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnIndex(Comparable key) {
-        int index = this.underlying.getColumnIndex(key);
-        if (index >= this.firstCategoryIndex && index <= lastCategoryIndex()) {
-            return index - this.firstCategoryIndex;
-        }
-        return -1;  // we didn't find the key
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +178,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getColumnKey(int column) {
-        return this.underlying.getColumnKey(column + this.firstCategoryIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,12 +190,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getColumnKeys() {
-        List<Comparable> result = new java.util.ArrayList<Comparable>();
-        int last = lastCategoryIndex();
-        for (int i = this.firstCategoryIndex; i < last; i++) {
-            result.add(this.underlying.getColumnKey(i));
-        }
-        return Collections.unmodifiableList(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +202,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowIndex(Comparable key) {
-        return this.underlying.getRowIndex(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +216,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Comparable getRowKey(int row) {
-        return this.underlying.getRowKey(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +226,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getRowKeys() {
-        return this.underlying.getRowKeys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,14 +241,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(Comparable rowKey, Comparable columnKey) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getValue(r, c + this.firstCategoryIndex);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,13 +251,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public int getColumnCount() {
-        int last = lastCategoryIndex();
-        if (last == -1) {
-            return 0;
-        }
-        else {
-            return Math.max(last - this.firstCategoryIndex + 1, 0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +261,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public int getRowCount() {
-        return this.underlying.getRowCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,7 +274,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getValue(int row, int column) {
-        return this.underlying.getValue(row, column + this.firstCategoryIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,15 +287,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getPercentComplete(Comparable rowKey, Comparable columnKey) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getPercentComplete(r,
-                    c + this.firstCategoryIndex);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,17 +302,8 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @see #getPercentComplete(int, int, int)
      */
     @Override
-    public Number getPercentComplete(Comparable rowKey, Comparable columnKey,
-            int subinterval) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getPercentComplete(r,
-                    c + this.firstCategoryIndex, subinterval);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+    public Number getPercentComplete(Comparable rowKey, Comparable columnKey, int subinterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,17 +318,8 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @see #getStartValue(Comparable, Comparable, int)
      */
     @Override
-    public Number getEndValue(Comparable rowKey, Comparable columnKey,
-            int subinterval) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getEndValue(r,
-                    c + this.firstCategoryIndex, subinterval);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+    public Number getEndValue(Comparable rowKey, Comparable columnKey, int subinterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,8 +335,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getEndValue(int row, int column, int subinterval) {
-        return this.underlying.getEndValue(row,
-                column + this.firstCategoryIndex, subinterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -404,8 +348,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getPercentComplete(int series, int category) {
-        return this.underlying.getPercentComplete(series,
-                category + this.firstCategoryIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -421,8 +364,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getPercentComplete(int row, int column, int subinterval) {
-        return this.underlying.getPercentComplete(row,
-                column + this.firstCategoryIndex, subinterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,17 +379,8 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      * @see #getEndValue(Comparable, Comparable, int)
      */
     @Override
-    public Number getStartValue(Comparable rowKey, Comparable columnKey,
-            int subinterval) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getStartValue(r,
-                    c + this.firstCategoryIndex, subinterval);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+    public Number getStartValue(Comparable rowKey, Comparable columnKey, int subinterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,8 +396,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getStartValue(int row, int column, int subinterval) {
-        return this.underlying.getStartValue(row,
-                column + this.firstCategoryIndex, subinterval);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,15 +411,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public int getSubIntervalCount(Comparable rowKey, Comparable columnKey) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getSubIntervalCount(r,
-                    c + this.firstCategoryIndex);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -502,8 +426,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public int getSubIntervalCount(int row, int column) {
-        return this.underlying.getSubIntervalCount(row,
-                column + this.firstCategoryIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -518,15 +441,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getStartValue(Comparable rowKey, Comparable columnKey) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getStartValue(r,
-                    c + this.firstCategoryIndex);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -541,8 +456,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getStartValue(int row, int column) {
-        return this.underlying.getStartValue(row,
-                column + this.firstCategoryIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -557,14 +471,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getEndValue(Comparable rowKey, Comparable columnKey) {
-        int r = getRowIndex(rowKey);
-        int c = getColumnIndex(columnKey);
-        if (c != -1) {
-            return this.underlying.getEndValue(r, c + this.firstCategoryIndex);
-        }
-        else {
-            throw new UnknownKeyException("Unknown columnKey: " + columnKey);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -577,8 +484,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Number getEndValue(int series, int category) {
-        return this.underlying.getEndValue(series,
-                category + this.firstCategoryIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -591,23 +497,7 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof SlidingGanttCategoryDataset)) {
-            return false;
-        }
-        SlidingGanttCategoryDataset that = (SlidingGanttCategoryDataset) obj;
-        if (this.firstCategoryIndex != that.firstCategoryIndex) {
-            return false;
-        }
-        if (this.maximumCategoryCount != that.maximumCategoryCount) {
-            return false;
-        }
-        if (!this.underlying.equals(that.underlying)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -626,13 +516,6 @@ public class SlidingGanttCategoryDataset extends AbstractDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        SlidingGanttCategoryDataset clone
-                = (SlidingGanttCategoryDataset) super.clone();
-        if (this.underlying instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.underlying;
-            clone.underlying = (GanttCategoryDataset) pc.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

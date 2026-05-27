@@ -10,12 +10,14 @@ package org.junit;
  * @since 4.0
  */
 public class ComparisonFailure extends AssertionError {
+
     /**
      * The maximum length for expected and actual strings. If it is exceeded, the strings should be shortened.
      *
      * @see ComparisonCompactor
      */
     private static final int MAX_CONTEXT_LENGTH = 20;
+
     private static final long serialVersionUID = 1L;
 
     /*
@@ -24,6 +26,7 @@ public class ComparisonFailure extends AssertionError {
      * See https://github.com/junit-team/junit/issues/976
      */
     private String fExpected;
+
     private String fActual;
 
     /**
@@ -46,7 +49,7 @@ public class ComparisonFailure extends AssertionError {
      */
     @Override
     public String getMessage() {
-        return new ComparisonCompactor(MAX_CONTEXT_LENGTH, fExpected, fActual).compact(super.getMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,7 +58,7 @@ public class ComparisonFailure extends AssertionError {
      * @return the actual string value
      */
     public String getActual() {
-        return fActual;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,12 +67,15 @@ public class ComparisonFailure extends AssertionError {
      * @return the expected string value
      */
     public String getExpected() {
-        return fExpected;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class ComparisonCompactor {
+
         private static final String ELLIPSIS = "...";
+
         private static final String DIFF_END = "]";
+
         private static final String DIFF_START = "[";
 
         /**
@@ -77,7 +83,9 @@ public class ComparisonFailure extends AssertionError {
          * <code>contextLength</code> is exceeded, the Strings are shortened.
          */
         private final int contextLength;
+
         private final String expected;
+
         private final String actual;
 
         /**
@@ -93,16 +101,7 @@ public class ComparisonFailure extends AssertionError {
         }
 
         public String compact(String message) {
-            if (expected == null || actual == null || expected.equals(actual)) {
-                return Assert.format(message, expected, actual);
-            } else {
-                DiffExtractor extractor = new DiffExtractor();
-                String compactedPrefix = extractor.compactPrefix();
-                String compactedSuffix = extractor.compactSuffix();
-                return Assert.format(message,
-                        compactedPrefix + extractor.expectedDiff() + compactedSuffix,
-                        compactedPrefix + extractor.actualDiff() + compactedSuffix);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private String sharedPrefix() {
@@ -117,11 +116,9 @@ public class ComparisonFailure extends AssertionError {
 
         private String sharedSuffix(String prefix) {
             int suffixLength = 0;
-            int maxSuffixLength = Math.min(expected.length() - prefix.length(),
-                    actual.length() - prefix.length()) - 1;
+            int maxSuffixLength = Math.min(expected.length() - prefix.length(), actual.length() - prefix.length()) - 1;
             for (; suffixLength <= maxSuffixLength; suffixLength++) {
-                if (expected.charAt(expected.length() - 1 - suffixLength)
-                        != actual.charAt(actual.length() - 1 - suffixLength)) {
+                if (expected.charAt(expected.length() - 1 - suffixLength) != actual.charAt(actual.length() - 1 - suffixLength)) {
                     break;
                 }
             }
@@ -129,7 +126,9 @@ public class ComparisonFailure extends AssertionError {
         }
 
         private class DiffExtractor {
+
             private final String sharedPrefix;
+
             private final String sharedSuffix;
 
             /**
@@ -141,30 +140,23 @@ public class ComparisonFailure extends AssertionError {
             }
 
             public String expectedDiff() {
-                return extractDiff(expected);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             public String actualDiff() {
-                return extractDiff(actual);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             public String compactPrefix() {
-                if (sharedPrefix.length() <= contextLength) {
-                    return sharedPrefix;
-                }
-                return ELLIPSIS + sharedPrefix.substring(sharedPrefix.length() - contextLength);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             public String compactSuffix() {
-                if (sharedSuffix.length() <= contextLength) {
-                    return sharedSuffix;
-                }
-                return sharedSuffix.substring(0, contextLength) + ELLIPSIS;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             private String extractDiff(String source) {
-                return DIFF_START + source.substring(sharedPrefix.length(), source.length() - sharedSuffix.length())
-                        + DIFF_END;
+                return DIFF_START + source.substring(sharedPrefix.length(), source.length() - sharedSuffix.length()) + DIFF_END;
             }
         }
     }

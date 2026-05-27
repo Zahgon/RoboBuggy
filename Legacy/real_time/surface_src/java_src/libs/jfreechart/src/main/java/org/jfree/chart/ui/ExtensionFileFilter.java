@@ -54,10 +54,14 @@ import javax.swing.filechooser.FileFilter;
  */
 public class ExtensionFileFilter extends FileFilter {
 
-    /** A description for the file type. */
+    /**
+     * A description for the file type.
+     */
     private String description;
 
-    /** The extension (for example, "png" for *.png files). */
+    /**
+     * The extension (for example, "png" for *.png files).
+     */
     private String extension;
 
     /**
@@ -80,15 +84,7 @@ public class ExtensionFileFilter extends FileFilter {
      */
     @Override
     public boolean accept(final File file) {
-        if (file.isDirectory()) {
-            return true;
-        }
-
-        final String name = file.getName().toLowerCase();
-        if (name.endsWith(this.extension)) {
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +94,6 @@ public class ExtensionFileFilter extends FileFilter {
      */
     @Override
     public String getDescription() {
-        return this.description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

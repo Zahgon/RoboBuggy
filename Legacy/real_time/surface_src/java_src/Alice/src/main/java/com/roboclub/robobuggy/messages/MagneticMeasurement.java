@@ -16,9 +16,10 @@ public class MagneticMeasurement extends BaseMessage {
 
     public static final String VERSION_ID = "magV0.0";
 
-
     private double magX;
+
     private double magY;
+
     private double magZ;
 
     /**
@@ -41,7 +42,7 @@ public class MagneticMeasurement extends BaseMessage {
      * @return the magX value of the {@link MagMeasurement}
      */
     public double getmagX() {
-        return magX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +51,7 @@ public class MagneticMeasurement extends BaseMessage {
      * @return the magY value of the {@link MagMeasurement}
      */
     public double getmagY() {
-        return magY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +60,6 @@ public class MagneticMeasurement extends BaseMessage {
      * @return the magZ value of the {@link MagMeasurement}
      */
     public double getmagZ() {
-        return magZ;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

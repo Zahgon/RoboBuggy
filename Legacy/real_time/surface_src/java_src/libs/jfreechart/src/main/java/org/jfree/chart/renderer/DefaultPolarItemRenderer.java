@@ -58,7 +58,6 @@
  * 15-Jun-2012 : Remove JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 import java.awt.AlphaComposite;
@@ -77,7 +76,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.List;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.NumberTick;
 import org.jfree.chart.axis.ValueAxis;
@@ -106,15 +104,18 @@ import org.jfree.data.xy.XYDataset;
 /**
  * A renderer that can be used with the {@link PolarPlot} class.
  */
-public class DefaultPolarItemRenderer extends AbstractRenderer
-        implements PolarItemRenderer {
+public class DefaultPolarItemRenderer extends AbstractRenderer implements PolarItemRenderer {
 
     private static final long serialVersionUID = 1L;
 
-    /** The plot that the renderer is assigned to. */
+    /**
+     * The plot that the renderer is assigned to.
+     */
     private PolarPlot plot;
 
-    /** Flags that control whether the renderer fills each series or not. */
+    /**
+     * Flags that control whether the renderer fills each series or not.
+     */
     private BooleanList seriesFilled;
 
     /**
@@ -203,13 +204,12 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
     public DefaultPolarItemRenderer() {
         this.seriesFilled = new BooleanList();
         this.drawOutlineWhenFilled = true;
-        this.fillComposite = AlphaComposite.getInstance(
-                AlphaComposite.SRC_OVER, 0.3f);
-        this.useFillPaint = false;     // use item paint for fills by default
+        this.fillComposite = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.3f);
+        // use item paint for fills by default
+        this.useFillPaint = false;
         this.legendLine = new Line2D.Double(-7.0, 0.0, 7.0, 0.0);
         this.shapesVisible = true;
         this.connectFirstAndLastPoint = true;
-
         this.toolTipGeneratorList = new ObjectList<XYToolTipGenerator>();
         this.urlGenerator = null;
         this.legendItemToolTipGenerator = null;
@@ -225,7 +225,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      */
     @Override
     public void setPlot(PolarPlot plot) {
-        this.plot = plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,7 +237,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      */
     @Override
     public PolarPlot getPlot() {
-        return this.plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,7 +249,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public boolean getDrawOutlineWhenFilled() {
-        return this.drawOutlineWhenFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,8 +262,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public void setDrawOutlineWhenFilled(boolean drawOutlineWhenFilled) {
-        this.drawOutlineWhenFilled = drawOutlineWhenFilled;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,7 +273,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public Composite getFillComposite() {
-        return this.fillComposite;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,9 +286,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public void setFillComposite(Composite composite) {
-        ParamChecks.nullNotPermitted(composite, "composite");
-        this.fillComposite = composite;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,7 +298,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public boolean getShapesVisible() {
-        return this.shapesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,8 +311,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public void setShapesVisible(boolean visible) {
-        this.shapesVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,7 +323,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public boolean getConnectFirstAndLastPoint() {
-        return this.connectFirstAndLastPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,8 +336,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public void setConnectFirstAndLastPoint(boolean connect) {
-        this.connectFirstAndLastPoint = connect;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,12 +346,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      */
     @Override
     public DrawingSupplier getDrawingSupplier() {
-        DrawingSupplier result = null;
-        PolarPlot p = getPlot();
-        if (p != null) {
-            result = p.getDrawingSupplier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,12 +358,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @return A boolean.
      */
     public boolean isSeriesFilled(int series) {
-        boolean result = false;
-        Boolean b = this.seriesFilled.getBoolean(series);
-        if (b != null) {
-            result = b;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,7 +368,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @param filled  the flag.
      */
     public void setSeriesFilled(int series, boolean filled) {
-        this.seriesFilled.setBoolean(series, filled);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,7 +382,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public boolean getUseFillPaint() {
-        return this.useFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -411,8 +396,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public void setUseFillPaint(boolean flag) {
-        this.useFillPaint = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +407,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @see #setLegendLine(Shape)
      */
     public Shape getLegendLine() {
-        return this.legendLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,9 +419,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @see #getLegendLine()
      */
     public void setLegendLine(Shape line) {
-        ParamChecks.nullNotPermitted(line, "line");
-        this.legendLine = line;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -454,35 +436,8 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @param entityY  the entity's center y-coordinate in user space (only
      *                 used if <code>area</code> is <code>null</code>).
      */
-    protected void addEntity(EntityCollection entities, Shape area,
-                             XYDataset dataset, int series, int item,
-                             double entityX, double entityY) {
-        if (!getItemCreateEntity(series, item)) {
-            return;
-        }
-        Shape hotspot = area;
-        if (hotspot == null) {
-            double r = getDefaultEntityRadius();
-            double w = r * 2;
-            if (getPlot().getOrientation() == PlotOrientation.VERTICAL) {
-                hotspot = new Ellipse2D.Double(entityX - r, entityY - r, w, w);
-            }
-            else {
-                hotspot = new Ellipse2D.Double(entityY - r, entityX - r, w, w);
-            }
-        }
-        String tip = null;
-        XYToolTipGenerator generator = getToolTipGenerator(series, item);
-        if (generator != null) {
-            tip = generator.generateToolTip(dataset, series, item);
-        }
-        String url = null;
-        if (getURLGenerator() != null) {
-            url = getURLGenerator().generateURL(dataset, series, item);
-        }
-        XYItemEntity entity = new XYItemEntity(hotspot, dataset, series, item,
-                tip, url);
-        entities.add(entity);
+    protected void addEntity(EntityCollection entities, Shape area, XYDataset dataset, int series, int item, double entityX, double entityY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -496,97 +451,8 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @param seriesIndex  the series index.
      */
     @Override
-    public void drawSeries(Graphics2D g2, Rectangle2D dataArea,
-            PlotRenderingInfo info, PolarPlot plot, XYDataset dataset,
-            int seriesIndex) {
-
-        final int numPoints = dataset.getItemCount(seriesIndex);
-        if (numPoints == 0) {
-            return;
-        }
-        GeneralPath poly = null;
-        ValueAxis axis = plot.getAxisForDataset(plot.indexOf(dataset));
-        for (int i = 0; i < numPoints; i++) {
-            double theta = dataset.getXValue(seriesIndex, i);
-            double radius = dataset.getYValue(seriesIndex, i);
-            Point p = plot.translateToJava2D(theta, radius, axis, dataArea);
-            if (poly == null) {
-                poly = new GeneralPath();
-                poly.moveTo(p.x, p.y);
-            }
-            else {
-                poly.lineTo(p.x, p.y);
-            }
-        }
-
-        if (getConnectFirstAndLastPoint()) {
-            poly.closePath();
-        }
-
-        g2.setPaint(lookupSeriesPaint(seriesIndex));
-        g2.setStroke(lookupSeriesStroke(seriesIndex));
-        if (isSeriesFilled(seriesIndex)) {
-            Composite savedComposite = g2.getComposite();
-            g2.setComposite(this.fillComposite);
-            g2.fill(poly);
-            g2.setComposite(savedComposite);
-            if (this.drawOutlineWhenFilled) {
-                // draw the outline of the filled polygon
-                g2.setPaint(lookupSeriesOutlinePaint(seriesIndex));
-                g2.draw(poly);
-            }
-        }
-        else {
-            // just the lines, no filling
-            g2.draw(poly);
-        }
-
-        // draw the item shapes
-        if (this.shapesVisible) {
-            // setup for collecting optional entity info...
-            EntityCollection entities = null;
-            if (info != null) {
-                entities = info.getOwner().getEntityCollection();
-            }
-
-            PathIterator pi = poly.getPathIterator(null);
-            int i = 0;
-            while (!pi.isDone()) {
-                final float[] coords = new float[6];
-                final int segType = pi.currentSegment(coords);
-                pi.next();
-                if (segType != PathIterator.SEG_LINETO &&
-                        segType != PathIterator.SEG_MOVETO) {
-                    continue;
-                }
-                final int x = Math.round(coords[0]);
-                final int y = Math.round(coords[1]);
-                final Shape shape = ShapeUtils.createTranslatedShape(
-                        getItemShape(seriesIndex, i++), x,  y);
-
-                Paint paint;
-                if (useFillPaint) {
-                    paint = lookupSeriesFillPaint(seriesIndex);
-                }
-                else {
-                    paint = lookupSeriesPaint(seriesIndex);
-                }
-                g2.setPaint(paint);
-                g2.fill(shape);
-                if (isSeriesFilled(seriesIndex) && this.drawOutlineWhenFilled) {
-                    g2.setPaint(lookupSeriesOutlinePaint(seriesIndex));
-                    g2.setStroke(lookupSeriesOutlineStroke(seriesIndex));
-                    g2.draw(shape);
-                }
-
-                // add an entity for the item, but only if it falls within the
-                // data area...
-                if (entities != null &&
-                        AbstractXYItemRenderer.isPointInRect(dataArea, x, y)) {
-                    addEntity(entities, shape, dataset, seriesIndex, i-1, x, y);
-                }
-            }
-        }
+    public void drawSeries(Graphics2D g2, Rectangle2D dataArea, PlotRenderingInfo info, PolarPlot plot, XYDataset dataset, int seriesIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,36 +464,8 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @param dataArea  the data area.
      */
     @Override
-    public void drawAngularGridLines(Graphics2D g2, PolarPlot plot,
-                List<ValueTick> ticks, Rectangle2D dataArea) {
-        g2.setFont(plot.getAngleLabelFont());
-        g2.setStroke(plot.getAngleGridlineStroke());
-        g2.setPaint(plot.getAngleGridlinePaint());
-
-        ValueAxis axis = plot.getAxis();
-        double centerValue, outerValue;
-        if (axis.isInverted()) {
-            outerValue = axis.getLowerBound();
-            centerValue = axis.getUpperBound();
-        } else {
-            outerValue = axis.getUpperBound();
-            centerValue = axis.getLowerBound();
-        }
-        Point center = plot.translateToJava2D(0, centerValue, axis, dataArea);
-        for (ValueTick tick : ticks) {
-            double tickVal = tick.getValue();
-            Point p = plot.translateToJava2D(tickVal, outerValue, plot.getAxis(),
-                    dataArea);
-            g2.setPaint(plot.getAngleGridlinePaint());
-            g2.drawLine(center.x, center.y, p.x, p.y);
-            if (plot.isAngleLabelsVisible()) {
-                int x = p.x;
-                int y = p.y;
-                g2.setPaint(plot.getAngleLabelPaint());
-                TextUtilities.drawAlignedString(tick.getText(), g2, x, y,
-                        tick.getTextAnchor());
-            }
-        }
+    public void drawAngularGridLines(Graphics2D g2, PolarPlot plot, List<ValueTick> ticks, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -640,35 +478,8 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @param dataArea  the data area.
      */
     @Override
-    public void drawRadialGridLines(Graphics2D g2, PolarPlot plot,
-            ValueAxis radialAxis, List<ValueTick> ticks, Rectangle2D dataArea) {
-
-        ParamChecks.nullNotPermitted(radialAxis, "radialAxis");
-        g2.setFont(radialAxis.getTickLabelFont());
-        g2.setPaint(plot.getRadiusGridlinePaint());
-        g2.setStroke(plot.getRadiusGridlineStroke());
-
-        double centerValue;
-        if (radialAxis.isInverted()) {
-            centerValue = radialAxis.getUpperBound();
-        } else {
-            centerValue = radialAxis.getLowerBound();
-        }
-        Point center = plot.translateToJava2D(0, centerValue, radialAxis, dataArea);
-
-        for (ValueTick tick : ticks) {
-            double angleDegrees = plot.isCounterClockwise()
-                    ? plot.getAngleOffset() : -plot.getAngleOffset();
-            Point p = plot.translateToJava2D(angleDegrees,
-                    ((NumberTick)tick).getNumber().doubleValue(), radialAxis, dataArea);
-            int r = p.x - center.x;
-            int upperLeftX = center.x - r;
-            int upperLeftY = center.y - r;
-            int d = 2 * r;
-            Ellipse2D ring = new Ellipse2D.Double(upperLeftX, upperLeftY, d, d);
-            g2.setPaint(plot.getRadiusGridlinePaint());
-            g2.draw(ring);
-        }
+    public void drawRadialGridLines(Graphics2D g2, PolarPlot plot, ValueAxis radialAxis, List<ValueTick> ticks, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -680,152 +491,96 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      */
     @Override
     public LegendItem getLegendItem(int series) {
-        LegendItem result;
-        PolarPlot plot = getPlot();
-        if (plot == null) {
-            return null;
-        }
-        XYDataset dataset = plot.getDataset(plot.getIndexOf(this));
-        if (dataset == null) {
-            return null;
-        }
-
-        String toolTipText = null;
-        if (getLegendItemToolTipGenerator() != null) {
-            toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                    dataset, series);
-        }
-        String urlText = null;
-        if (getLegendItemURLGenerator() != null) {
-            urlText = getLegendItemURLGenerator().generateLabel(dataset,
-                    series);
-        }
-
-        Comparable seriesKey = dataset.getSeriesKey(series);
-        String label = seriesKey.toString();
-        String description = label;
-        Shape shape = lookupSeriesShape(series);
-        Paint paint;
-        if (this.useFillPaint) {
-            paint = lookupSeriesFillPaint(series);
-        }
-        else {
-            paint = lookupSeriesPaint(series);
-        }
-        Stroke stroke = lookupSeriesStroke(series);
-        Paint outlinePaint = lookupSeriesOutlinePaint(series);
-        Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-        boolean shapeOutlined = isSeriesFilled(series)
-                && this.drawOutlineWhenFilled;
-        result = new LegendItem(label, description, toolTipText, urlText,
-                getShapesVisible(), shape, /* shapeFilled=*/ true, paint,
-                shapeOutlined, outlinePaint, outlineStroke,
-                /* lineVisible= */ true, this.legendLine, stroke, paint);
-        result.setToolTipText(toolTipText);
-        result.setURLText(urlText);
-        result.setDataset(dataset);
-        result.setSeriesKey(seriesKey);
-        result.setSeriesIndex(series);
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the tooltip generator for the specified series and item.
-     * 
+     *
      * @param series  the series index.
      * @param item  the item index.
-     * 
+     *
      * @return The tooltip generator (possibly <code>null</code>).
-     * 
+     *
      * @since 1.0.14
      */
     @Override
     public XYToolTipGenerator getToolTipGenerator(int series, int item) {
-        XYToolTipGenerator generator
-            = this.toolTipGeneratorList.get(series);
-        if (generator == null) {
-            generator = this.baseToolTipGenerator;
-        }
-        return generator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the tool tip generator for the specified series.
-     * 
+     *
      * @return The tooltip generator (possibly <code>null</code>).
      *
      * @since 1.0.14
      */
     @Override
     public XYToolTipGenerator getSeriesToolTipGenerator(int series) {
-        return this.toolTipGeneratorList.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the tooltip generator for the specified series.
-     * 
+     *
      * @param series  the series index.
      * @param generator  the tool tip generator (<code>null</code> permitted).
-     * 
+     *
      * @since 1.0.14
      */
     @Override
-    public void setSeriesToolTipGenerator(int series,
-            XYToolTipGenerator generator) {
-        this.toolTipGeneratorList.set(series, generator);
-        fireChangeEvent();
+    public void setSeriesToolTipGenerator(int series, XYToolTipGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the default tool tip generator.
-     * 
+     *
      * @return The default tool tip generator (possibly <code>null</code>).
-     * 
+     *
      * @since 1.0.14
      */
     @Override
     public XYToolTipGenerator getBaseToolTipGenerator() {
-        return this.baseToolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default tool tip generator and sends a 
+     * Sets the default tool tip generator and sends a
      * {@link RendererChangeEvent} to all registered listeners.
-     * 
+     *
      * @param generator  the generator (<code>null</code> permitted).
-     * 
+     *
      * @since 1.0.14
      */
     @Override
     public void setBaseToolTipGenerator(XYToolTipGenerator generator) {
-        this.baseToolTipGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the URL generator.
-     * 
+     *
      * @return The URL generator (possibly <code>null</code>).
-     * 
+     *
      * @since 1.0.14
      */
     @Override
     public XYURLGenerator getURLGenerator() {
-        return this.urlGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the URL generator.
-     * 
+     *
      * @param urlGenerator  the generator (<code>null</code> permitted)
-     * 
+     *
      * @since 1.0.14
      */
     @Override
     public void setURLGenerator(XYURLGenerator urlGenerator) {
-        this.urlGenerator = urlGenerator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -837,7 +592,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public XYSeriesLabelGenerator getLegendItemToolTipGenerator() {
-        return this.legendItemToolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -849,10 +604,8 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @see #getLegendItemToolTipGenerator()
      * @since 1.0.14
      */
-    public void setLegendItemToolTipGenerator(
-            XYSeriesLabelGenerator generator) {
-        this.legendItemToolTipGenerator = generator;
-        fireChangeEvent();
+    public void setLegendItemToolTipGenerator(XYSeriesLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -864,7 +617,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public XYSeriesLabelGenerator getLegendItemURLGenerator() {
-        return this.legendItemURLGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -877,8 +630,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     public void setLegendItemURLGenerator(XYSeriesLabelGenerator generator) {
-        this.legendItemURLGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -891,53 +643,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (!(obj instanceof DefaultPolarItemRenderer)) {
-            return false;
-        }
-        DefaultPolarItemRenderer that = (DefaultPolarItemRenderer) obj;
-        if (!this.seriesFilled.equals(that.seriesFilled)) {
-            return false;
-        }
-        if (this.drawOutlineWhenFilled != that.drawOutlineWhenFilled) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fillComposite, that.fillComposite)) {
-            return false;
-        }
-        if (this.useFillPaint != that.useFillPaint) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.legendLine, that.legendLine)) {
-            return false;
-        }
-        if (this.shapesVisible != that.shapesVisible) {
-            return false;
-        }
-        if (this.connectFirstAndLastPoint != that.connectFirstAndLastPoint) {
-            return false;
-        }
-        if (!this.toolTipGeneratorList.equals(that.toolTipGeneratorList)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.baseToolTipGenerator,
-                that.baseToolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlGenerator, that.urlGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemToolTipGenerator,
-                that.legendItemToolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemURLGenerator,
-                that.legendItemURLGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -949,27 +655,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultPolarItemRenderer clone
-                = (DefaultPolarItemRenderer) super.clone();
-        if (this.legendLine != null) {
-            clone.legendLine = ShapeUtils.clone(this.legendLine);
-        }
-        clone.seriesFilled = (BooleanList) this.seriesFilled.clone();
-        clone.toolTipGeneratorList
-                = (ObjectList<XYToolTipGenerator>) this.toolTipGeneratorList.clone();
-        if (clone.baseToolTipGenerator instanceof PublicCloneable) {
-            clone.baseToolTipGenerator = ObjectUtils.clone(this.baseToolTipGenerator);
-        }
-        if (clone.urlGenerator instanceof PublicCloneable) {
-            clone.urlGenerator = ObjectUtils.clone(this.urlGenerator);
-        }
-        if (clone.legendItemToolTipGenerator instanceof PublicCloneable) {
-            clone.legendItemToolTipGenerator = ObjectUtils.clone(this.legendItemToolTipGenerator);
-        }
-        if (clone.legendItemURLGenerator instanceof PublicCloneable) {
-            clone.legendItemURLGenerator = ObjectUtils.clone(this.legendItemURLGenerator);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -980,8 +666,7 @@ public class DefaultPolarItemRenderer extends AbstractRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.legendLine = SerialUtils.readShape(stream);
         this.fillComposite = SerialUtils.readComposite(stream);

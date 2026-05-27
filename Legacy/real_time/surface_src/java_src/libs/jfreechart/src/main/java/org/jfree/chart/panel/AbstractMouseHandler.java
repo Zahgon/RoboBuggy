@@ -37,27 +37,28 @@
  * 18-Jun-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.panel;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.io.Serializable;
-
 import org.jfree.chart.ChartPanel;
 
 /**
  * A handler for mouse events in a {@link ChartPanel}.  A handler can be
  * assigned a modifier and installed on the panel to be invoked by the user.
  */
-public abstract class AbstractMouseHandler implements MouseListener,
-        MouseMotionListener, Serializable {
+public abstract class AbstractMouseHandler implements MouseListener, MouseMotionListener, Serializable {
 
-    /** a generated serial id. */
+    /**
+     * a generated serial id.
+     */
     private static final long serialVersionUID = -2717376020576340947L;
 
-    /** The modifier used to invoke this handler. */
+    /**
+     * The modifier used to invoke this handler.
+     */
     private int modifier;
 
     /**
@@ -66,10 +67,10 @@ public abstract class AbstractMouseHandler implements MouseListener,
     public AbstractMouseHandler() {
         this.modifier = 0;
     }
-    
+
     /**
      * Constructing with modifier.
-     * 
+     *
      * @param modifier  the modifier.
      */
     public AbstractMouseHandler(int modifier) {
@@ -82,7 +83,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @return The modifier.
      */
     public int getModifier() {
-        return this.modifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +92,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param modifier  the modifier.
      */
     public void setModifier(int modifier) {
-        this.modifier = modifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +102,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param e  the mouse event.
      */
     public void mousePressed(MouseEvent e) {
-        // override to do something
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +112,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param e  the mouse event.
      */
     public void mouseReleased(MouseEvent e) {
-        // override if you need this method to do something
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +122,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param e  the mouse event.
      */
     public void mouseClicked(MouseEvent e) {
-        // override if you need this method to do something
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +132,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param e  the mouse event.
      */
     public void mouseEntered(MouseEvent e) {
-        // override if you need this method to do something
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +142,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param e  the mouse event.
      */
     public void mouseMoved(MouseEvent e) {
-        // override if you need this method to do something
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +152,7 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param e  the mouse event.
      */
     public void mouseExited(MouseEvent e) {
-        // override if you need this method to do something
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,18 +162,18 @@ public abstract class AbstractMouseHandler implements MouseListener,
      * @param e  the mouse event.
      */
     public void mouseDragged(MouseEvent e) {
-        // override if you need this method to do something
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A mouse handler is either an live handler or an auxiliary handler. While
-     * there can be only one active live handler at a time many auxiliary 
-     * handlers can be used together.  E.g. rectangle zooming and rectangle 
-     * selection should be implemented as live handlers because they both draw 
-     * on the panel and shouldn't be combined. In contrast a click selection 
-     * does not interfere with e.g. a double click selection both handlers can 
-     * be active at the same time. 
-     * 
+     * there can be only one active live handler at a time many auxiliary
+     * handlers can be used together.  E.g. rectangle zooming and rectangle
+     * selection should be implemented as live handlers because they both draw
+     * on the panel and shouldn't be combined. In contrast a click selection
+     * does not interfere with e.g. a double click selection both handlers can
+     * be active at the same time.
+     *
      * @return true if this is a live handler
      */
     public abstract boolean isLiveHandler();

@@ -39,7 +39,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 import java.awt.Shape;
@@ -67,7 +66,7 @@ public class ShapeList extends AbstractObjectList<Shape> {
      * @return The object.
      */
     public Shape getShape(final int index) {
-        return get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +77,7 @@ public class ShapeList extends AbstractObjectList<Shape> {
      * @param shape  the {@link Shape}.
      */
     public void setShape(final int index, final Shape shape) {
-        set(index, shape);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +90,7 @@ public class ShapeList extends AbstractObjectList<Shape> {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,20 +102,7 @@ public class ShapeList extends AbstractObjectList<Shape> {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ShapeList)) {
-            return false;
-        }
-        ShapeList that = (ShapeList) obj;
-        int listSize = size();
-        for (int i = 0; i < listSize; i++) { // FIXME: this is wrong
-           if (!ShapeUtils.equal(get(i), that.get(i))) {
-               return false;
-           }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +112,7 @@ public class ShapeList extends AbstractObjectList<Shape> {
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +123,6 @@ public class ShapeList extends AbstractObjectList<Shape> {
      * @throws IOException  if there is an I/O error.
      */
     private void writeObject(final ObjectOutputStream stream) throws IOException {
-
         stream.defaultWriteObject();
         final int count = size();
         stream.writeInt(count);
@@ -146,12 +131,10 @@ public class ShapeList extends AbstractObjectList<Shape> {
             if (shape != null) {
                 stream.writeInt(i);
                 SerialUtils.writeShape(shape, stream);
-            }
-            else {
+            } else {
                 stream.writeInt(-1);
             }
         }
-
     }
 
     /**
@@ -163,7 +146,6 @@ public class ShapeList extends AbstractObjectList<Shape> {
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
     private void readObject(final ObjectInputStream stream) throws IOException, ClassNotFoundException {
-
         stream.defaultReadObject();
         final int count = stream.readInt();
         for (int i = 0; i < count; i++) {
@@ -172,8 +154,5 @@ public class ShapeList extends AbstractObjectList<Shape> {
                 setShape(index, SerialUtils.readShape(stream));
             }
         }
-
     }
-
 }
-

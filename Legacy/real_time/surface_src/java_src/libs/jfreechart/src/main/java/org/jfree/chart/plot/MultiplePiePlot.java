@@ -56,7 +56,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.Color;
@@ -76,7 +75,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.jfree.chart.ChartRenderingInfo;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.LegendItem;
@@ -101,19 +99,29 @@ import org.jfree.data.general.PieDataset;
  */
 public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -355377800470807389L;
 
-    /** The chart object that draws the individual pie charts. */
+    /**
+     * The chart object that draws the individual pie charts.
+     */
     private JFreeChart pieChart;
 
-    /** The dataset. */
+    /**
+     * The dataset.
+     */
     private CategoryDataset dataset;
 
-    /** The data extract order (by row or by column). */
+    /**
+     * The data extract order (by row or by column).
+     */
     private TableOrder dataExtractOrder;
 
-    /** The pie section limit percentage. */
+    /**
+     * The pie section limit percentage.
+     */
     private double limit = 0.0;
 
     /**
@@ -165,8 +173,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
         this.pieChart.removeLegend();
         this.dataExtractOrder = TableOrder.BY_COLUMN;
         this.pieChart.setBackgroundPainter(null);
-        TextTitle seriesTitle = new TextTitle("Series Title",
-                new Font("SansSerif", Font.BOLD, 12));
+        TextTitle seriesTitle = new TextTitle("Series Title", new Font("SansSerif", Font.BOLD, 12));
         seriesTitle.setPosition(RectangleEdge.BOTTOM);
         this.pieChart.setTitle(seriesTitle);
         this.aggregatedItemsKey = "Other";
@@ -181,7 +188,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @return The dataset (possibly <code>null</code>).
      */
     public CategoryDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,20 +198,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @param dataset  the dataset (<code>null</code> permitted).
      */
     public void setDataset(CategoryDataset dataset) {
-        // if there is an existing dataset, remove the plot from the list of
-        // change listeners...
-        if (this.dataset != null) {
-            this.dataset.removeChangeListener(this);
-        }
-
-        // set the new dataset, and register the chart as a change listener...
-        this.dataset = dataset;
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self to trigger plot change event
-        datasetChanged(new DatasetChangeEvent(this, dataset));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,7 +211,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @see #setPieChart(JFreeChart)
      */
     public JFreeChart getPieChart() {
-        return this.pieChart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,15 +223,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @see #getPieChart()
      */
     public void setPieChart(JFreeChart pieChart) {
-        if (pieChart == null) {
-            throw new IllegalArgumentException("Null 'pieChart' argument.");
-        }
-        if (!(pieChart.getPlot() instanceof PiePlot)) {
-            throw new IllegalArgumentException("The 'pieChart' argument must "
-                    + "be a chart based on a PiePlot.");
-        }
-        this.pieChart = pieChart;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,7 +232,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @return The data extract order (never <code>null</code>).
      */
     public TableOrder getDataExtractOrder() {
-        return this.dataExtractOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,11 +242,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @param order  the order (<code>null</code> not permitted).
      */
     public void setDataExtractOrder(TableOrder order) {
-        if (order == null) {
-            throw new IllegalArgumentException("Null 'order' argument");
-        }
-        this.dataExtractOrder = order;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,7 +252,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @return The limit percentage.
      */
     public double getLimit() {
-        return this.limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,8 +262,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @param limit  the limit percent.
      */
     public void setLimit(double limit) {
-        this.limit = limit;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -293,7 +274,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public Comparable getAggregatedItemsKey() {
-        return this.aggregatedItemsKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,11 +286,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public void setAggregatedItemsKey(Comparable key) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        this.aggregatedItemsKey = key;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,7 +298,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public Paint getAggregatedItemsPaint() {
-        return this.aggregatedItemsPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,11 +310,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public void setAggregatedItemsPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.aggregatedItemsPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,8 +320,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public String getPlotType() {
-        return "Multiple Pie Plot";
-         // TODO: need to fetch this from localised resources
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,7 +333,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public Shape getLegendItemShape() {
-        return this.legendItemShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -375,11 +347,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public void setLegendItemShape(Shape shape) {
-        if (shape == null) {
-            throw new IllegalArgumentException("Null 'shape' argument.");
-        }
-        this.legendItemShape = shape;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -393,119 +361,8 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @param info  collects info about the drawing.
      */
     @Override
-    public void draw(Graphics2D g2,
-                     Rectangle2D area,
-                     Point2D anchor,
-                     PlotState parentState,
-                     PlotRenderingInfo info) {
-
-
-        // adjust the drawing area for the plot insets (if any)...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-        drawBackground(g2, area);
-        drawOutline(g2, area);
-
-        // check that there is some data to display...
-        if (DatasetUtilities.isEmptyOrNull(this.dataset)) {
-            drawNoDataMessage(g2, area);
-            return;
-        }
-
-        int pieCount;
-        if (this.dataExtractOrder == TableOrder.BY_ROW) {
-            pieCount = this.dataset.getRowCount();
-        }
-        else {
-            pieCount = this.dataset.getColumnCount();
-        }
-
-        // the columns variable is always >= rows
-        int displayCols = (int) Math.ceil(Math.sqrt(pieCount));
-        int displayRows
-            = (int) Math.ceil((double) pieCount / (double) displayCols);
-
-        // swap rows and columns to match plotArea shape
-        if (displayCols > displayRows && area.getWidth() < area.getHeight()) {
-            int temp = displayCols;
-            displayCols = displayRows;
-            displayRows = temp;
-        }
-
-        prefetchSectionPaints();
-
-        int x = (int) area.getX();
-        int y = (int) area.getY();
-        int width = ((int) area.getWidth()) / displayCols;
-        int height = ((int) area.getHeight()) / displayRows;
-        int row = 0;
-        int column = 0;
-        int diff = (displayRows * displayCols) - pieCount;
-        int xoffset = 0;
-        Rectangle rect = new Rectangle();
-
-        for (int pieIndex = 0; pieIndex < pieCount; pieIndex++) {
-            rect.setBounds(x + xoffset + (width * column), y + (height * row),
-                    width, height);
-
-            String title;
-            if (this.dataExtractOrder == TableOrder.BY_ROW) {
-                title = this.dataset.getRowKey(pieIndex).toString();
-            }
-            else {
-                title = this.dataset.getColumnKey(pieIndex).toString();
-            }
-            this.pieChart.setTitle(title);
-
-            PieDataset piedataset;
-            PieDataset dd = new CategoryToPieDataset(this.dataset,
-                    this.dataExtractOrder, pieIndex);
-            if (this.limit > 0.0) {
-                piedataset = DatasetUtilities.createConsolidatedPieDataset(
-                        dd, this.aggregatedItemsKey, this.limit);
-            }
-            else {
-                piedataset = dd;
-            }
-            PiePlot piePlot = (PiePlot) this.pieChart.getPlot();
-            piePlot.setDataset(piedataset);
-            piePlot.setPieIndex(pieIndex);
-
-            // update the section colors to match the global colors...
-            for (int i = 0; i < piedataset.getItemCount(); i++) {
-                Comparable key = piedataset.getKey(i);
-                Paint p;
-                if (key.equals(this.aggregatedItemsKey)) {
-                    p = this.aggregatedItemsPaint;
-                }
-                else {
-                    p = this.sectionPaints.get(key);
-                }
-                piePlot.setSectionPaint(key, p);
-            }
-
-            ChartRenderingInfo subinfo = null;
-            if (info != null) {
-                subinfo = new ChartRenderingInfo();
-            }
-            this.pieChart.draw(g2, rect, subinfo);
-            if (info != null) {
-                info.getOwner().getEntityCollection().addAll(
-                        subinfo.getEntityCollection());
-                info.addSubplotInfo(subinfo.getPlotInfo());
-            }
-
-            ++column;
-            if (column == displayCols) {
-                column = 0;
-                ++row;
-
-                if (row == displayRows - 1 && diff != 0) {
-                    xoffset = (diff * width) / 2;
-                }
-            }
-        }
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,13 +372,10 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * the legend and all the subplots use consistent colors.
      */
     private void prefetchSectionPaints() {
-
         // pre-fetch the colors for each key...this is because the subplots
         // may not display every key, but we need the coloring to be
         // consistent...
-
         PiePlot piePlot = (PiePlot) getPieChart().getPlot();
-
         if (this.dataExtractOrder == TableOrder.BY_ROW) {
             // column keys provide potential keys for individual pies
             for (int c = 0; c < this.dataset.getColumnCount(); c++) {
@@ -535,8 +389,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
                 }
                 this.sectionPaints.put(key, p);
             }
-        }
-        else {
+        } else {
             // row keys provide potential keys for individual pies
             for (int r = 0; r < this.dataset.getRowCount(); r++) {
                 Comparable key = this.dataset.getRowKey(r);
@@ -550,7 +403,6 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
                 this.sectionPaints.put(key, p);
             }
         }
-
     }
 
     /**
@@ -560,44 +412,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        if (this.dataset == null) {
-            return result;
-        }
-
-        List<Comparable> keys = null;
-        prefetchSectionPaints();
-        if (this.dataExtractOrder == TableOrder.BY_ROW) {
-            keys = this.dataset.getColumnKeys();
-        }
-        else if (this.dataExtractOrder == TableOrder.BY_COLUMN) {
-            keys = this.dataset.getRowKeys();
-        }
-        if (keys == null) {
-            return result;
-        }
-        int section = 0;
-        for (Comparable key : keys) {
-            String label = key.toString();  // TODO: use a generator here
-            String description = label;
-            Paint paint = this.sectionPaints.get(key);
-            LegendItem item = new LegendItem(label, description, null,
-                    null, getLegendItemShape(), paint,
-                    Plot.DEFAULT_OUTLINE_STROKE, paint);
-            item.setSeriesKey(key);
-            item.setSeriesIndex(section);
-            item.setDataset(getDataset());
-            result.add(item);
-            section++;
-        }
-        if (this.limit > 0.0) {
-            LegendItem a = new LegendItem(this.aggregatedItemsKey.toString(),
-                    this.aggregatedItemsKey.toString(), null, null,
-                    getLegendItemShape(), this.aggregatedItemsPaint,
-                    Plot.DEFAULT_OUTLINE_STROKE, this.aggregatedItemsPaint);
-            result.add(a);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -611,36 +426,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MultiplePiePlot)) {
-            return false;
-        }
-        MultiplePiePlot that = (MultiplePiePlot) obj;
-        if (this.dataExtractOrder != that.dataExtractOrder) {
-            return false;
-        }
-        if (this.limit != that.limit) {
-            return false;
-        }
-        if (!this.aggregatedItemsKey.equals(that.aggregatedItemsKey)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.aggregatedItemsPaint,
-                that.aggregatedItemsPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.pieChart, that.pieChart)) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.legendItemShape, that.legendItemShape)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -653,11 +439,7 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        MultiplePiePlot clone = (MultiplePiePlot) super.clone();
-        clone.pieChart = (JFreeChart) this.pieChart.clone();
-        clone.sectionPaints = new HashMap<Comparable, Paint>(this.sectionPaints);
-        clone.legendItemShape = ShapeUtils.clone(this.legendItemShape);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -681,12 +463,10 @@ public class MultiplePiePlot extends Plot implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.aggregatedItemsPaint = SerialUtils.readPaint(stream);
         this.legendItemShape = SerialUtils.readShape(stream);
         this.sectionPaints = new HashMap<Comparable, Paint>();
     }
-
 }

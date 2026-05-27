@@ -5,7 +5,6 @@ import com.google.gson.JsonObject;
 import com.roboclub.robobuggy.main.RobobuggyConfigFile;
 import com.roboclub.robobuggy.main.RobobuggyLogicNotification;
 import com.roboclub.robobuggy.main.RobobuggyMessageLevel;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Map;
@@ -16,7 +15,9 @@ import java.util.Scanner;
  *         An object for reading the header configuration file so that low level and high level are synchronized on the RBSM communication protocol
  */
 public class RBSMConfigReader {
+
     private JsonObject headers;
+
     private static RBSMConfigReader instance;
 
     /**
@@ -26,10 +27,7 @@ public class RBSMConfigReader {
      * @return RBSMConfigReader reference
      */
     public static synchronized RBSMConfigReader getInstance() {
-        if (instance == null) {
-            instance = new RBSMConfigReader();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +36,7 @@ public class RBSMConfigReader {
      * @return the json object to lookup header values
      */
     public JsonObject getHeaders() {
-        return headers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +52,6 @@ public class RBSMConfigReader {
                     String[] lineContents = line.split(", ");
                     String headerName = lineContents[0];
                     int headerNumber = Integer.parseInt(lineContents[1]);
-
                     headers.addProperty(headerName, headerNumber);
                 }
             }
@@ -70,15 +67,6 @@ public class RBSMConfigReader {
      * @return true iff the headerByte is valid
      */
     public boolean isValidHeader(byte headerByte) {
-
-        //see if that's a value in the headers object
-        for (Map.Entry<String, JsonElement> object : headers.entrySet()) {
-            if (object.getValue().getAsByte() == headerByte) {
-                return true;
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

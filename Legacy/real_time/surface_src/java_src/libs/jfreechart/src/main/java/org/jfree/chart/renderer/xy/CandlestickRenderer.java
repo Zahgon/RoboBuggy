@@ -85,7 +85,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.AlphaComposite;
@@ -100,7 +99,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.PaintUtils;
@@ -131,22 +129,31 @@ import org.jfree.data.xy.XYDataset;
  * This renderer does not include code to calculate the crosshair point for the
  * plot.
  */
-public class CandlestickRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
+public class CandlestickRenderer extends AbstractXYItemRenderer implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 50390395841817121L;
 
-    /** The average width method. */
+    /**
+     * The average width method.
+     */
     public static final int WIDTHMETHOD_AVERAGE = 0;
 
-    /** The smallest width method. */
+    /**
+     * The smallest width method.
+     */
     public static final int WIDTHMETHOD_SMALLEST = 1;
 
-    /** The interval data method. */
+    /**
+     * The interval data method.
+     */
     public static final int WIDTHMETHOD_INTERVALDATA = 2;
 
-    /** The method of automatically calculating the candle width. */
+    /**
+     * The method of automatically calculating the candle width.
+     */
     private int autoWidthMethod = WIDTHMETHOD_AVERAGE;
 
     /**
@@ -156,16 +163,24 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      */
     private double autoWidthFactor = 4.5 / 7;
 
-    /** The minimum gap between one candle and the next */
+    /**
+     * The minimum gap between one candle and the next
+     */
     private double autoWidthGap = 0.0;
 
-    /** The candle width. */
+    /**
+     * The candle width.
+     */
     private double candleWidth;
 
-    /** The maximum candlewidth in milliseconds. */
+    /**
+     * The maximum candlewidth in milliseconds.
+     */
     private double maxCandleWidthInMilliseconds = 1000.0 * 60.0 * 60.0 * 20.0;
 
-    /** Temporary storage for the maximum candle width. */
+    /**
+     * Temporary storage for the maximum candle width.
+     */
     private double maxCandleWidth;
 
     /**
@@ -180,7 +195,9 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      */
     private transient Paint downPaint;
 
-    /** A flag controlling whether or not volume bars are drawn on the chart. */
+    /**
+     * A flag controlling whether or not volume bars are drawn on the chart.
+     */
     private boolean drawVolume;
 
     /**
@@ -191,7 +208,9 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      */
     private transient Paint volumePaint;
 
-    /** Temporary storage for the maximum volume. */
+    /**
+     * Temporary storage for the maximum volume.
+     */
     private transient double maxVolume;
 
     /**
@@ -233,8 +252,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      *                    be drawn.
      * @param toolTipGenerator  the tool tip generator ({@code null} permitted).
      */
-    public CandlestickRenderer(double candleWidth, boolean drawVolume,
-            XYToolTipGenerator toolTipGenerator) {
+    public CandlestickRenderer(double candleWidth, boolean drawVolume, XYToolTipGenerator toolTipGenerator) {
         super();
         setDefaultToolTipGenerator(toolTipGenerator);
         this.candleWidth = candleWidth;
@@ -242,8 +260,9 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
         this.volumePaint = Color.GRAY;
         this.upPaint = Color.GREEN;
         this.downPaint = Color.RED;
-        this.useOutlinePaint = false;  // false preserves the old behaviour
-                                       // prior to introducing this flag
+        // false preserves the old behaviour
+        this.useOutlinePaint = false;
+        // prior to introducing this flag
     }
 
     /**
@@ -254,7 +273,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setCandleWidth(double)
      */
     public double getCandleWidth() {
-        return this.candleWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,10 +290,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setMaxCandleWidthInMilliseconds(double)
      */
     public void setCandleWidth(double width) {
-        if (width != this.candleWidth) {
-            this.candleWidth = width;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,7 +301,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setMaxCandleWidthInMilliseconds(double)
      */
     public double getMaxCandleWidthInMilliseconds() {
-        return this.maxCandleWidthInMilliseconds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,8 +317,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setAutoWidthFactor(double)
      */
     public void setMaxCandleWidthInMilliseconds(double millis) {
-        this.maxCandleWidthInMilliseconds = millis;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,7 +328,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setAutoWidthMethod(int)
      */
     public int getAutoWidthMethod() {
-        return this.autoWidthMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -343,10 +358,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setMaxCandleWidthInMilliseconds(double)
      */
     public void setAutoWidthMethod(int autoWidthMethod) {
-        if (this.autoWidthMethod != autoWidthMethod) {
-            this.autoWidthMethod = autoWidthMethod;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +371,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setAutoWidthFactor(double)
      */
     public double getAutoWidthFactor() {
-        return this.autoWidthFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -375,10 +387,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setMaxCandleWidthInMilliseconds(double)
      */
     public void setAutoWidthFactor(double autoWidthFactor) {
-        if (this.autoWidthFactor != autoWidthFactor) {
-            this.autoWidthFactor = autoWidthFactor;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,7 +399,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setAutoWidthGap(double)
      */
     public double getAutoWidthGap() {
-        return this.autoWidthGap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -407,10 +416,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setMaxCandleWidthInMilliseconds(double)
      */
     public void setAutoWidthGap(double autoWidthGap) {
-        if (this.autoWidthGap != autoWidthGap) {
-            this.autoWidthGap = autoWidthGap;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,7 +428,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setUpPaint(Paint)
      */
     public Paint getUpPaint() {
-        return this.upPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,8 +441,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #getUpPaint()
      */
     public void setUpPaint(Paint paint) {
-        this.upPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -448,7 +453,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setDownPaint(Paint)
      */
     public Paint getDownPaint() {
-        return this.downPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -459,8 +464,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @param paint  The paint ({@code null} permitted).
      */
     public void setDownPaint(Paint paint) {
-        this.downPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -474,7 +478,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setDrawVolume(boolean)
      */
     public boolean getDrawVolume() {
-        return this.drawVolume;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -487,10 +491,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #getDrawVolume()
      */
     public void setDrawVolume(boolean flag) {
-        if (this.drawVolume != flag) {
-            this.drawVolume = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -504,7 +505,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @since 1.0.7
      */
     public Paint getVolumePaint() {
-        return this.volumePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,11 +520,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @since 1.0.7
      */
     public void setVolumePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.volumePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -538,7 +535,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #setUseOutlinePaint(boolean)
      */
     public boolean getUseOutlinePaint() {
-        return this.useOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -553,10 +550,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @see #getUseOutlinePaint()
      */
     public void setUseOutlinePaint(boolean use) {
-        if (this.useOutlinePaint != use) {
-            this.useOutlinePaint = use;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -569,7 +563,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        return findRangeBounds(dataset, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -589,41 +583,8 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @return The number of passes the renderer requires.
      */
     @Override
-    public XYItemRendererState initialise(Graphics2D g2,
-                                          Rectangle2D dataArea,
-                                          XYPlot plot,
-                                          XYDataset dataset,
-                                          PlotRenderingInfo info) {
-
-        // calculate the maximum allowed candle width from the axis...
-        ValueAxis axis = plot.getDomainAxis();
-        double x1 = axis.getLowerBound();
-        double x2 = x1 + this.maxCandleWidthInMilliseconds;
-        RectangleEdge edge = plot.getDomainAxisEdge();
-        double xx1 = axis.valueToJava2D(x1, dataArea, edge);
-        double xx2 = axis.valueToJava2D(x2, dataArea, edge);
-        this.maxCandleWidth = Math.abs(xx2 - xx1);
-            // Absolute value, since the relative x
-            // positions are reversed for horizontal orientation
-
-        // calculate the highest volume in the dataset...
-        if (this.drawVolume) {
-            OHLCDataset highLowDataset = (OHLCDataset) dataset;
-            this.maxVolume = 0.0;
-            for (int series = 0; series < highLowDataset.getSeriesCount();
-                 series++) {
-                for (int item = 0; item < highLowDataset.getItemCount(series);
-                     item++) {
-                    double volume = highLowDataset.getVolumeValue(series, item);
-                    if (volume > this.maxVolume) {
-                        this.maxVolume = volume;
-                    }
-
-                }
-            }
-        }
-
-        return new XYItemRendererState(info);
+    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, XYPlot plot, XYDataset dataset, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -640,220 +601,13 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @param dataset  the dataset.
      * @param series  the series index (zero-based).
      * @param item  the item index (zero-based).
-     * @param crosshairState  crosshair information for the plot ({@code null} 
+     * @param crosshairState  crosshair information for the plot ({@code null}
      *     permitted).
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state,
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot,
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        boolean horiz;
-        PlotOrientation orientation = plot.getOrientation();
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            horiz = true;
-        } else if (orientation == PlotOrientation.VERTICAL) {
-            horiz = false;
-        } else {
-            return;
-        }
-
-        // setup for collecting optional entity info...
-        EntityCollection entities = null;
-        if (info != null) {
-            entities = info.getOwner().getEntityCollection();
-        }
-
-        OHLCDataset highLowData = (OHLCDataset) dataset;
-
-        double x = highLowData.getXValue(series, item);
-        double yHigh = highLowData.getHighValue(series, item);
-        double yLow = highLowData.getLowValue(series, item);
-        double yOpen = highLowData.getOpenValue(series, item);
-        double yClose = highLowData.getCloseValue(series, item);
-
-        RectangleEdge domainEdge = plot.getDomainAxisEdge();
-        double xx = domainAxis.valueToJava2D(x, dataArea, domainEdge);
-
-        RectangleEdge edge = plot.getRangeAxisEdge();
-        double yyHigh = rangeAxis.valueToJava2D(yHigh, dataArea, edge);
-        double yyLow = rangeAxis.valueToJava2D(yLow, dataArea, edge);
-        double yyOpen = rangeAxis.valueToJava2D(yOpen, dataArea, edge);
-        double yyClose = rangeAxis.valueToJava2D(yClose, dataArea, edge);
-
-        double volumeWidth;
-        double stickWidth;
-        if (this.candleWidth > 0) {
-            // These are deliberately not bounded to minimums/maxCandleWidth to
-            //  retain old behaviour.
-            volumeWidth = this.candleWidth;
-            stickWidth = this.candleWidth;
-        } else {
-            double xxWidth = 0;
-            int itemCount;
-            switch (this.autoWidthMethod) {
-
-                case WIDTHMETHOD_AVERAGE:
-                    itemCount = highLowData.getItemCount(series);
-                    if (horiz) {
-                        xxWidth = dataArea.getHeight() / itemCount;
-                    } else {
-                        xxWidth = dataArea.getWidth() / itemCount;
-                    }
-                    break;
-
-                case WIDTHMETHOD_SMALLEST:
-                    // Note: It would be nice to pre-calculate this per series
-                    itemCount = highLowData.getItemCount(series);
-                    double lastPos = -1;
-                    xxWidth = dataArea.getWidth();
-                    for (int i = 0; i < itemCount; i++) {
-                        double pos = domainAxis.valueToJava2D(
-                                highLowData.getXValue(series, i), dataArea,
-                                domainEdge);
-                        if (lastPos != -1) {
-                            xxWidth = Math.min(xxWidth,
-                                    Math.abs(pos - lastPos));
-                        }
-                        lastPos = pos;
-                    }
-                    break;
-
-                case WIDTHMETHOD_INTERVALDATA:
-                    IntervalXYDataset intervalXYData
-                            = (IntervalXYDataset) dataset;
-                    double startPos = domainAxis.valueToJava2D(
-                            intervalXYData.getStartXValue(series, item),
-                            dataArea, plot.getDomainAxisEdge());
-                    double endPos = domainAxis.valueToJava2D(
-                            intervalXYData.getEndXValue(series, item),
-                            dataArea, plot.getDomainAxisEdge());
-                    xxWidth = Math.abs(endPos - startPos);
-                    break;
-
-            }
-            xxWidth -= 2 * this.autoWidthGap;
-            xxWidth *= this.autoWidthFactor;
-            xxWidth = Math.min(xxWidth, this.maxCandleWidth);
-            volumeWidth = Math.max(Math.min(1, this.maxCandleWidth), xxWidth);
-            stickWidth = Math.max(Math.min(3, this.maxCandleWidth), xxWidth);
-        }
-
-        Paint p = getItemPaint(series, item);
-        Paint outlinePaint = null;
-        if (this.useOutlinePaint) {
-            outlinePaint = getItemOutlinePaint(series, item);
-        }
-        Stroke s = getItemStroke(series, item);
-
-        g2.setStroke(s);
-
-        if (this.drawVolume) {
-            int volume = (int) highLowData.getVolumeValue(series, item);
-            double volumeHeight = volume / this.maxVolume;
-
-            double min, max;
-            if (horiz) {
-                min = dataArea.getMinX();
-                max = dataArea.getMaxX();
-            } else {
-                min = dataArea.getMinY();
-                max = dataArea.getMaxY();
-            }
-
-            double zzVolume = volumeHeight * (max - min);
-
-            g2.setPaint(getVolumePaint());
-            Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, 0.3f));
-
-            if (horiz) {
-                g2.fill(new Rectangle2D.Double(min, xx - volumeWidth / 2,
-                        zzVolume, volumeWidth));
-            } else {
-                g2.fill(new Rectangle2D.Double(xx - volumeWidth / 2,
-                        max - zzVolume, volumeWidth, zzVolume));
-            }
-
-            g2.setComposite(originalComposite);
-        }
-
-        if (this.useOutlinePaint) {
-            g2.setPaint(outlinePaint);
-        } else {
-            g2.setPaint(p);
-        }
-
-        double yyMaxOpenClose = Math.max(yyOpen, yyClose);
-        double yyMinOpenClose = Math.min(yyOpen, yyClose);
-        double maxOpenClose = Math.max(yOpen, yClose);
-        double minOpenClose = Math.min(yOpen, yClose);
-
-        // draw the upper shadow
-        if (yHigh > maxOpenClose) {
-            if (horiz) {
-                g2.draw(new Line2D.Double(yyHigh, xx, yyMaxOpenClose, xx));
-            } else {
-                g2.draw(new Line2D.Double(xx, yyHigh, xx, yyMaxOpenClose));
-            }
-        }
-
-        // draw the lower shadow
-        if (yLow < minOpenClose) {
-            if (horiz) {
-                g2.draw(new Line2D.Double(yyLow, xx, yyMinOpenClose, xx));
-            } else {
-                g2.draw(new Line2D.Double(xx, yyLow, xx, yyMinOpenClose));
-            }
-        }
-
-        // draw the body
-        Rectangle2D body;
-        Rectangle2D hotspot;
-        double length = Math.abs(yyHigh - yyLow);
-        double base = Math.min(yyHigh, yyLow);
-        if (horiz) {
-            body = new Rectangle2D.Double(yyMinOpenClose, xx - stickWidth / 2,
-                    yyMaxOpenClose - yyMinOpenClose, stickWidth);
-            hotspot = new Rectangle2D.Double(base, xx - stickWidth / 2,
-                    length, stickWidth);
-        } else {
-            body = new Rectangle2D.Double(xx - stickWidth / 2, yyMinOpenClose,
-                    stickWidth, yyMaxOpenClose - yyMinOpenClose);
-            hotspot = new Rectangle2D.Double(xx - stickWidth / 2,
-                    base, stickWidth, length);
-        }
-        if (yClose > yOpen) {
-            if (this.upPaint != null) {
-                g2.setPaint(this.upPaint);
-            } else {
-                g2.setPaint(p);
-            }
-            g2.fill(body);
-        }
-        else {
-            if (this.downPaint != null) {
-                g2.setPaint(this.downPaint);
-            } else {
-                g2.setPaint(p);
-            }
-            g2.fill(body);
-        }
-        if (this.useOutlinePaint) {
-            g2.setPaint(outlinePaint);
-        } else {
-            g2.setPaint(p);
-        }
-        g2.draw(body);
-
-        // add an entity for the item...
-        if (entities != null) {
-            addEntity(entities, hotspot, dataset, series, item, 0.0, 0.0);
-        }
-
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -865,45 +619,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CandlestickRenderer)) {
-            return false;
-        }
-        CandlestickRenderer that = (CandlestickRenderer) obj;
-        if (this.candleWidth != that.candleWidth) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.upPaint, that.upPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.downPaint, that.downPaint)) {
-            return false;
-        }
-        if (this.drawVolume != that.drawVolume) {
-            return false;
-        }
-        if (this.maxCandleWidthInMilliseconds
-                != that.maxCandleWidthInMilliseconds) {
-            return false;
-        }
-        if (this.autoWidthMethod != that.autoWidthMethod) {
-            return false;
-        }
-        if (this.autoWidthFactor != that.autoWidthFactor) {
-            return false;
-        }
-        if (this.autoWidthGap != that.autoWidthGap) {
-            return false;
-        }
-        if (this.useOutlinePaint != that.useOutlinePaint) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.volumePaint, that.volumePaint)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -915,7 +631,7 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -940,12 +656,10 @@ public class CandlestickRenderer extends AbstractXYItemRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.upPaint = SerialUtils.readPaint(stream);
         this.downPaint = SerialUtils.readPaint(stream);
         this.volumePaint = SerialUtils.readPaint(stream);
     }
-
 }

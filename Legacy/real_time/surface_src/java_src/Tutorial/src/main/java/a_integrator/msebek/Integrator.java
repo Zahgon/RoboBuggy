@@ -8,49 +8,40 @@ import com.roboclub.robobuggy.ros.Subscriber;
 
 public class Integrator implements Node {
 
-	Publisher p;
-	Subscriber s;
-	int sum = 0;
-	
-	public Integrator() {
-		this.p = new Publisher("integratedValues");
+    Publisher p;
 
-		this.s = new Subscriber("integrator", "values", new MessageListener() {
-			@Override
-			public void actionPerformed(String topicName, Message m) {
-				IntegerMessage im = (IntegerMessage) m;
-				sum += im.val;
-				p.publish(new IntegerMessage(sum));
-			}
-		});
-	}
+    Subscriber s;
 
-	
-	@Override
-	public boolean shutdown() {
-		// No resources-needing-closing required.
-		return true;
-	}
+    int sum = 0;
 
-	@Override
-	public void setName(String newName) {
-		System.out.println("tried to set name");
-	}
+    public Integrator() {
+        this.p = new Publisher("integratedValues");
+        this.s = new Subscriber("integrator", "values", new MessageListener() {
 
-	@Override
-	public String getName() {
-		return null;
-	}
+            @Override
+            public void actionPerformed(String topicName, Message m) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+    }
 
-	@Override
-	public boolean startNode() {
-		// TODO Auto-generated method stub
-		return false;
-	}
-	
-	
-	
-	
-	
+    @Override
+    public boolean shutdown() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void setName(String newName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean startNode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

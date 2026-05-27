@@ -1,6 +1,5 @@
 package com.roboclub.robobuggy.messages;
 
-
 import java.util.Date;
 
 /**
@@ -16,6 +15,7 @@ import java.util.Date;
 public class BatteryLevelMessage extends BaseMessage {
 
     public static final String VERSION_ID = "BatteryV0.1";
+
     private int level;
 
     /**
@@ -45,7 +45,6 @@ public class BatteryLevelMessage extends BaseMessage {
      * @return batteryLevel
      */
     public int getBatteryLevel() {
-        return this.level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

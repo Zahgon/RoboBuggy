@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.BasicStroke;
@@ -53,7 +52,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -65,10 +63,11 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
-        PublicCloneable, Serializable {
+public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -2929484264982524463L;
 
     /**
@@ -116,7 +115,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #setRadius(double)
      */
     public double getRadius() {
-        return this.radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,11 +128,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #getRadius()
      */
     public void setRadius(double radius) {
-        if (radius <= 0.0) {
-            throw new IllegalArgumentException("Requires radius > 0.0.");
-        }
-        this.radius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +139,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #setFillPaint(Paint)
      */
     public Paint getFillPaint() {
-        return this.fillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,11 +151,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #getFillPaint()
      */
     public void setFillPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.fillPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,7 +162,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #setOutlinePaint(Paint)
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,11 +174,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #getOutlinePaint()
      */
     public void setOutlinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.outlinePaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +185,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #setOutlineStroke(Stroke)
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,11 +197,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @see #getOutlineStroke()
      */
     public void setOutlineStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.outlineStroke = stroke;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +208,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      */
     @Override
     public boolean isClippedToWindow() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,20 +222,8 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @param view  the view rectangle (<code>null</code> not permitted).
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        g2.setPaint(this.fillPaint);
-
-        Rectangle2D f = DialPlot.rectangleByRadius(frame, this.radius,
-                this.radius);
-        Ellipse2D e = new Ellipse2D.Double(f.getX(), f.getY(), f.getWidth(),
-                f.getHeight());
-        g2.fill(e);
-        g2.setPaint(this.outlinePaint);
-        g2.setStroke(this.outlineStroke);
-        g2.draw(e);
-
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,26 +235,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DialCap)) {
-            return false;
-        }
-        DialCap that = (DialCap) obj;
-        if (this.radius != that.radius) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.fillPaint, that.fillPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!this.outlineStroke.equals(that.outlineStroke)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -293,12 +245,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + HashUtils.hashCodeForPaint(this.fillPaint);
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.outlinePaint);
-        result = 37 * result + this.outlineStroke.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,7 +258,7 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,13 +283,10 @@ public class DialCap extends AbstractDialLayer implements DialLayer, Cloneable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.fillPaint = SerialUtils.readPaint(stream);
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.outlineStroke = SerialUtils.readStroke(stream);
     }
-
 }
-

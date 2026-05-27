@@ -45,7 +45,6 @@
  *               release (DG);
  *
  */
-
 package org.jfree.data.statistics;
 
 import java.util.ArrayList;
@@ -68,7 +67,7 @@ public abstract class Statistics {
      * @return The mean.
      */
     public static double calculateMean(Number[] values) {
-        return calculateMean(values, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,28 +83,8 @@ public abstract class Statistics {
      *
      * @since 1.0.3
      */
-    public static double calculateMean(Number[] values,
-            boolean includeNullAndNaN) {
-
-        ParamChecks.nullNotPermitted(values, "values");
-        double sum = 0.0;
-        double current;
-        int counter = 0;
-        for (Number value : values) {
-            // treat nulls the same as NaNs
-            if (value != null) {
-                current = value.doubleValue();
-            } else {
-                current = Double.NaN;
-            }
-            // calculate the sum and count
-            if (includeNullAndNaN || !Double.isNaN(current)) {
-                sum = sum + current;
-                counter++;
-            }
-        }
-        double result = (sum / counter);
-        return result;
+    public static double calculateMean(Number[] values, boolean includeNullAndNaN) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +95,7 @@ public abstract class Statistics {
      * @return The mean.
      */
     public static double calculateMean(Collection<Number> values) {
-        return calculateMean(values, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,34 +111,8 @@ public abstract class Statistics {
      *
      * @since 1.0.3
      */
-    public static double calculateMean(Collection<Number> values,
-            boolean includeNullAndNaN) {
-
-        ParamChecks.nullNotPermitted(values, "values");
-        int count = 0;
-        double total = 0.0;
-        for (Number n : values) {
-            if (n == null) {
-                if (includeNullAndNaN) {
-                    return Double.NaN;
-                }
-                else {
-                    continue;
-                }
-            }
-            double value = n.doubleValue();
-            if (Double.isNaN(value)) {
-                if (includeNullAndNaN) {
-                    return Double.NaN;
-                }
-                else {
-                    continue;
-                }
-            }
-            total = total + value;
-            count = count + 1;
-        }
-        return total / count;
+    public static double calculateMean(Collection<Number> values, boolean includeNullAndNaN) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +127,7 @@ public abstract class Statistics {
      * @return The median.
      */
     public static double calculateMedian(List<Number> values) {
-        return calculateMedian(values, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,37 +141,8 @@ public abstract class Statistics {
      *
      * @return The median.
      */
-    public static double calculateMedian(List<Number> values,
-            boolean copyAndSort) {
-
-        if (values == null) {
-            return Double.NaN;
-        }
-        double result = Double.NaN;
-        if (copyAndSort) {
-            List<Number> copy = new ArrayList<Number>(values);
-            Collections.sort((List) copy);
-            values = copy;
-        }
-        int count = values.size();
-        if (count > 0) {
-            if (count % 2 == 1) {
-                if (count > 1) {
-                    Number value = values.get((count - 1) / 2);
-                    result = value.doubleValue();
-                }
-                else {
-                    Number value = values.get(0);
-                    result = value.doubleValue();
-                }
-            }
-            else {
-                Number value1 = values.get(count / 2 - 1);
-                Number value2 = values.get(count / 2);
-                result = (value1.doubleValue() + value2.doubleValue()) / 2.0;
-            }
-        }
-        return result;
+    public static double calculateMedian(List<Number> values, boolean copyAndSort) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +156,7 @@ public abstract class Statistics {
      * @return The median.
      */
     public static double calculateMedian(List<Number> values, int start, int end) {
-        return calculateMedian(values, start, end, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,40 +172,8 @@ public abstract class Statistics {
      *
      * @return The median.
      */
-    public static double calculateMedian(List<Number> values,
-            int start, int end, boolean copyAndSort) {
-
-        double result = Double.NaN;
-        if (copyAndSort) {
-            List<Number> working = new ArrayList<Number>(end - start + 1);
-            for (int i = start; i <= end; i++) {
-                working.add(values.get(i));
-            }
-            Collections.sort((List) working);
-            result = calculateMedian(working, false);
-        }
-        else {
-            int count = end - start + 1;
-            if (count > 0) {
-                if (count % 2 == 1) {
-                    if (count > 1) {
-                        Number value = values.get(start + (count - 1) / 2);
-                        result = value.doubleValue();
-                    }
-                    else {
-                        Number value = values.get(start);
-                        result = value.doubleValue();
-                    }
-                }
-                else {
-                    Number v1 = values.get(start + count / 2 - 1);
-                    Number v2 = values.get(start + count / 2);
-                    result = (v1.doubleValue() + v2.doubleValue()) / 2.0;
-                }
-            }
-        }
-        return result;
-
+    public static double calculateMedian(List<Number> values, int start, int end, boolean copyAndSort) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -293,18 +185,7 @@ public abstract class Statistics {
      * @return The standard deviation of a set of numbers.
      */
     public static double getStdDev(Number[] data) {
-        ParamChecks.nullNotPermitted(data, "data");
-        if (data.length == 0) {
-            throw new IllegalArgumentException("Zero length 'data' array.");
-        }
-        double avg = calculateMean(data);
-        double sum = 0.0;
-
-        for (Number aData : data) {
-            double diff = aData.doubleValue() - avg;
-            sum = sum + diff * diff;
-        }
-        return Math.sqrt(sum / (data.length - 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,22 +198,7 @@ public abstract class Statistics {
      * @return A double array with the intercept in [0] and the slope in [1].
      */
     public static double[] getLinearFit(Number[] xData, Number[] yData) {
-
-        ParamChecks.nullNotPermitted(xData, "xData");
-        ParamChecks.nullNotPermitted(yData, "yData");
-        if (xData.length != yData.length) {
-            throw new IllegalArgumentException(
-                "Statistics.getLinearFit(): array lengths must be equal.");
-        }
-
-        double[] result = new double[2];
-        // slope
-        result[1] = getSlope(xData, yData);
-        // intercept
-        result[0] = calculateMean(yData) - result[1] * calculateMean(xData);
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,32 +210,7 @@ public abstract class Statistics {
      * @return The slope.
      */
     public static double getSlope(Number[] xData, Number[] yData) {
-        ParamChecks.nullNotPermitted(xData, "xData");
-        ParamChecks.nullNotPermitted(yData, "yData");
-        if (xData.length != yData.length) {
-            throw new IllegalArgumentException("Array lengths must be equal.");
-        }
-
-        // ********* stat function for linear slope ********
-        // y = a + bx
-        // a = ybar - b * xbar
-        //     sum(x * y) - (sum (x) * sum(y)) / n
-        // b = ------------------------------------
-        //     sum (x^2) - (sum(x)^2 / n
-        // *************************************************
-
-        // sum of x, x^2, x * y, y
-        double sx = 0.0, sxx = 0.0, sxy = 0.0, sy = 0.0;
-        int counter;
-        for (counter = 0; counter < xData.length; counter++) {
-            sx = sx + xData[counter].doubleValue();
-            sxx = sxx + Math.pow(xData[counter].doubleValue(), 2);
-            sxy = sxy + yData[counter].doubleValue()
-                      * xData[counter].doubleValue();
-            sy = sy + yData[counter].doubleValue();
-        }
-        return (sxy - (sx * sy) / counter) / (sxx - (sx * sx) / counter);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,35 +227,7 @@ public abstract class Statistics {
      * @return The correlation.
      */
     public static double getCorrelation(Number[] data1, Number[] data2) {
-        ParamChecks.nullNotPermitted(data1, "data1");
-        ParamChecks.nullNotPermitted(data2, "data2");
-        if (data1.length != data2.length) {
-            throw new IllegalArgumentException(
-                "'data1' and 'data2' arrays must have same length.");
-        }
-        int n = data1.length;
-        double sumX = 0.0;
-        double sumY = 0.0;
-        double sumX2 = 0.0;
-        double sumY2 = 0.0;
-        double sumXY = 0.0;
-        for (int i = 0; i < n; i++) {
-            double x = 0.0;
-            if (data1[i] != null) {
-                x = data1[i].doubleValue();
-            }
-            double y = 0.0;
-            if (data2[i] != null) {
-                y = data2[i].doubleValue();
-            }
-            sumX = sumX + x;
-            sumY = sumY + y;
-            sumXY = sumXY + (x * y);
-            sumX2 = sumX2 + (x * x);
-            sumY2 = sumY2 + (y * y);
-        }
-        return (n * sumXY - sumX * sumY) / Math.pow((n * sumX2 - sumX * sumX)
-                * (n * sumY2 - sumY * sumY), 0.5);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -427,32 +240,7 @@ public abstract class Statistics {
      * @return A double[][] the length of the data set in the first dimension,
      *         with two doubles for x and y in the second dimension
      */
-    public static double[][] getMovingAverage(Number[] xData, Number[] yData,
-            int period) {
-
-        // check arguments...
-        if (xData.length != yData.length) {
-            throw new IllegalArgumentException("Array lengths must be equal.");
-        }
-
-        if (period > xData.length) {
-            throw new IllegalArgumentException(
-                "Period can't be longer than dataset.");
-        }
-
-        double[][] result = new double[xData.length - period][2];
-        for (int i = 0; i < result.length; i++) {
-            result[i][0] = xData[i + period].doubleValue();
-            // holds the moving average sum
-            double sum = 0.0;
-            for (int j = 0; j < period; j++) {
-                sum += yData[i + j].doubleValue();
-            }
-            sum = sum / period;
-            result[i][1] = sum;
-        }
-        return result;
-
+    public static double[][] getMovingAverage(Number[] xData, Number[] yData, int period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

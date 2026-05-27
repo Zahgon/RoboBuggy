@@ -6,6 +6,7 @@ import java.util.Date;
  * Message to request the front wheel angle
  */
 public class RemoteWheelAngleRequest extends BaseMessage {
+
     public static final String VERSION_ID = "rc_wheel_angleV0.1";
 
     private double angle;
@@ -26,7 +27,6 @@ public class RemoteWheelAngleRequest extends BaseMessage {
      * @return requested angle
      */
     public double getAngle() {
-        return angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

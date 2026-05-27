@@ -3,7 +3,6 @@ package org.junit.experimental;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
-
 import org.junit.runner.Computer;
 import org.junit.runner.Runner;
 import org.junit.runners.ParentRunner;
@@ -12,6 +11,7 @@ import org.junit.runners.model.RunnerBuilder;
 import org.junit.runners.model.RunnerScheduler;
 
 public class ParallelComputer extends Computer {
+
     private final boolean classes;
 
     private final boolean methods;
@@ -22,29 +22,25 @@ public class ParallelComputer extends Computer {
     }
 
     public static Computer classes() {
-        return new ParallelComputer(true, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Computer methods() {
-        return new ParallelComputer(false, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Runner parallelize(Runner runner) {
         if (runner instanceof ParentRunner) {
             ((ParentRunner<?>) runner).setScheduler(new RunnerScheduler() {
+
                 private final ExecutorService fService = Executors.newCachedThreadPool();
 
                 public void schedule(Runnable childStatement) {
-                    fService.submit(childStatement);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
 
                 public void finished() {
-                    try {
-                        fService.shutdown();
-                        fService.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace(System.err);
-                    }
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             });
         }
@@ -52,16 +48,12 @@ public class ParallelComputer extends Computer {
     }
 
     @Override
-    public Runner getSuite(RunnerBuilder builder, java.lang.Class<?>[] classes)
-            throws InitializationError {
-        Runner suite = super.getSuite(builder, classes);
-        return this.classes ? parallelize(suite) : suite;
+    public Runner getSuite(RunnerBuilder builder, java.lang.Class<?>[] classes) throws InitializationError {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected Runner getRunner(RunnerBuilder builder, Class<?> testClass)
-            throws Throwable {
-        Runner runner = super.getRunner(builder, testClass);
-        return methods ? parallelize(runner) : runner;
+    protected Runner getRunner(RunnerBuilder builder, Class<?> testClass) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

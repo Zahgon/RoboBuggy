@@ -6,7 +6,6 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.junit.Assert;
 import org.junit.Assume;
 import org.junit.experimental.theories.internal.Assignments;
@@ -69,20 +68,18 @@ import org.junit.runners.model.TestClass;
  * @see <a href="http://web.archive.org/web/20110608210825/http://shareandenjoy.saff.net/tdd-specifications.pdf">Paper on Theories</a>
  */
 public class Theories extends BlockJUnit4ClassRunner {
+
     public Theories(Class<?> klass) throws InitializationError {
         super(klass);
     }
 
     @Override
     protected void collectInitializationErrors(List<Throwable> errors) {
-        super.collectInitializationErrors(errors);
-        validateDataPointFields(errors);
-        validateDataPointMethods(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateDataPointFields(List<Throwable> errors) {
         Field[] fields = getTestClass().getJavaClass().getDeclaredFields();
-
         for (Field field : fields) {
             if (field.getAnnotation(DataPoint.class) == null && field.getAnnotation(DataPoints.class) == null) {
                 continue;
@@ -98,7 +95,6 @@ public class Theories extends BlockJUnit4ClassRunner {
 
     private void validateDataPointMethods(List<Throwable> errors) {
         Method[] methods = getTestClass().getJavaClass().getDeclaredMethods();
-        
         for (Method method : methods) {
             if (method.getAnnotation(DataPoint.class) == null && method.getAnnotation(DataPoints.class) == null) {
                 continue;
@@ -114,61 +110,42 @@ public class Theories extends BlockJUnit4ClassRunner {
 
     @Override
     protected void validateConstructor(List<Throwable> errors) {
-        validateOnlyOneConstructor(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void validateTestMethods(List<Throwable> errors) {
-        for (FrameworkMethod each : computeTestMethods()) {
-            if (each.getAnnotation(Theory.class) != null) {
-                each.validatePublicVoid(false, errors);
-                each.validateNoTypeParametersOnArgs(errors);
-            } else {
-                each.validatePublicVoidNoArg(false, errors);
-            }
-            
-            for (ParameterSignature signature : ParameterSignature.signatures(each.getMethod())) {
-                ParametersSuppliedBy annotation = signature.findDeepAnnotation(ParametersSuppliedBy.class);
-                if (annotation != null) {
-                    validateParameterSupplier(annotation.value(), errors);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateParameterSupplier(Class<? extends ParameterSupplier> supplierClass, List<Throwable> errors) {
         Constructor<?>[] constructors = supplierClass.getConstructors();
-        
         if (constructors.length != 1) {
-            errors.add(new Error("ParameterSupplier " + supplierClass.getName() + 
-                                 " must have only one constructor (either empty or taking only a TestClass)"));
+            errors.add(new Error("ParameterSupplier " + supplierClass.getName() + " must have only one constructor (either empty or taking only a TestClass)"));
         } else {
             Class<?>[] paramTypes = constructors[0].getParameterTypes();
             if (!(paramTypes.length == 0) && !paramTypes[0].equals(TestClass.class)) {
-                errors.add(new Error("ParameterSupplier " + supplierClass.getName() + 
-                                     " constructor must take either nothing or a single TestClass instance"));
+                errors.add(new Error("ParameterSupplier " + supplierClass.getName() + " constructor must take either nothing or a single TestClass instance"));
             }
         }
     }
 
     @Override
     protected List<FrameworkMethod> computeTestMethods() {
-        List<FrameworkMethod> testMethods = new ArrayList<FrameworkMethod>(super.computeTestMethods());
-        List<FrameworkMethod> theoryMethods = getTestClass().getAnnotatedMethods(Theory.class);
-        testMethods.removeAll(theoryMethods);
-        testMethods.addAll(theoryMethods);
-        return testMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Statement methodBlock(final FrameworkMethod method) {
-        return new TheoryAnchor(method, getTestClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class TheoryAnchor extends Statement {
+
         private int successes = 0;
 
         private final FrameworkMethod testMethod;
+
         private final TestClass testClass;
 
         private List<AssumptionViolatedException> fInvalidParameters = new ArrayList<AssumptionViolatedException>();
@@ -184,114 +161,41 @@ public class Theories extends BlockJUnit4ClassRunner {
 
         @Override
         public void evaluate() throws Throwable {
-            runWithAssignment(Assignments.allUnassigned(
-                    testMethod.getMethod(), getTestClass()));
-            
-            //if this test method is not annotated with Theory, then no successes is a valid case
-            boolean hasTheoryAnnotation = testMethod.getAnnotation(Theory.class) != null;
-            if (successes == 0 && hasTheoryAnnotation) {
-                Assert
-                        .fail("Never found parameters that satisfied method assumptions.  Violated assumptions: "
-                                + fInvalidParameters);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        protected void runWithAssignment(Assignments parameterAssignment)
-                throws Throwable {
-            if (!parameterAssignment.isComplete()) {
-                runWithIncompleteAssignment(parameterAssignment);
-            } else {
-                runWithCompleteAssignment(parameterAssignment);
-            }
+        protected void runWithAssignment(Assignments parameterAssignment) throws Throwable {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        protected void runWithIncompleteAssignment(Assignments incomplete)
-                throws Throwable {
-            for (PotentialAssignment source : incomplete
-                    .potentialsForNextUnassigned()) {
-                runWithAssignment(incomplete.assignNext(source));
-            }
+        protected void runWithIncompleteAssignment(Assignments incomplete) throws Throwable {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        protected void runWithCompleteAssignment(final Assignments complete)
-                throws Throwable {
-            new BlockJUnit4ClassRunner(getTestClass().getJavaClass()) {
-                @Override
-                protected void collectInitializationErrors(
-                        List<Throwable> errors) {
-                    // do nothing
-                }
-
-                @Override
-                public Statement methodBlock(FrameworkMethod method) {
-                    final Statement statement = super.methodBlock(method);
-                    return new Statement() {
-                        @Override
-                        public void evaluate() throws Throwable {
-                            try {
-                                statement.evaluate();
-                                handleDataPointSuccess();
-                            } catch (AssumptionViolatedException e) {
-                                handleAssumptionViolation(e);
-                            } catch (Throwable e) {
-                                reportParameterizedError(e, complete
-                                        .getArgumentStrings(nullsOk()));
-                            }
-                        }
-
-                    };
-                }
-
-                @Override
-                protected Statement methodInvoker(FrameworkMethod method, Object test) {
-                    return methodCompletesWithParameters(method, complete, test);
-                }
-
-                @Override
-                public Object createTest() throws Exception {
-                    Object[] params = complete.getConstructorArguments();
-                    
-                    if (!nullsOk()) {
-                        Assume.assumeNotNull(params);
-                    }
-                    
-                    return getTestClass().getOnlyConstructor().newInstance(params);
-                }
-            }.methodBlock(testMethod).evaluate();
+        protected void runWithCompleteAssignment(final Assignments complete) throws Throwable {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private Statement methodCompletesWithParameters(
-                final FrameworkMethod method, final Assignments complete, final Object freshInstance) {
+        private Statement methodCompletesWithParameters(final FrameworkMethod method, final Assignments complete, final Object freshInstance) {
             return new Statement() {
+
                 @Override
                 public void evaluate() throws Throwable {
-                    final Object[] values = complete.getMethodArguments();
-                    
-                    if (!nullsOk()) {
-                        Assume.assumeNotNull(values);
-                    }
-                    
-                    method.invokeExplosively(freshInstance, values);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
             };
         }
 
         protected void handleAssumptionViolation(AssumptionViolatedException e) {
-            fInvalidParameters.add(e);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        protected void reportParameterizedError(Throwable e, Object... params)
-                throws Throwable {
-            if (params.length == 0) {
-                throw e;
-            }
-            throw new ParameterizedAssertionError(e, testMethod.getName(),
-                    params);
+        protected void reportParameterizedError(Throwable e, Object... params) throws Throwable {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean nullsOk() {
-            Theory annotation = testMethod.getMethod().getAnnotation(
-                    Theory.class);
+            Theory annotation = testMethod.getMethod().getAnnotation(Theory.class);
             if (annotation == null) {
                 return false;
             }
@@ -299,7 +203,7 @@ public class Theories extends BlockJUnit4ClassRunner {
         }
 
         protected void handleDataPointSuccess() {
-            successes++;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

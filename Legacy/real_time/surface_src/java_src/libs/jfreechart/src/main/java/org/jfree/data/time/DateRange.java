@@ -41,13 +41,11 @@
  * 01-Sep-2008 : Added getLowerMillis() and getUpperMillis() (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.util.Date;
-
 import org.jfree.data.Range;
 
 /**
@@ -56,13 +54,19 @@ import org.jfree.data.Range;
  */
 public class DateRange extends Range implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4705682568375418157L;
 
-    /** The lower bound for the range. */
+    /**
+     * The lower bound for the range.
+     */
     private long lowerDate;
 
-    /** The upper bound for the range. */
+    /**
+     * The upper bound for the range.
+     */
     private long upperDate;
 
     /**
@@ -117,7 +121,7 @@ public class DateRange extends Range implements Serializable {
      * @see #getLowerMillis()
      */
     public Date getLowerDate() {
-        return new Date(this.lowerDate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +134,7 @@ public class DateRange extends Range implements Serializable {
      * @since 1.0.11
      */
     public long getLowerMillis() {
-        return this.lowerDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +145,7 @@ public class DateRange extends Range implements Serializable {
      * @see #getUpperMillis()
      */
     public Date getUpperDate() {
-        return new Date(this.upperDate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +158,7 @@ public class DateRange extends Range implements Serializable {
      * @since 1.0.11
      */
     public long getUpperMillis() {
-        return this.upperDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,9 +168,6 @@ public class DateRange extends Range implements Serializable {
      */
     @Override
     public String toString() {
-        DateFormat df = DateFormat.getDateTimeInstance();
-        return "[" + df.format(getLowerDate()) + " --> "
-                + df.format(getUpperDate()) + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

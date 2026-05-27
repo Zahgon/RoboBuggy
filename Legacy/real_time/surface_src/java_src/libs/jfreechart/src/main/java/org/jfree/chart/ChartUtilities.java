@@ -74,7 +74,6 @@
  *               saving to JPEG format (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.Graphics2D;
@@ -87,7 +86,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.PrintWriter;
-
 import org.jfree.chart.encoders.EncoderUtil;
 import org.jfree.chart.encoders.ImageFormat;
 import org.jfree.chart.imagemap.ImageMapUtilities;
@@ -117,7 +115,7 @@ public abstract class ChartUtilities {
      * @since 1.0.11
      */
     public static void applyCurrentTheme(JFreeChart chart) {
-        ChartFactory.getChartTheme().apply(chart);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,12 +128,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsPNG(OutputStream out, JFreeChart chart,
-            int width, int height) throws IOException {
-
-        // defer argument checking...
-        writeChartAsPNG(out, chart, width, height, null);
-
+    public static void writeChartAsPNG(OutputStream out, JFreeChart chart, int width, int height) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,14 +144,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsPNG(OutputStream out, JFreeChart chart,
-            int width, int height, boolean encodeAlpha, int compression)
-            throws IOException {
-
-        // defer argument checking...
-        ChartUtilities.writeChartAsPNG(out, chart, width, height, null,
-                encodeAlpha, compression);
-
+    public static void writeChartAsPNG(OutputStream out, JFreeChart chart, int width, int height, boolean encodeAlpha, int compression) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,14 +162,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsPNG(OutputStream out, JFreeChart chart,
-            int width, int height,  ChartRenderingInfo info)
-            throws IOException {
-
-        ParamChecks.nullNotPermitted(chart, "chart");
-        BufferedImage bufferedImage
-                = chart.createBufferedImage(width, height, info);
-        EncoderUtil.writeBufferedImage(bufferedImage, ImageFormat.PNG, out);
+    public static void writeChartAsPNG(OutputStream out, JFreeChart chart, int width, int height, ChartRenderingInfo info) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,18 +183,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsPNG(OutputStream out, JFreeChart chart,
-            int width, int height, ChartRenderingInfo info,
-            boolean encodeAlpha, int compression) throws IOException {
-
-        ParamChecks.nullNotPermitted(out, "out");
-        ParamChecks.nullNotPermitted(chart, "chart");
-
-        BufferedImage chartImage = chart.createBufferedImage(width, height,
-                BufferedImage.TYPE_INT_ARGB, info);
-        ChartUtilities.writeBufferedImageAsPNG(out, chartImage, encodeAlpha,
-                compression);
-
+    public static void writeChartAsPNG(OutputStream out, JFreeChart chart, int width, int height, ChartRenderingInfo info, boolean encodeAlpha, int compression) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,45 +199,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O problems.
      */
-    public static void writeScaledChartAsPNG(OutputStream out,
-            JFreeChart chart, int width, int height, int widthScaleFactor,
-            int heightScaleFactor) throws IOException {
-
-        ParamChecks.nullNotPermitted(out, "out");
-        ParamChecks.nullNotPermitted(chart, "chart");
-
-        double desiredWidth = width * widthScaleFactor;
-        double desiredHeight = height * heightScaleFactor;
-        double defaultWidth = width;
-        double defaultHeight = height;
-        boolean scale = false;
-
-        // get desired width and height from somewhere then...
-        if ((widthScaleFactor != 1) || (heightScaleFactor != 1)) {
-            scale = true;
-        }
-
-        double scaleX = desiredWidth / defaultWidth;
-        double scaleY = desiredHeight / defaultHeight;
-
-        BufferedImage image = new BufferedImage((int) desiredWidth,
-                (int) desiredHeight, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2 = image.createGraphics();
-
-        if (scale) {
-            AffineTransform saved = g2.getTransform();
-            g2.transform(AffineTransform.getScaleInstance(scaleX, scaleY));
-            chart.draw(g2, new Rectangle2D.Double(0, 0, defaultWidth,
-                    defaultHeight), null, null);
-            g2.setTransform(saved);
-            g2.dispose();
-        }
-        else {
-            chart.draw(g2, new Rectangle2D.Double(0, 0, defaultWidth,
-                    defaultHeight), null, null);
-        }
-        out.write(encodeAsPNG(image));
-
+    public static void writeScaledChartAsPNG(OutputStream out, JFreeChart chart, int width, int height, int widthScaleFactor, int heightScaleFactor) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,12 +213,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void saveChartAsPNG(File file, JFreeChart chart,
-            int width, int height) throws IOException {
-
-        // defer argument checking...
-        saveChartAsPNG(file, chart, width, height, null);
-
+    public static void saveChartAsPNG(File file, JFreeChart chart, int width, int height) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,18 +231,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void saveChartAsPNG(File file, JFreeChart chart,
-            int width, int height, ChartRenderingInfo info)
-        throws IOException {
-
-        ParamChecks.nullNotPermitted(file, "file");
-        OutputStream out = new BufferedOutputStream(new FileOutputStream(file));
-        try {
-            ChartUtilities.writeChartAsPNG(out, chart, width, height, info);
-        }
-        finally {
-            out.close();
-        }
+    public static void saveChartAsPNG(File file, JFreeChart chart, int width, int height, ChartRenderingInfo info) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,22 +251,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void saveChartAsPNG(File file, JFreeChart chart,
-           int width, int height, ChartRenderingInfo info, boolean encodeAlpha,
-           int compression) throws IOException {
-
-        ParamChecks.nullNotPermitted(file, "file");
-        ParamChecks.nullNotPermitted(chart, "chart");
-
-        OutputStream out = new BufferedOutputStream(new FileOutputStream(file));
-        try {
-            writeChartAsPNG(out, chart, width, height, info, encodeAlpha,
-                    compression);
-        }
-        finally {
-            out.close();
-        }
-
+    public static void saveChartAsPNG(File file, JFreeChart chart, int width, int height, ChartRenderingInfo info, boolean encodeAlpha, int compression) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,12 +266,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsJPEG(OutputStream out,
-            JFreeChart chart, int width, int height) throws IOException {
-
-        // defer argument checking...
-        writeChartAsJPEG(out, chart, width, height, null);
-
+    public static void writeChartAsJPEG(OutputStream out, JFreeChart chart, int width, int height) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -379,13 +282,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsJPEG(OutputStream out, float quality,
-            JFreeChart chart, int width, int height) throws IOException {
-
-        // defer argument checking...
-        ChartUtilities.writeChartAsJPEG(out, quality, chart, width, height,
-                null);
-
+    public static void writeChartAsJPEG(OutputStream out, float quality, JFreeChart chart, int width, int height) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,15 +300,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsJPEG(OutputStream out, JFreeChart chart,
-            int width, int height, ChartRenderingInfo info)
-            throws IOException {
-
-        ParamChecks.nullNotPermitted(chart, "chart");
-        BufferedImage image = chart.createBufferedImage(width, height,
-                BufferedImage.TYPE_INT_RGB, info);
-        EncoderUtil.writeBufferedImage(image, ImageFormat.JPEG, out);
-
+    public static void writeChartAsJPEG(OutputStream out, JFreeChart chart, int width, int height, ChartRenderingInfo info) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -428,16 +319,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeChartAsJPEG(OutputStream out, float quality,
-            JFreeChart chart, int width, int height, ChartRenderingInfo info)
-            throws IOException {
-
-        ParamChecks.nullNotPermitted(chart, "chart");
-
-        BufferedImage image = chart.createBufferedImage(width, height,
-                BufferedImage.TYPE_INT_RGB, info);
-        EncoderUtil.writeBufferedImage(image, ImageFormat.JPEG, out, quality);
-
+    public static void writeChartAsJPEG(OutputStream out, float quality, JFreeChart chart, int width, int height, ChartRenderingInfo info) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -450,12 +333,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void saveChartAsJPEG(File file, JFreeChart chart,
-            int width, int height) throws IOException {
-
-        // defer argument checking...
-        saveChartAsJPEG(file, chart, width, height, null);
-
+    public static void saveChartAsJPEG(File file, JFreeChart chart, int width, int height) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,12 +348,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void saveChartAsJPEG(File file, float quality,
-            JFreeChart chart, int width, int height) throws IOException {
-
-        // defer argument checking...
-        saveChartAsJPEG(file, quality, chart, width, height, null);
-
+    public static void saveChartAsJPEG(File file, float quality, JFreeChart chart, int width, int height) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -491,20 +366,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void saveChartAsJPEG(File file, JFreeChart chart,
-            int width, int height, ChartRenderingInfo info) throws IOException {
-
-        ParamChecks.nullNotPermitted(file, "file");
-        ParamChecks.nullNotPermitted(chart, "chart");
-
-        OutputStream out = new BufferedOutputStream(new FileOutputStream(file));
-        try {
-            writeChartAsJPEG(out, chart, width, height, info);
-        }
-        finally {
-            out.close();
-        }
-
+    public static void saveChartAsJPEG(File file, JFreeChart chart, int width, int height, ChartRenderingInfo info) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -522,22 +385,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void saveChartAsJPEG(File file, float quality,
-            JFreeChart chart, int width, int height,
-            ChartRenderingInfo info) throws IOException {
-
-        ParamChecks.nullNotPermitted(file, "file");
-        ParamChecks.nullNotPermitted(chart, "chart");
-
-        OutputStream out = new BufferedOutputStream(new FileOutputStream(
-                file));
-        try {
-            writeChartAsJPEG(out, quality, chart, width, height, info);
-        }
-        finally {
-            out.close();
-        }
-
+    public static void saveChartAsJPEG(File file, float quality, JFreeChart chart, int width, int height, ChartRenderingInfo info) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -548,12 +397,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeBufferedImageAsJPEG(OutputStream out,
-            BufferedImage image) throws IOException {
-
-        // defer argument checking...
-        writeBufferedImageAsJPEG(out, 0.75f, image);
-
+    public static void writeBufferedImageAsJPEG(OutputStream out, BufferedImage image) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -565,11 +410,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeBufferedImageAsJPEG(OutputStream out, float quality,
-            BufferedImage image) throws IOException {
-
-        EncoderUtil.writeBufferedImage(image, ImageFormat.JPEG, out, quality);
-
+    public static void writeBufferedImageAsJPEG(OutputStream out, float quality, BufferedImage image) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -580,11 +422,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeBufferedImageAsPNG(OutputStream out,
-            BufferedImage image) throws IOException {
-
-        EncoderUtil.writeBufferedImage(image, ImageFormat.PNG, out);
-
+    public static void writeBufferedImageAsPNG(OutputStream out, BufferedImage image) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -597,12 +436,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeBufferedImageAsPNG(OutputStream out,
-            BufferedImage image, boolean encodeAlpha, int compression)
-            throws IOException {
-
-        EncoderUtil.writeBufferedImage(image, ImageFormat.PNG, out,
-                compression, encodeAlpha);
+    public static void writeBufferedImageAsPNG(OutputStream out, BufferedImage image, boolean encodeAlpha, int compression) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -615,7 +450,7 @@ public abstract class ChartUtilities {
      * @throws IOException if there is an I/O problem.
      */
     public static byte[] encodeAsPNG(BufferedImage image) throws IOException {
-        return EncoderUtil.encode(image, ImageFormat.PNG);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -629,10 +464,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there is an I/O problem.
      */
-    public static byte[] encodeAsPNG(BufferedImage image, boolean encodeAlpha,
-            int compression) throws IOException {
-        return EncoderUtil.encode(image, ImageFormat.PNG, compression,
-                encodeAlpha);
+    public static byte[] encodeAsPNG(BufferedImage image, boolean encodeAlpha, int compression) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -646,23 +479,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeImageMap(PrintWriter writer, String name,
-            ChartRenderingInfo info, boolean useOverLibForToolTips)
-        throws IOException {
-
-        ToolTipTagFragmentGenerator toolTipTagFragmentGenerator = null;
-        if (useOverLibForToolTips) {
-            toolTipTagFragmentGenerator
-                    = new OverLIBToolTipTagFragmentGenerator();
-        }
-        else {
-            toolTipTagFragmentGenerator
-                    = new StandardToolTipTagFragmentGenerator();
-        }
-        ImageMapUtilities.writeImageMap(writer, name, info,
-                toolTipTagFragmentGenerator,
-                new StandardURLTagFragmentGenerator());
-
+    public static void writeImageMap(PrintWriter writer, String name, ChartRenderingInfo info, boolean useOverLibForToolTips) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -680,14 +498,8 @@ public abstract class ChartUtilities {
      *
      * @throws IOException if there are any I/O errors.
      */
-    public static void writeImageMap(PrintWriter writer, String name,
-            ChartRenderingInfo info,
-            ToolTipTagFragmentGenerator toolTipTagFragmentGenerator,
-            URLTagFragmentGenerator urlTagFragmentGenerator)
-            throws IOException {
-
-        writer.println(ImageMapUtilities.getImageMap(name, info,
-                toolTipTagFragmentGenerator, urlTagFragmentGenerator));
+    public static void writeImageMap(PrintWriter writer, String name, ChartRenderingInfo info, ToolTipTagFragmentGenerator toolTipTagFragmentGenerator, URLTagFragmentGenerator urlTagFragmentGenerator) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -702,9 +514,7 @@ public abstract class ChartUtilities {
      * @return The map tag.
      */
     public static String getImageMap(String name, ChartRenderingInfo info) {
-        return ImageMapUtilities.getImageMap(name, info,
-                new StandardToolTipTagFragmentGenerator(),
-                new StandardURLTagFragmentGenerator());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,13 +533,7 @@ public abstract class ChartUtilities {
      *
      * @return The map tag.
      */
-    public static String getImageMap(String name, ChartRenderingInfo info,
-            ToolTipTagFragmentGenerator toolTipTagFragmentGenerator,
-            URLTagFragmentGenerator urlTagFragmentGenerator) {
-
-        return ImageMapUtilities.getImageMap(name, info,
-                toolTipTagFragmentGenerator, urlTagFragmentGenerator);
-
+    public static String getImageMap(String name, ChartRenderingInfo info, ToolTipTagFragmentGenerator toolTipTagFragmentGenerator, URLTagFragmentGenerator urlTagFragmentGenerator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

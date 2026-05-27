@@ -37,7 +37,6 @@
  * 28-Nov-2005 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.editor;
 
 import org.jfree.chart.JFreeChart;
@@ -62,7 +61,6 @@ public class DefaultChartEditorFactory implements ChartEditorFactory {
      */
     @Override
     public ChartEditor createEditor(JFreeChart chart) {
-        return new DefaultChartEditor(chart);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

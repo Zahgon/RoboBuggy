@@ -37,7 +37,6 @@
  * 05-Sep-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.event;
 
 import org.jfree.chart.plot.Marker;
@@ -50,7 +49,9 @@ import org.jfree.chart.plot.Marker;
  */
 public class MarkerChangeEvent extends ChartChangeEvent {
 
-    /** The plot that generated the event. */
+    /**
+     * The plot that generated the event.
+     */
     private Marker marker;
 
     /**
@@ -74,7 +75,6 @@ public class MarkerChangeEvent extends ChartChangeEvent {
      * @since 1.0.3
      */
     public Marker getMarker() {
-        return this.marker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

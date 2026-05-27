@@ -37,7 +37,6 @@
  * 29-April-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 /**
@@ -45,23 +44,22 @@ package org.jfree.chart.renderer;
  */
 public enum AreaRendererEndType {
 
-
     /**
      * The area tapers from the first or last value down to zero.
      */
     TAPER("AreaRendererEndType.TAPER"),
-
     /**
      * The area is truncated at the first or last value.
      */
     TRUNCATE("AreaRendererEndType.TRUNCATE"),
-
     /**
      * The area is levelled at the first or last value.
      */
     LEVEL("AreaRendererEndType.LEVEL");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -80,7 +78,6 @@ public enum AreaRendererEndType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

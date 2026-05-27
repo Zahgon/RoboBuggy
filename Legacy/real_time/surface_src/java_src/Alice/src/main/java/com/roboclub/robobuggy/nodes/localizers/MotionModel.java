@@ -4,6 +4,7 @@ package com.roboclub.robobuggy.nodes.localizers;
  * Motion model - TODO
  */
 public class MotionModel {
+
     /**
      * @brief distance between buggy axles
      */
@@ -11,8 +12,6 @@ public class MotionModel {
 
     MotionModel() {
         //TODO
-
-
     }
 
     /**
@@ -23,8 +22,6 @@ public class MotionModel {
      * @return the heading change
      */
     public static double getHeadingChange(double deltaDistance, double steeringAngle) {
-        double turningRadius = WHEELBASE_M / Math.sin(Math.toRadians(steeringAngle));
-        return (deltaDistance * 360) / (2 * Math.PI * turningRadius);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

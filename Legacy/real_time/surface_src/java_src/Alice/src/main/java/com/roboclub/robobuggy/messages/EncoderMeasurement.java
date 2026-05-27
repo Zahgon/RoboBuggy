@@ -17,8 +17,11 @@ public class EncoderMeasurement extends BaseMessage {
     public static final String VERSION_ID = "encoderV0.0";
 
     private final double distance;
+
     private final double velocity;
+
     private final double dataWord;
+
     private final double accel;
 
     /**
@@ -59,8 +62,7 @@ public class EncoderMeasurement extends BaseMessage {
      * @param velocity  the current velocity value from the encoder
      * @param accel     the current acceleration value from the encoder
      */
-    public EncoderMeasurement(Date timestamp, double dataWord, double distance,
-                              double velocity, double accel) {
+    public EncoderMeasurement(Date timestamp, double dataWord, double distance, double velocity, double accel) {
         this.timestamp = new Date(timestamp.getTime()).getTime();
         this.dataWord = dataWord;
         this.distance = distance;
@@ -74,7 +76,7 @@ public class EncoderMeasurement extends BaseMessage {
      * @return the distance from the {@link EncoderMeasurement}
      */
     public double getDistance() {
-        return distance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +85,7 @@ public class EncoderMeasurement extends BaseMessage {
      * @return the velocity from the {@link EncoderMeasurement}
      */
     public double getVelocity() {
-        return velocity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +94,7 @@ public class EncoderMeasurement extends BaseMessage {
      * @return the dataWord from the {@link EncoderMeasurement}
      */
     public double getDataWord() {
-        return dataWord;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +103,6 @@ public class EncoderMeasurement extends BaseMessage {
      * @return the acceleration from the {@link EncoderMeasurement}
      */
     public double getAcceleration() {
-        return accel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

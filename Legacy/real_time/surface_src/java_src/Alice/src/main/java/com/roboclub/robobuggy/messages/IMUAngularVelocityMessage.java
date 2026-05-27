@@ -9,9 +9,10 @@ public class IMUAngularVelocityMessage extends BaseMessage {
 
     public static final String VERSION_ID = "imuAngularVelocityV0.0";
 
-
     private double x;
+
     private double y;
+
     private double z;
 
     /**
@@ -34,7 +35,7 @@ public class IMUAngularVelocityMessage extends BaseMessage {
      * @return the x value of the {@link IMUAngularVelocityMessage}
      */
     public double getX() {
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,7 +44,7 @@ public class IMUAngularVelocityMessage extends BaseMessage {
      * @return the y value of the {@link IMUAngularVelocityMessage}
      */
     public double getY() {
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +53,6 @@ public class IMUAngularVelocityMessage extends BaseMessage {
      * @return the z value of the {@link IMUAngularVelocityMessage}
      */
     public double getZ() {
-        return z;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

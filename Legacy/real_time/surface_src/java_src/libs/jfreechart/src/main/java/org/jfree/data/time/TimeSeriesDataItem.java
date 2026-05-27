@@ -46,11 +46,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 
 /**
@@ -76,17 +74,22 @@ import org.jfree.chart.util.ObjectUtils;
  * <P>
  * Implements the <code>Comparable</code> interface so that standard Java
  * sorting can be used to keep the data items in order.
- *
  */
 public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataItem>, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -2235346966016401302L;
 
-    /** The time period. */
+    /**
+     * The time period.
+     */
     private RegularTimePeriod period;
 
-    /** The value associated with the time period. */
+    /**
+     * The value associated with the time period.
+     */
     private Number value;
 
     /**
@@ -119,7 +122,7 @@ public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataI
      * @return The time period (never <code>null</code>).
      */
     public RegularTimePeriod getPeriod() {
-        return this.period;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +133,7 @@ public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataI
      * @see #setValue(java.lang.Number)
      */
     public Number getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +144,7 @@ public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataI
      * @see #getValue()
      */
     public void setValue(Number value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,20 +156,7 @@ public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataI
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof TimeSeriesDataItem)) {
-            return false;
-        }
-        TimeSeriesDataItem that = (TimeSeriesDataItem) obj;
-        if (!ObjectUtils.equal(this.period, that.period)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.value, that.value)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,10 +166,7 @@ public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataI
      */
     @Override
     public int hashCode() {
-        int result;
-        result = (this.period != null ? this.period.hashCode() : 0);
-        result = 29 * result + (this.value != null ? this.value.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +183,7 @@ public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataI
      */
     @Override
     public int compareTo(TimeSeriesDataItem o1) {
-        return getPeriod().compareTo(o1.getPeriod());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,14 +194,6 @@ public class TimeSeriesDataItem implements Cloneable, Comparable<TimeSeriesDataI
      */
     @Override
     public Object clone() {
-        Object clone = null;
-        try {
-            clone = super.clone();
-        }
-        catch (CloneNotSupportedException e) { // won't get here...
-            e.printStackTrace();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

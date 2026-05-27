@@ -38,7 +38,6 @@
  * 28-May-2009 : Integrated in JFreeChart with modifications (DG);
  *
  */
-
 package org.jfree.data.function;
 
 import java.io.Serializable;
@@ -53,7 +52,9 @@ import org.jfree.chart.util.HashUtils;
  */
 public class PolynomialFunction2D implements Function2D, Serializable {
 
-    /** The coefficients. */
+    /**
+     * The coefficients.
+     */
     private double[] coefficients;
 
     /**
@@ -77,7 +78,7 @@ public class PolynomialFunction2D implements Function2D, Serializable {
      * @return The coefficients array.
      */
     public double[] getCoefficients() {
-        return this.coefficients.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +87,7 @@ public class PolynomialFunction2D implements Function2D, Serializable {
      * @return The order.
      */
     public int getOrder() {
-        return this.coefficients.length - 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,11 +99,7 @@ public class PolynomialFunction2D implements Function2D, Serializable {
      */
     @Override
     public double getValue(double x) {
-        double y = 0;
-        for(int i = 0; i < this.coefficients.length; i++){
-            y += coefficients[i] * Math.pow(x, i);
-        }
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,11 +111,7 @@ public class PolynomialFunction2D implements Function2D, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof PolynomialFunction2D)) {
-            return false;
-        }
-        PolynomialFunction2D that = (PolynomialFunction2D) obj;
-        return Arrays.equals(this.coefficients, that.coefficients);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +121,6 @@ public class PolynomialFunction2D implements Function2D, Serializable {
      */
     @Override
     public int hashCode() {
-        return HashUtils.hashCodeForDoubleArray(this.coefficients);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

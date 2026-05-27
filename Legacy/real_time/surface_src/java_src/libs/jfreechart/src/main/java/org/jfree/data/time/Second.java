@@ -57,7 +57,6 @@
  * 02-Mar-2009 : Added new constructor with Locale (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -73,25 +72,39 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class Second extends RegularTimePeriod implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6536564190712383466L;
 
-    /** Useful constant for the first second in a minute. */
+    /**
+     * Useful constant for the first second in a minute.
+     */
     public static final int FIRST_SECOND_IN_MINUTE = 0;
 
-    /** Useful constant for the last second in a minute. */
+    /**
+     * Useful constant for the last second in a minute.
+     */
     public static final int LAST_SECOND_IN_MINUTE = 59;
 
-    /** The day. */
+    /**
+     * The day.
+     */
     private Day day;
 
-    /** The hour of the day. */
+    /**
+     * The hour of the day.
+     */
     private byte hour;
 
-    /** The minute. */
+    /**
+     * The minute.
+     */
     private byte minute;
 
-    /** The second. */
+    /**
+     * The second.
+     */
     private byte second;
 
     /**
@@ -132,8 +145,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      * @param month  the month (1-12).
      * @param year  the year (1900-9999).
      */
-    public Second(int second, int minute, int hour,
-                  int day, int month, int year) {
+    public Second(int second, int minute, int hour, int day, int month, int year) {
         this(second, new Minute(minute, hour, day, month, year));
     }
 
@@ -174,7 +186,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      * @return The second (0 - 59).
      */
     public int getSecond() {
-        return this.second;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,7 +195,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      * @return The minute (never <code>null</code>).
      */
     public Minute getMinute() {
-        return new Minute(this.minute, new Hour(this.hour, this.day));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +210,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond() {
-        return this.firstMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +225,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond() {
-        return this.firstMillisecond + 999L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,7 +238,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public void peg(Calendar calendar) {
-        this.firstMillisecond = getFirstMillisecond(calendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,17 +248,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod previous() {
-        Second result = null;
-        if (this.second != FIRST_SECOND_IN_MINUTE) {
-            result = new Second(this.second - 1, getMinute());
-        }
-        else {
-            Minute previous = (Minute) getMinute().previous();
-            if (previous != null) {
-                result = new Second(LAST_SECOND_IN_MINUTE, previous);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,17 +258,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod next() {
-        Second result = null;
-        if (this.second != LAST_SECOND_IN_MINUTE) {
-            result = new Second(this.second + 1, getMinute());
-        }
-        else {
-            Minute next = (Minute) getMinute().next();
-            if (next != null) {
-                result = new Second(FIRST_SECOND_IN_MINUTE, next);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,9 +268,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getSerialIndex() {
-        long hourIndex = this.day.getSerialIndex() * 24L + this.hour;
-        long minuteIndex = hourIndex * 60L + this.minute;
-        return minuteIndex * 60L + this.second;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,13 +282,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        int year = this.day.getYear();
-        int month = this.day.getMonth() - 1;
-        int d = this.day.getDayOfMonth();
-        calendar.clear();
-        calendar.set(year, month, d, this.hour, this.minute, this.second);
-        calendar.set(Calendar.MILLISECOND, 0);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,7 +296,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        return getFirstMillisecond(calendar) + 999L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,26 +312,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Second)) {
-            return false;
-        }
-        Second that = (Second) obj;
-        if (this.second != that.second) {
-            return false;
-        }
-        if (this.minute != that.minute) {
-            return false;
-        }
-        if (this.hour != that.hour) {
-            return false;
-        }
-        if (!this.day.equals(that.day)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,12 +326,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 17;
-        result = 37 * result + this.second;
-        result = 37 * result + this.minute;
-        result = 37 * result + this.hour;
-        result = 37 * result + this.day.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,31 +340,7 @@ public class Second extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int compareTo(TimePeriod o1) {
-        int result;
-
-        // CASE 1 : Comparing to another Second object
-        // -------------------------------------------
-        if (o1 instanceof Second) {
-            Second s = (Second) o1;
-            if (this.firstMillisecond < s.firstMillisecond) {
-                return -1;
-            }
-            else if (this.firstMillisecond > s.firstMillisecond) {
-                return 1;
-            }
-            else {
-                return 0;
-            }
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else  {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,35 +353,6 @@ public class Second extends RegularTimePeriod implements Serializable {
      * @return The second, or <code>null</code> if the string is not parseable.
      */
     public static Second parseSecond(String s) {
-        Second result = null;
-        s = s.trim();
-        String daystr = s.substring(0, Math.min(10, s.length()));
-        Day day = Day.parseDay(daystr);
-        if (day != null) {
-            String hmsstr = s.substring(Math.min(daystr.length() + 1,
-                    s.length()), s.length());
-            hmsstr = hmsstr.trim();
-
-            int l = hmsstr.length();
-            String hourstr = hmsstr.substring(0, Math.min(2, l));
-            String minstr = hmsstr.substring(Math.min(3, l), Math.min(5, l));
-            String secstr = hmsstr.substring(Math.min(6, l), Math.min(8, l));
-            int hour = Integer.parseInt(hourstr);
-
-            if ((hour >= 0) && (hour <= 23)) {
-
-                int minute = Integer.parseInt(minstr);
-                if ((minute >= 0) && (minute <= 59)) {
-
-                    Minute m = new Minute(minute, new Hour(hour, day));
-                    int second = Integer.parseInt(secstr);
-                    if ((second >= 0) && (second <= 59)) {
-                        result = new Second(second, m);
-                    }
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

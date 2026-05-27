@@ -38,7 +38,6 @@
  * 09-Oct-2002 : Fixed errors reported by Checkstyle (DG);
  *
  */
-
 package org.jfree.chart.event;
 
 import org.jfree.chart.axis.Axis;
@@ -48,7 +47,9 @@ import org.jfree.chart.axis.Axis;
  */
 public class AxisChangeEvent extends ChartChangeEvent {
 
-    /** The axis that generated the change event. */
+    /**
+     * The axis that generated the change event.
+     */
     private Axis axis;
 
     /**
@@ -67,7 +68,6 @@ public class AxisChangeEvent extends ChartChangeEvent {
      * @return The axis that generated the event.
      */
     public Axis getAxis() {
-        return this.axis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
-
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 
@@ -23,16 +22,24 @@ import org.junit.runner.notification.RunListener;
  * @since 4.0
  */
 public class Result implements Serializable {
+
     private static final long serialVersionUID = 1L;
-    private static final ObjectStreamField[] serialPersistentFields =
-            ObjectStreamClass.lookup(SerializedForm.class).getFields();
+
+    private static final ObjectStreamField[] serialPersistentFields = ObjectStreamClass.lookup(SerializedForm.class).getFields();
+
     private final AtomicInteger count;
+
     private final AtomicInteger ignoreCount;
+
     private final CopyOnWriteArrayList<Failure> failures;
+
     private final AtomicLong runTime;
+
     private final AtomicLong startTime;
 
-    /** Only set during deserialization process. */
+    /**
+     * Only set during deserialization process.
+     */
     private SerializedForm serializedForm;
 
     public Result() {
@@ -55,42 +62,42 @@ public class Result implements Serializable {
      * @return the number of tests run
      */
     public int getRunCount() {
-        return count.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the number of tests that failed during the run
      */
     public int getFailureCount() {
-        return failures.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the number of milliseconds it took to run the entire suite to run
      */
     public long getRunTime() {
-        return runTime.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the {@link Failure}s describing tests that failed and the problems they encountered
      */
     public List<Failure> getFailures() {
-        return failures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the number of tests ignored during the run
      */
     public int getIgnoreCount() {
-        return ignoreCount.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return <code>true</code> if all tests succeeded
      */
     public boolean wasSuccessful() {
-        return getFailureCount() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeObject(ObjectOutputStream s) throws IOException {
@@ -98,46 +105,45 @@ public class Result implements Serializable {
         serializedForm.serialize(s);
     }
 
-    private void readObject(ObjectInputStream s)
-            throws ClassNotFoundException, IOException {
+    private void readObject(ObjectInputStream s) throws ClassNotFoundException, IOException {
         serializedForm = SerializedForm.deserialize(s);
     }
 
-    private Object readResolve()  {
+    private Object readResolve() {
         return new Result(serializedForm);
     }
 
     @RunListener.ThreadSafe
     private class Listener extends RunListener {
+
         @Override
         public void testRunStarted(Description description) throws Exception {
-            startTime.set(System.currentTimeMillis());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testRunFinished(Result result) throws Exception {
-            long endTime = System.currentTimeMillis();
-            runTime.addAndGet(endTime - startTime.get());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testFinished(Description description) throws Exception {
-            count.getAndIncrement();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testFailure(Failure failure) throws Exception {
-            failures.add(failure);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testIgnored(Description description) throws Exception {
-            ignoreCount.getAndIncrement();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testAssumptionFailure(Failure failure) {
-            // do nothing: same as passing (for 4.5; may change in 4.6)
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -145,7 +151,7 @@ public class Result implements Serializable {
      * Internal use only.
      */
     public RunListener createListener() {
-        return new Listener();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,11 +159,17 @@ public class Result implements Serializable {
      * class match the files that {@code Result} had in JUnit 4.11.
      */
     private static class SerializedForm implements Serializable {
+
         private static final long serialVersionUID = 1L;
+
         private final AtomicInteger fCount;
+
         private final AtomicInteger fIgnoreCount;
+
         private final List<Failure> fFailures;
+
         private final long fRunTime;
+
         private final long fStartTime;
 
         public SerializedForm(Result result) {
@@ -178,19 +190,11 @@ public class Result implements Serializable {
         }
 
         public void serialize(ObjectOutputStream s) throws IOException {
-            ObjectOutputStream.PutField fields = s.putFields();
-            fields.put("fCount", fCount);
-            fields.put("fIgnoreCount", fIgnoreCount);
-            fields.put("fFailures", fFailures);
-            fields.put("fRunTime", fRunTime);
-            fields.put("fStartTime", fStartTime);
-            s.writeFields();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public static SerializedForm deserialize(ObjectInputStream s)
-                throws ClassNotFoundException, IOException {
-            ObjectInputStream.GetField fields = s.readFields();
-            return new SerializedForm(fields);
+        public static SerializedForm deserialize(ObjectInputStream s) throws ClassNotFoundException, IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

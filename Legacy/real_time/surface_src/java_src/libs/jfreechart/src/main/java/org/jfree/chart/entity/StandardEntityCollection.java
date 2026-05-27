@@ -47,7 +47,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.io.Serializable;
@@ -55,20 +54,22 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 
 /**
  * A standard implementation of the {@link EntityCollection} interface.
  */
-public class StandardEntityCollection implements EntityCollection,
-        Cloneable, PublicCloneable, Serializable {
+public class StandardEntityCollection implements EntityCollection, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 5384773031184897047L;
 
-    /** Storage for the entities. */
+    /**
+     * Storage for the entities.
+     */
     private List<ChartEntity> entities;
 
     /**
@@ -85,7 +86,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public int getEntityCount() {
-        return this.entities.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +100,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public ChartEntity getEntity(int index) {
-        return this.entities.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +108,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public void clear() {
-        this.entities.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,10 +118,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public void add(ChartEntity entity) {
-        if (entity == null) {
-            throw new IllegalArgumentException("Null 'entity' argument.");
-        }
-        this.entities.add(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +129,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public void addAll(EntityCollection collection) {
-        this.entities.addAll(collection.getEntities());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,14 +143,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public ChartEntity getEntity(double x, double y) {
-        int entityCount = this.entities.size();
-        for (int i = entityCount - 1; i >= 0; i--) {
-            ChartEntity entity = this.entities.get(i);
-            if (entity.getArea().contains(x, y)) {
-                return entity;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +153,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public Collection<ChartEntity> getEntities() {
-        return Collections.unmodifiableCollection(this.entities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,7 +163,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public Iterator<ChartEntity> iterator() {
-        return this.entities.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,14 +175,7 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof StandardEntityCollection) {
-            StandardEntityCollection that = (StandardEntityCollection) obj;
-            return ObjectUtils.equal(this.entities, that.entities);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,14 +187,6 @@ public class StandardEntityCollection implements EntityCollection,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        StandardEntityCollection clone
-                = (StandardEntityCollection) super.clone();
-        clone.entities = new java.util.ArrayList<ChartEntity>(this.entities.size());
-        for (int i = 0; i < this.entities.size(); i++) {
-            ChartEntity entity = this.entities.get(i);
-            clone.entities.add((ChartEntity) entity.clone());
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

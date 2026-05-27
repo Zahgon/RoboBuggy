@@ -37,7 +37,6 @@
  * 30-Apr-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 /**
@@ -46,16 +45,22 @@ package org.jfree.chart.axis;
  */
 public enum DateTickMarkPosition {
 
-     /** Start of period. */
+    /**
+     * Start of period.
+     */
     START("DateTickMarkPosition.START"),
-
-    /** Middle of period. */
+    /**
+     * Middle of period.
+     */
     MIDDLE("DateTickMarkPosition.MIDDLE"),
+    /**
+     * End of period.
+     */
+    END("DateTickMarkPosition.END");
 
-    /** End of period. */
-   END("DateTickMarkPosition.END");
-
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -74,7 +79,6 @@ public enum DateTickMarkPosition {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

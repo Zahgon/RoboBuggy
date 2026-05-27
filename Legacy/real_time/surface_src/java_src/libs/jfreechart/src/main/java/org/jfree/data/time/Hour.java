@@ -61,7 +61,6 @@
  * 02-Mar-2009 : Added new constructor with Locale (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -77,25 +76,39 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class Hour extends RegularTimePeriod implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -835471579831937652L;
 
-    /** Useful constant for the first hour in the day. */
+    /**
+     * Useful constant for the first hour in the day.
+     */
     public static final int FIRST_HOUR_IN_DAY = 0;
 
-    /** Useful constant for the last hour in the day. */
+    /**
+     * Useful constant for the last hour in the day.
+     */
     public static final int LAST_HOUR_IN_DAY = 23;
 
-    /** The day. */
+    /**
+     * The day.
+     */
     private Day day;
 
-    /** The hour. */
+    /**
+     * The hour.
+     */
     private byte hour;
 
-    /** The first millisecond. */
+    /**
+     * The first millisecond.
+     */
     private long firstMillisecond;
 
-    /** The last millisecond. */
+    /**
+     * The last millisecond.
+     */
     private long lastMillisecond;
 
     /**
@@ -170,7 +183,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      * @return The hour (0 &lt;= hour &lt;= 23).
      */
     public int getHour() {
-        return this.hour;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +192,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      * @return The day.
      */
     public Day getDay() {
-        return this.day;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +201,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      * @return The year.
      */
     public int getYear() {
-        return this.day.getYear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,7 +210,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      * @return The month.
      */
     public int getMonth() {
-        return this.day.getMonth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,7 +219,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      * @return The day-of-the-month.
      */
     public int getDayOfMonth() {
-        return this.day.getDayOfMonth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,7 +234,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond() {
-        return this.firstMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +249,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond() {
-        return this.lastMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,8 +262,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public void peg(Calendar calendar) {
-        this.firstMillisecond = getFirstMillisecond(calendar);
-        this.lastMillisecond = getLastMillisecond(calendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,20 +272,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod previous() {
-        Hour result;
-        if (this.hour != FIRST_HOUR_IN_DAY) {
-            result = new Hour(this.hour - 1, this.day);
-        }
-        else { // we are at the first hour in the day...
-            Day prevDay = (Day) this.day.previous();
-            if (prevDay != null) {
-                result = new Hour(LAST_HOUR_IN_DAY, prevDay);
-            }
-            else {
-                result = null;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,18 +282,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod next() {
-        Hour result;
-        if (this.hour != LAST_HOUR_IN_DAY) {
-            result = new Hour(this.hour + 1, this.day);
-        } else { // we are at the last hour in the day...
-            Day nextDay = (Day) this.day.next();
-            if (nextDay != null) {
-                result = new Hour(FIRST_HOUR_IN_DAY, nextDay);
-            } else {
-                result = null;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,7 +292,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getSerialIndex() {
-        return this.day.getSerialIndex() * 24L + this.hour;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,12 +306,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        int year = this.day.getYear();
-        int month = this.day.getMonth() - 1;
-        int dom = this.day.getDayOfMonth();
-        calendar.set(year, month, dom, this.hour, 0, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,12 +320,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        int year = this.day.getYear();
-        int month = this.day.getMonth() - 1;
-        int dom = this.day.getDayOfMonth();
-        calendar.set(year, month, dom, this.hour, 59, 59);
-        calendar.set(Calendar.MILLISECOND, 999);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,20 +336,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Hour)) {
-            return false;
-        }
-        Hour that = (Hour) obj;
-        if (this.hour != that.hour) {
-            return false;
-        }
-        if (!this.day.equals(that.day)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,8 +347,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public String toString() {
-        return "[" + this.hour + "," + getDayOfMonth() + "/" + getMonth() + "/"
-                + getYear() + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,10 +361,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 17;
-        result = 37 * result + this.hour;
-        result = 37 * result + this.day.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -415,26 +376,7 @@ public class Hour extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int compareTo(TimePeriod o1) {
-        int result;
-
-        // CASE 1 : Comparing to another Hour object
-        // -----------------------------------------
-        if (o1 instanceof Hour) {
-            Hour h = (Hour) o1;
-            result = getDay().compareTo(h.getDay());
-            if (result == 0) {
-                result = this.hour - h.getHour();
-            }
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -448,24 +390,6 @@ public class Hour extends RegularTimePeriod implements Serializable {
      *         otherwise.
      */
     public static Hour parseHour(String s) {
-        Hour result = null;
-        s = s.trim();
-
-        String daystr = s.substring(0, Math.min(10, s.length()));
-        Day day = Day.parseDay(daystr);
-        if (day != null) {
-            String hourstr = s.substring(
-                Math.min(daystr.length() + 1, s.length()), s.length()
-            );
-            hourstr = hourstr.trim();
-            int hour = Integer.parseInt(hourstr);
-            // if the hour is 0 - 23 then create an hour
-            if ((hour >= FIRST_HOUR_IN_DAY) && (hour <= LAST_HOUR_IN_DAY)) {
-                result = new Hour(hour, day);
-            }
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

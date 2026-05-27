@@ -37,11 +37,9 @@
  * 06-Mar-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.renderer.RendererState;
 
 /**
@@ -49,34 +47,54 @@ import org.jfree.chart.renderer.RendererState;
  */
 public class PiePlotState extends RendererState {
 
-    /** The number of passes required by the renderer. */
+    /**
+     * The number of passes required by the renderer.
+     */
     private int passesRequired;
 
-    /** The total of the values in the dataset. */
+    /**
+     * The total of the values in the dataset.
+     */
     private double total;
 
-    /** The latest angle. */
+    /**
+     * The latest angle.
+     */
     private double latestAngle;
 
-    /** The exploded pie area. */
+    /**
+     * The exploded pie area.
+     */
     private Rectangle2D explodedPieArea;
 
-    /** The pie area. */
+    /**
+     * The pie area.
+     */
     private Rectangle2D pieArea;
 
-    /** The center of the pie in Java 2D coordinates. */
+    /**
+     * The center of the pie in Java 2D coordinates.
+     */
     private double pieCenterX;
 
-    /** The center of the pie in Java 2D coordinates. */
+    /**
+     * The center of the pie in Java 2D coordinates.
+     */
     private double pieCenterY;
 
-    /** The vertical pie radius. */
+    /**
+     * The vertical pie radius.
+     */
     private double pieHRadius;
 
-    /** The horizontal pie radius. */
+    /**
+     * The horizontal pie radius.
+     */
     private double pieWRadius;
 
-    /** The link area. */
+    /**
+     * The link area.
+     */
     private Rectangle2D linkArea;
 
     /**
@@ -97,7 +115,7 @@ public class PiePlotState extends RendererState {
      * @return The number of passes.
      */
     public int getPassesRequired() {
-        return this.passesRequired;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +124,7 @@ public class PiePlotState extends RendererState {
      * @param passes  the passes.
      */
     public void setPassesRequired(int passes) {
-        this.passesRequired = passes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +133,7 @@ public class PiePlotState extends RendererState {
      * @return The total.
      */
     public double getTotal() {
-        return this.total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +142,7 @@ public class PiePlotState extends RendererState {
      * @param total  the total.
      */
     public void setTotal(double total) {
-        this.total = total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +151,7 @@ public class PiePlotState extends RendererState {
      * @return The latest angle.
      */
     public double getLatestAngle() {
-        return this.latestAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +160,7 @@ public class PiePlotState extends RendererState {
      * @param angle  the angle.
      */
     public void setLatestAngle(double angle) {
-        this.latestAngle = angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +169,7 @@ public class PiePlotState extends RendererState {
      * @return The pie area.
      */
     public Rectangle2D getPieArea() {
-        return this.pieArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +178,7 @@ public class PiePlotState extends RendererState {
      * @param area  the area.
      */
     public void setPieArea(Rectangle2D area) {
-       this.pieArea = area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +187,7 @@ public class PiePlotState extends RendererState {
      * @return The exploded pie area.
      */
     public Rectangle2D getExplodedPieArea() {
-        return this.explodedPieArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +196,7 @@ public class PiePlotState extends RendererState {
      * @param area  the area.
      */
     public void setExplodedPieArea(Rectangle2D area) {
-        this.explodedPieArea = area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +205,7 @@ public class PiePlotState extends RendererState {
      * @return The x-coordinate (in Java2D space).
      */
     public double getPieCenterX() {
-        return this.pieCenterX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +214,7 @@ public class PiePlotState extends RendererState {
      * @param x  the x-coordinate (in Java2D space).
      */
     public void setPieCenterX(double x) {
-        this.pieCenterX = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +225,7 @@ public class PiePlotState extends RendererState {
      * @return The y-coordinate (in Java2D space).
      */
     public double getPieCenterY() {
-        return this.pieCenterY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,7 +235,7 @@ public class PiePlotState extends RendererState {
      * @param y  the y-coordinate (in Java2D space).
      */
     public void setPieCenterY(double y) {
-        this.pieCenterY = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,7 +245,7 @@ public class PiePlotState extends RendererState {
      * @return The link area.
      */
     public Rectangle2D getLinkArea() {
-        return this.linkArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,7 +255,7 @@ public class PiePlotState extends RendererState {
      * @param area  the area.
      */
     public void setLinkArea(Rectangle2D area) {
-        this.linkArea = area;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,7 +264,7 @@ public class PiePlotState extends RendererState {
      * @return The radius.
      */
     public double getPieHRadius() {
-        return this.pieHRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,7 +273,7 @@ public class PiePlotState extends RendererState {
      * @param radius  the radius.
      */
     public void setPieHRadius(double radius) {
-        this.pieHRadius = radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +282,7 @@ public class PiePlotState extends RendererState {
      * @return The radius.
      */
     public double getPieWRadius() {
-        return this.pieWRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,7 +291,6 @@ public class PiePlotState extends RendererState {
      * @param radius  the radius.
      */
     public void setPieWRadius(double radius) {
-        this.pieWRadius = radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

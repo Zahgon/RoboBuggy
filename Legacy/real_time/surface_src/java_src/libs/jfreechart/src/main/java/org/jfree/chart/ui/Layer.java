@@ -38,7 +38,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 /**
@@ -46,13 +45,18 @@ package org.jfree.chart.ui;
  */
 public enum Layer {
 
-    /** Foreground. */
+    /**
+     * Foreground.
+     */
     FOREGROUND("Layer.FOREGROUND"),
-
-    /** Background. */
+    /**
+     * Background.
+     */
     BACKGROUND("Layer.BACKGROUND");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -71,7 +75,6 @@ public enum Layer {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

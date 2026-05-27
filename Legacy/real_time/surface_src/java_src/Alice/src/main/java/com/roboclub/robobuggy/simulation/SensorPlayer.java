@@ -31,7 +31,6 @@ import com.roboclub.robobuggy.ros.MessageListener;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.UnsupportedEncodingException;
@@ -44,21 +43,29 @@ import java.io.UnsupportedEncodingException;
 public class SensorPlayer extends Thread {
 
     private String path;
+
     private boolean isPaused = false;
+
     private double playbackSpeed;
 
     private Publisher imuPub;
+
     private Publisher magPub;
+
     private Publisher gpsPub;
+
     private Publisher encoderPub;
+
     private Publisher brakePub;
+
     private Publisher steeringPub;
+
     private Publisher loggingButtonPub;
+
     private Publisher logicNotificationPub;
 
     // ---- Log File Defaults ----
     private static final String TERMINATING_VERSION_ID = "STOP";
-
 
     /**
      * Construct a new {@link SensorPlayer} object
@@ -67,9 +74,7 @@ public class SensorPlayer extends Thread {
      * @param playbackSpeed the initial playback speed
      */
     public SensorPlayer(String filePath, int playbackSpeed) {
-
         this.playbackSpeed = playbackSpeed;
-
         imuPub = new Publisher(NodeChannel.IMU.getMsgPath());
         magPub = new Publisher(NodeChannel.IMU_MAGNETIC.getMsgPath());
         gpsPub = new Publisher(NodeChannel.GPS.getMsgPath());
@@ -78,16 +83,13 @@ public class SensorPlayer extends Thread {
         steeringPub = new Publisher(NodeChannel.STEERING_COMMANDED.getMsgPath());
         loggingButtonPub = new Publisher(NodeChannel.GUI_LOGGING_BUTTON.getMsgPath());
         logicNotificationPub = new Publisher(NodeChannel.LOGIC_NOTIFICATION.getMsgPath());
-
         new RobobuggyLogicNotification("initializing the SensorPlayer", RobobuggyMessageLevel.NOTE);
         path = filePath;
         File f = new File(path);
         if (!f.exists()) {
             new RobobuggyLogicNotification("File doesn't exist!", RobobuggyMessageLevel.EXCEPTION);
         }
-
         setupPlaybackTrigger();
-
         JsonObject logFile = null;
         try {
             logFile = Util.readJSONFile(path);
@@ -100,196 +102,24 @@ public class SensorPlayer extends Thread {
             new RobobuggyLogicNotification("Log file doesn't have the proper header metadata!", RobobuggyMessageLevel.EXCEPTION);
             return;
         }
-
     }
-
 
     /**
      * Sets up the playback trigger - hitting the start button will go through 1 iteration of a log file
      */
     public void setupPlaybackTrigger() {
-        new Subscriber("playback", NodeChannel.GUI_LOGGING_BUTTON.getMsgPath(), new MessageListener() {
-            @Override
-            public synchronized void actionPerformed(String topicName, Message m) {
-                GuiLoggingButtonMessage message = (GuiLoggingButtonMessage) m;
-                if (message.getLoggingMessage().equals(GuiLoggingButtonMessage.LoggingMessage.START)) {
-
-                    //unpause it if we paused, or start fresh if we haven't paused
-                    if (SensorPlayer.this.isPaused) {
-                        SensorPlayer.this.isPaused = false;
-                        new RobobuggyLogicNotification("Resumed playback", RobobuggyMessageLevel.NOTE);
-                    } else {
-                        SensorPlayer.this.start();
-                        new RobobuggyLogicNotification("Started playback", RobobuggyMessageLevel.NOTE);
-                    }
-                } else if (message.getLoggingMessage().equals(GuiLoggingButtonMessage.LoggingMessage.STOP)) {
-                    if (!SensorPlayer.this.isPaused) {
-                        SensorPlayer.this.isPaused = true;
-                        new RobobuggyLogicNotification("Paused playback", RobobuggyMessageLevel.NOTE);
-                    } else {
-                        new RobobuggyLogicNotification("Quit playback, please restart GUI to reset", RobobuggyMessageLevel.NOTE);
-                    }
-                }
-
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run() {
-
-        Gson translator = new GsonBuilder().create();
-        try {
-            JsonObject logFile = Util.readJSONFile(path);
-            if (!PlayBackUtil.validateLogFileMetadata(logFile)) {
-                new RobobuggyLogicNotification("Log file doesn't have the proper header metadata!", RobobuggyMessageLevel.EXCEPTION);
-                return;
-            }
-
-            long prevSensorTime = -1;
-
-            JsonArray sensorDataArray = logFile.getAsJsonArray("sensor_data");
-            for (JsonElement sensorAsJElement : sensorDataArray) {
-
-                // spin in a tight loop until we've unpaused
-                while (isPaused) {
-                    Thread.sleep(100);
-                }
-
-                boolean waitForTimeDiff = true;
-
-                if (sensorAsJElement.isJsonObject()) {
-                    JsonObject sensorDataJson = sensorAsJElement.getAsJsonObject();
-                    String versionID = sensorDataJson.get("VERSION_ID").getAsString();
-
-                    Message transmitMessage = null;
-                    switch (versionID) {
-                        case BrakeControlMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, BrakeControlMessage.class);
-                            break;
-                        case BrakeMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, BrakeMessage.class);
-                            break;
-                        case MagneticMeasurement.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, MagneticMeasurement.class);
-                            break;
-                        case DriveControlMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, DriveControlMessage.class);
-                            break;
-                        case EncoderMeasurement.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, EncoderMeasurement.class);
-                            break;
-                        case FingerPrintMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, FingerPrintMessage.class);
-                            break;
-                        case GpsMeasurement.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, GpsMeasurement.class);
-                            break;
-                        case GuiLoggingButtonMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, GuiLoggingButtonMessage.class);
-                            break;
-                        case ImuMeasurement.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, ImuMeasurement.class);
-                            break;
-                        case GPSPoseMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, GPSPoseMessage.class);
-                            break;
-                        case RemoteWheelAngleRequest.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, RemoteWheelAngleRequest.class);
-                            break;
-                        case ResetMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, ResetMessage.class);
-                            break;
-                        case RobobuggyLogicNotificationMeasurement.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, RobobuggyLogicNotificationMeasurement.class);
-                            break;
-                        case StateMessage.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, StateMessage.class);
-                            break;
-                        case SteeringMeasurement.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, SteeringMeasurement.class);
-                            break;
-                        case WheelAngleCommandMeasurement.VERSION_ID:
-                            transmitMessage = translator.fromJson(sensorDataJson, WheelAngleCommandMeasurement.class);
-                            break;
-                        case TERMINATING_VERSION_ID:
-                            new RobobuggyLogicNotification("Stopping playback, hit a STOP", RobobuggyMessageLevel.NOTE);
-                            return;
-                        default:
-                            waitForTimeDiff = false;
-                            break;
-                    }
-
-                    if (!waitForTimeDiff) {
-                        continue;
-                    }
-
-                    getNewPlaybackSpeed();
-
-                    BaseMessage timeMessage = (BaseMessage) transmitMessage;
-
-                    if (timeMessage == null) {
-                        continue;
-                    }
-
-                    if (prevSensorTime == -1) {
-                        prevSensorTime = timeMessage.getTimestamp().getTime();
-                    } else {
-                        long currentSensorTime = timeMessage.getTimestamp().getTime();
-                        long timeDiff = currentSensorTime - prevSensorTime;
-                        if (timeDiff > 10) {
-                            Thread.sleep((long) (timeDiff / playbackSpeed));
-                        }
-                        prevSensorTime = currentSensorTime;
-                    }
-
-
-                    switch (versionID) {
-                        case BrakeMessage.VERSION_ID:
-                            brakePub.publish(transmitMessage);
-                            break;
-                        case EncoderMeasurement.VERSION_ID:
-                            encoderPub.publish(transmitMessage);
-                            break;
-                        case GpsMeasurement.VERSION_ID:
-                            gpsPub.publish(transmitMessage);
-                            break;
-                        case GuiLoggingButtonMessage.VERSION_ID:
-                            loggingButtonPub.publish(transmitMessage);
-                            break;
-                        case ImuMeasurement.VERSION_ID:
-                            imuPub.publish(transmitMessage);
-                            break;
-                        case RobobuggyLogicNotificationMeasurement.VERSION_ID:
-                            logicNotificationPub.publish(transmitMessage);
-                            break;
-                        case SteeringMeasurement.VERSION_ID:
-                            steeringPub.publish(transmitMessage);
-                            break;
-                        case MagneticMeasurement.VERSION_ID:
-                            magPub.publish(transmitMessage);
-                            break;
-                        default:
-                            break;
-                    }
-
-                }
-            }
-
-        } catch (FileNotFoundException e) {
-            new RobobuggyLogicNotification("SensorPlayer couldn't find log file!", RobobuggyMessageLevel.EXCEPTION);
-        } catch (InterruptedException e) {
-            new RobobuggyLogicNotification("SensorPlayer was interrupted", RobobuggyMessageLevel.WARNING);
-        } catch (UnsupportedEncodingException e) {
-            new RobobuggyLogicNotification("Log file had unsupported encoding", RobobuggyMessageLevel.EXCEPTION);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * gets the new playback speed from the GUI and puts it into playbackSpeed
      */
     public void getNewPlaybackSpeed() {
-        playbackSpeed = RobobuggyConfigFile.getPlayBackSpeed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

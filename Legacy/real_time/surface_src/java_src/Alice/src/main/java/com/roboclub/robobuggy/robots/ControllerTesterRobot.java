@@ -12,7 +12,6 @@ import com.roboclub.robobuggy.ui.MainGuiWindow;
 import com.roboclub.robobuggy.ui.PathPanel;
 import com.roboclub.robobuggy.ui.RobobuggyGUITabs;
 import com.roboclub.robobuggy.ui.RobobuggyJFrame;
-
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -20,6 +19,7 @@ import java.util.ArrayList;
  * Created by vivaanbahl on 1/26/17.
  */
 public final class ControllerTesterRobot extends AbstractRobot {
+
     private static ControllerTesterRobot instance;
 
     /**
@@ -29,15 +29,11 @@ public final class ControllerTesterRobot extends AbstractRobot {
      * @return a reference to the one instance of the {@link Robot} object
      */
     public static ControllerTesterRobot getInstance() {
-        if (instance == null) {
-            instance = new ControllerTesterRobot();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ControllerTesterRobot() {
         super();
-
         ArrayList<GpsMeasurement> wayPoints = new ArrayList<>();
         try {
             wayPoints = WayPointUtil.createWayPointsFromWaypointList(RobobuggyConfigFile.getWaypointSourceLogFile());
@@ -47,7 +43,6 @@ public final class ControllerTesterRobot extends AbstractRobot {
             e.printStackTrace();
         }
         nodeList.add(new ControllerTester("Testing the controller", new LocTuple(wayPoints.get(0).getLatitude(), wayPoints.get(0).getLongitude())));
-
         //setup the gui
         RobobuggyJFrame mainWindow = new RobobuggyJFrame("MainWindow", 1.0, 1.0);
         Gui.getInstance().addWindow(mainWindow);

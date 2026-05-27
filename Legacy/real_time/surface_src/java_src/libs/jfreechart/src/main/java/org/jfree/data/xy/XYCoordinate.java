@@ -38,7 +38,6 @@
  * 25-May-2007 : Moved from experimental to the main source tree (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -50,10 +49,14 @@ import java.io.Serializable;
  */
 public class XYCoordinate implements Comparable, Serializable {
 
-    /** The x-coordinate. */
+    /**
+     * The x-coordinate.
+     */
     private double x;
 
-    /** The y-coordinate. */
+    /**
+     * The y-coordinate.
+     */
     private double y;
 
     /**
@@ -80,7 +83,7 @@ public class XYCoordinate implements Comparable, Serializable {
      * @return The x-coordinate.
      */
     public double getX() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +92,7 @@ public class XYCoordinate implements Comparable, Serializable {
      * @return The y-coordinate.
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,20 +104,7 @@ public class XYCoordinate implements Comparable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYCoordinate)) {
-            return false;
-        }
-        XYCoordinate that = (XYCoordinate) obj;
-        if (this.x != that.x) {
-            return false;
-        }
-        if (this.y != that.y) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,12 +114,7 @@ public class XYCoordinate implements Comparable, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        long temp = Double.doubleToLongBits(this.x);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.y);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +125,7 @@ public class XYCoordinate implements Comparable, Serializable {
      */
     @Override
     public String toString() {
-        return "(" + this.x + ", " + this.y + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,25 +137,6 @@ public class XYCoordinate implements Comparable, Serializable {
      */
     @Override
     public int compareTo(Object obj) {
-        if (!(obj instanceof XYCoordinate)) {
-            throw new IllegalArgumentException("Incomparable object.");
-        }
-        XYCoordinate that = (XYCoordinate) obj;
-        if (this.x > that.x) {
-            return 1;
-        }
-        else if (this.x < that.x) {
-            return -1;
-        }
-        else {
-            if (this.y > that.y) {
-                return 1;
-            }
-            else if (this.y < that.y) {
-                return -1;
-            }
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -49,13 +49,11 @@
  * 01-Jul-2014 : URLUtilities removed, it was only to support JDK 1.3 (DG);
  *
  */
-
 package org.jfree.chart.urls;
 
 import java.io.Serializable;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.data.general.PieDataset;
@@ -65,16 +63,24 @@ import org.jfree.data.general.PieDataset;
  */
 public class StandardPieURLGenerator implements PieURLGenerator, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1626966402065883419L;
 
-    /** The prefix. */
+    /**
+     * The prefix.
+     */
     private String prefix = "index.html";
 
-    /** The category parameter name. */
+    /**
+     * The category parameter name.
+     */
     private String categoryParamName = "category";
 
-    /** The pie index parameter name. */
+    /**
+     * The pie index parameter name.
+     */
     private String indexParamName = "pieIndex";
 
     /**
@@ -113,8 +119,7 @@ public class StandardPieURLGenerator implements PieURLGenerator, Serializable {
      * @param indexParamName  the index parameter name (<code>null</code>
      *     permitted).
      */
-    public StandardPieURLGenerator(String prefix, String categoryParamName,
-            String indexParamName) {
+    public StandardPieURLGenerator(String prefix, String categoryParamName, String indexParamName) {
         ParamChecks.nullNotPermitted(prefix, "prefix");
         ParamChecks.nullNotPermitted(categoryParamName, "categoryParamName");
         this.prefix = prefix;
@@ -132,25 +137,8 @@ public class StandardPieURLGenerator implements PieURLGenerator, Serializable {
      * @return A string containing the generated URL.
      */
     @Override
-    public String generateURL(PieDataset dataset, Comparable key,
-            int pieIndex) {
-        String url = this.prefix;
-        try {
-            if (url.contains("?")) {
-                url += "&amp;" + this.categoryParamName + "="
-                        + URLEncoder.encode(key.toString(), "UTF-8");
-            } else {
-                url += "?" + this.categoryParamName + "="
-                        + URLEncoder.encode(key.toString(), "UTF-8");
-            }
-            if (this.indexParamName != null) {
-                url += "&amp;" + this.indexParamName + "="
-                       + String.valueOf(pieIndex);
-            }
-        } catch (UnsupportedEncodingException ex) { // will not happen :)
-            throw new RuntimeException(ex);
-        }
-        return url;
+    public String generateURL(PieDataset dataset, Comparable key, int pieIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,22 +150,6 @@ public class StandardPieURLGenerator implements PieURLGenerator, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardPieURLGenerator)) {
-            return false;
-        }
-        StandardPieURLGenerator that = (StandardPieURLGenerator) obj;
-        if (!this.prefix.equals(that.prefix)) {
-            return false;
-        }
-        if (!this.categoryParamName.equals(that.categoryParamName)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.indexParamName, that.indexParamName)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

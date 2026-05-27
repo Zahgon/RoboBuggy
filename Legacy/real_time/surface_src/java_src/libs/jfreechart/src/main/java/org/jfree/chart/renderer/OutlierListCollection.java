@@ -41,7 +41,6 @@
  * 02-Feb-2007 : Removed author tags from all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 import java.util.ArrayList;
@@ -60,7 +59,9 @@ import java.util.List;
  */
 public class OutlierListCollection implements Iterable<OutlierList> {
 
-    /** Storage for the outlier lists. */
+    /**
+     * Storage for the outlier lists.
+     */
     private List<OutlierList> outlierLists;
 
     /**
@@ -89,7 +90,7 @@ public class OutlierListCollection implements Iterable<OutlierList> {
      * @return A <code>boolean</code>.
      */
     public boolean isHighFarOut() {
-        return this.highFarOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +100,7 @@ public class OutlierListCollection implements Iterable<OutlierList> {
      * @param farOut  the flag.
      */
     public void setHighFarOut(boolean farOut) {
-        this.highFarOut = farOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,7 +110,7 @@ public class OutlierListCollection implements Iterable<OutlierList> {
      * @return A <code>boolean</code>.
      */
     public boolean isLowFarOut() {
-        return this.lowFarOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,8 +120,9 @@ public class OutlierListCollection implements Iterable<OutlierList> {
      * @param farOut  the flag.
      */
     public void setLowFarOut(boolean farOut) {
-        this.lowFarOut = farOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     /**
      * Appends the specified element as a new <code>OutlierList</code> to the
      * end of this list if it does not overlap an outlier in an existing list.
@@ -133,24 +135,7 @@ public class OutlierListCollection implements Iterable<OutlierList> {
      * @return <tt>true</tt> (as per the general contract of Collection.add).
      */
     public boolean add(Outlier outlier) {
-
-        if (this.outlierLists.isEmpty()) {
-            return this.outlierLists.add(new OutlierList(outlier));
-        }
-        else {
-            boolean updated = false;
-            for (OutlierList list : this.outlierLists) {
-                if (list.isOverlapped(outlier)) {
-                    updated = updateOutlierList(list, outlier);
-                }
-            }
-            if (!updated) {
-                //System.err.print(" creating new outlier list ");
-                updated = this.outlierLists.add(new OutlierList(outlier));
-            }
-            return updated;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,9 +144,8 @@ public class OutlierListCollection implements Iterable<OutlierList> {
      * @return An iterator.
      */
     public Iterator<OutlierList> iterator() {
-        return this.outlierLists.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Updates the outlier list by adding the outlier to the end of the list and
@@ -179,5 +163,4 @@ public class OutlierListCollection implements Iterable<OutlierList> {
         list.setMultiple(true);
         return result;
     }
-
 }

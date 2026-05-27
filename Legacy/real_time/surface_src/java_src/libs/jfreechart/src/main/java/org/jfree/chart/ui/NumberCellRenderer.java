@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.Component;
@@ -79,25 +78,7 @@ public class NumberCellRenderer extends DefaultTableCellRenderer {
      * @return the component that can render the contents of the cell.
      */
     @Override
-    public Component getTableCellRendererComponent(final JTable table,
-            final Object value, final boolean isSelected,
-            final boolean hasFocus, final int row, final int column) {
-
-        setFont(null);
-        final NumberFormat nf = NumberFormat.getNumberInstance();
-        if (value != null) {
-          setText(nf.format(value));
-        }
-        else {
-          setText("");
-        }
-        if (isSelected) {
-            setBackground(table.getSelectionBackground());
-        }
-        else {
-            setBackground(null);
-        }
-        return this;
+    public Component getTableCellRendererComponent(final JTable table, final Object value, final boolean isSelected, final boolean hasFocus, final int row, final int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

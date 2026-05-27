@@ -3,13 +3,19 @@ package junit.framework;
 public class ComparisonCompactor {
 
     private static final String ELLIPSIS = "...";
+
     private static final String DELTA_END = "]";
+
     private static final String DELTA_START = "[";
 
     private int fContextLength;
+
     private String fExpected;
+
     private String fActual;
+
     private int fPrefix;
+
     private int fSuffix;
 
     public ComparisonCompactor(int contextLength, String expected, String actual) {
@@ -19,15 +25,7 @@ public class ComparisonCompactor {
     }
 
     public String compact(String message) {
-        if (fExpected == null || fActual == null || areStringsEqual()) {
-            return Assert.format(message, fExpected, fActual);
-        }
-
-        findCommonPrefix();
-        findCommonSuffix();
-        String expected = compactString(fExpected);
-        String actual = compactString(fActual);
-        return Assert.format(message, expected, actual);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String compactString(String source) {

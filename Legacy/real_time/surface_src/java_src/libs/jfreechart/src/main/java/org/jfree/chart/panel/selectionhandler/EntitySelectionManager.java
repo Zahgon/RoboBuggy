@@ -37,7 +37,6 @@
  * 17-Sep-2013 : Version 1 from MZ (DG);
  *
  */
-
 package org.jfree.chart.panel.selectionhandler;
 
 import java.awt.geom.AffineTransform;
@@ -45,7 +44,6 @@ import java.awt.geom.Area;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.entity.ChartEntity;
 import org.jfree.chart.entity.DataItemEntity;
@@ -68,22 +66,26 @@ import org.jfree.data.general.Dataset;
  * Selects all entities that contain the selection point <br>
  * <br>
  * The entities are retrieved from the ChartPanel
- * 
+ *
  * @author zinsmaie
  */
 public class EntitySelectionManager implements SelectionManager {
 
-    /** a generated serial id. */
+    /**
+     * a generated serial id.
+     */
     private static final long serialVersionUID = -8963792184797912675L;
-    
+
     /**
      * if true a entity has to intersect the selection region to be selected if
      * false a entity has to be completely inside the selection region to be
      * selected.
      */
     private boolean intersectionMode;
-    
-    /** the ChartPanel this manager is registered on */
+
+    /**
+     * the ChartPanel this manager is registered on
+     */
     private final ChartPanel renderSourcePanel;
 
     /**
@@ -92,18 +94,19 @@ public class EntitySelectionManager implements SelectionManager {
      */
     private final DatasetExtensionManager extensionManager;
 
-    /** all datasets that are handled by the manager. */
+    /**
+     * all datasets that are handled by the manager.
+     */
     private final Dataset[] datasets;
 
     /**
      * Constructs a new selection manager. Use this constructor if all datasets
      * support {@link DatasetSelectionExtension}
-     * 
+     *
      * @param renderSourcePanel {@link #renderSourcePanel}
      * @param datasets {@link #datasets}
      */
-    public EntitySelectionManager(ChartPanel renderSourcePanel,
-            Dataset[] datasets) {
+    public EntitySelectionManager(ChartPanel renderSourcePanel, Dataset[] datasets) {
         this.renderSourcePanel = renderSourcePanel;
         this.datasets = datasets;
         // initialize an extension manager without registered extensions
@@ -117,13 +120,12 @@ public class EntitySelectionManager implements SelectionManager {
      * {@link DatasetSelectionExtension}. These datasets can be coupled with
      * appropriate helper objects by registering them to the extension manager
      * before the constructor call.
-     * 
+     *
      * @param renderSourcePanel {@link #renderSourcePanel}
      * @param datasets {@link #datasets}
      * @param extensionManager {@link #extensionManager}
      */
-    public EntitySelectionManager(ChartPanel renderSourcePanel,
-            Dataset[] datasets, DatasetExtensionManager extensionManager) {
+    public EntitySelectionManager(ChartPanel renderSourcePanel, Dataset[] datasets, DatasetExtensionManager extensionManager) {
         this.renderSourcePanel = renderSourcePanel;
         this.datasets = datasets;
         // set an extension manager that may manager helper objects to extend
@@ -136,7 +138,7 @@ public class EntitySelectionManager implements SelectionManager {
      * @param on  {@link #intersectionMode}
      */
     public void setIntersectionSelection(boolean on) {
-        this.intersectionMode = on;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,104 +146,15 @@ public class EntitySelectionManager implements SelectionManager {
      * Selection based on the shape of the data items
      */
     public void select(double x, double y) {
-
-        // scale if necessary
-        double scaleX = this.renderSourcePanel.getScaleX();
-        double scaleY = this.renderSourcePanel.getScaleY();
-        if (scaleX != 1.0d || scaleY != 1.0d) {
-            x = x / scaleX;
-            y = y / scaleY;
-        }
-
-        if (this.renderSourcePanel.getChartRenderingInfo() != null) {
-            EntityCollection entities = this.renderSourcePanel
-                    .getChartRenderingInfo().getEntityCollection();
-
-            for (ChartEntity ce : entities.getEntities()) {
-                if (ce instanceof DataItemEntity) {
-                    DataItemEntity e = (DataItemEntity) ce;
-
-                    // simple check if the entity shape area contains the point
-                    if (e.getArea().contains(new Point2D.Double(x, y))) {
-                        select(e);
-                    }
-                }                
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * 
      * {@link SelectionManager#select(Rectangle2D)} <br>
      * Selection based on the shape of the data items
      */
     public void select(Rectangle2D pSelection) {
-        // scale if necessary
-        Rectangle2D selection;
-        double scaleX = this.renderSourcePanel.getScaleX();
-        double scaleY = this.renderSourcePanel.getScaleY();
-        if (scaleX != 1.0d || scaleY != 1.0d) {
-            AffineTransform st = AffineTransform.getScaleInstance(1.0 / scaleX,
-                    1.0 / scaleY);
-            Area selectionArea = new Area(pSelection);
-            selectionArea.transform(st);
-            selection = selectionArea.getBounds2D();
-        } else {
-            selection = pSelection;
-        }
-
-        if (this.renderSourcePanel.getChartRenderingInfo() != null) {
-            muteAll();
-            {
-
-                EntityCollection entities = this.renderSourcePanel
-                        .getChartRenderingInfo().getEntityCollection();
-
-                for (ChartEntity ce : entities.getEntities()) {
-
-                    if (ce instanceof DataItemEntity) {
-
-                        DataItemEntity e = (DataItemEntity) ce;
-                        boolean match;
-
-                        if (e.getArea() instanceof Rectangle2D) {
-                            Rectangle2D entityRect = (Rectangle2D) e.getArea();
-                            // use fast rectangle to rectangle test
-                            if (this.intersectionMode) {
-                                match = selection.intersects(entityRect);
-                            } else {
-                                match = selection.contains(entityRect);
-                            }
-                        } else {
-                            // general shape test
-                            Area selectionShape = new Area(selection);
-                            Area entityShape = new Area(e.getArea());
-
-                            // fast test if completely inside the solution must be true
-                            if (selectionShape.contains(entityShape.getBounds())) {
-                                match = true;
-                            } else {
-                                if (this.intersectionMode) {
-                                    // test if the shapes intersect
-                                    entityShape.intersect(selectionShape);
-                                    match = !entityShape.isEmpty();
-                                } else {
-                                    // test if the entity shape is completely
-                                    // covered by the selection
-                                    entityShape.subtract(selectionShape);
-                                    match = entityShape.isEmpty();
-                                }
-                            }
-                        }
-
-                        if (match) {
-                            select(e);
-                        }
-                    }
-                }
-            }
-            unmuteAndTrigger();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,74 +162,14 @@ public class EntitySelectionManager implements SelectionManager {
      * Selection based on the shape of the data items
      */
     public void select(GeneralPath pSelection) {
-        // scale if necessary
-        GeneralPath selection;
-        double scaleX = this.renderSourcePanel.getScaleX();
-        double scaleY = this.renderSourcePanel.getScaleY();
-        if (scaleX != 1.0d || scaleY != 1.0d) {
-            AffineTransform st = AffineTransform.getScaleInstance(1.0 / scaleX,
-                    1.0 / scaleY);
-            Area selectionArea = new Area(pSelection);
-            selectionArea.transform(st);
-            selection = new GeneralPath(selectionArea);
-        } else {
-            selection = pSelection;
-        }
-
-        if (this.renderSourcePanel.getChartRenderingInfo() != null) {
-            muteAll();
-            {
-
-                EntityCollection entities = this.renderSourcePanel
-                        .getChartRenderingInfo().getEntityCollection();
-
-                for (ChartEntity ce : entities.getEntities()) {
-                    if (ce instanceof DataItemEntity) {
-                        DataItemEntity e = (DataItemEntity) ce;
-                        Area selectionShape = new Area(selection);
-                        Area entityShape = new Area(e.getArea());
-
-                        // fast test if completely inside the solution must be true
-                        if (selectionShape.contains(entityShape.getBounds())) {
-                            select(e);
-                        } else {                        
-                            if (this.intersectionMode) {
-                                // test if the shapes intersect
-                                entityShape.intersect(selectionShape);
-                                if (!entityShape.isEmpty()) {
-                                    select(e);
-                                }
-                            } else {
-                                // test if the entity shape is completely covered by
-                                //the selection
-                                entityShape.subtract(selectionShape);
-                                if (entityShape.isEmpty()) {
-                                    select(e);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            unmuteAndTrigger();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * {@link SelectionManager#clearSelection()}
      */
     public void clearSelection() {
-        for (int i = 0; i < this.datasets.length; i++) {
-            if (this.extensionManager.supports(this.datasets[i],
-                    DatasetSelectionExtension.class)) {
-                DatasetSelectionExtension<?> selectionExtension 
-                        = (DatasetSelectionExtension<?>) this.extensionManager
-                            .getExtension(this.datasets[i],
-                                DatasetSelectionExtension.class);
-
-                selectionExtension.clearSelection();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,7 +178,7 @@ public class EntitySelectionManager implements SelectionManager {
      * {@link DatasetSelectionExtension} directly or via the extension manager.<br>
      * <br>
      * The selects the specified data item.
-     * 
+     *
      * @param e
      *            data item that should be selected
      */
@@ -339,18 +192,11 @@ public class EntitySelectionManager implements SelectionManager {
                 break;
             }
         }
-
         if (handled) {
-            if (this.extensionManager.supports(e.getGeneralDataset(),
-                    DatasetSelectionExtension.class)) {
-
+            if (this.extensionManager.supports(e.getGeneralDataset(), DatasetSelectionExtension.class)) {
                 //TODO a type save solution would be nice
                 DatasetCursor cursor = e.getItemCursor();
-                DatasetSelectionExtension selectionExtension 
-                        = this.extensionManager.getExtension(
-                            e.getGeneralDataset(), 
-                            DatasetSelectionExtension.class);
-
+                DatasetSelectionExtension selectionExtension = this.extensionManager.getExtension(e.getGeneralDataset(), DatasetSelectionExtension.class);
                 // work on the data
                 selectionExtension.setSelected(cursor, true);
             }
@@ -368,7 +214,7 @@ public class EntitySelectionManager implements SelectionManager {
     /**
      * unmutes the selection change listener for all handled datasets (in
      * {@link #datasets} and supports {@link DatasetSelectionExtension}
-     * 
+     *
      * unmute should trigger a selection changed event if something happened
      * since mute (but this is controlled by the implementing classes and can
      * only be assumed here)
@@ -380,26 +226,20 @@ public class EntitySelectionManager implements SelectionManager {
     /**
      * mutes / unmutes the selection change listener for all handled datasets
      * (in {@link #datasets} and supports {@link DatasetSelectionExtension}
-     * 
+     *
      * unmute should trigger a selection changed event if something happened
      * since mute (but this is controlled by the implementing classes and can
      * only be assumed here)
-     * 
+     *
      * @param notify
      *            false to mute true to unmute
      */
     private void setNotifyOnListenerExtensions(boolean notify) {
         for (int i = 0; i < this.datasets.length; i++) {
-            if (this.extensionManager.supports(datasets[i],
-                    DatasetSelectionExtension.class)) {
-                DatasetSelectionExtension<?> selectionExtension 
-                        = (DatasetSelectionExtension<?>) this.extensionManager
-                        .getExtension(datasets[i],
-                        DatasetSelectionExtension.class);
-
+            if (this.extensionManager.supports(datasets[i], DatasetSelectionExtension.class)) {
+                DatasetSelectionExtension<?> selectionExtension = (DatasetSelectionExtension<?>) this.extensionManager.getExtension(datasets[i], DatasetSelectionExtension.class);
                 selectionExtension.setNotify(notify);
             }
         }
     }
-
 }

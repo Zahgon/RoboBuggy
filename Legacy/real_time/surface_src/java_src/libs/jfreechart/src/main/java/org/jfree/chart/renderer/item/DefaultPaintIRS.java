@@ -37,27 +37,26 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.chart.renderer.item;
 
 import java.awt.Paint;
-
 import org.jfree.chart.renderer.AbstractRenderer;
 
 /**
- * Implements a per series default item rendering strategy for the item paint. 
+ * Implements a per series default item rendering strategy for the item paint.
  * {@link DefaultItemRenderingStrategy}
  */
-public class DefaultPaintIRS extends DefaultItemRenderingStrategy 
-        implements PaintIRS {
+public class DefaultPaintIRS extends DefaultItemRenderingStrategy implements PaintIRS {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = 2211937902401233033L;
 
     /**
-     * Creates a new rendering strategy for the submitted renderer using its 
+     * Creates a new rendering strategy for the submitted renderer using its
      * per series properties.
-     * 
+     *
      * @param renderer  the renderer.
      */
     public DefaultPaintIRS(AbstractRenderer renderer) {
@@ -69,21 +68,20 @@ public class DefaultPaintIRS extends DefaultItemRenderingStrategy
      */
     @Override
     public Paint getItemPaint(int row, int column) {
-        return renderer.lookupSeriesPaint(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the item fill paint the renderer defines for the series
      */
     public Paint getItemFillPaint(int row, int column) {
-        return renderer.lookupSeriesFillPaint(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the item outline paint the renderer defines for the series
      */
     public Paint getItemOutlinePaint(int row, int column) {
-        return renderer.lookupSeriesOutlinePaint(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

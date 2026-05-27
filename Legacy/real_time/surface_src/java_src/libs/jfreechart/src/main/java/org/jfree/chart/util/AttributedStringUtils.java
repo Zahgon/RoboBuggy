@@ -39,7 +39,6 @@
  * 01-Aug-2013 : Added toString() method (DG);
  * 
  */
-
 package org.jfree.chart.util;
 
 import java.text.AttributedCharacterIterator;
@@ -61,69 +60,26 @@ public class AttributedStringUtils {
     /**
      * Returns a string containing the underlying character data for the
      * supplied iterator.
-     * 
+     *
      * @param aci  the iterator (<code>null</code> not permitted).
-     * 
-     * @return A string. 
+     *
+     * @return A string.
      */
     public static String toString(AttributedCharacterIterator aci) {
-        StringBuilder builder = new StringBuilder();
-        int count = aci.getEndIndex() - aci.getBeginIndex();
-        char c = aci.first();
-        for (int i = 0; i < count; i++) {
-            builder.append(c);
-            c = aci.next();
-        }
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Tests two attributed strings for equality.
-     * 
+     *
      * @param s1  string 1 (<code>null</code> permitted).
      * @param s2  string 2 (<code>null</code> permitted).
-     * 
+     *
      * @return <code>true</code> if <code>s1</code> and <code>s2</code> are
-     *         equal or both <code>null</code>, and <code>false</code> 
+     *         equal or both <code>null</code>, and <code>false</code>
      *         otherwise.
      */
     public static boolean equal(AttributedString s1, AttributedString s2) {
-        if (s1 == null) {
-            return (s2 == null);
-        }
-        if (s2 == null) {
-            return false;
-        }
-        AttributedCharacterIterator it1 = s1.getIterator();
-        AttributedCharacterIterator it2 = s2.getIterator();
-        char c1 = it1.first();
-        char c2 = it2.first();
-        int start = 0;
-        while (c1 != CharacterIterator.DONE) {
-            int limit1 = it1.getRunLimit();
-            int limit2 = it2.getRunLimit();
-            if (limit1 != limit2) {
-                return false;
-            }
-            // if maps aren't equivalent, return false
-            Map<AttributedCharacterIterator.Attribute, Object> m1 
-                    = it1.getAttributes();
-            Map<AttributedCharacterIterator.Attribute, Object> m2 
-                    = it2.getAttributes();
-            if (!m1.equals(m2)) {
-                return false;
-            }
-            // now check characters in the run are the same
-            for (int i = start; i < limit1; i++) {
-                if (c1 != c2) {
-                    return false;
-                }
-                c1 = it1.next();
-                c2 = it2.next();
-            }
-            start = limit1;
-        }
-        return c2 == CharacterIterator.DONE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

@@ -13,7 +13,6 @@ public class RealSystem implements JUnitSystem {
     }
 
     public PrintStream out() {
-        return System.out;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

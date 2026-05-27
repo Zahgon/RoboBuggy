@@ -40,7 +40,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import java.awt.BasicStroke;
@@ -55,7 +54,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PaintUtils;
@@ -69,24 +67,31 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class LineBorder implements BlockFrame, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 4630356736707233924L;
 
-    /** The line color. */
+    /**
+     * The line color.
+     */
     private transient Paint paint;
 
-    /** The line stroke. */
+    /**
+     * The line stroke.
+     */
     private transient Stroke stroke;
 
-    /** The insets. */
+    /**
+     * The insets.
+     */
     private RectangleInsets insets;
 
     /**
      * Creates a default border.
      */
     public LineBorder() {
-        this(Color.BLACK, new BasicStroke(1.0f), new RectangleInsets(1.0, 1.0,
-                1.0, 1.0));
+        this(Color.BLACK, new BasicStroke(1.0f), new RectangleInsets(1.0, 1.0, 1.0, 1.0));
     }
 
     /**
@@ -111,7 +116,7 @@ public class LineBorder implements BlockFrame, Serializable {
      * @return The paint (never {@code null}).
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +126,7 @@ public class LineBorder implements BlockFrame, Serializable {
      */
     @Override
     public RectangleInsets getInsets() {
-        return this.insets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +135,7 @@ public class LineBorder implements BlockFrame, Serializable {
      * @return The stroke (never {@code null}).
      */
     public Stroke getStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,45 +146,7 @@ public class LineBorder implements BlockFrame, Serializable {
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        double w = area.getWidth();
-        double h = area.getHeight();
-        // if the area has zero height or width, we shouldn't draw anything
-        if (w <= 0.0 || h <= 0.0) {
-            return;
-        }
-        double t = this.insets.calculateTopInset(h);
-        double b = this.insets.calculateBottomInset(h);
-        double l = this.insets.calculateLeftInset(w);
-        double r = this.insets.calculateRightInset(w);
-        double x = area.getX();
-        double y = area.getY();
-        double x0 = x + l / 2.0;
-        double x1 = x + w - r / 2.0;
-        double y0 = y + h - b / 2.0;
-        double y1 = y + t / 2.0;
-        g2.setPaint(getPaint());
-        g2.setStroke(getStroke());
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        Line2D line = new Line2D.Double();
-        if (t > 0.0) {
-            line.setLine(x0, y1, x1, y1);
-            g2.draw(line);
-        }
-        if (b > 0.0) {
-            line.setLine(x0, y0, x1, y0);
-            g2.draw(line);
-        }
-        if (l > 0.0) {
-            line.setLine(x0, y0, x0, y1);
-            g2.draw(line);
-        }
-        if (r > 0.0) {
-            line.setLine(x1, y0, x1, y1);
-            g2.draw(line);
-        }
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,23 +158,7 @@ public class LineBorder implements BlockFrame, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LineBorder)) {
-            return false;
-        }
-        LineBorder that = (LineBorder) obj;
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.stroke, that.stroke)) {
-            return false;
-        }
-        if (!this.insets.equals(that.insets)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,12 +182,9 @@ public class LineBorder implements BlockFrame, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
         this.stroke = SerialUtils.readStroke(stream);
     }
 }
-
-

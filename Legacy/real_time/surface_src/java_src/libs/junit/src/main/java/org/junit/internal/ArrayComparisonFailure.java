@@ -2,7 +2,6 @@ package org.junit.internal;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.junit.Assert;
 
 /**
@@ -20,6 +19,7 @@ public class ArrayComparisonFailure extends AssertionError {
      * See https://github.com/junit-team/junit/issues/976
      */
     private final List<Integer> fIndices = new ArrayList<Integer>();
+
     private final String fMessage;
 
     /**
@@ -37,24 +37,12 @@ public class ArrayComparisonFailure extends AssertionError {
     }
 
     public void addDimension(int index) {
-        fIndices.add(0, index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getMessage() {
-        StringBuilder sb = new StringBuilder();
-        if (fMessage != null) {
-            sb.append(fMessage);
-        }
-        sb.append("arrays first differed at element ");
-        for (int each : fIndices) {
-            sb.append("[");
-            sb.append(each);
-            sb.append("]");
-        }
-        sb.append("; ");
-        sb.append(getCause().getMessage());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,6 +50,6 @@ public class ArrayComparisonFailure extends AssertionError {
      */
     @Override
     public String toString() {
-        return getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

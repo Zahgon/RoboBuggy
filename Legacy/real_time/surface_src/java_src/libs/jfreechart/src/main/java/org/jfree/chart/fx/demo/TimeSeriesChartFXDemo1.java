@@ -30,11 +30,9 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * 
  */
-
 package org.jfree.chart.fx.demo;
 
 import static javafx.application.Application.launch;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
@@ -57,10 +55,9 @@ import org.jfree.data.xy.XYDataset;
 
 /**
  * A demo showing the display of JFreeChart within a JavaFX application.
- * 
- * The ChartCanvas code is based on: 
+ *
+ * The ChartCanvas code is based on:
  * http://dlemmermann.wordpress.com/2014/04/10/javafx-tip-1-resizable-canvas/
- * 
  */
 public class TimeSeriesChartFXDemo1 extends Application {
 
@@ -72,18 +69,13 @@ public class TimeSeriesChartFXDemo1 extends Application {
      * @return A chart.
      */
     private static JFreeChart createChart(XYDataset dataset) {
-
-        JFreeChart chart = ChartFactory.createTimeSeriesChart(
-            "International Coffee Organisation : Coffee Prices",    // title
-            null,             // x-axis label
-            "US cents/lb",      // y-axis label
-            dataset);
-
+        JFreeChart chart = ChartFactory.createTimeSeriesChart(// title
+        "International Coffee Organisation : Coffee Prices", // x-axis label
+        null, // y-axis label
+        "US cents/lb", dataset);
         String fontName = "Palatino";
         chart.getTitle().setFont(new Font(fontName, Font.BOLD, 18));
-        chart.addSubtitle(new TextTitle("Source: http://www.ico.org/historical/2010-19/PDF/HIST-PRICES.pdf", 
-                new Font(fontName, Font.PLAIN, 14)));
-
+        chart.addSubtitle(new TextTitle("Source: http://www.ico.org/historical/2010-19/PDF/HIST-PRICES.pdf", new Font(fontName, Font.PLAIN, 14)));
         XYPlot plot = (XYPlot) chart.getPlot();
         plot.setDomainPannable(true);
         plot.setRangePannable(true);
@@ -104,8 +96,7 @@ public class TimeSeriesChartFXDemo1 extends Application {
             renderer.setDrawSeriesLineAsPath(true);
             // set the default stroke for all series
             renderer.setAutoPopulateSeriesStroke(false);
-            renderer.setDefaultStroke(new BasicStroke(3.0f, 
-                    BasicStroke.CAP_ROUND, BasicStroke.JOIN_BEVEL), false);
+            renderer.setDefaultStroke(new BasicStroke(3.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_BEVEL), false);
             renderer.setSeriesPaint(0, Color.RED);
             renderer.setSeriesPaint(1, new Color(24, 123, 58));
             renderer.setSeriesPaint(2, new Color(149, 201, 136));
@@ -114,9 +105,7 @@ public class TimeSeriesChartFXDemo1 extends Application {
             renderer.setSeriesPaint(5, new Color(0, 55, 122));
             renderer.setSeriesPaint(6, new Color(0, 92, 165));
         }
-
         return chart;
-
     }
 
     /**
@@ -125,7 +114,6 @@ public class TimeSeriesChartFXDemo1 extends Application {
      * @return the dataset.
      */
     private static XYDataset createDataset() {
-
         TimeSeries s1 = new TimeSeries("Indicator Price");
         s1.add(new Month(1, 2010), 126.80);
         s1.add(new Month(2, 2010), 123.37);
@@ -166,7 +154,6 @@ public class TimeSeriesChartFXDemo1 extends Application {
         s1.add(new Month(1, 2013), 135.38);
         s1.add(new Month(2, 2013), 131.51);
         s1.add(new Month(3, 2013), 131.38);
-
         TimeSeries s2 = new TimeSeries("Columbian Milds");
         s2.add(new Month(1, 2010), 207.51);
         s2.add(new Month(2, 2010), 204.71);
@@ -207,7 +194,6 @@ public class TimeSeriesChartFXDemo1 extends Application {
         s2.add(new Month(1, 2013), 169.19);
         s2.add(new Month(2, 2013), 161.70);
         s2.add(new Month(3, 2013), 161.53);
-        
         TimeSeries s3 = new TimeSeries("Other Milds");
         s3.add(new Month(1, 2010), 158.90);
         s3.add(new Month(2, 2010), 157.86);
@@ -248,7 +234,6 @@ public class TimeSeriesChartFXDemo1 extends Application {
         s3.add(new Month(1, 2013), 157.29);
         s3.add(new Month(2, 2013), 149.46);
         s3.add(new Month(3, 2013), 149.78);
-        
         TimeSeries s4 = new TimeSeries("Brazilian Naturals");
         s4.add(new Month(1, 2010), 131.67);
         s4.add(new Month(2, 2010), 124.57);
@@ -289,7 +274,6 @@ public class TimeSeriesChartFXDemo1 extends Application {
         s4.add(new Month(1, 2013), 145.17);
         s4.add(new Month(2, 2013), 136.63);
         s4.add(new Month(3, 2013), 133.61);
-        
         TimeSeries s5 = new TimeSeries("Robustas");
         s5.add(new Month(1, 2010), 69.92);
         s5.add(new Month(2, 2010), 67.88);
@@ -330,7 +314,6 @@ public class TimeSeriesChartFXDemo1 extends Application {
         s5.add(new Month(1, 2013), 99.69);
         s5.add(new Month(2, 2013), 104.03);
         s5.add(new Month(3, 2013), 106.26);
-       
         TimeSeries s6 = new TimeSeries("Futures (London)");
         s6.add(new Month(1, 2010), 62.66);
         s6.add(new Month(2, 2010), 60.37);
@@ -371,7 +354,6 @@ public class TimeSeriesChartFXDemo1 extends Application {
         s6.add(new Month(1, 2013), 88.85);
         s6.add(new Month(2, 2013), 94.41);
         s6.add(new Month(3, 2013), 97.22);
-        
         TimeSeries s7 = new TimeSeries("Futures (New York)");
         s7.add(new Month(1, 2010), 142.76);
         s7.add(new Month(2, 2010), 134.35);
@@ -412,11 +394,10 @@ public class TimeSeriesChartFXDemo1 extends Application {
         s7.add(new Month(1, 2013), 154.28);
         s7.add(new Month(2, 2013), 144.89);
         s7.add(new Month(3, 2013), 141.43);
-       
         TimeSeriesCollection dataset = new TimeSeriesCollection();
         dataset.addSeries(s1);
         dataset.addSeries(s2);
-        dataset.addSeries(s3);        
+        dataset.addSeries(s3);
         dataset.addSeries(s4);
         dataset.addSeries(s5);
         dataset.addSeries(s6);
@@ -424,24 +405,15 @@ public class TimeSeriesChartFXDemo1 extends Application {
         return dataset;
     }
 
-    @Override 
+    @Override
     public void start(Stage stage) throws Exception {
-        XYDataset dataset = createDataset();
-        JFreeChart chart = createChart(dataset); 
-        ChartViewer viewer = new ChartViewer(chart);  
-        
-        stage.setScene(new Scene(viewer)); 
-        stage.setTitle("JFreeChart: TimeSeriesFXDemo1.java"); 
-        stage.setWidth(700);
-        stage.setHeight(390);
-        stage.show();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        launch(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
 }

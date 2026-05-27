@@ -37,7 +37,6 @@
  * 19-Jun-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.panel.selectionhandler;
 
 import java.awt.BasicStroke;
@@ -48,17 +47,18 @@ import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
 import org.jfree.chart.panel.AbstractMouseHandler;
 import org.jfree.chart.util.SerialUtils;
 
 /**
- * A mouse handler that allows data items to be selected based on a selection 
+ * A mouse handler that allows data items to be selected based on a selection
  * region that is created by the handler.
  */
 public abstract class RegionSelectionHandler extends AbstractMouseHandler {
 
-    /** a generated serial id. */
+    /**
+     * a generated serial id.
+     */
     private static final long serialVersionUID = -4671799719995583469L;
 
     /**
@@ -76,27 +76,23 @@ public abstract class RegionSelectionHandler extends AbstractMouseHandler {
      */
     protected transient Paint fillPaint;
 
-    private static final Stroke DEFAULT_OUTLINE_STROKE = new BasicStroke(1.0f, 
-            BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 2.0f, 
-            new float[] {3f, 3f}, 0f);
-    
+    private static final Stroke DEFAULT_OUTLINE_STROKE = new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 2.0f, new float[] { 3f, 3f }, 0f);
+
     /**
      * Creates a new default instance.
      */
     public RegionSelectionHandler() {
-        this(DEFAULT_OUTLINE_STROKE, Color.ORANGE, 
-                new Color(255, 0, 255, 50));
+        this(DEFAULT_OUTLINE_STROKE, Color.ORANGE, new Color(255, 0, 255, 50));
     }
 
     /**
      * Creates a new selection handler with the specified attributes.
-     * 
+     *
      * @param outlineStroke  the outline stroke (<code>null</code> permitted).
      * @param outlinePaint  the outline paint (<code>null</code> permitted).
      * @param fillPaint  the fill paint (<code>null</code> permitted).
      */
-    public RegionSelectionHandler(Stroke outlineStroke, Paint outlinePaint,
-            Paint fillPaint) {
+    public RegionSelectionHandler(Stroke outlineStroke, Paint outlinePaint, Paint fillPaint) {
         super();
         this.outlineStroke = outlineStroke;
         this.outlinePaint = outlinePaint;
@@ -105,13 +101,13 @@ public abstract class RegionSelectionHandler extends AbstractMouseHandler {
 
     /**
      * Creates a new instance with a modifier restriction.
-     * 
+     *
      * @param modifier e.g. shift has to be pressed InputEvents.SHIFT_MASK
      */
     public RegionSelectionHandler(int modifier) {
         super(modifier);
     }
-    
+
     /**
      * Returns the fill paint.
      *
@@ -120,7 +116,7 @@ public abstract class RegionSelectionHandler extends AbstractMouseHandler {
      * @see #setFillPaint(java.awt.Paint)
      */
     public Paint getFillPaint() {
-        return fillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,48 +127,48 @@ public abstract class RegionSelectionHandler extends AbstractMouseHandler {
      * @see #getFillPaint()
      */
     public void setFillPaint(Paint fillPaint) {
-        this.fillPaint = fillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the outline paint.
-     * 
-     * @return The outline paint (possibly <code>null</code>). 
+     *
+     * @return The outline paint (possibly <code>null</code>).
      */
     public Paint getOutlinePaint() {
-        return outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the outline paint.
-     * 
+     *
      * @param outlinePaint  the paint (<code>null</code> permitted).
      */
     public void setOutlinePaint(Paint outlinePaint) {
-        this.outlinePaint = outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the outline stroke.
-     * 
+     *
      * @return The outline stroke (possibly <code>null</code>).
      */
     public Stroke getOutlineStroke() {
-        return outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the outline stroke.
-     * 
+     *
      * @param outlineStroke  the outline stroke (<code>null</code> permitted).
      */
     public void setOutlineStroke(Stroke outlineStroke) {
-        this.outlineStroke = outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Handles a mouse pressed event.
-     * 
+     *
      * @param e  the event.
      */
     @Override
@@ -185,25 +181,24 @@ public abstract class RegionSelectionHandler extends AbstractMouseHandler {
      */
     @Override
     public abstract void mouseDragged(MouseEvent e);
-    
+
     /**
      * Handles a mouse released event.
-     * 
+     *
      * @param e  the event.
      */
     @Override
     public abstract void mouseReleased(MouseEvent e);
-    
+
     public boolean isLiveHandler() {
-        // FIXME: is this always true?
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Provides serialization support.
-     * 
+     *
      * @param stream  the output stream.
-     * 
+     *
      * @throws IOException  if there is an I/O error.
      */
     private void writeObject(ObjectOutputStream stream) throws IOException {
@@ -215,14 +210,13 @@ public abstract class RegionSelectionHandler extends AbstractMouseHandler {
 
     /**
      * Provides serialization support.
-     * 
+     *
      * @param stream  the input stream.
-     * 
+     *
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream) throws IOException,
-            ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.fillPaint = SerialUtils.readPaint(stream);

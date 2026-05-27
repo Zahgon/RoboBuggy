@@ -1,4 +1,3 @@
-
 package org.junit.internal;
 
 import static java.lang.Thread.currentThread;
@@ -7,6 +6,7 @@ import static java.lang.Thread.currentThread;
  * Miscellaneous functions dealing with classes.
  */
 public class Classes {
+
     /**
      * Returns Class.forName for {@code className} using the current thread's class loader.
      *
@@ -14,6 +14,6 @@ public class Classes {
      * @throws ClassNotFoundException
      */
     public static Class<?> getClass(String className) throws ClassNotFoundException {
-        return Class.forName(className, true, currentThread().getContextClassLoader());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

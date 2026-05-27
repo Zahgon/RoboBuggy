@@ -39,13 +39,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.MessageFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.category.CategoryDataset;
 import org.jfree.data.statistics.BoxAndWhiskerCategoryDataset;
@@ -68,17 +66,17 @@ import org.jfree.data.statistics.BoxAndWhiskerCategoryDataset;
  * <li>7 : Quartile 3</li>
  * </ul>
  */
-public class BoxAndWhiskerToolTipGenerator 
-        extends StandardCategoryToolTipGenerator
-        implements CategoryToolTipGenerator, Cloneable, PublicCloneable,
-                   Serializable {
+public class BoxAndWhiskerToolTipGenerator extends StandardCategoryToolTipGenerator implements CategoryToolTipGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6076837753823076334L;
 
-    /** The default tooltip format string. */
-    public static final String DEFAULT_TOOL_TIP_FORMAT
-            = "X: {1} Mean: {2} Median: {3} Min: {4} Max: {5} Q1: {6} Q3: {7} ";
+    /**
+     * The default tooltip format string.
+     */
+    public static final String DEFAULT_TOOL_TIP_FORMAT = "X: {1} Mean: {2} Median: {3} Min: {4} Max: {5} Q1: {6} Q3: {7} ";
 
     /**
      * Creates a default tool tip generator.
@@ -93,8 +91,7 @@ public class BoxAndWhiskerToolTipGenerator
      * @param format  the tool tip format string.
      * @param formatter  the formatter.
      */
-    public BoxAndWhiskerToolTipGenerator(String format, 
-            NumberFormat formatter) {
+    public BoxAndWhiskerToolTipGenerator(String format, NumberFormat formatter) {
         super(format, formatter);
     }
 
@@ -109,24 +106,8 @@ public class BoxAndWhiskerToolTipGenerator
      * @return The items (never <code>null</code>).
      */
     @Override
-    protected Object[] createItemArray(CategoryDataset dataset, int series, 
-            int item) {
-        Object[] result = new Object[8];
-        result[0] = dataset.getRowKey(series);
-        Number y = dataset.getValue(series, item);
-        NumberFormat formatter = getNumberFormat();
-        result[1] = formatter.format(y);
-        if (dataset instanceof BoxAndWhiskerCategoryDataset) {
-            BoxAndWhiskerCategoryDataset d = (BoxAndWhiskerCategoryDataset) 
-                    dataset;
-            result[2] = formatter.format(d.getMeanValue(series, item));
-            result[3] = formatter.format(d.getMedianValue(series, item));
-            result[4] = formatter.format(d.getMinRegularValue(series, item));
-            result[5] = formatter.format(d.getMaxRegularValue(series, item));
-            result[6] = formatter.format(d.getQ1Value(series, item));
-            result[7] = formatter.format(d.getQ3Value(series, item));
-        }
-        return result;
+    protected Object[] createItemArray(CategoryDataset dataset, int series, int item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,13 +119,6 @@ public class BoxAndWhiskerToolTipGenerator
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof BoxAndWhiskerToolTipGenerator) {
-            return super.equals(obj);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

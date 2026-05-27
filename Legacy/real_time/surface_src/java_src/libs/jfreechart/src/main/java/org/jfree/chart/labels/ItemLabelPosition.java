@@ -41,11 +41,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
-
 import org.jfree.chart.ui.TextAnchor;
 
 /**
@@ -54,27 +52,36 @@ import org.jfree.chart.ui.TextAnchor;
  */
 public class ItemLabelPosition implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 5845390630157034499L;
 
-    /** The item label anchor point. */
+    /**
+     * The item label anchor point.
+     */
     private ItemLabelAnchor itemLabelAnchor;
 
-    /** The text anchor. */
+    /**
+     * The text anchor.
+     */
     private TextAnchor textAnchor;
 
-    /** The rotation anchor. */
+    /**
+     * The rotation anchor.
+     */
     private TextAnchor rotationAnchor;
 
-    /** The rotation angle. */
+    /**
+     * The rotation angle.
+     */
     private double angle;
 
     /**
      * Creates a new position record with default settings.
      */
     public ItemLabelPosition() {
-        this(ItemLabelAnchor.OUTSIDE12, TextAnchor.BOTTOM_CENTER,
-                TextAnchor.CENTER, 0.0);
+        this(ItemLabelAnchor.OUTSIDE12, TextAnchor.BOTTOM_CENTER, TextAnchor.CENTER, 0.0);
     }
 
     /**
@@ -84,8 +91,7 @@ public class ItemLabelPosition implements Serializable {
      *                         permitted).
      * @param textAnchor  the text anchor (<code>null</code> not permitted).
      */
-    public ItemLabelPosition(ItemLabelAnchor itemLabelAnchor,
-                             TextAnchor textAnchor) {
+    public ItemLabelPosition(ItemLabelAnchor itemLabelAnchor, TextAnchor textAnchor) {
         this(itemLabelAnchor, textAnchor, TextAnchor.CENTER, 0.0);
     }
 
@@ -102,28 +108,20 @@ public class ItemLabelPosition implements Serializable {
      *                        permitted).
      * @param angle  the rotation angle (in radians).
      */
-    public ItemLabelPosition(ItemLabelAnchor itemLabelAnchor,
-                             TextAnchor textAnchor,
-                             TextAnchor rotationAnchor,
-                             double angle) {
-
+    public ItemLabelPosition(ItemLabelAnchor itemLabelAnchor, TextAnchor textAnchor, TextAnchor rotationAnchor, double angle) {
         if (itemLabelAnchor == null) {
-            throw new IllegalArgumentException(
-                    "Null 'itemLabelAnchor' argument.");
+            throw new IllegalArgumentException("Null 'itemLabelAnchor' argument.");
         }
         if (textAnchor == null) {
             throw new IllegalArgumentException("Null 'textAnchor' argument.");
         }
         if (rotationAnchor == null) {
-            throw new IllegalArgumentException(
-                    "Null 'rotationAnchor' argument.");
+            throw new IllegalArgumentException("Null 'rotationAnchor' argument.");
         }
-
         this.itemLabelAnchor = itemLabelAnchor;
         this.textAnchor = textAnchor;
         this.rotationAnchor = rotationAnchor;
         this.angle = angle;
-
     }
 
     /**
@@ -132,7 +130,7 @@ public class ItemLabelPosition implements Serializable {
      * @return The item label anchor (never <code>null</code>).
      */
     public ItemLabelAnchor getItemLabelAnchor() {
-        return this.itemLabelAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +139,7 @@ public class ItemLabelPosition implements Serializable {
      * @return The text anchor (never <code>null</code>).
      */
     public TextAnchor getTextAnchor() {
-        return this.textAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +148,7 @@ public class ItemLabelPosition implements Serializable {
      * @return The rotation anchor point (never <code>null</code>).
      */
     public TextAnchor getRotationAnchor() {
-        return this.rotationAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +157,7 @@ public class ItemLabelPosition implements Serializable {
      * @return The angle (in radians).
      */
     public double getAngle() {
-        return this.angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,26 +169,6 @@ public class ItemLabelPosition implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ItemLabelPosition)) {
-            return false;
-        }
-        ItemLabelPosition that = (ItemLabelPosition) obj;
-        if (!this.itemLabelAnchor.equals(that.itemLabelAnchor)) {
-            return false;
-        }
-        if (!this.textAnchor.equals(that.textAnchor)) {
-            return false;
-        }
-        if (!this.rotationAnchor.equals(that.rotationAnchor)) {
-            return false;
-        }
-        if (this.angle != that.angle) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

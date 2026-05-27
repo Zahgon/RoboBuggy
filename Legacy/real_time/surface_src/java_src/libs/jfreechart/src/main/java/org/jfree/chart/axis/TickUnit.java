@@ -43,7 +43,6 @@
  * 02-Aug-2007 : Added minorTickCount attribute (DG);
  * 19-Mar-2014 : Change minorTickCount to minorTickIntervalCount (DG);
  */
-
 package org.jfree.chart.axis;
 
 import java.io.Serializable;
@@ -62,15 +61,19 @@ import java.io.Serializable;
  */
 public abstract class TickUnit implements Comparable<TickUnit>, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 510179855057013974L;
 
-    /** The size of the tick unit. */
+    /**
+     * The size of the tick unit.
+     */
     private double size;
 
     /**
      * The number of minor tick intervals between major tick marks.  Note
-     * that the number of minor tick marks will be one less than this number 
+     * that the number of minor tick marks will be one less than this number
      * (for example, if the number of intervals is 10, the number of minor
      * tick marks will be 9).
      *
@@ -106,18 +109,18 @@ public abstract class TickUnit implements Comparable<TickUnit>, Serializable {
      * @return The size of the tick unit.
      */
     public double getSize() {
-        return this.size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the number of minor tick intervals between major tick marks.
-     * If this is <code>1</code> or less, no minor tick marks will be 
+     * If this is <code>1</code> or less, no minor tick marks will be
      * displayed.
-     * 
+     *
      * @return The number of minor tick intervals.
      */
     public int getMinorTickIntervals() {
-        return this.minorTickIntervals;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +133,7 @@ public abstract class TickUnit implements Comparable<TickUnit>, Serializable {
      * @return Value as string.
      */
     public String valueToString(double value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,17 +147,7 @@ public abstract class TickUnit implements Comparable<TickUnit>, Serializable {
      */
     @Override
     public int compareTo(TickUnit other) {
-
-        if (this.size > other.getSize()) {
-            return 1;
-        }
-        else if (this.size < other.getSize()) {
-            return -1;
-        }
-        else {
-            return 0;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,20 +159,7 @@ public abstract class TickUnit implements Comparable<TickUnit>, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TickUnit)) {
-            return false;
-        }
-        TickUnit that = (TickUnit) obj;
-        if (this.size != that.size) {
-            return false;
-        }
-        if (this.minorTickIntervals != that.minorTickIntervals) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,9 +169,6 @@ public abstract class TickUnit implements Comparable<TickUnit>, Serializable {
      */
     @Override
     public int hashCode() {
-        long temp = this.size != +0.0d ? Double.doubleToLongBits(this.size)
-                : 0L;
-        return (int) (temp ^ (temp >>> 32));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -7,8 +7,10 @@ import java.awt.image.BufferedImage;
  *         a message for sending images between nodes
  */
 public class ImageMessage extends BaseMessage {
+
     // transient is used for serialization
     private transient BufferedImage thisImage;
+
     private int frameNumber;
 
     public static final String VERSION_ID = "camera_image_v0.0";
@@ -28,14 +30,13 @@ public class ImageMessage extends BaseMessage {
      * @return the frame number of the image
      */
     public int getFrameNumber() {
-        return frameNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the image that this message is encoding as a bufferedImage
      */
     public BufferedImage getImage() {
-        return thisImage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

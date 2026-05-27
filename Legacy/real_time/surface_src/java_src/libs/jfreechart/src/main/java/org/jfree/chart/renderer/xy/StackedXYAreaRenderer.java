@@ -66,7 +66,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.Graphics2D;
@@ -82,7 +81,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.Stack;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PaintUtils;
@@ -117,27 +115,36 @@ import org.jfree.data.xy.XYDataset;
  * correctly.  This should get fixed at some point, but the current workaround
  * is to use the {@link StackedXYAreaRenderer2} class instead.
  */
-public class StackedXYAreaRenderer extends XYAreaRenderer
-        implements Cloneable, PublicCloneable, Serializable {
+public class StackedXYAreaRenderer extends XYAreaRenderer implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 5217394318178570889L;
 
-     /**
+    /**
      * A state object for use by this renderer.
      */
     static class StackedXYAreaRendererState extends XYItemRendererState {
 
-        /** The area for the current series. */
+        /**
+         * The area for the current series.
+         */
         private Polygon seriesArea;
 
-        /** The line. */
+        /**
+         * The line.
+         */
         private Line2D line;
 
-        /** The points from the last series. */
+        /**
+         * The points from the last series.
+         */
         private Stack<Point> lastSeriesPoints;
 
-        /** The points for the current series. */
+        /**
+         * The points for the current series.
+         */
         private Stack<Point> currentSeriesPoints;
 
         /**
@@ -159,7 +166,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
          * @return The series area.
          */
         public Polygon getSeriesArea() {
-            return this.seriesArea;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -168,7 +175,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
          * @param area  the area.
          */
         public void setSeriesArea(Polygon area) {
-            this.seriesArea = area;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -177,7 +184,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
          * @return The working line.
          */
         public Line2D getLine() {
-            return this.line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -186,7 +193,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
          * @return The current series points.
          */
         public Stack<Point> getCurrentSeriesPoints() {
-            return this.currentSeriesPoints;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -195,7 +202,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
          * @param points  the points.
          */
         public void setCurrentSeriesPoints(Stack<Point> points) {
-            this.currentSeriesPoints = points;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -204,7 +211,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
          * @return The last series points.
          */
         public Stack getLastSeriesPoints() {
-            return this.lastSeriesPoints;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -213,9 +220,8 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
          * @param points  the points.
          */
         public void setLastSeriesPoints(Stack<Point> points) {
-            this.lastSeriesPoints = points;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -256,8 +262,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      *                        is none).
      * @param urlGenerator  the URL generator (<code>null</code> permitted).
      */
-    public StackedXYAreaRenderer(int type, XYToolTipGenerator labelGenerator,
-                                 XYURLGenerator urlGenerator) {
+    public StackedXYAreaRenderer(int type, XYToolTipGenerator labelGenerator, XYURLGenerator urlGenerator) {
         super(type, labelGenerator, urlGenerator);
     }
 
@@ -270,7 +275,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      * @see #setShapePaint(Paint)
      */
     public Paint getShapePaint() {
-        return this.shapePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,8 +287,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      * @see #getShapePaint()
      */
     public void setShapePaint(Paint shapePaint) {
-        this.shapePaint = shapePaint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,7 +299,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      * @see #setShapeStroke(Stroke)
      */
     public Stroke getShapeStroke() {
-        return this.shapeStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -307,8 +311,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      * @see #getShapeStroke()
      */
     public void setShapeStroke(Stroke shapeStroke) {
-        this.shapeStroke = shapeStroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,17 +330,8 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      *         drawItem() method.
      */
     @Override
-    public XYItemRendererState initialise(Graphics2D g2,
-                                          Rectangle2D dataArea,
-                                          XYPlot plot,
-                                          XYDataset data,
-                                          PlotRenderingInfo info) {
-
-        XYItemRendererState state = new StackedXYAreaRendererState(info);
-        // in the rendering process, there is special handling for item
-        // zero, so we can't support processing of visible data items only
-        state.setProcessVisibleItemsOnly(false);
-        return state;
+    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, XYPlot plot, XYDataset data, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,7 +341,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      */
     @Override
     public int getPassCount() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,13 +358,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      */
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        if (dataset != null) {
-            return DatasetUtilities.findStackedRangeBounds(
-                (TableXYDataset) dataset);
-        }
-        else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -395,225 +383,8 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      *         is not an instance of {@link TableXYDataset}.
      */
     @Override
-    public void drawItem(Graphics2D g2,
-                         XYItemRendererState state,
-                         Rectangle2D dataArea,
-                         PlotRenderingInfo info,
-                         XYPlot plot,
-                         ValueAxis domainAxis,
-                         ValueAxis rangeAxis,
-                         XYDataset dataset,
-                         int series,
-                         int item,
-                         CrosshairState crosshairState,
-                         int pass) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        StackedXYAreaRendererState areaState
-            = (StackedXYAreaRendererState) state;
-        // Get the item count for the series, so that we can know which is the
-        // end of the series.
-        TableXYDataset tdataset = (TableXYDataset) dataset;
-        int itemCount = tdataset.getItemCount();
-
-        // get the data point...
-        double x1 = dataset.getXValue(series, item);
-        double y1 = dataset.getYValue(series, item);
-        boolean nullPoint = false;
-        if (Double.isNaN(y1)) {
-            y1 = 0.0;
-            nullPoint = true;
-        }
-
-        //  Get height adjustment based on stack and translate to Java2D values
-        double ph1 = getPreviousHeight(tdataset, series, item);
-        double transX1 = domainAxis.valueToJava2D(x1, dataArea,
-                plot.getDomainAxisEdge());
-        double transY1 = rangeAxis.valueToJava2D(y1 + ph1, dataArea,
-                plot.getRangeAxisEdge());
-
-        //  Get series Paint and Stroke
-        Paint seriesPaint = getItemPaint(series, item);
-        Paint seriesFillPaint = seriesPaint;
-        if (getUseFillPaint()) {
-            seriesFillPaint = getItemFillPaint(series, item);
-        }
-        Stroke seriesStroke = getItemStroke(series, item);
-
-        if (pass == 0) {
-            //  On first pass render the areas, line and outlines
-
-            if (item == 0) {
-                // Create a new Area for the series
-                areaState.setSeriesArea(new Polygon());
-                areaState.setLastSeriesPoints(
-                        areaState.getCurrentSeriesPoints());
-                areaState.setCurrentSeriesPoints(new Stack<Point>());
-
-                // start from previous height (ph1)
-                double transY2 = rangeAxis.valueToJava2D(ph1, dataArea,
-                        plot.getRangeAxisEdge());
-
-                // The first point is (x, 0)
-                if (orientation == PlotOrientation.VERTICAL) {
-                    areaState.getSeriesArea().addPoint((int) transX1,
-                            (int) transY2);
-                }
-                else if (orientation == PlotOrientation.HORIZONTAL) {
-                    areaState.getSeriesArea().addPoint((int) transY2,
-                            (int) transX1);
-                }
-            }
-
-            // Add each point to Area (x, y)
-            if (orientation == PlotOrientation.VERTICAL) {
-                Point point = new Point((int) transX1, (int) transY1);
-                areaState.getSeriesArea().addPoint((int) point.getX(),
-                        (int) point.getY());
-                areaState.getCurrentSeriesPoints().push(point);
-            }
-            else if (orientation == PlotOrientation.HORIZONTAL) {
-                areaState.getSeriesArea().addPoint((int) transY1,
-                        (int) transX1);
-            }
-
-            if (getPlotLines()) {
-                if (item > 0) {
-                    // get the previous data point...
-                    double x0 = dataset.getXValue(series, item - 1);
-                    double y0 = dataset.getYValue(series, item - 1);
-                    double ph0 = getPreviousHeight(tdataset, series, item - 1);
-                    double transX0 = domainAxis.valueToJava2D(x0, dataArea,
-                            plot.getDomainAxisEdge());
-                    double transY0 = rangeAxis.valueToJava2D(y0 + ph0,
-                            dataArea, plot.getRangeAxisEdge());
-
-                    if (orientation == PlotOrientation.VERTICAL) {
-                        areaState.getLine().setLine(transX0, transY0, transX1,
-                                transY1);
-                    }
-                    else if (orientation == PlotOrientation.HORIZONTAL) {
-                        areaState.getLine().setLine(transY0, transX0, transY1,
-                                transX1);
-                    }
-                    g2.setPaint(seriesPaint);
-                    g2.setStroke(seriesStroke);
-                    g2.draw(areaState.getLine());
-                }
-            }
-
-            // Check if the item is the last item for the series and number of
-            // items > 0.  We can't draw an area for a single point.
-            if (getPlotArea() && item > 0 && item == (itemCount - 1)) {
-
-                double transY2 = rangeAxis.valueToJava2D(ph1, dataArea,
-                        plot.getRangeAxisEdge());
-
-                if (orientation == PlotOrientation.VERTICAL) {
-                    // Add the last point (x,0)
-                    areaState.getSeriesArea().addPoint((int) transX1,
-                            (int) transY2);
-                }
-                else if (orientation == PlotOrientation.HORIZONTAL) {
-                    // Add the last point (x,0)
-                    areaState.getSeriesArea().addPoint((int) transY2,
-                            (int) transX1);
-                }
-
-                // Add points from last series to complete the base of the
-                // polygon
-                if (series != 0) {
-                    Stack points = areaState.getLastSeriesPoints();
-                    while (!points.empty()) {
-                        Point point = (Point) points.pop();
-                        areaState.getSeriesArea().addPoint((int) point.getX(),
-                                (int) point.getY());
-                    }
-                }
-
-                //  Fill the polygon
-                g2.setPaint(seriesFillPaint);
-                g2.setStroke(seriesStroke);
-                g2.fill(areaState.getSeriesArea());
-
-                //  Draw an outline around the Area.
-                if (isOutline()) {
-                    g2.setStroke(lookupSeriesOutlineStroke(series));
-                    g2.setPaint(lookupSeriesOutlinePaint(series));
-                    g2.draw(areaState.getSeriesArea());
-                }
-            }
-
-            int domainAxisIndex = plot.getDomainAxisIndex(domainAxis);
-            int rangeAxisIndex = plot.getRangeAxisIndex(rangeAxis);
-            updateCrosshairValues(crosshairState, x1, ph1 + y1, domainAxisIndex,
-                    rangeAxisIndex, transX1, transY1, orientation);
-
-        }
-        else if (pass == 1) {
-            // On second pass render shapes and collect entity and tooltip
-            // information
-
-            Shape shape = null;
-            if (getPlotShapes()) {
-                shape = getItemShape(series, item);
-                if (plot.getOrientation() == PlotOrientation.VERTICAL) {
-                    shape = ShapeUtils.createTranslatedShape(shape,
-                            transX1, transY1);
-                } else if (plot.getOrientation() 
-                        == PlotOrientation.HORIZONTAL) {
-                    shape = ShapeUtils.createTranslatedShape(shape,
-                            transY1, transX1);
-                }
-                if (!nullPoint) {
-                    if (getShapePaint() != null) {
-                        g2.setPaint(getShapePaint());
-                    }
-                    else {
-                        g2.setPaint(seriesPaint);
-                    }
-                    if (getShapeStroke() != null) {
-                        g2.setStroke(getShapeStroke());
-                    }
-                    else {
-                        g2.setStroke(seriesStroke);
-                    }
-                    g2.draw(shape);
-                }
-            }
-            else {
-                if (plot.getOrientation() == PlotOrientation.VERTICAL) {
-                    shape = new Rectangle2D.Double(transX1 - 3, transY1 - 3,
-                            6.0, 6.0);
-                }
-                else if (plot.getOrientation() == PlotOrientation.HORIZONTAL) {
-                    shape = new Rectangle2D.Double(transY1 - 3, transX1 - 3,
-                            6.0, 6.0);
-                }
-            }
-
-            // collect entity and tool tip information...
-            if (state.getInfo() != null) {
-                EntityCollection entities = state.getEntityCollection();
-                if (entities != null && shape != null && !nullPoint) {
-                    String tip = null;
-                    XYToolTipGenerator generator
-                        = getToolTipGenerator(series, item);
-                    if (generator != null) {
-                        tip = generator.generateToolTip(dataset, series, item);
-                    }
-                    String url = null;
-                    if (getURLGenerator() != null) {
-                        url = getURLGenerator().generateURL(dataset, series,
-                                item);
-                    }
-                    XYItemEntity entity = new XYItemEntity(shape, dataset,
-                            series, item, tip, url);
-                    entities.add(entity);
-                }
-            }
-
-        }
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -628,16 +399,8 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      * @return The cumulative value for all series' values up to but excluding
      *         <code>series</code> for <code>index</code>.
      */
-    protected double getPreviousHeight(TableXYDataset dataset,
-                                       int series, int index) {
-        double result = 0.0;
-        for (int i = 0; i < series; i++) {
-            double value = dataset.getYValue(i, index);
-            if (!Double.isNaN(value)) {
-                result += value;
-            }
-        }
-        return result;
+    protected double getPreviousHeight(TableXYDataset dataset, int series, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -649,20 +412,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StackedXYAreaRenderer) || !super.equals(obj)) {
-            return false;
-        }
-        StackedXYAreaRenderer that = (StackedXYAreaRenderer) obj;
-        if (!PaintUtils.equal(this.shapePaint, that.shapePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.shapeStroke, that.shapeStroke)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -674,7 +424,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -685,8 +435,7 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.shapePaint = SerialUtils.readPaint(stream);
         this.shapeStroke = SerialUtils.readStroke(stream);
@@ -704,5 +453,4 @@ public class StackedXYAreaRenderer extends XYAreaRenderer
         SerialUtils.writePaint(this.shapePaint, stream);
         SerialUtils.writeStroke(this.shapeStroke, stream);
     }
-
 }

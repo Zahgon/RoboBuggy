@@ -37,16 +37,13 @@
  * 03-Nov-2011 : Version 1 (MH);
  *
  */
-
 package org.jfree.chart.editor;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.FocusEvent;
-
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import org.jfree.chart.axis.Axis;
 import org.jfree.chart.axis.LogAxis;
 import org.jfree.chart.axis.NumberTickUnit;
@@ -60,14 +57,12 @@ public class DefaultLogAxisEditor extends DefaultValueAxisEditor {
 
     private JTextField manualTickUnit;
 
-
     /**
      * Standard constructor: builds a property panel for the specified axis.
      *
      * @param axis  the axis, which should be changed.
      */
-    public DefaultLogAxisEditor(LogAxis axis)
-    {
+    public DefaultLogAxisEditor(LogAxis axis) {
         super(axis);
         this.manualTickUnitValue = axis.getTickUnit().getSize();
         manualTickUnit.setText(Double.toString(this.manualTickUnitValue));
@@ -75,20 +70,7 @@ public class DefaultLogAxisEditor extends DefaultValueAxisEditor {
 
     @Override
     protected JPanel createTickUnitPanel() {
-        JPanel tickUnitPanel = super.createTickUnitPanel();
-
-        tickUnitPanel.add(new JLabel(localizationResources.getString(
-                "Manual_TickUnit_value")));
-        this.manualTickUnit = new JTextField(Double.toString(
-                this.manualTickUnitValue));
-        this.manualTickUnit.setEnabled(!isAutoTickUnitSelection());
-        this.manualTickUnit.setActionCommand("TickUnitValue");
-        this.manualTickUnit.addActionListener(this);
-        this.manualTickUnit.addFocusListener(this);
-        tickUnitPanel.add(this.manualTickUnit);
-        tickUnitPanel.add(new JPanel());
-
-        return tickUnitPanel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,49 +79,21 @@ public class DefaultLogAxisEditor extends DefaultValueAxisEditor {
      */
     @Override
     public void actionPerformed(ActionEvent event) {
-        String command = event.getActionCommand();
-        if (command.equals("TickUnitValue")) {
-            validateTickUnit();
-        }
-        else {
-            // pass to the super-class for handling
-            super.actionPerformed(event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void focusLost(FocusEvent event) {
-        super.focusLost(event);
-        if (event.getSource() == this.manualTickUnit) {
-            validateTickUnit();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void toggleAutoTick() {
-        super.toggleAutoTick();
-        if (isAutoTickUnitSelection()) {
-            this.manualTickUnit.setText(Double.toString(this.manualTickUnitValue));
-            this.manualTickUnit.setEnabled(false);
-        }
-        else {
-            this.manualTickUnit.setEnabled(true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void validateTickUnit() {
-        double newTickUnit;
-        try {
-            newTickUnit = Double.parseDouble(this.manualTickUnit.getText());
-        }
-        catch (NumberFormatException e) {
-            newTickUnit = this.manualTickUnitValue;
-        }
-
-        if (newTickUnit > 0.0) {
-            this.manualTickUnitValue = newTickUnit;
-        }
-        this.manualTickUnit.setText(Double.toString(this.manualTickUnitValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,10 +104,6 @@ public class DefaultLogAxisEditor extends DefaultValueAxisEditor {
      */
     @Override
     public void setAxisProperties(Axis axis) {
-        super.setAxisProperties(axis);
-        LogAxis logAxis = (LogAxis) axis;
-        if (!isAutoTickUnitSelection()) {
-            logAxis.setTickUnit(new NumberTickUnit(manualTickUnitValue));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

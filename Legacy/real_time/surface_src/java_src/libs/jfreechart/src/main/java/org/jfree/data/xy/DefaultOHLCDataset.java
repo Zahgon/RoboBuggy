@@ -43,12 +43,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.util.Arrays;
 import java.util.Date;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.time.ohlc.OHLCSeriesCollection;
 
@@ -57,13 +55,16 @@ import org.jfree.data.time.ohlc.OHLCSeriesCollection;
  * implementation supports only one series.  It is recommended that you use
  * the {@link OHLCSeriesCollection} dataset instead.
  */
-public class DefaultOHLCDataset extends AbstractXYDataset
-        implements OHLCDataset, PublicCloneable {
+public class DefaultOHLCDataset extends AbstractXYDataset implements OHLCDataset, PublicCloneable {
 
-    /** The series key. */
+    /**
+     * The series key.
+     */
     private Comparable key;
 
-    /** Storage for the data items. */
+    /**
+     * Storage for the data items.
+     */
     private OHLCDataItem[] data;
 
     /**
@@ -86,7 +87,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +100,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return this.data[item].getDate().getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +112,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      * @return The x-value as a date.
      */
     public Date getXDate(int series, int item) {
-        return this.data[item].getDate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +125,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return getClose(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +138,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Number getHigh(int series, int item) {
-        return this.data[item].getHigh();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,12 +152,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public double getHighValue(int series, int item) {
-        double result = Double.NaN;
-        Number high = getHigh(series, item);
-        if (high != null) {
-            result = high.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +165,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Number getLow(int series, int item) {
-        return this.data[item].getLow();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,12 +179,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public double getLowValue(int series, int item) {
-        double result = Double.NaN;
-        Number low = getLow(series, item);
-        if (low != null) {
-            result = low.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +192,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Number getOpen(int series, int item) {
-        return this.data[item].getOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,12 +206,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public double getOpenValue(int series, int item) {
-        double result = Double.NaN;
-        Number open = getOpen(series, item);
-        if (open != null) {
-            result = open.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,7 +219,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Number getClose(int series, int item) {
-        return this.data[item].getClose();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,12 +233,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public double getCloseValue(int series, int item) {
-        double result = Double.NaN;
-        Number close = getClose(series, item);
-        if (close != null) {
-            result = close.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,7 +246,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Number getVolume(int series, int item) {
-        return this.data[item].getVolume();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,12 +260,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public double getVolumeValue(int series, int item) {
-        double result = Double.NaN;
-        Number volume = getVolume(series, item);
-        if (volume != null) {
-            result = volume.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,7 +270,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,14 +282,14 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return this.data.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sorts the data into ascending order by date.
      */
     public void sortDataByDate() {
-        Arrays.sort(this.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,20 +301,7 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof DefaultOHLCDataset)) {
-            return false;
-        }
-        DefaultOHLCDataset that = (DefaultOHLCDataset) obj;
-        if (!this.key.equals(that.key)) {
-            return false;
-        }
-        if (!Arrays.equals(this.data, that.data)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,10 +313,6 @@ public class DefaultOHLCDataset extends AbstractXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultOHLCDataset clone = (DefaultOHLCDataset) super.clone();
-        clone.data = new OHLCDataItem[this.data.length];
-        System.arraycopy(this.data, 0, clone.data, 0, this.data.length);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

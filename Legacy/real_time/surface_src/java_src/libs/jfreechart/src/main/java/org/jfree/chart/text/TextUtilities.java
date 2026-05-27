@@ -55,7 +55,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.text;
 
 import java.awt.Font;
@@ -70,7 +69,6 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.text.AttributedString;
 import java.text.BreakIterator;
-
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.ParamChecks;
 
@@ -84,11 +82,11 @@ public class TextUtilities {
      * as attributed strings with the attributes taken from the current font.
      * This allows for underlining, strike-out etc, but it means that
      * TextLayout will be used to render the text:
-     * 
+     *
      * http://www.jfree.org/phpBB2/viewtopic.php?p=45459&highlight=#45459
      */
     private static boolean drawStringsWithFontAttributes = false;
-    
+
     /**
      * A flag that controls whether or not the rotated string workaround is
      * used.
@@ -100,7 +98,7 @@ public class TextUtilities {
      * is used or a workaround is applied.
      */
     private static boolean useFontMetricsGetStringBounds = false;
- 
+
     /**
      * Private constructor prevents object creation.
      */
@@ -117,35 +115,8 @@ public class TextUtilities {
      *
      * @return A text block.
      */
-    public static TextBlock createTextBlock(String text, Font font, 
-            Paint paint) {
-        ParamChecks.nullNotPermitted(text, "text");
-        TextBlock result = new TextBlock();
-        String input = text;
-        boolean moreInputToProcess = (text.length() > 0);
-        int start = 0;
-        while (moreInputToProcess) {
-            int index = input.indexOf("\n");
-            if (index > start) {
-                String line = input.substring(start, index);
-                if (index < input.length() - 1) {
-                    result.addLine(line, font, paint);
-                    input = input.substring(index + 1);
-                } else {
-                    moreInputToProcess = false;
-                }
-            } else if (index == start) {
-                if (index < input.length() - 1) {
-                    input = input.substring(index + 1);
-                } else {
-                    moreInputToProcess = false;
-                }
-            } else {
-                result.addLine(input, font, paint);
-                moreInputToProcess = false;
-            }
-        }
-        return result;
+    public static TextBlock createTextBlock(String text, Font font, Paint paint) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,10 +131,8 @@ public class TextUtilities {
      *
      * @return A text block.
      */
-    public static TextBlock createTextBlock(String text, Font font, Paint paint, 
-            float maxWidth, TextMeasurer measurer) {
-        return createTextBlock(text, font, paint, maxWidth, Integer.MAX_VALUE,
-                measurer);
+    public static TextBlock createTextBlock(String text, Font font, Paint paint, float maxWidth, TextMeasurer measurer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,46 +148,8 @@ public class TextUtilities {
      *
      * @return A text block.
      */
-    public static TextBlock createTextBlock(String text, Font font,
-            Paint paint, float maxWidth, int maxLines, TextMeasurer measurer) {
-
-        TextBlock result = new TextBlock();
-        BreakIterator iterator = BreakIterator.getLineInstance();
-        iterator.setText(text);
-        int current = 0;
-        int lines = 0;
-        int length = text.length();
-        while (current < length && lines < maxLines) {
-            int next = nextLineBreak(text, current, maxWidth, iterator, 
-                    measurer);
-            if (next == BreakIterator.DONE) {
-                result.addLine(text.substring(current), font, paint);
-                return result;
-            } else if (next == current) {
-                next++; // we must take one more character or we'll loop forever
-            }
-            result.addLine(text.substring(current, next), font, paint);
-            lines++;
-            current = next;
-            while (current < text.length()&& text.charAt(current) == '\n') {
-                current++;
-            }
-        }
-        if (current < length) {
-            TextLine lastLine = result.getLastLine();
-            TextFragment lastFragment = lastLine.getLastTextFragment();
-            String oldStr = lastFragment.getText();
-            String newStr = "...";
-            if (oldStr.length() > 3) {
-                newStr = oldStr.substring(0, oldStr.length() - 3) + "...";
-            }
-
-            lastLine.removeFragment(lastFragment);
-            TextFragment newFragment = new TextFragment(newStr,
-                    lastFragment.getFont(), lastFragment.getPaint());
-            lastLine.addFragment(newFragment);
-        }
-        return result;
+    public static TextBlock createTextBlock(String text, Font font, Paint paint, float maxWidth, int maxLines, TextMeasurer measurer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,9 +165,7 @@ public class TextUtilities {
      *
      * @return The index of the next line break.
      */
-    private static int nextLineBreak(String text, int start, float width, 
-            BreakIterator iterator, TextMeasurer measurer) {
-
+    private static int nextLineBreak(String text, int start, float width, BreakIterator iterator, TextMeasurer measurer) {
         // this method is (loosely) based on code in JFreeReport's
         // TextParagraph class
         int current = start;
@@ -258,13 +187,11 @@ public class TextUtilities {
                         }
                     }
                     return end;
-                }
-                else {
+                } else {
                     end = iterator.previous();
                     return end;
                 }
-            }
-            else {
+            } else {
                 if (end > newline) {
                     return newline;
                 }
@@ -283,44 +210,23 @@ public class TextUtilities {
      * @param g2  the graphics context (not {@code null}).
      * @param fm  the font metrics (not {@code null}).
      *
-     * @return The text bounds ({@code null} if the {@code text} argument is 
+     * @return The text bounds ({@code null} if the {@code text} argument is
      *     {@code null}).
      */
-    public static Rectangle2D getTextBounds(String text, Graphics2D g2, 
-            FontMetrics fm) {
-
-        Rectangle2D bounds;
-        if (TextUtilities.useFontMetricsGetStringBounds) { // default FALSE
-            bounds = fm.getStringBounds(text, g2);
-            // getStringBounds() can return incorrect height for some Unicode
-            // characters...see bug parade 6183356, let's replace it with
-            // something correct
-            LineMetrics lm = fm.getFont().getLineMetrics(text,
-                    g2.getFontRenderContext());
-            bounds.setRect(bounds.getX(), bounds.getY(), bounds.getWidth(),
-                    lm.getHeight());
-        } else {
-            double width = fm.stringWidth(text);
-            double height = fm.getHeight();
-            bounds = new Rectangle2D.Double(0.0, -fm.getAscent(), width,
-                    height);
-        }
-        return bounds;
+    public static Rectangle2D getTextBounds(String text, Graphics2D g2, FontMetrics fm) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the bounds for the attributed string.
-     * 
+     *
      * @param text  the attributed string ({@code null} not permitted).
      * @param g2  the graphics target ({@code null} not permitted).
-     * 
+     *
      * @return The bounds (never {@code null}).
      */
-    public static Rectangle2D getTextBounds(AttributedString text, 
-            Graphics2D g2) {
-        TextLayout tl = new TextLayout(text.getIterator(), 
-                g2.getFontRenderContext());
-        return tl.getBounds();
+    public static Rectangle2D getTextBounds(AttributedString text, Graphics2D g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,47 +241,24 @@ public class TextUtilities {
      *
      * @return The text bounds (adjusted for the text position).
      */
-    public static Rectangle2D drawAlignedString(String text, Graphics2D g2, 
-            float x, float y, TextAnchor anchor) {
-
-        Rectangle2D textBounds = new Rectangle2D.Double();
-        float[] adjust = deriveTextBoundsAnchorOffsets(g2, text, anchor,
-                textBounds);
-        // adjust text bounds to match string position
-        textBounds.setRect(x + adjust[0], y + adjust[1] + adjust[2],
-            textBounds.getWidth(), textBounds.getHeight());
-        if (!drawStringsWithFontAttributes) {
-            g2.drawString(text, x + adjust[0], y + adjust[1]);
-        } else {
-            AttributedString as = new AttributedString(text, 
-                    g2.getFont().getAttributes());
-            g2.drawString(as.getIterator(), x + adjust[0], y + adjust[1]);
-        }
-        return textBounds;
+    public static Rectangle2D drawAlignedString(String text, Graphics2D g2, float x, float y, TextAnchor anchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the bounds of an aligned string.
-     * 
+     *
      * @param text  the string ({@code null} not permitted).
      * @param g2  the graphics target ({@code null} not permitted).
      * @param x  the x-coordinate.
      * @param y  the y-coordinate.
-     * @param anchor  the anchor point that will be aligned to {@code (x, y)} 
+     * @param anchor  the anchor point that will be aligned to {@code (x, y)}
      *     ({@code null} not permitted).
-     * 
+     *
      * @return The text bounds (never {@code null}).
      */
-    public static Rectangle2D calcAlignedStringBounds(String text,
-            Graphics2D g2, float x, float y, TextAnchor anchor) {
-
-        Rectangle2D textBounds = new Rectangle2D.Double();
-        float[] adjust = deriveTextBoundsAnchorOffsets(g2, text, anchor,
-                textBounds);
-        // adjust text bounds to match string position
-        textBounds.setRect(x + adjust[0], y + adjust[1] + adjust[2],
-            textBounds.getWidth(), textBounds.getHeight());
-        return textBounds;
+    public static Rectangle2D calcAlignedStringBounds(String text, Graphics2D g2, float x, float y, TextAnchor anchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,9 +277,7 @@ public class TextUtilities {
      *
      * @return  The offsets.
      */
-    private static float[] deriveTextBoundsAnchorOffsets(Graphics2D g2,
-            String text, TextAnchor anchor, Rectangle2D textBounds) {
-
+    private static float[] deriveTextBoundsAnchorOffsets(Graphics2D g2, String text, TextAnchor anchor, Rectangle2D textBounds) {
         float[] result = new float[3];
         FontRenderContext frc = g2.getFontRenderContext();
         Font f = g2.getFont();
@@ -410,13 +291,11 @@ public class TextUtilities {
         float leading = metrics.getLeading();
         float xAdj = 0.0f;
         float yAdj = 0.0f;
-        
         if (anchor.isHorizontalCenter()) {
             xAdj = (float) -bounds.getWidth() / 2.0f;
         } else if (anchor.isHorizontalRight()) {
             xAdj = (float) -bounds.getWidth();
         }
-
         if (anchor.isTop()) {
             yAdj = -descent - leading + (float) bounds.getHeight();
         } else if (anchor.isHalfAscent()) {
@@ -448,9 +327,8 @@ public class TextUtilities {
      * @param x  the x-coordinate.
      * @param y  the y-coordinate.
      */
-    public static void drawRotatedString(String text, Graphics2D g2, 
-            double angle, float x, float y) {
-        drawRotatedString(text, g2, x, y, angle, x, y);
+    public static void drawRotatedString(String text, Graphics2D g2, double angle, float x, float y) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -467,36 +345,8 @@ public class TextUtilities {
      * @param rotateX  the point about which the text is rotated.
      * @param rotateY  the point about which the text is rotated.
      */
-    public static void drawRotatedString(String text, Graphics2D g2, 
-            float textX, float textY, double angle, float rotateX, 
-            float rotateY) {
-
-        ParamChecks.nullNotPermitted(text, "text");
-        if (angle == 0.0) {
-            drawAlignedString(text, g2, textY, textY, TextAnchor.BASELINE_LEFT);
-            return;
-        }
-        AffineTransform saved = g2.getTransform();
-        AffineTransform rotate = AffineTransform.getRotateInstance(angle, 
-                rotateX, rotateY);
-        g2.transform(rotate);
-
-        if (useDrawRotatedStringWorkaround) {
-            // workaround for JDC bug ID 4312117 and others...
-            TextLayout tl = new TextLayout(text, g2.getFont(),
-                    g2.getFontRenderContext());
-            tl.draw(g2, textX, textY);
-        } else {
-            if (!drawStringsWithFontAttributes) {
-                g2.drawString(text, textX, textY);
-            } else {
-                AttributedString as = new AttributedString(text, 
-                        g2.getFont().getAttributes());
-                g2.drawString(as.getIterator(), textX, textY);
-            }
-        }
-        g2.setTransform(saved);
-
+    public static void drawRotatedString(String text, Graphics2D g2, float textX, float textY, double angle, float rotateX, float rotateY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,19 +362,8 @@ public class TextUtilities {
      * @param rotationX  the x-coordinate for the rotation anchor point.
      * @param rotationY  the y-coordinate for the rotation anchor point.
      */
-    public static void drawRotatedString(String text, Graphics2D g2, float x, 
-            float y, TextAnchor textAnchor, double angle,
-            float rotationX, float rotationY) {
-
-        ParamChecks.nullNotPermitted(text, "text");
-        if (angle == 0.0) {
-            drawAlignedString(text, g2, x, y, textAnchor);
-            return;
-        }
-        float[] textAdj = deriveTextBoundsAnchorOffsets(g2, text, textAnchor, 
-                null);
-        drawRotatedString(text, g2, x + textAdj[0], y + textAdj[1], angle,
-                rotationX, rotationY);
+    public static void drawRotatedString(String text, Graphics2D g2, float x, float y, TextAnchor textAnchor, double angle, float rotationX, float rotationY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -539,25 +378,8 @@ public class TextUtilities {
      * @param angle  the rotation angle (in radians).
      * @param rotationAnchor  the rotation anchor.
      */
-    public static void drawRotatedString(String text, Graphics2D g2,
-            float x, float y, TextAnchor textAnchor,
-            double angle, TextAnchor rotationAnchor) {
-
-        if (text == null || text.equals("")) {
-            return;
-        }
-        if (angle == 0.0) {
-            drawAlignedString(text, g2, x, y, textAnchor);
-            return;
-        }
-        float[] textAdj = deriveTextBoundsAnchorOffsets(g2, text, textAnchor, 
-                null);
-        float[] rotateAdj = deriveRotationAnchorOffsets(g2, text, 
-                rotationAnchor);
-        drawRotatedString(text, g2, x + textAdj[0], y + textAdj[1],
-                angle, x + textAdj[0] + rotateAdj[0],
-                y + textAdj[1] + rotateAdj[1]);
-
+    public static void drawRotatedString(String text, Graphics2D g2, float x, float y, TextAnchor textAnchor, double angle, TextAnchor rotationAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,22 +396,8 @@ public class TextUtilities {
      *
      * @return The bounds (possibly {@code null}).
      */
-    public static Shape calculateRotatedStringBounds(String text, Graphics2D g2,
-            float x, float y, TextAnchor textAnchor, double angle,
-            TextAnchor rotationAnchor) {
-
-        if (text == null || text.equals("")) {
-            return null;
-        }
-        float[] textAdj = deriveTextBoundsAnchorOffsets(g2, text, textAnchor, 
-                null);
-        float[] rotateAdj = deriveRotationAnchorOffsets(g2, text,
-                rotationAnchor);
-        Shape result = calculateRotatedStringBounds(text, g2,
-                x + textAdj[0], y + textAdj[1], angle,
-                x + textAdj[0] + rotateAdj[0], y + textAdj[1] + rotateAdj[1]);
-        return result;
-
+    public static Shape calculateRotatedStringBounds(String text, Graphics2D g2, float x, float y, TextAnchor textAnchor, double angle, TextAnchor rotationAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -603,9 +411,7 @@ public class TextUtilities {
      *
      * @return The offsets.
      */
-    private static float[] deriveRotationAnchorOffsets(Graphics2D g2, 
-            String text, TextAnchor anchor) {
-
+    private static float[] deriveRotationAnchorOffsets(Graphics2D g2, String text, TextAnchor anchor) {
         float[] result = new float[2];
         FontRenderContext frc = g2.getFontRenderContext();
         LineMetrics metrics = g2.getFont().getLineMetrics(text, frc);
@@ -617,7 +423,6 @@ public class TextUtilities {
         float leading = metrics.getLeading();
         float xAdj = 0.0f;
         float yAdj = 0.0f;
-
         if (anchor.isHorizontalLeft()) {
             xAdj = 0.0f;
         } else if (anchor.isHorizontalCenter()) {
@@ -625,7 +430,6 @@ public class TextUtilities {
         } else if (anchor.isHorizontalRight()) {
             xAdj = (float) bounds.getWidth();
         }
-
         if (anchor.isTop()) {
             yAdj = descent + leading - (float) bounds.getHeight();
         } else if (anchor.isHalfHeight()) {
@@ -654,26 +458,11 @@ public class TextUtilities {
      * @param rotateX  the x coordinate for the rotation point.
      * @param rotateY  the y coordinate for the rotation point.
      *
-     * @return The bounds ({@code null} if {@code text} is {@code null} or has 
+     * @return The bounds ({@code null} if {@code text} is {@code null} or has
      *     zero length).
      */
-    public static Shape calculateRotatedStringBounds(String text, Graphics2D g2,
-            float textX, float textY, double angle, float rotateX, 
-            float rotateY) {
-
-        if ((text == null) || (text.equals(""))) {
-            return null;
-        }
-        FontMetrics fm = g2.getFontMetrics();
-        Rectangle2D bounds = TextUtilities.getTextBounds(text, g2, fm);
-        AffineTransform translate = AffineTransform.getTranslateInstance(
-                textX, textY);
-        Shape translatedBounds = translate.createTransformedShape(bounds);
-        AffineTransform rotate = AffineTransform.getRotateInstance(angle, 
-                rotateX, rotateY);
-        Shape result = rotate.createTransformedShape(translatedBounds);
-        return result;
-
+    public static Shape calculateRotatedStringBounds(String text, Graphics2D g2, float textX, float textY, double angle, float rotateX, float rotateY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -684,7 +473,7 @@ public class TextUtilities {
      * @return A boolean.
      */
     public static boolean getUseFontMetricsGetStringBounds() {
-        return useFontMetricsGetStringBounds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -695,7 +484,7 @@ public class TextUtilities {
      * @param use  the flag.
      */
     public static void setUseFontMetricsGetStringBounds(boolean use) {
-        useFontMetricsGetStringBounds = use;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -705,9 +494,9 @@ public class TextUtilities {
      * @return A boolean.
      */
     public static boolean getUseDrawRotatedStringWorkaround() {
-        return useDrawRotatedStringWorkaround;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the flag that controls whether or not a workaround is used for
      * drawing rotated strings.  The related bug is on Sun's bug parade
@@ -718,28 +507,27 @@ public class TextUtilities {
      * @param use  the new flag value.
      */
     public static void setUseDrawRotatedStringWorkaround(boolean use) {
-        TextUtilities.useDrawRotatedStringWorkaround = use;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Draws the attributed string at {@code (x, y)}, rotated by the 
+     * Draws the attributed string at {@code (x, y)}, rotated by the
      * specified angle about {@code (x, y)}.
-     * 
+     *
      * @param text  the attributed string ({@code null} not permitted).
      * @param g2  the graphics output target.
      * @param angle  the angle.
      * @param x  the x-coordinate.
      * @param y  the y-coordinate.
      */
-    public static void drawRotatedString(AttributedString text, Graphics2D g2, 
-            double angle, float x, float y) {
-        drawRotatedString(text, g2, x, y, angle, x, y);
+    public static void drawRotatedString(AttributedString text, Graphics2D g2, double angle, float x, float y) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Draws the attributed string at {@code (textX, textY)}, rotated by 
+     * Draws the attributed string at {@code (textX, textY)}, rotated by
      * the specified angle about {@code (rotateX, rotateY)}.
-     * 
+     *
      * @param text  the attributed string ({@code null} not permitted).
      * @param g2  the graphics output target ({@code null} not permitted).
      * @param textX  the x-coordinate for the text.
@@ -748,73 +536,45 @@ public class TextUtilities {
      * @param rotateX  the x-coordinate for the rotation point.
      * @param rotateY  the y-coordinate for the rotation point.
      */
-    public static void drawRotatedString(AttributedString text, Graphics2D g2, 
-            float textX, float textY, double angle, float rotateX, 
-            float rotateY) {
- 
-        ParamChecks.nullNotPermitted(text, "text");
-        AffineTransform saved = g2.getTransform();
-        AffineTransform rotate = AffineTransform.getRotateInstance(angle, 
-                rotateX, rotateY);
-        g2.transform(rotate);
-        TextLayout tl = new TextLayout(text.getIterator(),
-                    g2.getFontRenderContext());
-        tl.draw(g2, textX, textY);
-        
-        g2.setTransform(saved);        
+    public static void drawRotatedString(AttributedString text, Graphics2D g2, float textX, float textY, double angle, float rotateX, float rotateY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Draws an attributed string with the {@code textAnchor} point 
+     * Draws an attributed string with the {@code textAnchor} point
      * aligned to {@code (x, y)} and rotated by {@code angle} radians
      * about the {@code rotationAnchor}.
-     * 
+     *
      * @param text  the attributed string ({@code null} not permitted).
      * @param g2  the graphics target ({@code null} not permitted).
      * @param x  the x-coordinate.
      * @param y  the y-coordinate.
      * @param textAnchor  the text anchor ({@code null} not permitted).
      * @param angle  the rotation angle (in radians).
-     * @param rotationAnchor  the rotation anchor point ({@code null} not 
+     * @param rotationAnchor  the rotation anchor point ({@code null} not
      *     permitted).
      */
-    public static void drawRotatedString(AttributedString text, Graphics2D g2,
-            float x, float y, TextAnchor textAnchor,
-            double angle, TextAnchor rotationAnchor) {
-        ParamChecks.nullNotPermitted(text, "text");
-        float[] textAdj = deriveTextBoundsAnchorOffsets(g2, text, textAnchor, 
-                null);
-        float[] rotateAdj = deriveRotationAnchorOffsets(g2, text, 
-                rotationAnchor);
-        drawRotatedString(text, g2, x + textAdj[0], y + textAdj[1],
-                angle, x + textAdj[0] + rotateAdj[0],
-                y + textAdj[1] + rotateAdj[1]);        
+    public static void drawRotatedString(AttributedString text, Graphics2D g2, float x, float y, TextAnchor textAnchor, double angle, TextAnchor rotationAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-        
-    private static float[] deriveTextBoundsAnchorOffsets(Graphics2D g2,
-            AttributedString text, TextAnchor anchor, Rectangle2D textBounds) {
 
-        TextLayout layout = new TextLayout(text.getIterator(), 
-                g2.getFontRenderContext());
+    private static float[] deriveTextBoundsAnchorOffsets(Graphics2D g2, AttributedString text, TextAnchor anchor, Rectangle2D textBounds) {
+        TextLayout layout = new TextLayout(text.getIterator(), g2.getFontRenderContext());
         Rectangle2D bounds = layout.getBounds();
-
         float[] result = new float[3];
         float ascent = layout.getAscent();
         result[2] = -ascent;
         float halfAscent = ascent / 2.0f;
         float descent = layout.getDescent();
         float leading = layout.getLeading();
-        double height = Math.max(bounds.getHeight(), 
-                ascent + descent + leading);
+        double height = Math.max(bounds.getHeight(), ascent + descent + leading);
         float xAdj = 0.0f;
         float yAdj = 0.0f;
-        
         if (anchor.isHorizontalCenter()) {
             xAdj = (float) -bounds.getWidth() / 2.0f;
         } else if (anchor.isHorizontalRight()) {
             xAdj = (float) -bounds.getWidth();
         }
-
         if (anchor.isTop()) {
             yAdj = -descent - leading + (float) height;
         } else if (anchor.isHalfAscent()) {
@@ -833,7 +593,7 @@ public class TextUtilities {
         result[1] = yAdj;
         return result;
     }
-    
+
     /**
      * A utility method that calculates the rotation anchor offsets for a
      * string.  These offsets are relative to the text starting coordinate
@@ -845,12 +605,9 @@ public class TextUtilities {
      *
      * @return  The offsets.
      */
-    private static float[] deriveRotationAnchorOffsets(Graphics2D g2, 
-            AttributedString text, TextAnchor anchor) {
-
+    private static float[] deriveRotationAnchorOffsets(Graphics2D g2, AttributedString text, TextAnchor anchor) {
         float[] result = new float[2];
-        TextLayout layout = new TextLayout(text.getIterator(), 
-                g2.getFontRenderContext());
+        TextLayout layout = new TextLayout(text.getIterator(), g2.getFontRenderContext());
         Rectangle2D bounds = layout.getBounds();
         float ascent = layout.getAscent();
         float halfAscent = ascent / 2.0f;
@@ -858,7 +615,6 @@ public class TextUtilities {
         float leading = layout.getLeading();
         float xAdj = 0.0f;
         float yAdj = 0.0f;
-
         if (anchor.isHorizontalLeft()) {
             xAdj = 0.0f;
         } else if (anchor.isHorizontalCenter()) {
@@ -866,7 +622,6 @@ public class TextUtilities {
         } else if (anchor.isHorizontalRight()) {
             xAdj = (float) bounds.getWidth();
         }
-
         if (anchor.isTop()) {
             yAdj = descent + leading - (float) bounds.getHeight();
         } else if (anchor.isHalfHeight()) {
@@ -887,27 +642,26 @@ public class TextUtilities {
      * Returns the flag that controls whether or not strings are drawn using
      * the current font attributes (such as underlining, strikethrough etc).
      * The default value is {@code false}.
-     * 
-     * @return A boolean. 
-     * 
+     *
+     * @return A boolean.
+     *
      * @since 1.0.21
      */
     public static boolean getDrawStringsWithFontAttributes() {
-        return TextUtilities.drawStringsWithFontAttributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the flag that controls whether or not strings are drawn using the
      * current font attributes.  This is a hack to allow underlining of titles
      * without big changes to the API.  See:
      * http://www.jfree.org/phpBB2/viewtopic.php?p=45459&amp;highlight=#45459
-     * 
+     *
      * @param b  the new flag value.
-     * 
+     *
      * @since 1.0.21
      */
     public static void setDrawStringsWithFontAttributes(boolean b) {
-        TextUtilities.drawStringsWithFontAttributes = b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

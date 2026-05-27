@@ -14,42 +14,26 @@ import org.hamcrest.TypeSafeMatcher;
  * </pre>
  */
 public class ResultMatchers {
+
     /**
      * Matches if the tests are all successful
      */
     public static Matcher<PrintableResult> isSuccessful() {
-        return failureCountIs(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Matches if there are {@code count} failures
      */
     public static Matcher<PrintableResult> failureCountIs(final int count) {
-        return new TypeSafeMatcher<PrintableResult>() {
-            public void describeTo(Description description) {
-                description.appendText("has " + count + " failures");
-            }
-
-            @Override
-            public boolean matchesSafely(PrintableResult item) {
-                return item.failureCount() == count;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Matches if the result has exactly one failure, and it contains {@code string}
      */
     public static Matcher<Object> hasSingleFailureContaining(final String string) {
-        return new BaseMatcher<Object>() {
-            public boolean matches(Object item) {
-                return item.toString().contains(string) && failureCountIs(1).matches(item);
-            }
-
-            public void describeTo(Description description) {
-                description.appendText("has single failure containing " + string);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,14 +41,6 @@ public class ResultMatchers {
      * contains {@code string}
      */
     public static Matcher<PrintableResult> hasFailureContaining(final String string) {
-        return new BaseMatcher<PrintableResult>() {
-            public boolean matches(Object item) {
-                return item.toString().contains(string);
-            }
-
-            public void describeTo(Description description) {
-                description.appendText("has failure containing " + string);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

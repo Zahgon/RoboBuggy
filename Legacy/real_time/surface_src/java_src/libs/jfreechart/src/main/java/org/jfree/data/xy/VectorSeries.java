@@ -42,7 +42,6 @@
  * 27-Nov-2007 : Removed redundant clear() method (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.data.ComparableObjectItem;
@@ -77,8 +76,7 @@ public class VectorSeries extends ComparableObjectSeries {
      * @param allowDuplicateXValues  a flag that controls whether duplicate
      *                               x-values are allowed.
      */
-    public VectorSeries(Comparable key, boolean autoSort,
-            boolean allowDuplicateXValues) {
+    public VectorSeries(Comparable key, boolean autoSort, boolean allowDuplicateXValues) {
         super(key, autoSort, allowDuplicateXValues);
     }
 
@@ -91,7 +89,7 @@ public class VectorSeries extends ComparableObjectSeries {
      * @param deltaY  the vector y.
      */
     public void add(double x, double y, double deltaX, double deltaY) {
-        super.add(new VectorDataItem(x, y, deltaX, deltaY), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,9 +102,7 @@ public class VectorSeries extends ComparableObjectSeries {
      */
     @Override
     public ComparableObjectItem remove(int index) {
-        VectorDataItem result = (VectorDataItem) this.data.remove(index);
-        fireSeriesChanged();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,8 +113,7 @@ public class VectorSeries extends ComparableObjectSeries {
      * @return The x-value.
      */
     public double getXValue(int index) {
-        VectorDataItem item = (VectorDataItem) this.getDataItem(index);
-        return item.getXValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,8 +124,7 @@ public class VectorSeries extends ComparableObjectSeries {
      * @return The y-value.
      */
     public double getYValue(int index) {
-        VectorDataItem item = (VectorDataItem) getDataItem(index);
-        return item.getYValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,8 +135,7 @@ public class VectorSeries extends ComparableObjectSeries {
      * @return The x-component of the vector.
      */
     public double getVectorXValue(int index) {
-        VectorDataItem item = (VectorDataItem) getDataItem(index);
-        return item.getVectorX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,8 +146,7 @@ public class VectorSeries extends ComparableObjectSeries {
      * @return The y-component of the vector.
      */
     public double getVectorYValue(int index) {
-        VectorDataItem item = (VectorDataItem) getDataItem(index);
-        return item.getVectorY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,8 +158,6 @@ public class VectorSeries extends ComparableObjectSeries {
      */
     @Override
     public ComparableObjectItem getDataItem(int index) {
-        // overridden to make public
-        return super.getDataItem(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

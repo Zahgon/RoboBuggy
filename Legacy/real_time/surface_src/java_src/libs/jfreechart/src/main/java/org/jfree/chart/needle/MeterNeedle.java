@@ -46,7 +46,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.needle;
 
 import java.awt.BasicStroke;
@@ -62,7 +61,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PaintUtils;
@@ -74,31 +72,49 @@ import org.jfree.chart.util.SerialUtils;
  */
 public abstract class MeterNeedle implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 5203064851510951052L;
 
-    /** The outline paint. */
+    /**
+     * The outline paint.
+     */
     private transient Paint outlinePaint = Color.BLACK;
 
-    /** The outline stroke. */
+    /**
+     * The outline stroke.
+     */
     private transient Stroke outlineStroke = new BasicStroke(2);
 
-    /** The fill paint. */
+    /**
+     * The fill paint.
+     */
     private transient Paint fillPaint = null;
 
-    /** The highlight paint. */
+    /**
+     * The highlight paint.
+     */
     private transient Paint highlightPaint = null;
 
-    /** The size. */
+    /**
+     * The size.
+     */
     private int size = 5;
 
-    /** Scalar to aply to locate the rotation x point. */
+    /**
+     * Scalar to aply to locate the rotation x point.
+     */
     private double rotateX = 0.5;
 
-    /** Scalar to aply to locate the rotation y point. */
+    /**
+     * Scalar to aply to locate the rotation y point.
+     */
     private double rotateY = 0.5;
 
-    /** A transform. */
+    /**
+     * A transform.
+     */
     protected static AffineTransform transform = new AffineTransform();
 
     /**
@@ -127,7 +143,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The outline paint.
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,9 +152,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param p  the new paint.
      */
     public void setOutlinePaint(Paint p) {
-        if (p != null) {
-            this.outlinePaint = p;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +161,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The outline stroke.
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,9 +170,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param s  the new stroke.
      */
     public void setOutlineStroke(Stroke s) {
-        if (s != null) {
-            this.outlineStroke = s;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,7 +179,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The fill paint.
      */
     public Paint getFillPaint() {
-        return this.fillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,9 +188,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param p  the fill paint.
      */
     public void setFillPaint(Paint p) {
-        if (p != null) {
-            this.fillPaint = p;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +197,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The highlight paint.
      */
     public Paint getHighlightPaint() {
-        return this.highlightPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,9 +206,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param p  the highlight paint.
      */
     public void setHighlightPaint(Paint p) {
-        if (p != null) {
-            this.highlightPaint = p;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +215,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The x rotate scalar.
      */
     public double getRotateX() {
-        return this.rotateX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,7 +224,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param x  the new value.
      */
     public void setRotateX(double x) {
-        this.rotateX = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +233,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param y  the new value.
      */
     public void setRotateY(double y) {
-        this.rotateY = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,7 +242,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The y rotate scalar.
      */
     public double getRotateY() {
-        return this.rotateY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,7 +252,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param plotArea  the plot area.
      */
     public void draw(Graphics2D g2, Rectangle2D plotArea) {
-        draw(g2, plotArea, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,14 +263,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param angle  the angle.
      */
     public void draw(Graphics2D g2, Rectangle2D plotArea, double angle) {
-
-        Point2D.Double pt = new Point2D.Double();
-        pt.setLocation(
-            plotArea.getMinX() + this.rotateX * plotArea.getWidth(),
-            plotArea.getMinY() + this.rotateY * plotArea.getHeight()
-        );
-        draw(g2, plotArea, pt, angle);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,17 +274,8 @@ public abstract class MeterNeedle implements Serializable {
      * @param rotate  the rotation point.
      * @param angle  the angle.
      */
-    public void draw(Graphics2D g2, Rectangle2D plotArea, Point2D rotate,
-                     double angle) {
-
-        Paint savePaint = g2.getColor();
-        Stroke saveStroke = g2.getStroke();
-
-        drawNeedle(g2, plotArea, rotate, Math.toRadians(angle));
-
-        g2.setStroke(saveStroke);
-        g2.setPaint(savePaint);
-
+    public void draw(Graphics2D g2, Rectangle2D plotArea, Point2D rotate, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,9 +286,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param rotate  the rotation point.
      * @param angle  the angle.
      */
-    protected abstract void drawNeedle(Graphics2D g2,
-                                       Rectangle2D plotArea, Point2D rotate,
-                                       double angle);
+    protected abstract void drawNeedle(Graphics2D g2, Rectangle2D plotArea, Point2D rotate, double angle);
 
     /**
      * Displays a shape.
@@ -305,18 +295,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param shape  the shape.
      */
     protected void defaultDisplay(Graphics2D g2, Shape shape) {
-
-        if (this.fillPaint != null) {
-            g2.setPaint(this.fillPaint);
-            g2.fill(shape);
-        }
-
-        if (this.outlinePaint != null) {
-            g2.setStroke(this.outlineStroke);
-            g2.setPaint(this.outlinePaint);
-            g2.draw(shape);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,7 +304,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The size.
      */
     public int getSize() {
-        return this.size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -334,7 +313,7 @@ public abstract class MeterNeedle implements Serializable {
      * @param pixels  the new size.
      */
     public void setSize(int pixels) {
-        this.size = pixels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -343,7 +322,7 @@ public abstract class MeterNeedle implements Serializable {
      * @return The transform.
      */
     public AffineTransform getTransform() {
-        return MeterNeedle.transform;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,35 +334,7 @@ public abstract class MeterNeedle implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MeterNeedle)) {
-            return false;
-        }
-        MeterNeedle that = (MeterNeedle) obj;
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.outlineStroke, that.outlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.fillPaint, that.fillPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.highlightPaint, that.highlightPaint)) {
-            return false;
-        }
-        if (this.size != that.size) {
-            return false;
-        }
-        if (this.rotateX != that.rotateX) {
-            return false;
-        }
-        if (this.rotateY != that.rotateY) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -393,14 +344,7 @@ public abstract class MeterNeedle implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = HashUtils.hashCode(193, this.fillPaint);
-        result = HashUtils.hashCode(result, this.highlightPaint);
-        result = HashUtils.hashCode(result, this.outlinePaint);
-        result = HashUtils.hashCode(result, this.outlineStroke);
-        result = HashUtils.hashCode(result, this.rotateX);
-        result = HashUtils.hashCode(result, this.rotateY);
-        result = HashUtils.hashCode(result, this.size);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -426,13 +370,11 @@ public abstract class MeterNeedle implements Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.outlineStroke = SerialUtils.readStroke(stream);
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.fillPaint = SerialUtils.readPaint(stream);
         this.highlightPaint = SerialUtils.readPaint(stream);
     }
-
 }

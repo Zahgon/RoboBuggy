@@ -38,14 +38,12 @@
  * 02-Feb-2007 : Removed author tags all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.chart.encoders;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-
 import javax.imageio.ImageIO;
 import org.jfree.chart.util.ParamChecks;
 
@@ -61,7 +59,7 @@ public class SunPNGEncoderAdapter implements ImageEncoder {
      */
     @Override
     public float getQuality() {
-        return 0.0f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +70,7 @@ public class SunPNGEncoderAdapter implements ImageEncoder {
      */
     @Override
     public void setQuality(float quality) {
-        //  No op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +80,7 @@ public class SunPNGEncoderAdapter implements ImageEncoder {
      */
     @Override
     public boolean isEncodingAlpha() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +92,7 @@ public class SunPNGEncoderAdapter implements ImageEncoder {
      */
     @Override
     public void setEncodingAlpha(boolean encodingAlpha) {
-        //  No op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,9 +106,7 @@ public class SunPNGEncoderAdapter implements ImageEncoder {
      */
     @Override
     public byte[] encode(BufferedImage bufferedImage) throws IOException {
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-        encode(bufferedImage, outputStream);
-        return outputStream.toByteArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,11 +117,7 @@ public class SunPNGEncoderAdapter implements ImageEncoder {
      * @throws IOException if there is an IO problem.
      */
     @Override
-    public void encode(BufferedImage bufferedImage, OutputStream outputStream)
-            throws IOException {
-        ParamChecks.nullNotPermitted(bufferedImage, "bufferedImage");
-        ParamChecks.nullNotPermitted(outputStream, "outputStream");
-        ImageIO.write(bufferedImage, ImageFormat.PNG, outputStream);
+    public void encode(BufferedImage bufferedImage, OutputStream outputStream) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

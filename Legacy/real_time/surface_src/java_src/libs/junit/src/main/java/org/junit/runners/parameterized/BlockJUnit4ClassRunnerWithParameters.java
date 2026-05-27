@@ -3,7 +3,6 @@ package org.junit.runners.parameterized;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.util.List;
-
 import org.junit.runner.notification.RunNotifier;
 import org.junit.runners.BlockJUnit4ClassRunner;
 import org.junit.runners.Parameterized.Parameter;
@@ -16,27 +15,21 @@ import org.junit.runners.model.Statement;
  * A {@link BlockJUnit4ClassRunner} with parameters support. Parameters can be
  * injected via constructor or into annotated fields.
  */
-public class BlockJUnit4ClassRunnerWithParameters extends
-        BlockJUnit4ClassRunner {
+public class BlockJUnit4ClassRunnerWithParameters extends BlockJUnit4ClassRunner {
+
     private final Object[] parameters;
 
     private final String name;
 
-    public BlockJUnit4ClassRunnerWithParameters(TestWithParameters test)
-            throws InitializationError {
+    public BlockJUnit4ClassRunnerWithParameters(TestWithParameters test) throws InitializationError {
         super(test.getTestClass().getJavaClass());
-        parameters = test.getParameters().toArray(
-                new Object[test.getParameters().size()]);
+        parameters = test.getParameters().toArray(new Object[test.getParameters().size()]);
         name = test.getName();
     }
 
     @Override
     public Object createTest() throws Exception {
-        if (fieldsAreAnnotated()) {
-            return createTestUsingFieldInjection();
-        } else {
-            return createTestUsingConstructorInjection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object createTestUsingConstructorInjection() throws Exception {
@@ -46,12 +39,7 @@ public class BlockJUnit4ClassRunnerWithParameters extends
     private Object createTestUsingFieldInjection() throws Exception {
         List<FrameworkField> annotatedFieldsByParameter = getAnnotatedFieldsByParameter();
         if (annotatedFieldsByParameter.size() != parameters.length) {
-            throw new Exception(
-                    "Wrong number of parameters and @Parameter fields."
-                            + " @Parameter fields counted: "
-                            + annotatedFieldsByParameter.size()
-                            + ", available parameters: " + parameters.length
-                            + ".");
+            throw new Exception("Wrong number of parameters and @Parameter fields." + " @Parameter fields counted: " + annotatedFieldsByParameter.size() + ", available parameters: " + parameters.length + ".");
         }
         Object testClassInstance = getTestClass().getJavaClass().newInstance();
         for (FrameworkField each : annotatedFieldsByParameter) {
@@ -61,13 +49,7 @@ public class BlockJUnit4ClassRunnerWithParameters extends
             try {
                 field.set(testClassInstance, parameters[index]);
             } catch (IllegalArgumentException iare) {
-                throw new Exception(getTestClass().getName()
-                        + ": Trying to set " + field.getName()
-                        + " with the value " + parameters[index]
-                        + " that is not the right type ("
-                        + parameters[index].getClass().getSimpleName()
-                        + " instead of " + field.getType().getSimpleName()
-                        + ").", iare);
+                throw new Exception(getTestClass().getName() + ": Trying to set " + field.getName() + " with the value " + parameters[index] + " that is not the right type (" + parameters[index].getClass().getSimpleName() + " instead of " + field.getType().getSimpleName() + ").", iare);
             }
         }
         return testClassInstance;
@@ -75,62 +57,32 @@ public class BlockJUnit4ClassRunnerWithParameters extends
 
     @Override
     protected String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String testName(FrameworkMethod method) {
-        return method.getName() + getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void validateConstructor(List<Throwable> errors) {
-        validateOnlyOneConstructor(errors);
-        if (fieldsAreAnnotated()) {
-            validateZeroArgConstructor(errors);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void validateFields(List<Throwable> errors) {
-        super.validateFields(errors);
-        if (fieldsAreAnnotated()) {
-            List<FrameworkField> annotatedFieldsByParameter = getAnnotatedFieldsByParameter();
-            int[] usedIndices = new int[annotatedFieldsByParameter.size()];
-            for (FrameworkField each : annotatedFieldsByParameter) {
-                int index = each.getField().getAnnotation(Parameter.class)
-                        .value();
-                if (index < 0 || index > annotatedFieldsByParameter.size() - 1) {
-                    errors.add(new Exception("Invalid @Parameter value: "
-                            + index + ". @Parameter fields counted: "
-                            + annotatedFieldsByParameter.size()
-                            + ". Please use an index between 0 and "
-                            + (annotatedFieldsByParameter.size() - 1) + "."));
-                } else {
-                    usedIndices[index]++;
-                }
-            }
-            for (int index = 0; index < usedIndices.length; index++) {
-                int numberOfUse = usedIndices[index];
-                if (numberOfUse == 0) {
-                    errors.add(new Exception("@Parameter(" + index
-                            + ") is never used."));
-                } else if (numberOfUse > 1) {
-                    errors.add(new Exception("@Parameter(" + index
-                            + ") is used more than once (" + numberOfUse + ")."));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Statement classBlock(RunNotifier notifier) {
-        return childrenInvoker(notifier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Annotation[] getRunnerAnnotations() {
-        return new Annotation[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<FrameworkField> getAnnotatedFieldsByParameter() {

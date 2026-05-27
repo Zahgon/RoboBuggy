@@ -37,7 +37,6 @@
  * 20-Oct-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.data.ComparableObjectItem;
@@ -67,7 +66,7 @@ public class XIntervalDataItem extends ComparableObjectItem {
      * @return The x-value (never <code>null</code>).
      */
     public Number getX() {
-        return (Number) getComparable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,13 +75,7 @@ public class XIntervalDataItem extends ComparableObjectItem {
      * @return The y-value.
      */
     public double getYValue() {
-        YWithXInterval interval = (YWithXInterval) getObject();
-        if (interval != null) {
-            return interval.getY();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,13 +84,7 @@ public class XIntervalDataItem extends ComparableObjectItem {
      * @return The lower bound of the x-interval.
      */
     public double getXLowValue() {
-        YWithXInterval interval = (YWithXInterval) getObject();
-        if (interval != null) {
-            return interval.getXLow();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,13 +93,6 @@ public class XIntervalDataItem extends ComparableObjectItem {
      * @return The upper bound of the x-interval.
      */
     public double getXHighValue() {
-        YWithXInterval interval = (YWithXInterval) getObject();
-        if (interval != null) {
-            return interval.getXHigh();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

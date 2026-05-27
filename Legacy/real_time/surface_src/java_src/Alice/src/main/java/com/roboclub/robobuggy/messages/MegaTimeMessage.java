@@ -15,6 +15,7 @@ import java.util.Date;
 public class MegaTimeMessage extends BaseMessage {
 
     public static final String VERSION_ID = "MegaTimeV0.1";
+
     private int timeValue;
 
     /**
@@ -44,7 +45,6 @@ public class MegaTimeMessage extends BaseMessage {
      * @return timeValue
      */
     public int getTimeValue() {
-        return timeValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

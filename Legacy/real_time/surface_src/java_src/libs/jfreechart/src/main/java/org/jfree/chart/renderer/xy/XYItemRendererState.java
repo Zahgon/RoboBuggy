@@ -45,11 +45,9 @@
  *               Darke (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.geom.Line2D;
-
 import org.jfree.chart.plot.PlotRenderingInfo;
 import org.jfree.chart.plot.XYPlot;
 import org.jfree.chart.renderer.RendererState;
@@ -111,7 +109,7 @@ public class XYItemRendererState extends RendererState {
      * @see #setProcessVisibleItemsOnly(boolean)
      */
     public boolean getProcessVisibleItemsOnly() {
-        return this.processVisibleItemsOnly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +121,7 @@ public class XYItemRendererState extends RendererState {
      * @since 1.0.6
      */
     public void setProcessVisibleItemsOnly(boolean flag) {
-        this.processVisibleItemsOnly = flag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +133,7 @@ public class XYItemRendererState extends RendererState {
      * @since 1.0.11
      */
     public int getFirstItemIndex() {
-        return this.firstItemIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +145,7 @@ public class XYItemRendererState extends RendererState {
      * @since 1.0.11
      */
     public int getLastItemIndex() {
-        return this.lastItemIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,10 +165,8 @@ public class XYItemRendererState extends RendererState {
      *
      * @since 1.0.11
      */
-    public void startSeriesPass(XYDataset dataset, int series, int firstItem,
-            int lastItem, int pass, int passCount) {
-        this.firstItemIndex = firstItem;
-        this.lastItemIndex = lastItem;
+    public void startSeriesPass(XYDataset dataset, int series, int firstItem, int lastItem, int pass, int passCount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,9 +186,7 @@ public class XYItemRendererState extends RendererState {
      *
      * @since 1.0.11
      */
-    public void endSeriesPass(XYDataset dataset, int series, int firstItem,
-            int lastItem, int pass, int passCount) {
-        // do nothing...this is just a hook for subclasses
+    public void endSeriesPass(XYDataset dataset, int series, int firstItem, int lastItem, int pass, int passCount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

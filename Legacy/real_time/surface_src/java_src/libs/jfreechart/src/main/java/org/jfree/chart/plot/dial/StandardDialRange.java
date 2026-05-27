@@ -41,7 +41,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.BasicStroke;
@@ -54,7 +53,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -65,19 +63,26 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class StandardDialRange extends AbstractDialLayer implements DialLayer,
-        Cloneable, PublicCloneable, Serializable {
+public class StandardDialRange extends AbstractDialLayer implements DialLayer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 345515648249364904L;
 
-    /** The scale index. */
+    /**
+     * The scale index.
+     */
     private int scaleIndex;
 
-    /** The minimum data value for the scale. */
+    /**
+     * The minimum data value for the scale.
+     */
     private double lowerBound;
 
-    /** The maximum data value for the scale. */
+    /**
+     * The maximum data value for the scale.
+     */
     private double upperBound;
 
     /**
@@ -132,7 +137,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #setScaleIndex(int)
      */
     public int getScaleIndex() {
-        return this.scaleIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,8 +149,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #getScaleIndex()
      */
     public void setScaleIndex(int index) {
-        this.scaleIndex = index;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,7 +160,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #setLowerBound(double)
      */
     public double getLowerBound() {
-        return this.lowerBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,12 +172,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #getLowerBound()
      */
     public void setLowerBound(double bound) {
-        if (bound >= this.upperBound) {
-            throw new IllegalArgumentException(
-                    "Lower bound must be less than upper bound.");
-        }
-        this.lowerBound = bound;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,7 +183,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #setUpperBound(double)
      */
     public double getUpperBound() {
-        return this.upperBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,12 +195,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #getUpperBound()
      */
     public void setUpperBound(double bound) {
-        if (bound <= this.lowerBound) {
-            throw new IllegalArgumentException(
-                    "Lower bound must be less than upper bound.");
-        }
-        this.upperBound = bound;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,13 +206,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @param upper  the upper bound.
      */
     public void setBounds(double lower, double upper) {
-        if (lower >= upper) {
-            throw new IllegalArgumentException(
-                    "Lower must be less than upper.");
-        }
-        this.lowerBound = lower;
-        this.upperBound = upper;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,7 +217,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,11 +229,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.paint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,7 +240,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #setInnerRadius(double)
      */
     public double getInnerRadius() {
-        return this.innerRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,8 +252,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #getInnerRadius()
      */
     public void setInnerRadius(double radius) {
-        this.innerRadius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,7 +263,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #setOuterRadius(double)
      */
     public double getOuterRadius() {
-        return this.outerRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,8 +275,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @see #getOuterRadius()
      */
     public void setOuterRadius(double radius) {
-        this.outerRadius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,7 +286,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean isClippedToWindow() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,31 +298,8 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @param view  the dial's view rectangle (in Java2D space).
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        Rectangle2D arcRectInner = DialPlot.rectangleByRadius(frame,
-                this.innerRadius, this.innerRadius);
-        Rectangle2D arcRectOuter = DialPlot.rectangleByRadius(frame,
-                this.outerRadius, this.outerRadius);
-
-        DialScale scale = plot.getScale(this.scaleIndex);
-        if (scale == null) {
-            throw new RuntimeException("No scale for scaleIndex = "
-                    + this.scaleIndex);
-        }
-        double angleMin = scale.valueToAngle(this.lowerBound);
-        double angleMax = scale.valueToAngle(this.upperBound);
-
-        Arc2D arcInner = new Arc2D.Double(arcRectInner, angleMin,
-                angleMax - angleMin, Arc2D.OPEN);
-        Arc2D arcOuter = new Arc2D.Double(arcRectOuter, angleMax,
-                angleMin - angleMax, Arc2D.OPEN);
-
-        g2.setPaint(this.paint);
-        g2.setStroke(new BasicStroke(2.0f));
-        g2.draw(arcInner);
-        g2.draw(arcOuter);
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,32 +311,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardDialRange)) {
-            return false;
-        }
-        StandardDialRange that = (StandardDialRange) obj;
-        if (this.scaleIndex != that.scaleIndex) {
-            return false;
-        }
-        if (this.lowerBound != that.lowerBound) {
-            return false;
-        }
-        if (this.upperBound != that.upperBound) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (this.innerRadius != that.innerRadius) {
-            return false;
-        }
-        if (this.outerRadius != that.outerRadius) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,17 +321,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        long temp = Double.doubleToLongBits(this.lowerBound);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.upperBound);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.innerRadius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.outerRadius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = 37 * result + HashUtils.hashCodeForPaint(this.paint);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -410,7 +334,7 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -433,10 +357,8 @@ public class StandardDialRange extends AbstractDialLayer implements DialLayer,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
     }
-
 }

@@ -37,7 +37,6 @@
  * 14-Jun-2007 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.io.Serializable;
@@ -51,7 +50,9 @@ import java.util.List;
  */
 public abstract class AbstractPieLabelDistributor implements Serializable {
 
-    /** The label records. */
+    /**
+     * The label records.
+     */
     protected List<PieLabelRecord> labels;
 
     /**
@@ -69,7 +70,7 @@ public abstract class AbstractPieLabelDistributor implements Serializable {
      * @return The label record.
      */
     public PieLabelRecord getPieLabelRecord(int index) {
-        return this.labels.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,10 +79,7 @@ public abstract class AbstractPieLabelDistributor implements Serializable {
      * @param record  the label record (<code>null</code> not permitted).
      */
     public void addPieLabelRecord(PieLabelRecord record) {
-        if (record == null) {
-            throw new IllegalArgumentException("Null 'record' argument.");
-        }
-        this.labels.add(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,14 +88,14 @@ public abstract class AbstractPieLabelDistributor implements Serializable {
      * @return The item count.
      */
     public int getItemCount() {
-        return this.labels.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears the list of labels.
      */
     public void clear() {
-        this.labels.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,5 +106,4 @@ public abstract class AbstractPieLabelDistributor implements Serializable {
      * @param height  the height of the label area.
      */
     public abstract void distributeLabels(double minY, double height);
-
 }

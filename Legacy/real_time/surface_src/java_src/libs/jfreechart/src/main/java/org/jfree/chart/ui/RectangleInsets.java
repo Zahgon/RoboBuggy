@@ -46,12 +46,10 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.util.UnitType;
 
 /**
@@ -60,28 +58,39 @@ import org.jfree.chart.util.UnitType;
  */
 public class RectangleInsets implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1902273207559319996L;
 
     /**
      * A useful constant representing zero insets.
      */
-    public static final RectangleInsets ZERO_INSETS = new RectangleInsets(
-        UnitType.ABSOLUTE, 0.0, 0.0, 0.0, 0.0);
+    public static final RectangleInsets ZERO_INSETS = new RectangleInsets(UnitType.ABSOLUTE, 0.0, 0.0, 0.0, 0.0);
 
-    /** Absolute or relative units. */
+    /**
+     * Absolute or relative units.
+     */
     private UnitType unitType;
 
-    /** The top insets. */
+    /**
+     * The top insets.
+     */
     private double top;
 
-    /** The left insets. */
+    /**
+     * The left insets.
+     */
     private double left;
 
-    /** The bottom insets. */
+    /**
+     * The bottom insets.
+     */
     private double bottom;
 
-    /** The right insets. */
+    /**
+     * The right insets.
+     */
     private double right;
 
     /**
@@ -101,8 +110,7 @@ public class RectangleInsets implements Serializable {
      * @param bottom  the bottom insets.
      * @param right  the right insets.
      */
-    public RectangleInsets(final double top, final double left,
-                           final double bottom, final double right) {
+    public RectangleInsets(final double top, final double left, final double bottom, final double right) {
         this(UnitType.ABSOLUTE, top, left, bottom, right);
     }
 
@@ -116,9 +124,7 @@ public class RectangleInsets implements Serializable {
      * @param bottom  the bottom insets.
      * @param right  the right insets.
      */
-    public RectangleInsets(final UnitType unitType,
-                           final double top, final double left,
-                           final double bottom, final double right) {
+    public RectangleInsets(final UnitType unitType, final double top, final double left, final double bottom, final double right) {
         if (unitType == null) {
             throw new IllegalArgumentException("Null 'unitType' argument.");
         }
@@ -136,7 +142,7 @@ public class RectangleInsets implements Serializable {
      * @return The unit type (never <code>null</code>).
      */
     public UnitType getUnitType() {
-        return this.unitType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,7 +151,7 @@ public class RectangleInsets implements Serializable {
      * @return The top insets.
      */
     public double getTop() {
-        return this.top;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +160,7 @@ public class RectangleInsets implements Serializable {
      * @return The bottom insets.
      */
     public double getBottom() {
-        return this.bottom;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +169,7 @@ public class RectangleInsets implements Serializable {
      * @return The left insets.
      */
     public double getLeft() {
-        return this.left;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,7 +178,7 @@ public class RectangleInsets implements Serializable {
      * @return The right insets.
      */
     public double getRight() {
-        return this.right;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,29 +190,7 @@ public class RectangleInsets implements Serializable {
      */
     @Override
     public boolean equals(final Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof RectangleInsets)) {
-                return false;
-        }
-        final RectangleInsets that = (RectangleInsets) obj;
-        if (that.unitType != this.unitType) {
-            return false;
-        }
-        if (this.left != that.left) {
-            return false;
-        }
-        if (this.right != that.right) {
-            return false;
-        }
-        if (this.top != that.top) {
-            return false;
-        }
-        if (this.bottom != that.bottom) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,18 +200,7 @@ public class RectangleInsets implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result;
-        long temp;
-        result = (this.unitType != null ? this.unitType.hashCode() : 0);
-        temp = this.top != +0.0d ? Double.doubleToLongBits(this.top) : 0L;
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = this.bottom != +0.0d ? Double.doubleToLongBits(this.bottom) : 0L;
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = this.left != +0.0d ? Double.doubleToLongBits(this.left) : 0L;
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = this.right != +0.0d ? Double.doubleToLongBits(this.right) : 0L;
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,8 +211,7 @@ public class RectangleInsets implements Serializable {
      */
     @Override
     public String toString() {
-        return "RectangleInsets[t=" + this.top + ",l=" + this.left
-                + ",b=" + this.bottom + ",r=" + this.right + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,37 +227,8 @@ public class RectangleInsets implements Serializable {
      *
      * @return The inset rectangle.
      */
-    public Rectangle2D createAdjustedRectangle(final Rectangle2D base,
-                                          final LengthAdjustmentType horizontal,
-                                                  final LengthAdjustmentType vertical) {
-        if (base == null) {
-            throw new IllegalArgumentException("Null 'base' argument.");
-        }
-        double x = base.getX();
-        double y = base.getY();
-        double w = base.getWidth();
-        double h = base.getHeight();
-        if (horizontal == LengthAdjustmentType.EXPAND) {
-            final double leftOutset = calculateLeftOutset(w);
-            x = x - leftOutset;
-            w = w + leftOutset + calculateRightOutset(w);
-        }
-        else if (horizontal == LengthAdjustmentType.CONTRACT) {
-            final double leftMargin = calculateLeftInset(w);
-            x = x + leftMargin;
-            w = w - leftMargin - calculateRightInset(w);
-        }
-        if (vertical == LengthAdjustmentType.EXPAND) {
-            final double topMargin = calculateTopOutset(h);
-            y = y - topMargin;
-            h = h + topMargin + calculateBottomOutset(h);
-        }
-        else if (vertical == LengthAdjustmentType.CONTRACT) {
-            final double topMargin = calculateTopInset(h);
-            y = y + topMargin;
-            h = h - topMargin - calculateBottomInset(h);
-        }
-        return new Rectangle2D.Double(x, y, w, h);
+    public Rectangle2D createAdjustedRectangle(final Rectangle2D base, final LengthAdjustmentType horizontal, final LengthAdjustmentType vertical) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -296,7 +239,7 @@ public class RectangleInsets implements Serializable {
      * @return The inset rectangle.
      */
     public Rectangle2D createInsetRectangle(final Rectangle2D base) {
-        return createInsetRectangle(base, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,30 +251,8 @@ public class RectangleInsets implements Serializable {
      *
      * @return The inset rectangle.
      */
-    public Rectangle2D createInsetRectangle(final Rectangle2D base,
-                                            final boolean horizontal,
-                                            final boolean vertical) {
-        if (base == null) {
-            throw new IllegalArgumentException("Null 'base' argument.");
-        }
-        double topMargin = 0.0;
-        double bottomMargin = 0.0;
-        if (vertical) {
-            topMargin = calculateTopInset(base.getHeight());
-            bottomMargin = calculateBottomInset(base.getHeight());
-        }
-        double leftMargin = 0.0;
-        double rightMargin = 0.0;
-        if (horizontal) {
-            leftMargin = calculateLeftInset(base.getWidth());
-            rightMargin = calculateRightInset(base.getWidth());
-        }
-        return new Rectangle2D.Double(
-            base.getX() + leftMargin,
-            base.getY() + topMargin,
-            base.getWidth() - leftMargin - rightMargin,
-            base.getHeight() - topMargin - bottomMargin
-        );
+    public Rectangle2D createInsetRectangle(final Rectangle2D base, final boolean horizontal, final boolean vertical) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,7 +263,7 @@ public class RectangleInsets implements Serializable {
      * @return An outset rectangle.
      */
     public Rectangle2D createOutsetRectangle(final Rectangle2D base) {
-        return createOutsetRectangle(base, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,30 +275,8 @@ public class RectangleInsets implements Serializable {
      *
      * @return An outset rectangle.
      */
-    public Rectangle2D createOutsetRectangle(final Rectangle2D base,
-                                             final boolean horizontal,
-                                             final boolean vertical) {
-        if (base == null) {
-            throw new IllegalArgumentException("Null 'base' argument.");
-        }
-        double topMargin = 0.0;
-        double bottomMargin = 0.0;
-        if (vertical) {
-            topMargin = calculateTopOutset(base.getHeight());
-            bottomMargin = calculateBottomOutset(base.getHeight());
-        }
-        double leftMargin = 0.0;
-        double rightMargin = 0.0;
-        if (horizontal) {
-            leftMargin = calculateLeftOutset(base.getWidth());
-            rightMargin = calculateRightOutset(base.getWidth());
-        }
-        return new Rectangle2D.Double(
-            base.getX() - leftMargin,
-            base.getY() - topMargin,
-            base.getWidth() + leftMargin + rightMargin,
-            base.getHeight() + topMargin + bottomMargin
-        );
+    public Rectangle2D createOutsetRectangle(final Rectangle2D base, final boolean horizontal, final boolean vertical) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -388,11 +287,7 @@ public class RectangleInsets implements Serializable {
      * @return The top margin (in Java2D units).
      */
     public double calculateTopInset(final double height) {
-        double result = this.top;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (this.top * height);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -403,11 +298,7 @@ public class RectangleInsets implements Serializable {
      * @return The top margin (in Java2D units).
      */
     public double calculateTopOutset(final double height) {
-        double result = this.top;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (height / (1 - this.top - this.bottom)) * this.top;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,11 +309,7 @@ public class RectangleInsets implements Serializable {
      * @return The bottom margin (in Java2D units).
      */
     public double calculateBottomInset(final double height) {
-        double result = this.bottom;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (this.bottom * height);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -433,11 +320,7 @@ public class RectangleInsets implements Serializable {
      * @return The bottom margin (in Java2D units).
      */
     public double calculateBottomOutset(final double height) {
-        double result = this.bottom;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (height / (1 - this.top - this.bottom)) * this.bottom;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -448,11 +331,7 @@ public class RectangleInsets implements Serializable {
      * @return The left margin (in Java2D units).
      */
     public double calculateLeftInset(final double width) {
-        double result = this.left;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (this.left * width);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,11 +342,7 @@ public class RectangleInsets implements Serializable {
      * @return The left margin (in Java2D units).
      */
     public double calculateLeftOutset(final double width) {
-        double result = this.left;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (width / (1 - this.left - this.right)) * this.left;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,11 +353,7 @@ public class RectangleInsets implements Serializable {
      * @return The right margin (in Java2D units).
      */
     public double calculateRightInset(final double width) {
-        double result = this.right;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (this.right * width);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -493,11 +364,7 @@ public class RectangleInsets implements Serializable {
      * @return The right margin (in Java2D units).
      */
     public double calculateRightOutset(final double width) {
-        double result = this.right;
-        if (this.unitType == UnitType.RELATIVE) {
-            result = (width / (1 - this.left - this.right)) * this.right;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,7 +375,7 @@ public class RectangleInsets implements Serializable {
      * @return The trimmed width.
      */
     public double trimWidth(final double width) {
-        return width - calculateLeftInset(width) - calculateRightInset(width);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,7 +386,7 @@ public class RectangleInsets implements Serializable {
      * @return The extended width.
      */
     public double extendWidth(final double width) {
-        return width + calculateLeftOutset(width) + calculateRightOutset(width);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -530,8 +397,7 @@ public class RectangleInsets implements Serializable {
      * @return The trimmed height.
      */
     public double trimHeight(final double height) {
-        return height
-               - calculateTopInset(height) - calculateBottomInset(height);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -542,8 +408,7 @@ public class RectangleInsets implements Serializable {
      * @return The extended height.
      */
     public double extendHeight(final double height) {
-        return height
-               + calculateTopOutset(height) + calculateBottomOutset(height);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -552,13 +417,6 @@ public class RectangleInsets implements Serializable {
      * @param area  the area (<code>null</code> not permitted).
      */
     public void trim(final Rectangle2D area) {
-        final double w = area.getWidth();
-        final double h = area.getHeight();
-        final double l = calculateLeftInset(w);
-        final double r = calculateRightInset(w);
-        final double t = calculateTopInset(h);
-        final double b = calculateBottomInset(h);
-        area.setRect(area.getX() + l, area.getY() + t, w - l - r, h - t - b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

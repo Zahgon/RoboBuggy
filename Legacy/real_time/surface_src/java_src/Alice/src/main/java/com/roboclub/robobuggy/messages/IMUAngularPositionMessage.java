@@ -27,7 +27,6 @@ public class IMUAngularPositionMessage extends BaseMessage {
      * @return the rot value of the {@link IMUAngularPositionMessage}
      */
     public double[][] getRot() {
-        return this.rot.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

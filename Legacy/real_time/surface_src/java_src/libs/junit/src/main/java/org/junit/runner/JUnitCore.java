@@ -22,6 +22,7 @@ import org.junit.runner.notification.RunNotifier;
  * @since 4.0
  */
 public class JUnitCore {
+
     private final RunNotifier notifier = new RunNotifier();
 
     /**
@@ -33,8 +34,7 @@ public class JUnitCore {
      * @param args names of classes in which to find tests to run
      */
     public static void main(String... args) {
-        Result result = new JUnitCore().runMain(new RealSystem(), args);
-        System.exit(result.wasSuccessful() ? 0 : 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public class JUnitCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public static Result runClasses(Class<?>... classes) {
-        return runClasses(defaultComputer(), classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +59,7 @@ public class JUnitCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public static Result runClasses(Computer computer, Class<?>... classes) {
-        return new JUnitCore().run(computer, classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,21 +67,14 @@ public class JUnitCore {
      * @param args from main()
      */
     Result runMain(JUnitSystem system, String... args) {
-        system.out().println("JUnit version " + Version.id());
-
-        JUnitCommandLineParseResult jUnitCommandLineParseResult = JUnitCommandLineParseResult.parse(args);
-
-        RunListener listener = new TextListener(system);
-        addListener(listener);
-
-        return run(jUnitCommandLineParseResult.createRequest(defaultComputer()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the version number of this release
      */
     public String getVersion() {
-        return Version.id();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +84,7 @@ public class JUnitCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public Result run(Class<?>... classes) {
-        return run(defaultComputer(), classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +95,7 @@ public class JUnitCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public Result run(Computer computer, Class<?>... classes) {
-        return run(Request.classes(computer, classes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +105,7 @@ public class JUnitCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public Result run(Request request) {
-        return run(request.getRunner());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,24 +115,14 @@ public class JUnitCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public Result run(junit.framework.Test test) {
-        return run(new JUnit38ClassRunner(test));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Do not use. Testing purposes only.
      */
     public Result run(Runner runner) {
-        Result result = new Result();
-        RunListener listener = result.createListener();
-        notifier.addFirstListener(listener);
-        try {
-            notifier.fireTestRunStarted(runner.getDescription());
-            runner.run(notifier);
-            notifier.fireTestRunFinished(result);
-        } finally {
-            removeListener(listener);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +132,7 @@ public class JUnitCore {
      * @see org.junit.runner.notification.RunListener
      */
     public void addListener(RunListener listener) {
-        notifier.addListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,10 +141,10 @@ public class JUnitCore {
      * @param listener the listener to remove
      */
     public void removeListener(RunListener listener) {
-        notifier.removeListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Computer defaultComputer() {
-        return new Computer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -44,12 +44,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.chart.util.PublicCloneable;
@@ -60,13 +58,16 @@ import org.jfree.chart.util.PublicCloneable;
  *
  * @see org.jfree.data.xy.MatrixSeries
  */
-public class MatrixSeriesCollection extends AbstractXYZDataset
-        implements XYZDataset, PublicCloneable, Serializable {
+public class MatrixSeriesCollection extends AbstractXYZDataset implements XYZDataset, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -3197705779242543945L;
 
-    /** The series that are included in the collection. */
+    /**
+     * The series that are included in the collection.
+     */
     private List<MatrixSeries> seriesList;
 
     /**
@@ -98,9 +99,8 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public int getItemCount(int seriesIndex) {
-        return getSeries(seriesIndex).getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the series having the specified index.
@@ -110,11 +110,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      * @return The series.
      */
     public MatrixSeries getSeries(int seriesIndex) {
-        if ((seriesIndex < 0) || (seriesIndex > getSeriesCount())) {
-            throw new IllegalArgumentException("Index outside valid range.");
-        }
-        MatrixSeries series = this.seriesList.get(seriesIndex);
-        return series;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +120,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.seriesList.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +132,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public Comparable getSeriesKey(int seriesIndex) {
-        return getSeries(seriesIndex).getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,9 +148,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public Number getX(int seriesIndex, int itemIndex) {
-        MatrixSeries series = this.seriesList.get(seriesIndex);
-        int x = series.getItemColumn(itemIndex);
-        return x; // I know it's bad to create object. better idea?
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,9 +164,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public Number getY(int seriesIndex, int itemIndex) {
-        MatrixSeries series = this.seriesList.get(seriesIndex);
-        int y = series.getItemRow(itemIndex);
-        return y; // I know it's bad to create object. better idea?
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,9 +180,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public Number getZ(int seriesIndex, int itemIndex) {
-        MatrixSeries series = this.seriesList.get(seriesIndex);
-        Number z = series.getItem(itemIndex);
-        return z;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,11 +192,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      * @param series the series (<code>null</code> not permitted).
      */
     public void addSeries(MatrixSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        // FIXME: Check that there isn't already a series with the same key
-        this.seriesList.add(series);
-        series.addChangeListener(this);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,17 +204,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof MatrixSeriesCollection) {
-            MatrixSeriesCollection c = (MatrixSeriesCollection) obj;
-            return ObjectUtils.equal(this.seriesList, c.seriesList);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,7 +214,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public int hashCode() {
-        return (this.seriesList != null ? this.seriesList.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,9 +226,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        MatrixSeriesCollection clone = (MatrixSeriesCollection) super.clone();
-        clone.seriesList = ObjectUtils.deepClone(this.seriesList);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,14 +236,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      * </p>
      */
     public void removeAllSeries() {
-        // Unregister the collection as a change listener to each series in
-        // the collection.
-        for (MatrixSeries series : this.seriesList) {
-            series.removeChangeListener(this);
-        }
-        // Remove all the series from the collection and notify listeners.
-        this.seriesList.clear();
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,12 +248,7 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      * @param series the series (<code>null</code>).
      */
     public void removeSeries(MatrixSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        if (this.seriesList.contains(series)) {
-            series.removeChangeListener(this);
-            this.seriesList.remove(series);
-            fireDatasetChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,15 +259,6 @@ public class MatrixSeriesCollection extends AbstractXYZDataset
      * @param seriesIndex the series (zero based index).
      */
     public void removeSeries(int seriesIndex) {
-        if ((seriesIndex < 0) || (seriesIndex > getSeriesCount())) {
-            throw new IllegalArgumentException("Index outside valid range.");
-        }
-
-        // fetch the series, remove the change listener, then remove the series.
-        MatrixSeries series = this.seriesList.get(seriesIndex);
-        series.removeChangeListener(this);
-        this.seriesList.remove(seriesIndex);
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

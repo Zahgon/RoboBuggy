@@ -40,13 +40,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.xy.XYDataset;
 
@@ -54,14 +52,16 @@ import org.jfree.data.xy.XYDataset;
  * A standard tool tip generator for use with an
  * {@link org.jfree.chart.renderer.xy.XYItemRenderer}.
  */
-public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
-        implements XYToolTipGenerator, Cloneable, PublicCloneable,
-                   Serializable {
+public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator implements XYToolTipGenerator, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -3564164459039540784L;
 
-    /** The default tooltip format. */
+    /**
+     * The default tooltip format.
+     */
     public static final String DEFAULT_TOOL_TIP_FORMAT = "{0}: ({1}, {2})";
 
     /**
@@ -71,16 +71,14 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      * @return A tool tip generator (never <code>null</code>).
      */
     public static StandardXYToolTipGenerator getTimeSeriesInstance() {
-        return new StandardXYToolTipGenerator(DEFAULT_TOOL_TIP_FORMAT,
-                DateFormat.getInstance(), NumberFormat.getInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a tool tip generator using default number formatters.
      */
     public StandardXYToolTipGenerator() {
-        this(DEFAULT_TOOL_TIP_FORMAT, NumberFormat.getNumberInstance(),
-                NumberFormat.getNumberInstance());
+        this(DEFAULT_TOOL_TIP_FORMAT, NumberFormat.getNumberInstance(), NumberFormat.getNumberInstance());
     }
 
     /**
@@ -93,11 +91,8 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      * @param yFormat  the format object for the y values (<code>null</code>
      *                 not permitted).
      */
-    public StandardXYToolTipGenerator(String formatString,
-            NumberFormat xFormat, NumberFormat yFormat) {
-
+    public StandardXYToolTipGenerator(String formatString, NumberFormat xFormat, NumberFormat yFormat) {
         super(formatString, xFormat, yFormat);
-
     }
 
     /**
@@ -110,11 +105,8 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      * @param yFormat  the format object for the y values (<code>null</code>
      *                 not permitted).
      */
-    public StandardXYToolTipGenerator(String formatString, DateFormat xFormat,
-            NumberFormat yFormat) {
-
+    public StandardXYToolTipGenerator(String formatString, DateFormat xFormat, NumberFormat yFormat) {
         super(formatString, xFormat, yFormat);
-
     }
 
     /**
@@ -131,11 +123,10 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      *
      * @since 1.0.4
      */
-    public StandardXYToolTipGenerator(String formatString,
-            NumberFormat xFormat, DateFormat yFormat) {
-
+    public StandardXYToolTipGenerator(String formatString, NumberFormat xFormat, DateFormat yFormat) {
         super(formatString, xFormat, yFormat);
     }
+
     /**
      * Creates a tool tip generator using the specified date formatters.
      *
@@ -146,11 +137,8 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      * @param yFormat  the format object for the y values (<code>null</code>
      *                 not permitted).
      */
-    public StandardXYToolTipGenerator(String formatString,
-            DateFormat xFormat, DateFormat yFormat) {
-
+    public StandardXYToolTipGenerator(String formatString, DateFormat xFormat, DateFormat yFormat) {
         super(formatString, xFormat, yFormat);
-
     }
 
     /**
@@ -164,7 +152,7 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      */
     @Override
     public String generateToolTip(XYDataset dataset, int series, int item) {
-        return generateLabelString(dataset, series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,13 +164,7 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardXYToolTipGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +176,6 @@ public class StandardXYToolTipGenerator extends AbstractXYItemLabelGenerator
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

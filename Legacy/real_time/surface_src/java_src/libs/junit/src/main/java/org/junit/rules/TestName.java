@@ -25,17 +25,18 @@ import org.junit.runner.Description;
  * @since 4.7
  */
 public class TestName extends TestWatcher {
+
     private String name;
 
     @Override
     protected void starting(Description d) {
-        name = d.getMethodName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the name of the currently-running test method
      */
     public String getMethodName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

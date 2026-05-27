@@ -47,7 +47,6 @@
  *               class to encode series key and date (DG);
  *
  */
-
 package org.jfree.chart.urls;
 
 import java.io.Serializable;
@@ -58,7 +57,6 @@ import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.jfree.chart.util.ParamChecks;
-
 import org.jfree.data.xy.XYDataset;
 
 /**
@@ -66,19 +64,29 @@ import org.jfree.data.xy.XYDataset;
  */
 public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -9122773175671182445L;
 
-    /** A formatter for the date. */
+    /**
+     * A formatter for the date.
+     */
     private DateFormat dateFormat = DateFormat.getInstance();
 
-    /** Prefix to the URL */
+    /**
+     * Prefix to the URL
+     */
     private String prefix = "index.html";
 
-    /** Name to use to identify the series */
+    /**
+     * Name to use to identify the series
+     */
     private String seriesParamName = "series";
 
-    /** Name to use to identify the item */
+    /**
+     * Name to use to identify the item
+     */
     private String itemParamName = "item";
 
     /**
@@ -99,14 +107,11 @@ public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
      * @param itemParamName  the name of the item parameter in the URL
      *         (<code>null</code> not permitted).
      */
-    public TimeSeriesURLGenerator(DateFormat dateFormat, String prefix,
-            String seriesParamName, String itemParamName) {
-
+    public TimeSeriesURLGenerator(DateFormat dateFormat, String prefix, String seriesParamName, String itemParamName) {
         ParamChecks.nullNotPermitted(dateFormat, "dateFormat");
         ParamChecks.nullNotPermitted(prefix, "prefix");
         ParamChecks.nullNotPermitted(seriesParamName, "seriesParamName");
         ParamChecks.nullNotPermitted(itemParamName, "itemParamName");
-
         this.dateFormat = (DateFormat) dateFormat.clone();
         this.prefix = prefix;
         this.seriesParamName = seriesParamName;
@@ -121,7 +126,7 @@ public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
      * @since 1.0.6
      */
     public DateFormat getDateFormat() {
-        return (DateFormat) this.dateFormat.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,7 +137,7 @@ public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
      * @since 1.0.6
      */
     public String getPrefix() {
-        return this.prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +148,7 @@ public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
      * @since 1.0.6
      */
     public String getSeriesParamName() {
-        return this.seriesParamName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +159,7 @@ public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
      * @since 1.0.6
      */
     public String getItemParamName() {
-        return this.itemParamName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,26 +173,7 @@ public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
      */
     @Override
     public String generateURL(XYDataset dataset, int series, int item) {
-        String result = this.prefix;
-        try {
-            boolean firstParameter = !result.contains("?");
-            Comparable seriesKey = dataset.getSeriesKey(series);
-            if (seriesKey != null) {
-                result += firstParameter ? "?" : "&amp;";
-                result += this.seriesParamName + "=" + URLEncoder.encode(
-                        seriesKey.toString(), "UTF-8");
-                firstParameter = false;
-            }
-
-            long x = (long) dataset.getXValue(series, item);
-            String xValue = this.dateFormat.format(new Date(x));
-            result += firstParameter ? "?" : "&amp;";
-            result += this.itemParamName + "=" + URLEncoder.encode(xValue,
-                    "UTF-8");
-        } catch (UnsupportedEncodingException ex) {
-            throw new RuntimeException(ex);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,26 +185,6 @@ public class TimeSeriesURLGenerator implements XYURLGenerator, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TimeSeriesURLGenerator)) {
-            return false;
-        }
-        TimeSeriesURLGenerator that = (TimeSeriesURLGenerator) obj;
-        if (!this.dateFormat.equals(that.dateFormat)) {
-            return false;
-        }
-        if (!this.itemParamName.equals(that.itemParamName)) {
-            return false;
-        }
-        if (!this.prefix.equals(that.prefix)) {
-            return false;
-        }
-        if (!this.seriesParamName.equals(that.seriesParamName)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

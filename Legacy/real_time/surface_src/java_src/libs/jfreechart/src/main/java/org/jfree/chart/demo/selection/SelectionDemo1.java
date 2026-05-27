@@ -4,12 +4,10 @@
  * (C) Copyright 2009-2014, by Object Refinery Limited.
  *
  */
-
 package org.jfree.chart.demo.selection;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -19,7 +17,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
-
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -47,85 +44,59 @@ import org.jfree.data.time.TimeSeries;
 import org.jfree.data.time.TimeSeriesCollection;
 import org.jfree.data.xy.XYDataset;
 
-public class SelectionDemo1 extends ApplicationFrame implements
-          SelectionChangeListener<XYCursor> {
+public class SelectionDemo1 extends ApplicationFrame implements SelectionChangeListener<XYCursor> {
 
     private JTable table;
 
     private DefaultTableModel model;
 
     private TimeSeriesCollection dataset;
-     
+
     /**
      * A demonstration application showing how to create a simple time series
      * chart. This example uses monthly data.
-     * 
+     *
      * @param title  the frame title.
      */
     public SelectionDemo1(String title) {
         super(title);
         ChartPanel chartPanel = (ChartPanel) createDemoPanel();
         chartPanel.setPreferredSize(new java.awt.Dimension(500, 270));
-
         JFreeChart chart = chartPanel.getChart();
         XYPlot plot = (XYPlot) chart.getPlot();
         this.dataset = (TimeSeriesCollection) plot.getDataset();
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT);
         split.add(chartPanel);
-
-        this.model = new DefaultTableModel(new String[] { "Series:", "Item:",
-                  "Period:", "Value:" }, 0);
+        this.model = new DefaultTableModel(new String[] { "Series:", "Item:", "Period:", "Value:" }, 0);
         this.table = new JTable(this.model);
         TableColumnModel tcm = this.table.getColumnModel();
         tcm.getColumn(3).setCellRenderer(new NumberCellRenderer());
         JPanel p = new JPanel(new BorderLayout());
         JScrollPane scroller = new JScrollPane(this.table);
         p.add(scroller);
-        p.setBorder(BorderFactory.createCompoundBorder(new TitledBorder(
-                  "Selected Items: "), new EmptyBorder(4, 4, 4, 4)));
+        p.setBorder(BorderFactory.createCompoundBorder(new TitledBorder("Selected Items: "), new EmptyBorder(4, 4, 4, 4)));
         split.add(p);
         setContentPane(split);
-
     }
 
     /**
      * The selection changed, so we change the table model
-     * 
+     *
      * @param event  event information.
      */
     public void selectionChanged(SelectionChangeEvent<XYCursor> event) {
-        while (this.model.getRowCount() > 0) {
-            this.model.removeRow(0);
-        }
-
-        XYDatasetSelectionExtension ext = (XYDatasetSelectionExtension) 
-                event.getSelectionExtension(); 
-        DatasetIterator<XYCursor> iter = ext.getSelectionIterator(true);
-         
-        while (iter.hasNext()) {
-            XYCursor dc = iter.next();
-            Comparable seriesKey = this.dataset.getSeriesKey(dc.series);
-            RegularTimePeriod p = this.dataset.getSeries(dc.series)
-                    .getTimePeriod(dc.item);
-            Number value = this.dataset.getY(dc.series, dc.item);
-              
-            this.model.addRow(new Object[] { seriesKey, new Integer(dc.item), 
-                p, value});
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a chart.
-     * 
+     *
      * @param dataset  a dataset.
-     * 
+     *
      * @return A chart.
      */
-    private static JFreeChart createChart(XYDataset dataset, 
-            DatasetSelectionExtension<XYCursor> ext) {
-        JFreeChart chart = ChartFactory.createTimeSeriesChart("Stock Prices", 
-                "Date", "Price Per Unit", dataset);
-
+    private static JFreeChart createChart(XYDataset dataset, DatasetSelectionExtension<XYCursor> ext) {
+        JFreeChart chart = ChartFactory.createTimeSeriesChart("Stock Prices", "Date", "Price Per Unit", dataset);
         XYPlot plot = (XYPlot) chart.getPlot();
         plot.setDomainPannable(true);
         plot.setRangePannable(true);
@@ -137,23 +108,19 @@ public class SelectionDemo1 extends ApplicationFrame implements
         r.setUseFillPaint(true);
         r.setSeriesFillPaint(0, r.lookupSeriesPaint(0));
         r.setSeriesFillPaint(1, r.lookupSeriesPaint(1));
-          
         //add selection specific rendering
         IRSUtilities.setSelectedItemFillPaint(r, ext, Color.white);
-          
         //register plot as selection change listener
         ext.addChangeListener(plot);
-          
         return chart;
     }
 
     /**
      * Creates a dataset, consisting of two series of monthly data.
-     * 
+     *
      * @return The dataset.
      */
     private static TimeSeriesCollection createDataset() {
-
         TimeSeries s1 = new TimeSeries("S1");
         s1.add(new Month(1, 2009), 181.8);
         s1.add(new Month(2, 2009), 167.3);
@@ -173,7 +140,6 @@ public class SelectionDemo1 extends ApplicationFrame implements
         s1.add(new Month(4, 2010), 139.8);
         s1.add(new Month(5, 2010), 137.0);
         s1.add(new Month(6, 2010), 132.8);
-
         TimeSeries s2 = new TimeSeries("S2");
         s2.add(new Month(1, 2009), 129.6);
         s2.add(new Month(2, 2009), 123.2);
@@ -193,51 +159,22 @@ public class SelectionDemo1 extends ApplicationFrame implements
         s2.add(new Month(4, 2010), 111.6);
         s2.add(new Month(5, 2010), 108.8);
         s2.add(new Month(6, 2010), 101.6);
-
         TimeSeriesCollection dataset = new TimeSeriesCollection();
         dataset.addSeries(s1);
         dataset.addSeries(s2);
-
         return dataset;
     }
 
     public final JPanel createDemoPanel() {
-        XYDataset xydataset = createDataset();
-        //extend dataset and add selection change listener for the demo
-        DatasetSelectionExtension<XYCursor> datasetExtension 
-                = new XYDatasetSelectionExtension(xydataset);     
-        datasetExtension.addChangeListener(this);
-          
-        //standard setup
-        JFreeChart chart = createChart(xydataset, datasetExtension);
-        ChartPanel panel = new ChartPanel(chart);
-        panel.setMouseWheelEnabled(true);
-
-        // add a selection handler
-        RegionSelectionHandler selectionHandler = new FreeRegionSelectionHandler();
-        panel.addMouseHandler(selectionHandler);
-        panel.addMouseHandler(new MouseClickSelectionHandler());
-        panel.removeMouseHandler(panel.getZoomHandler());
-          
-        // add a selection manager
-        DatasetExtensionManager dExManager = new DatasetExtensionManager();
-        dExManager.registerDatasetExtension(datasetExtension);
-        panel.setSelectionManager(new EntitySelectionManager(panel,
-                new Dataset[] { xydataset }, dExManager));
-          
-        return panel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-     
+
     /**
      * Starting point for the demonstration application.
-     * 
+     *
      * @param args  ignored.
      */
     public static void main(String[] args) {
-        SelectionDemo1 demo = new SelectionDemo1("JFreeChart: SelectionDemo1");
-        demo.pack();
-        WindowUtils.centerFrameOnScreen(demo);
-        demo.setVisible(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -92,7 +92,6 @@
  * 15-Jun-2012 : Remove JCommon dependency (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import java.awt.Graphics2D;
@@ -102,7 +101,6 @@ import java.awt.Stroke;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.axis.ValueAxis;
@@ -125,10 +123,11 @@ import org.jfree.data.category.CategoryDataset;
  * <img src="../../../../../images/LineAndShapeRendererSample.png"
  * alt="LineAndShapeRendererSample.png">
  */
-public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
-        implements Cloneable, PublicCloneable, Serializable {
+public class LineAndShapeRenderer extends AbstractCategoryItemRenderer implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -197749519869226398L;
 
     /**
@@ -149,7 +148,9 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      */
     private BooleanList seriesShapesVisible;
 
-    /** The default value returned by the getShapeVisible() method. */
+    /**
+     * The default value returned by the getShapeVisible() method.
+     */
     private boolean baseShapesVisible;
 
     /**
@@ -158,7 +159,9 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      */
     private BooleanList seriesShapesFilled;
 
-    /** The default value returned by the getShapeFilled() method. */
+    /**
+     * The default value returned by the getShapeFilled() method.
+     */
     private boolean baseShapesFilled;
 
     /**
@@ -167,7 +170,9 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      */
     private boolean useFillPaint;
 
-    /** A flag that controls whether outlines are drawn for shapes. */
+    /**
+     * A flag that controls whether outlines are drawn for shapes.
+     */
     private boolean drawOutlines;
 
     /**
@@ -216,12 +221,12 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
         this.useFillPaint = false;
         this.drawOutlines = true;
         this.useOutlinePaint = false;
-        this.useSeriesOffset = false;  // preserves old behaviour
+        // preserves old behaviour
+        this.useSeriesOffset = false;
         this.itemMargin = 0.0;
     }
 
     // LINES VISIBLE
-
     /**
      * Returns the flag used to control whether or not the line for an item is
      * visible.
@@ -232,13 +237,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     public boolean getItemLineVisible(int series, int item) {
-        Boolean flag = getSeriesLinesVisible(series);
-        if (flag != null) {
-            return flag;
-        }
-        else {
-            return this.baseLinesVisible;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,7 +251,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #setSeriesLinesVisible(int, Boolean)
      */
     public Boolean getSeriesLinesVisible(int series) {
-        return this.seriesLinesVisible.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,8 +264,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getSeriesLinesVisible(int)
      */
     public void setSeriesLinesVisible(int series, Boolean flag) {
-        this.seriesLinesVisible.setBoolean(series, flag);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +277,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getSeriesLinesVisible(int)
      */
     public void setSeriesLinesVisible(int series, boolean visible) {
-        setSeriesLinesVisible(series, Boolean.valueOf(visible));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +288,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getBaseLinesVisible()
      */
     public boolean getBaseLinesVisible() {
-        return this.baseLinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,12 +300,10 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getBaseLinesVisible()
      */
     public void setBaseLinesVisible(boolean flag) {
-        this.baseLinesVisible = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SHAPES VISIBLE
-
     /**
      * Returns the flag used to control whether or not the shape for an item is
      * visible.
@@ -318,13 +314,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     public boolean getItemShapeVisible(int series, int item) {
-        Boolean flag = getSeriesShapesVisible(series);
-        if (flag != null) {
-            return flag;
-        }
-        else {
-            return this.baseShapesVisible;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,7 +328,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #setSeriesShapesVisible(int, Boolean)
      */
     public Boolean getSeriesShapesVisible(int series) {
-        return this.seriesShapesVisible.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,7 +341,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getSeriesShapesVisible(int)
      */
     public void setSeriesShapesVisible(int series, boolean visible) {
-        setSeriesShapesVisible(series, Boolean.valueOf(visible));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,8 +354,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getSeriesShapesVisible(int)
      */
     public void setSeriesShapesVisible(int series, Boolean flag) {
-        this.seriesShapesVisible.setBoolean(series, flag);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,7 +365,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #setBaseShapesVisible(boolean)
      */
     public boolean getBaseShapesVisible() {
-        return this.baseShapesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -388,8 +377,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getBaseShapesVisible()
      */
     public void setBaseShapesVisible(boolean flag) {
-        this.baseShapesVisible = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,7 +389,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #setDrawOutlines(boolean)
      */
     public boolean getDrawOutlines() {
-        return this.drawOutlines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,8 +405,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getDrawOutlines()
      */
     public void setDrawOutlines(boolean flag) {
-        this.drawOutlines = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -430,7 +417,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #setUseOutlinePaint(boolean)
      */
     public boolean getUseOutlinePaint() {
-        return this.useOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -443,12 +430,10 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getUseOutlinePaint()
      */
     public void setUseOutlinePaint(boolean use) {
-        this.useOutlinePaint = use;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SHAPES FILLED
-
     /**
      * Returns the flag used to control whether or not the shape for an item
      * is filled. The default implementation passes control to the
@@ -461,7 +446,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     public boolean getItemShapeFilled(int series, int item) {
-        return getSeriesShapesFilled(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -473,15 +458,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     public boolean getSeriesShapesFilled(int series) {
-
-        Boolean flag = this.seriesShapesFilled.getBoolean(series);
-        if (flag != null) {
-            return flag;
-        }
-        else {
-            return this.baseShapesFilled;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,8 +471,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getSeriesShapesFilled(int)
      */
     public void setSeriesShapesFilled(int series, Boolean filled) {
-        this.seriesShapesFilled.setBoolean(series, filled);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,8 +484,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getSeriesShapesFilled(int)
      */
     public void setSeriesShapesFilled(int series, boolean filled) {
-        // delegate
-        setSeriesShapesFilled(series, Boolean.valueOf(filled));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -520,7 +495,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #setBaseShapesFilled(boolean)
      */
     public boolean getBaseShapesFilled() {
-        return this.baseShapesFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -532,8 +507,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getBaseShapesFilled()
      */
     public void setBaseShapesFilled(boolean flag) {
-        this.baseShapesFilled = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -546,7 +520,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #setUseFillPaint(boolean)
      */
     public boolean getUseFillPaint() {
-        return this.useFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -559,8 +533,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @see #getUseFillPaint()
      */
     public void setUseFillPaint(boolean flag) {
-        this.useFillPaint = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,7 +547,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.7
      */
     public boolean getUseSeriesOffset() {
-        return this.useSeriesOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -589,8 +562,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.7
      */
     public void setUseSeriesOffset(boolean offset) {
-        this.useSeriesOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -607,7 +579,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.7
      */
     public double getItemMargin() {
-        return this.itemMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -623,11 +595,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.7
      */
     public void setItemMargin(double margin) {
-        if (margin < 0.0 || margin >= 1.0) {
-            throw new IllegalArgumentException("Requires 0.0 <= margin < 1.0.");
-        }
-        this.itemMargin = margin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -640,55 +608,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-
-        CategoryPlot cp = getPlot();
-        if (cp == null) {
-            return null;
-        }
-
-        if (isSeriesVisible(series) && isSeriesVisibleInLegend(series)) {
-            CategoryDataset dataset = cp.getDataset(datasetIndex);
-            String label = getLegendItemLabelGenerator().generateLabel(
-                    dataset, series);
-            String description = label;
-            String toolTipText = null;
-            if (getLegendItemToolTipGenerator() != null) {
-                toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                        dataset, series);
-            }
-            String urlText = null;
-            if (getLegendItemURLGenerator() != null) {
-                urlText = getLegendItemURLGenerator().generateLabel(
-                        dataset, series);
-            }
-            Shape shape = lookupLegendShape(series);
-            Paint paint = lookupSeriesPaint(series);
-            Paint fillPaint = (this.useFillPaint
-                    ? getItemFillPaint(series, 0) : paint);
-            boolean shapeOutlineVisible = this.drawOutlines;
-            Paint outlinePaint = (this.useOutlinePaint
-                    ? getItemOutlinePaint(series, 0) : paint);
-            Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-            boolean lineVisible = getItemLineVisible(series, 0);
-            boolean shapeVisible = getItemShapeVisible(series, 0);
-            LegendItem result = new LegendItem(label, description, toolTipText,
-                    urlText, shapeVisible, shape, getItemShapeFilled(series, 0),
-                    fillPaint, shapeOutlineVisible, outlinePaint, outlineStroke,
-                    lineVisible, new Line2D.Double(-7.0, 0.0, 7.0, 0.0),
-                    getItemStroke(series, 0), getItemPaint(series, 0));
-            result.setLabelFont(lookupLegendTextFont(series));
-            Paint labelPaint = lookupLegendTextPaint(series);
-            if (labelPaint != null) {
-                result.setLabelPaint(labelPaint);
-            }
-            result.setDataset(dataset);
-            result.setDatasetIndex(datasetIndex);
-            result.setSeriesKey(dataset.getRowKey(series));
-            result.setSeriesIndex(series);
-            return result;
-        }
-        return null;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -698,7 +618,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public int getPassCount() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -716,139 +636,8 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, CategoryItemRendererState state,
-            Rectangle2D dataArea, CategoryPlot plot, CategoryAxis domainAxis,
-            ValueAxis rangeAxis, CategoryDataset dataset, int row, int column,
-            int pass) {
-
-        // do nothing if item is not visible
-        if (!getItemVisible(row, column)) {
-            return;
-        }
-
-        // do nothing if both the line and shape are not visible
-        if (!getItemLineVisible(row, column)
-                && !getItemShapeVisible(row, column)) {
-            return;
-        }
-
-        // nothing is drawn for null...
-        Number v = dataset.getValue(row, column);
-        if (v == null) {
-            return;
-        }
-
-        int visibleRow = state.getVisibleSeriesIndex(row);
-        if (visibleRow < 0) {
-            return;
-        }
-        int visibleRowCount = state.getVisibleSeriesCount();
-
-        PlotOrientation orientation = plot.getOrientation();
-
-        // current data point...
-        double x1;
-        if (this.useSeriesOffset) {
-            x1 = domainAxis.getCategorySeriesMiddle(column,
-                    dataset.getColumnCount(), visibleRow, visibleRowCount,
-                    this.itemMargin, dataArea, plot.getDomainAxisEdge());
-        }
-        else {
-            x1 = domainAxis.getCategoryMiddle(column, getColumnCount(),
-                    dataArea, plot.getDomainAxisEdge());
-        }
-        double value = v.doubleValue();
-        double y1 = rangeAxis.valueToJava2D(value, dataArea,
-                plot.getRangeAxisEdge());
-
-        if (pass == 0 && getItemLineVisible(row, column)) {
-            if (column != 0) {
-                Number previousValue = dataset.getValue(row, column - 1);
-                if (previousValue != null) {
-                    // previous data point...
-                    double previous = previousValue.doubleValue();
-                    double x0;
-                    if (this.useSeriesOffset) {
-                        x0 = domainAxis.getCategorySeriesMiddle(
-                                column - 1, dataset.getColumnCount(),
-                                visibleRow, visibleRowCount,
-                                this.itemMargin, dataArea,
-                                plot.getDomainAxisEdge());
-                    }
-                    else {
-                        x0 = domainAxis.getCategoryMiddle(column - 1,
-                                getColumnCount(), dataArea,
-                                plot.getDomainAxisEdge());
-                    }
-                    double y0 = rangeAxis.valueToJava2D(previous, dataArea,
-                            plot.getRangeAxisEdge());
-
-                    Line2D line = null;
-                    if (orientation == PlotOrientation.HORIZONTAL) {
-                        line = new Line2D.Double(y0, x0, y1, x1);
-                    }
-                    else if (orientation == PlotOrientation.VERTICAL) {
-                        line = new Line2D.Double(x0, y0, x1, y1);
-                    }
-                    g2.setPaint(getItemPaint(row, column));
-                    g2.setStroke(getItemStroke(row, column));
-                    g2.draw(line);
-                }
-            }
-        }
-
-        if (pass == 1) {
-            Shape shape = getItemShape(row, column);
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, y1, x1);
-            } else if (orientation == PlotOrientation.VERTICAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, x1, y1);
-            }
-
-            if (getItemShapeVisible(row, column)) {
-                if (getItemShapeFilled(row, column)) {
-                    if (this.useFillPaint) {
-                        g2.setPaint(getItemFillPaint(row, column));
-                    } else {
-                        g2.setPaint(getItemPaint(row, column));
-                    }
-                    g2.fill(shape);
-                }
-                if (this.drawOutlines) {
-                    if (this.useOutlinePaint) {
-                        g2.setPaint(getItemOutlinePaint(row, column));
-                    } else {
-                        g2.setPaint(getItemPaint(row, column));
-                    }
-                    g2.setStroke(getItemOutlineStroke(row, column));
-                    g2.draw(shape);
-                }
-            }
-
-            // draw the item label if there is one...
-            if (isItemLabelVisible(row, column)) {
-                if (orientation == PlotOrientation.HORIZONTAL) {
-                    drawItemLabel(g2, orientation, dataset, row, column, y1,
-                            x1, (value < 0.0));
-                } else if (orientation == PlotOrientation.VERTICAL) {
-                    drawItemLabel(g2, orientation, dataset, row, column, x1,
-                            y1, (value < 0.0));
-                }
-            }
-
-            // submit the current data point as a crosshair candidate
-            int datasetIndex = plot.findDatasetIndex(dataset);
-            updateCrosshairValues(state.getCrosshairState(),
-                    dataset.getRowKey(row), dataset.getColumnKey(column),
-                    value, datasetIndex, x1, y1, orientation);
-
-            // add an item entity, if this information is being collected
-            EntityCollection entities = state.getEntityCollection();
-            if (entities != null) {
-                addItemEntity(entities, dataset, row, column, shape);
-            }
-        }
-
+    public void drawItem(Graphics2D g2, CategoryItemRendererState state, Rectangle2D dataArea, CategoryPlot plot, CategoryAxis domainAxis, ValueAxis rangeAxis, CategoryDataset dataset, int row, int column, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -860,46 +649,7 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LineAndShapeRenderer)) {
-            return false;
-        }
-
-        LineAndShapeRenderer that = (LineAndShapeRenderer) obj;
-        if (this.baseLinesVisible != that.baseLinesVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.seriesLinesVisible,
-                that.seriesLinesVisible)) {
-            return false;
-        }
-        if (this.baseShapesVisible != that.baseShapesVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.seriesShapesVisible,
-                that.seriesShapesVisible)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.seriesShapesFilled,
-                that.seriesShapesFilled)) {
-            return false;
-        }
-        if (this.baseShapesFilled != that.baseShapesFilled) {
-            return false;
-        }
-        if (this.useOutlinePaint != that.useOutlinePaint) {
-            return false;
-        }
-        if (this.useSeriesOffset != that.useSeriesOffset) {
-            return false;
-        }
-        if (this.itemMargin != that.itemMargin) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -911,14 +661,6 @@ public class LineAndShapeRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        LineAndShapeRenderer clone = (LineAndShapeRenderer) super.clone();
-        clone.seriesLinesVisible
-                = (BooleanList) this.seriesLinesVisible.clone();
-        clone.seriesShapesVisible
-                = (BooleanList) this.seriesShapesVisible.clone();
-        clone.seriesShapesFilled
-                = (BooleanList) this.seriesShapesFilled.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -46,12 +46,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.category;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.jfree.chart.util.TableOrder;
 import org.jfree.data.general.AbstractDataset;
 import org.jfree.data.general.DatasetChangeEvent;
@@ -62,19 +60,26 @@ import org.jfree.data.general.PieDataset;
  * A {@link PieDataset} implementation that obtains its data from one row or
  * column of a {@link CategoryDataset}.
  */
-public class CategoryToPieDataset extends AbstractDataset
-        implements PieDataset, DatasetChangeListener {
+public class CategoryToPieDataset extends AbstractDataset implements PieDataset, DatasetChangeListener {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 5516396319762189617L;
 
-    /** The source. */
+    /**
+     * The source.
+     */
     private CategoryDataset source;
 
-    /** The extract type. */
+    /**
+     * The extract type.
+     */
     private TableOrder extract;
 
-    /** The row or column index. */
+    /**
+     * The row or column index.
+     */
     private int index;
 
     /**
@@ -89,9 +94,7 @@ public class CategoryToPieDataset extends AbstractDataset
      *                 not permitted).
      * @param index  the row or column index.
      */
-    public CategoryToPieDataset(CategoryDataset source,
-                                TableOrder extract,
-                                int index) {
+    public CategoryToPieDataset(CategoryDataset source, TableOrder extract, int index) {
         if (extract == null) {
             throw new IllegalArgumentException("Null 'extract' argument.");
         }
@@ -111,7 +114,7 @@ public class CategoryToPieDataset extends AbstractDataset
      * @since 1.0.2
      */
     public CategoryDataset getUnderlyingDataset() {
-        return this.source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +126,7 @@ public class CategoryToPieDataset extends AbstractDataset
      * @since 1.0.2
      */
     public TableOrder getExtractType() {
-        return this.extract;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +137,7 @@ public class CategoryToPieDataset extends AbstractDataset
      * @since 1.0.2
      */
     public int getExtractIndex() {
-        return this.index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,16 +148,7 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public int getItemCount() {
-        int result = 0;
-        if (this.source != null) {
-            if (this.extract == TableOrder.BY_ROW) {
-                result = this.source.getColumnCount();
-            }
-            else if (this.extract == TableOrder.BY_COLUMN) {
-                result = this.source.getRowCount();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,19 +163,7 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public Number getValue(int item) {
-        Number result = null;
-        if (item < 0 || item >= getItemCount()) {
-            // this will include the case where the underlying dataset is null
-            throw new IndexOutOfBoundsException(
-                    "The 'item' index is out of bounds.");
-        }
-        if (this.extract == TableOrder.BY_ROW) {
-            result = this.source.getValue(this.index, item);
-        }
-        else if (this.extract == TableOrder.BY_COLUMN) {
-            result = this.source.getValue(item, this.index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,18 +179,7 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public Comparable getKey(int index) {
-        Comparable result = null;
-        if (index < 0 || index >= getItemCount()) {
-            // this includes the case where the underlying dataset is null
-            throw new IndexOutOfBoundsException("Invalid 'index': " + index);
-        }
-        if (this.extract == TableOrder.BY_ROW) {
-            result = this.source.getColumnKey(index);
-        }
-        else if (this.extract == TableOrder.BY_COLUMN) {
-            result = this.source.getRowKey(index);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,16 +192,7 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public int getIndex(Comparable key) {
-        int result = -1;
-        if (this.source != null) {
-            if (this.extract == TableOrder.BY_ROW) {
-                result = this.source.getColumnIndex(key);
-            }
-            else if (this.extract == TableOrder.BY_COLUMN) {
-                result = this.source.getRowIndex(key);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,16 +205,7 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public List<Comparable> getKeys() {
-        List<Comparable> result = new ArrayList<Comparable>();// = Collections.EMPTY_LIST;
-        if (this.source != null) {
-            if (this.extract == TableOrder.BY_ROW) {
-                result = this.source.getColumnKeys();
-            }
-            else if (this.extract == TableOrder.BY_COLUMN) {
-                result = this.source.getRowKeys();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,17 +219,7 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public Number getValue(Comparable key) {
-        Number result = null;
-        int keyIndex = getIndex(key);
-        if (keyIndex != -1) {
-            if (this.extract == TableOrder.BY_ROW) {
-                result = this.source.getValue(this.index, keyIndex);
-            }
-            else if (this.extract == TableOrder.BY_COLUMN) {
-                result = this.source.getValue(keyIndex, this.index);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,7 +231,7 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,38 +245,6 @@ public class CategoryToPieDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof PieDataset)) {
-            return false;
-        }
-        PieDataset that = (PieDataset) obj;
-        int count = getItemCount();
-        if (that.getItemCount() != count) {
-            return false;
-        }
-        for (int i = 0; i < count; i++) {
-            Comparable k1 = getKey(i);
-            Comparable k2 = that.getKey(i);
-            if (!k1.equals(k2)) {
-                return false;
-            }
-
-            Number v1 = getValue(i);
-            Number v2 = that.getValue(i);
-            if (v1 == null) {
-                if (v2 != null) {
-                    return false;
-                }
-            }
-            else {
-                if (!v1.equals(v2)) {
-                    return false;
-                }
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

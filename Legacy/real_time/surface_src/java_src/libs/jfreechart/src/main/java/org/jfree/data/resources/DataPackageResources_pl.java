@@ -40,7 +40,6 @@
  * 02-Feb-2007 : Removed author tags all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.data.resources;
 
 import java.util.ListResourceBundle;
@@ -56,15 +55,11 @@ public class DataPackageResources_pl extends ListResourceBundle {
      * @return The localised resources.
      */
     public Object[][] getContents() {
-        return CONTENTS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The resources to be localised. */
-    private static final Object[][] CONTENTS = {
-
-        {"series.default-prefix",     "Serie"},
-        {"categories.default-prefix", "Kategorie"},
-
-    };
-
+    /**
+     * The resources to be localised.
+     */
+    private static final Object[][] CONTENTS = { { "series.default-prefix", "Serie" }, { "categories.default-prefix", "Kategorie" } };
 }

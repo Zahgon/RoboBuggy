@@ -38,7 +38,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 import java.awt.Stroke;
@@ -66,7 +65,7 @@ public class StrokeList extends AbstractObjectList<Stroke> {
      * @return The object.
      */
     public Stroke getStroke(final int index) {
-        return get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +75,7 @@ public class StrokeList extends AbstractObjectList<Stroke> {
      * @param stroke  the {@link Stroke}.
      */
     public void setStroke(final int index, final Stroke stroke) {
-        set(index, stroke);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +87,7 @@ public class StrokeList extends AbstractObjectList<Stroke> {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,21 +99,7 @@ public class StrokeList extends AbstractObjectList<Stroke> {
      */
     @Override
     public boolean equals(final Object o) {
-
-        if (o == null) {
-            return false;
-        }
-
-        if (o == this) {
-            return true;
-        }
-
-        if (o instanceof StrokeList) {
-            return super.equals(o);
-        }
-
-        return false;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +109,7 @@ public class StrokeList extends AbstractObjectList<Stroke> {
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +120,6 @@ public class StrokeList extends AbstractObjectList<Stroke> {
      * @throws IOException  if there is an I/O error.
      */
     private void writeObject(final ObjectOutputStream stream) throws IOException {
-
         stream.defaultWriteObject();
         final int count = size();
         stream.writeInt(count);
@@ -144,12 +128,10 @@ public class StrokeList extends AbstractObjectList<Stroke> {
             if (stroke != null) {
                 stream.writeInt(i);
                 SerialUtils.writeStroke(stroke, stream);
-            }
-            else {
+            } else {
                 stream.writeInt(-1);
             }
         }
-
     }
 
     /**
@@ -161,7 +143,6 @@ public class StrokeList extends AbstractObjectList<Stroke> {
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
     private void readObject(final ObjectInputStream stream) throws IOException, ClassNotFoundException {
-
         stream.defaultReadObject();
         final int count = stream.readInt();
         for (int i = 0; i < count; i++) {
@@ -170,8 +151,5 @@ public class StrokeList extends AbstractObjectList<Stroke> {
                 setStroke(index, SerialUtils.readStroke(stream));
             }
         }
-
     }
-
 }
-

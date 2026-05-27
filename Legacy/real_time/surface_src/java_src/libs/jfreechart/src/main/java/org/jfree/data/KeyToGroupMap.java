@@ -42,7 +42,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data;
 
 import java.io.Serializable;
@@ -54,7 +53,6 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
 
@@ -63,16 +61,24 @@ import org.jfree.chart.util.PublicCloneable;
  */
 public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -2228169345475318082L;
 
-    /** The default group. */
+    /**
+     * The default group.
+     */
     private Comparable defaultGroup;
 
-    /** The groups. */
+    /**
+     * The groups.
+     */
     private List<Comparable> groups;
 
-    /** A mapping between keys and groups. */
+    /**
+     * A mapping between keys and groups.
+     */
     private Map<Comparable, Comparable> keyToGroupMap;
 
     /**
@@ -102,7 +108,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      * @return The number of groups in the map.
      */
     public int getGroupCount() {
-        return this.groups.size() + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,14 +119,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      * @return The groups (never <code>null</code>).
      */
     public List<Comparable> getGroups() {
-        List<Comparable> result = new ArrayList<Comparable>();
-        result.add(this.defaultGroup);
-        for (Comparable group : this.groups) {
-            if (!result.contains(group)) {
-                result.add(group);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,16 +131,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      *         the map).
      */
     public int getGroupIndex(Comparable group) {
-        int result = this.groups.indexOf(group);
-        if (result < 0) {
-            if (this.defaultGroup.equals(group)) {
-                result = 0;
-            }
-        }
-        else {
-            result = result + 1;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,15 +143,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      *         there is no mapping for the specified key).
      */
     public Comparable getGroup(Comparable key) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        Comparable result = this.defaultGroup;
-        Comparable group = this.keyToGroupMap.get(key);
-        if (group != null) {
-            result = group;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,29 +154,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      *               existing mapping).
      */
     public void mapKeyToGroup(Comparable key, Comparable group) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        Comparable currentGroup = getGroup(key);
-        if (!currentGroup.equals(this.defaultGroup)) {
-            if (!currentGroup.equals(group)) {
-                int count = getKeyCount(currentGroup);
-                if (count == 1) {
-                    this.groups.remove(currentGroup);
-                }
-            }
-        }
-        if (group == null) {
-            this.keyToGroupMap.remove(key);
-        }
-        else {
-            if (!this.groups.contains(group)) {
-                if (!this.defaultGroup.equals(group)) {
-                    this.groups.add(group);
-                }
-            }
-            this.keyToGroupMap.put(key, group);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,16 +167,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      * @return The key count.
      */
     public int getKeyCount(Comparable group) {
-        if (group == null) {
-            throw new IllegalArgumentException("Null 'group' argument.");
-        }
-        int result = 0;
-        for (Comparable g : this.keyToGroupMap.values()) {
-            if (group.equals(g)) {
-                result++;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,20 +179,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof KeyToGroupMap)) {
-            return false;
-        }
-        KeyToGroupMap that = (KeyToGroupMap) obj;
-        if (!ObjectUtils.equal(this.defaultGroup, that.defaultGroup)) {
-            return false;
-        }
-        if (!this.keyToGroupMap.equals(that.keyToGroupMap)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,12 +192,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        KeyToGroupMap result = (KeyToGroupMap) super.clone();
-        result.defaultGroup
-            = KeyToGroupMap.clone(this.defaultGroup);
-        result.groups = (List<Comparable>) KeyToGroupMap.clone(this.groups);
-        result.keyToGroupMap = KeyToGroupMap.clone(this.keyToGroupMap);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,16 +213,13 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
             if (Modifier.isPublic(m.getModifiers())) {
                 try {
                     result = (T) m.invoke(object, (Object[]) null);
-                }
-                catch (InvocationTargetException e) {
+                } catch (InvocationTargetException e) {
                     throw new RuntimeException("Could not clone object", e);
-                }
-                catch (IllegalAccessException e) {
+                } catch (IllegalAccessException e) {
                     throw new RuntimeException("Could not clone object", e);
                 }
             }
-        }
-        catch (NoSuchMethodException e) {
+        } catch (NoSuchMethodException e) {
             result = object;
         }
         return result;
@@ -304,8 +234,7 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
      *
      * @throws CloneNotSupportedException if the list could not be cloned.
      */
-    private static <T> Collection<T> clone(Collection<T> list)
-        throws CloneNotSupportedException {
+    private static <T> Collection<T> clone(Collection<T> list) throws CloneNotSupportedException {
         Collection<T> result = null;
         if (list != null) {
             try {
@@ -314,12 +243,10 @@ public class KeyToGroupMap implements Cloneable, PublicCloneable, Serializable {
                     clone.add(KeyToGroupMap.clone(aList));
                 }
                 result = clone;
-            }
-            catch (Exception e) {
+            } catch (Exception e) {
                 throw new CloneNotSupportedException("Exception.");
             }
         }
         return result;
     }
-
 }

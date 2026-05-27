@@ -17,9 +17,10 @@ public class ImuMeasurement extends BaseMessage {
 
     public static final String VERSION_ID = "imuV0.0";
 
-
     private double yaw;
+
     private double pitch;
+
     private double roll;
 
     /**
@@ -42,7 +43,7 @@ public class ImuMeasurement extends BaseMessage {
      * @return the yaw value of the {@link ImuMeasurement}
      */
     public double getYaw() {
-        return yaw;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +52,7 @@ public class ImuMeasurement extends BaseMessage {
      * @return the pitch value of the {@link ImuMeasurement}
      */
     public double getPitch() {
-        return pitch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +61,6 @@ public class ImuMeasurement extends BaseMessage {
      * @return the roll value of the {@link ImuMeasurement}
      */
     public double getRoll() {
-        return roll;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

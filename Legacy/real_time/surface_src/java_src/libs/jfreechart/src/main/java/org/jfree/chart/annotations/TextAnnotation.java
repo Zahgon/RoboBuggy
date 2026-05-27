@@ -52,7 +52,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.Color;
@@ -62,7 +61,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.ObjectUtils;
@@ -77,41 +75,64 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class TextAnnotation extends AbstractAnnotation implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7008912287533127432L;
 
-    /** The default font. */
-    public static final Font DEFAULT_FONT
-            = new Font("SansSerif", Font.PLAIN, 10);
+    /**
+     * The default font.
+     */
+    public static final Font DEFAULT_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
-    /** The default paint. */
+    /**
+     * The default paint.
+     */
     public static final Paint DEFAULT_PAINT = Color.BLACK;
 
-    /** The default text anchor. */
+    /**
+     * The default text anchor.
+     */
     public static final TextAnchor DEFAULT_TEXT_ANCHOR = TextAnchor.CENTER;
 
-    /** The default rotation anchor. */
+    /**
+     * The default rotation anchor.
+     */
     public static final TextAnchor DEFAULT_ROTATION_ANCHOR = TextAnchor.CENTER;
 
-    /** The default rotation angle. */
+    /**
+     * The default rotation angle.
+     */
     public static final double DEFAULT_ROTATION_ANGLE = 0.0;
 
-    /** The text. */
+    /**
+     * The text.
+     */
     private String text;
 
-    /** The font. */
+    /**
+     * The font.
+     */
     private Font font;
 
-    /** The paint. */
+    /**
+     * The paint.
+     */
     private transient Paint paint;
 
-    /** The text anchor. */
+    /**
+     * The text anchor.
+     */
     private TextAnchor textAnchor;
 
-    /** The rotation anchor. */
+    /**
+     * The rotation anchor.
+     */
     private TextAnchor rotationAnchor;
 
-    /** The rotation angle. */
+    /**
+     * The rotation angle.
+     */
     private double rotationAngle;
 
     /**
@@ -138,7 +159,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #setText(String)
      */
     public String getText() {
-        return this.text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,9 +170,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #getText()
      */
     public void setText(String text) {
-        ParamChecks.nullNotPermitted(text, "text");
-        this.text = text;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +181,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #setFont(Font)
      */
     public Font getFont() {
-        return this.font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,11 +193,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #getFont()
      */
     public void setFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.font = font;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +204,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,9 +216,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.paint = paint;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +227,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #setTextAnchor(TextAnchor)
      */
     public TextAnchor getTextAnchor() {
-        return this.textAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,11 +240,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #getTextAnchor()
      */
     public void setTextAnchor(TextAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.textAnchor = anchor;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +251,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #setRotationAnchor(TextAnchor)
      */
     public TextAnchor getRotationAnchor() {
-        return this.rotationAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,9 +263,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #getRotationAnchor()
      */
     public void setRotationAnchor(TextAnchor anchor) {
-        ParamChecks.nullNotPermitted(anchor, "anchor");
-        this.rotationAnchor = anchor;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,7 +274,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #setRotationAngle(double)
      */
     public double getRotationAngle() {
-        return this.rotationAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,8 +286,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @see #getRotationAngle()
      */
     public void setRotationAngle(double angle) {
-        this.rotationAngle = angle;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,37 +298,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        // now try to reject equality...
-        if (!(obj instanceof TextAnnotation)) {
-            return false;
-        }
-        TextAnnotation that = (TextAnnotation) obj;
-        if (!ObjectUtils.equal(this.text, that.getText())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.font, that.getFont())) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.getPaint())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.textAnchor, that.getTextAnchor())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rotationAnchor,
-                that.getRotationAnchor())) {
-            return false;
-        }
-        if (this.rotationAngle != that.getRotationAngle()) {
-            return false;
-        }
-
-        // seem to be the same...
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,15 +308,7 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + this.font.hashCode();
-        result = 37 * result + HashUtils.hashCodeForPaint(this.paint);
-        result = 37 * result + this.rotationAnchor.hashCode();
-        long temp = Double.doubleToLongBits(this.rotationAngle);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = 37 * result + this.text.hashCode();
-        result = 37 * result + this.textAnchor.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,10 +331,8 @@ public class TextAnnotation extends AbstractAnnotation implements Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
     }
-
 }

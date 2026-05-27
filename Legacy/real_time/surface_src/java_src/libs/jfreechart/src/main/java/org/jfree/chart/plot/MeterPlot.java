@@ -85,7 +85,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -113,7 +112,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.ui.TextAnchor;
@@ -135,89 +133,140 @@ import org.jfree.data.general.ValueDataset;
  */
 public class MeterPlot extends Plot implements Serializable, Cloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2987472457734470962L;
 
-    /** The default background paint. */
+    /**
+     * The default background paint.
+     */
     static final Paint DEFAULT_DIAL_BACKGROUND_PAINT = Color.BLACK;
 
-    /** The default needle paint. */
+    /**
+     * The default needle paint.
+     */
     static final Paint DEFAULT_NEEDLE_PAINT = Color.GREEN;
 
-    /** The default value font. */
+    /**
+     * The default value font.
+     */
     static final Font DEFAULT_VALUE_FONT = new Font("SansSerif", Font.BOLD, 12);
 
-    /** The default value paint. */
+    /**
+     * The default value paint.
+     */
     static final Paint DEFAULT_VALUE_PAINT = Color.YELLOW;
 
-    /** The default meter angle. */
+    /**
+     * The default meter angle.
+     */
     public static final int DEFAULT_METER_ANGLE = 270;
 
-    /** The default border size. */
+    /**
+     * The default border size.
+     */
     public static final float DEFAULT_BORDER_SIZE = 3f;
 
-    /** The default circle size. */
+    /**
+     * The default circle size.
+     */
     public static final float DEFAULT_CIRCLE_SIZE = 10f;
 
-    /** The default label font. */
-    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif",
-            Font.BOLD, 10);
+    /**
+     * The default label font.
+     */
+    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif", Font.BOLD, 10);
 
-    /** The dataset (contains a single value). */
+    /**
+     * The dataset (contains a single value).
+     */
     private ValueDataset dataset;
 
-    /** The dial shape (background shape). */
+    /**
+     * The dial shape (background shape).
+     */
     private DialShape shape;
 
-    /** The dial extent (measured in degrees). */
+    /**
+     * The dial extent (measured in degrees).
+     */
     private int meterAngle;
 
-    /** The overall range of data values on the dial. */
+    /**
+     * The overall range of data values on the dial.
+     */
     private Range range;
 
-    /** The tick size. */
+    /**
+     * The tick size.
+     */
     private double tickSize;
 
-    /** The paint used to draw the ticks. */
+    /**
+     * The paint used to draw the ticks.
+     */
     private transient Paint tickPaint;
 
-    /** The units displayed on the dial. */
+    /**
+     * The units displayed on the dial.
+     */
     private String units;
 
-    /** The font for the value displayed in the center of the dial. */
+    /**
+     * The font for the value displayed in the center of the dial.
+     */
     private Font valueFont;
 
-    /** The paint for the value displayed in the center of the dial. */
+    /**
+     * The paint for the value displayed in the center of the dial.
+     */
     private transient Paint valuePaint;
 
-    /** A flag that controls whether or not the border is drawn. */
+    /**
+     * A flag that controls whether or not the border is drawn.
+     */
     private boolean drawBorder;
 
-    /** The outline paint. */
+    /**
+     * The outline paint.
+     */
     private transient Paint dialOutlinePaint;
 
-    /** The paint for the dial background. */
+    /**
+     * The paint for the dial background.
+     */
     private transient Paint dialBackgroundPaint;
 
-    /** The paint for the needle. */
+    /**
+     * The paint for the needle.
+     */
     private transient Paint needlePaint;
 
-    /** A flag that controls whether or not the tick labels are visible. */
+    /**
+     * A flag that controls whether or not the tick labels are visible.
+     */
     private boolean tickLabelsVisible;
 
-    /** The tick label font. */
+    /**
+     * The tick label font.
+     */
     private Font tickLabelFont;
 
-    /** The tick label paint. */
+    /**
+     * The tick label paint.
+     */
     private transient Paint tickLabelPaint;
 
-    /** The tick label format. */
+    /**
+     * The tick label format.
+     */
     private NumberFormat tickLabelFormat;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
     /**
      * A (possibly empty) list of the {@link MeterInterval}s to be highlighted
@@ -266,7 +315,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setDialShape(DialShape)
      */
     public DialShape getDialShape() {
-        return this.shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,9 +327,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getDialShape()
      */
     public void setDialShape(DialShape shape) {
-        ParamChecks.nullNotPermitted(shape, "shape");
-        this.shape = shape;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,7 +339,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setMeterAngle(int)
      */
     public int getMeterAngle() {
-        return this.meterAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,12 +351,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getMeterAngle()
      */
     public void setMeterAngle(int angle) {
-        if (angle < 1 || angle > 360) {
-            throw new IllegalArgumentException("Invalid 'angle' (" + angle
-                    + ")");
-        }
-        this.meterAngle = angle;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,7 +362,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setRange(Range)
      */
     public Range getRange() {
-        return this.range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,13 +375,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getRange()
      */
     public void setRange(Range range) {
-        ParamChecks.nullNotPermitted(range, "range");
-        if (!(range.getLength() > 0.0)) {
-            throw new IllegalArgumentException(
-                    "Range length must be positive.");
-        }
-        this.range = range;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,7 +386,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setTickSize(double)
      */
     public double getTickSize() {
-        return this.tickSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -362,11 +398,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getTickSize()
      */
     public void setTickSize(double size) {
-        if (size <= 0) {
-            throw new IllegalArgumentException("Requires 'size' > 0.");
-        }
-        this.tickSize = size;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -378,7 +410,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setTickPaint(Paint)
      */
     public Paint getTickPaint() {
-        return this.tickPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,9 +422,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getTickPaint()
      */
     public void setTickPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.tickPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -403,7 +433,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setUnits(String)
      */
     public String getUnits() {
-        return this.units;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -415,8 +445,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getUnits()
      */
     public void setUnits(String units) {
-        this.units = units;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -427,7 +456,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setNeedlePaint(Paint)
      */
     public Paint getNeedlePaint() {
-        return this.needlePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -439,9 +468,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getNeedlePaint()
      */
     public void setNeedlePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.needlePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -452,7 +479,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setTickLabelsVisible(boolean)
      */
     public boolean getTickLabelsVisible() {
-        return this.tickLabelsVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,10 +491,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getTickLabelsVisible()
      */
     public void setTickLabelsVisible(boolean visible) {
-        if (this.tickLabelsVisible != visible) {
-            this.tickLabelsVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,7 +502,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setTickLabelFont(Font)
      */
     public Font getTickLabelFont() {
-        return this.tickLabelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,9 +514,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getTickLabelFont()
      */
     public void setTickLabelFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.tickLabelFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -503,7 +525,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setTickLabelPaint(Paint)
      */
     public Paint getTickLabelPaint() {
-        return this.tickLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,9 +537,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getTickLabelPaint()
      */
     public void setTickLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.tickLabelPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,7 +548,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setTickLabelFormat(NumberFormat)
      */
     public NumberFormat getTickLabelFormat() {
-        return this.tickLabelFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -540,9 +560,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getTickLabelFormat()
      */
     public void setTickLabelFormat(NumberFormat format) {
-        ParamChecks.nullNotPermitted(format, "format");
-        this.tickLabelFormat = format;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -553,7 +571,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setValueFont(Font)
      */
     public Font getValueFont() {
-        return this.valueFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -565,9 +583,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getValueFont()
      */
     public void setValueFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.valueFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -578,7 +594,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setValuePaint(Paint)
      */
     public Paint getValuePaint() {
-        return this.valuePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -590,9 +606,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getValuePaint()
      */
     public void setValuePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.valuePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -603,7 +617,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setDialBackgroundPaint(Paint)
      */
     public Paint getDialBackgroundPaint() {
-        return this.dialBackgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -615,8 +629,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getDialBackgroundPaint()
      */
     public void setDialBackgroundPaint(Paint paint) {
-        this.dialBackgroundPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -628,7 +641,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setDrawBorder(boolean)
      */
     public boolean getDrawBorder() {
-        return this.drawBorder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -641,9 +654,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getDrawBorder()
      */
     public void setDrawBorder(boolean draw) {
-        // TODO: fix output when this flag is set to true
-        this.drawBorder = draw;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -654,7 +665,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setDialOutlinePaint(Paint)
      */
     public Paint getDialOutlinePaint() {
-        return this.dialOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,8 +677,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getDialOutlinePaint()
      */
     public void setDialOutlinePaint(Paint paint) {
-        this.dialOutlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -678,7 +688,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #setDataset(ValueDataset)
      */
     public ValueDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -690,24 +700,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #getDataset()
      */
     public void setDataset(ValueDataset dataset) {
-
-        // if there is an existing dataset, remove the plot from the list of
-        // change listeners...
-        ValueDataset existing = this.dataset;
-        if (existing != null) {
-            existing.removeChangeListener(this);
-        }
-
-        // set the new dataset, and register the chart as a change listener...
-        this.dataset = dataset;
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self...
-        DatasetChangeEvent event = new DatasetChangeEvent(this, dataset);
-        datasetChanged(event);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -718,7 +711,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #addInterval(MeterInterval)
      */
     public List<MeterInterval> getIntervals() {
-        return Collections.unmodifiableList(this.intervals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -731,9 +724,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #clearIntervals()
      */
     public void addInterval(MeterInterval interval) {
-        ParamChecks.nullNotPermitted(interval, "interval");
-        this.intervals.add(interval);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -743,8 +734,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @see #addInterval(MeterInterval)
      */
     public void clearIntervals() {
-        this.intervals.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -754,19 +744,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        for (MeterInterval mi : this.intervals) {
-            Paint color = mi.getBackgroundPaint();
-            if (color == null) {
-                color = mi.getOutlinePaint();
-            }
-            LegendItem item = new LegendItem(mi.getLabel(), mi.getLabel(),
-                    null, null, new Rectangle2D.Double(-4.0, -4.0, 8.0, 8.0),
-                    color);
-            item.setDataset(getDataset());
-            result.add(item);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -780,130 +758,8 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param info  collects info about the drawing.
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, 
-            PlotState parentState, PlotRenderingInfo info) {
-
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust for insets...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        area.setRect(area.getX() + 4, area.getY() + 4, area.getWidth() - 8,
-                area.getHeight() - 8);
-
-        // FIXME : the 'drawBorder' flag is unnecessary, because the background
-        // will be drawn by painters...if they are null, nothing is drawn
-        if (this.drawBorder) {
-            drawBackground(g2, area);
-        }
-
-        // adjust the plot area by the interior spacing value
-        double gapHorizontal = (2 * DEFAULT_BORDER_SIZE);
-        double gapVertical = (2 * DEFAULT_BORDER_SIZE);
-        double meterX = area.getX() + gapHorizontal / 2;
-        double meterY = area.getY() + gapVertical / 2;
-        double meterW = area.getWidth() - gapHorizontal;
-        double meterH = area.getHeight() - gapVertical
-                + ((this.meterAngle <= 180) && (this.shape != DialShape.CIRCLE)
-                ? area.getHeight() / 1.25 : 0);
-
-        double min = Math.min(meterW, meterH) / 2;
-        meterX = (meterX + meterX + meterW) / 2 - min;
-        meterY = (meterY + meterY + meterH) / 2 - min;
-        meterW = 2 * min;
-        meterH = 2 * min;
-
-        Rectangle2D meterArea = new Rectangle2D.Double(meterX, meterY, meterW,
-                meterH);
-
-        Rectangle2D.Double originalArea = new Rectangle2D.Double(
-                meterArea.getX() - 4, meterArea.getY() - 4,
-                meterArea.getWidth() + 8, meterArea.getHeight() + 8);
-
-        double meterMiddleX = meterArea.getCenterX();
-        double meterMiddleY = meterArea.getCenterY();
-
-        // plot the data (unless the dataset is null)...
-        ValueDataset data = getDataset();
-        if (data != null) {
-            double dataMin = this.range.getLowerBound();
-            double dataMax = this.range.getUpperBound();
-
-            Shape savedClip = g2.getClip();
-            g2.clip(originalArea);
-            Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                    getForegroundAlpha()));
-
-            if (this.dialBackgroundPaint != null) {
-                fillArc(g2, originalArea, dataMin, dataMax,
-                        this.dialBackgroundPaint, true);
-            }
-            drawTicks(g2, meterArea, dataMin, dataMax);
-            drawArcForInterval(g2, meterArea, new MeterInterval("", this.range,
-                    this.dialOutlinePaint, new BasicStroke(1.0f), null));
-
-            for (MeterInterval interval : this.intervals) {
-                drawArcForInterval(g2, meterArea, interval);
-            }
-
-            Number n = data.getValue();
-            if (n != null) {
-                double value = n.doubleValue();
-                drawValueLabel(g2, meterArea);
-
-                if (this.range.contains(value)) {
-                    g2.setPaint(this.needlePaint);
-                    g2.setStroke(new BasicStroke(2.0f));
-
-                    double radius = (meterArea.getWidth() / 2)
-                                    + DEFAULT_BORDER_SIZE + 15;
-                    double valueAngle = valueToAngle(value);
-                    double valueP1 = meterMiddleX
-                            + (radius * Math.cos(Math.PI * (valueAngle / 180)));
-                    double valueP2 = meterMiddleY
-                            - (radius * Math.sin(Math.PI * (valueAngle / 180)));
-
-                    Polygon arrow = new Polygon();
-                    if ((valueAngle > 135 && valueAngle < 225)
-                        || (valueAngle < 45 && valueAngle > -45)) {
-
-                        double valueP3 = (meterMiddleY
-                                - DEFAULT_CIRCLE_SIZE / 4);
-                        double valueP4 = (meterMiddleY
-                                + DEFAULT_CIRCLE_SIZE / 4);
-                        arrow.addPoint((int) meterMiddleX, (int) valueP3);
-                        arrow.addPoint((int) meterMiddleX, (int) valueP4);
-
-                    }
-                    else {
-                        arrow.addPoint((int) (meterMiddleX
-                                - DEFAULT_CIRCLE_SIZE / 4), (int) meterMiddleY);
-                        arrow.addPoint((int) (meterMiddleX
-                                + DEFAULT_CIRCLE_SIZE / 4), (int) meterMiddleY);
-                    }
-                    arrow.addPoint((int) valueP1, (int) valueP2);
-                    g2.fill(arrow);
-
-                    Ellipse2D circle = new Ellipse2D.Double(meterMiddleX
-                            - DEFAULT_CIRCLE_SIZE / 2, meterMiddleY
-                            - DEFAULT_CIRCLE_SIZE / 2, DEFAULT_CIRCLE_SIZE,
-                            DEFAULT_CIRCLE_SIZE);
-                    g2.fill(circle);
-                }
-            }
-
-            g2.setClip(savedClip);
-            g2.setComposite(originalComposite);
-
-        }
-        if (this.drawBorder) {
-            drawOutline(g2, area);
-        }
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -913,26 +769,8 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param meterArea  the drawing area.
      * @param interval  the interval.
      */
-    protected void drawArcForInterval(Graphics2D g2, Rectangle2D meterArea,
-                                      MeterInterval interval) {
-
-        double minValue = interval.getRange().getLowerBound();
-        double maxValue = interval.getRange().getUpperBound();
-        Paint outlinePaint = interval.getOutlinePaint();
-        Stroke outlineStroke = interval.getOutlineStroke();
-        Paint backgroundPaint = interval.getBackgroundPaint();
-
-        if (backgroundPaint != null) {
-            fillArc(g2, meterArea, minValue, maxValue, backgroundPaint, false);
-        }
-        if (outlinePaint != null) {
-            if (outlineStroke != null) {
-                drawArc(g2, meterArea, minValue, maxValue, outlinePaint,
-                        outlineStroke);
-            }
-            drawTick(g2, meterArea, minValue, true);
-            drawTick(g2, meterArea, maxValue, true);
-        }
+    protected void drawArcForInterval(Graphics2D g2, Rectangle2D meterArea, MeterInterval interval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -945,28 +783,8 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param paint  the paint.
      * @param stroke  the stroke.
      */
-    protected void drawArc(Graphics2D g2, Rectangle2D area, double minValue,
-                           double maxValue, Paint paint, Stroke stroke) {
-
-        double startAngle = valueToAngle(maxValue);
-        double endAngle = valueToAngle(minValue);
-        double extent = endAngle - startAngle;
-
-        double x = area.getX();
-        double y = area.getY();
-        double w = area.getWidth();
-        double h = area.getHeight();
-        g2.setPaint(paint);
-        g2.setStroke(stroke);
-
-        if (paint != null && stroke != null) {
-            Arc2D.Double arc = new Arc2D.Double(x, y, w, h, startAngle,
-                    extent, Arc2D.OPEN);
-            g2.setPaint(paint);
-            g2.setStroke(stroke);
-            g2.draw(arc);
-        }
-
+    protected void drawArc(Graphics2D g2, Rectangle2D area, double minValue, double maxValue, Paint paint, Stroke stroke) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -980,39 +798,8 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param dial  a flag that indicates whether the arc represents the whole
      *              dial.
      */
-    protected void fillArc(Graphics2D g2, Rectangle2D area, double minValue, 
-            double maxValue, Paint paint, boolean dial) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        double startAngle = valueToAngle(maxValue);
-        double endAngle = valueToAngle(minValue);
-        double extent = endAngle - startAngle;
-
-        double x = area.getX();
-        double y = area.getY();
-        double w = area.getWidth();
-        double h = area.getHeight();
-        int joinType;
-        if (this.shape == DialShape.PIE) {
-            joinType = Arc2D.PIE;
-        } else if (this.shape == DialShape.CHORD) {
-            if (dial && this.meterAngle > 180) {
-                joinType = Arc2D.CHORD;
-            } else {
-                joinType = Arc2D.PIE;
-            }
-        } else if (this.shape == DialShape.CIRCLE) {
-            joinType = Arc2D.PIE;
-            if (dial) {
-                extent = 360;
-            }
-        } else {
-            throw new IllegalStateException("DialShape not recognised.");
-        }
-
-        g2.setPaint(paint);
-        Arc2D.Double arc = new Arc2D.Double(x, y, w, h, startAngle, extent,
-                joinType);
-        g2.fill(arc);
+    protected void fillArc(Graphics2D g2, Rectangle2D area, double minValue, double maxValue, Paint paint, boolean dial) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1023,9 +810,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @return The angle on the dial.
      */
     public double valueToAngle(double value) {
-        value = value - this.range.getLowerBound();
-        double baseAngle = 180 + ((this.meterAngle - 180) / 2);
-        return baseAngle - ((value / this.range.getLength()) * this.meterAngle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1036,11 +821,8 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param minValue  the minimum value.
      * @param maxValue  the maximum value.
      */
-    protected void drawTicks(Graphics2D g2, Rectangle2D meterArea,
-                             double minValue, double maxValue) {
-        for (double v = minValue; v <= maxValue; v += this.tickSize) {
-            drawTick(g2, meterArea, v);
-        }
+    protected void drawTicks(Graphics2D g2, Rectangle2D meterArea, double minValue, double maxValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1050,9 +832,8 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param meterArea  the meter area.
      * @param value  the value.
      */
-    protected void drawTick(Graphics2D g2, Rectangle2D meterArea,
-            double value) {
-        drawTick(g2, meterArea, value, false);
+    protected void drawTick(Graphics2D g2, Rectangle2D meterArea, double value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1063,64 +844,8 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param value  the tick value.
      * @param label  a flag that controls whether or not a value label is drawn.
      */
-    protected void drawTick(Graphics2D g2, Rectangle2D meterArea,
-                            double value, boolean label) {
-
-        double valueAngle = valueToAngle(value);
-
-        double meterMiddleX = meterArea.getCenterX();
-        double meterMiddleY = meterArea.getCenterY();
-
-        g2.setPaint(this.tickPaint);
-        g2.setStroke(new BasicStroke(2.0f));
-
-        double valueP2X;
-        double valueP2Y;
-
-        double radius = (meterArea.getWidth() / 2) + DEFAULT_BORDER_SIZE;
-        double radius1 = radius - 15;
-
-        double valueP1X = meterMiddleX
-                + (radius * Math.cos(Math.PI * (valueAngle / 180)));
-        double valueP1Y = meterMiddleY
-                - (radius * Math.sin(Math.PI * (valueAngle / 180)));
-
-        valueP2X = meterMiddleX
-                + (radius1 * Math.cos(Math.PI * (valueAngle / 180)));
-        valueP2Y = meterMiddleY
-                - (radius1 * Math.sin(Math.PI * (valueAngle / 180)));
-
-        Line2D.Double line = new Line2D.Double(valueP1X, valueP1Y, valueP2X,
-                valueP2Y);
-        g2.draw(line);
-
-        if (this.tickLabelsVisible && label) {
-
-            String tickLabel =  this.tickLabelFormat.format(value);
-            g2.setFont(this.tickLabelFont);
-            g2.setPaint(this.tickLabelPaint);
-
-            FontMetrics fm = g2.getFontMetrics();
-            Rectangle2D tickLabelBounds
-                = TextUtilities.getTextBounds(tickLabel, g2, fm);
-
-            double x = valueP2X;
-            double y = valueP2Y;
-            if (valueAngle == 90 || valueAngle == 270) {
-                x = x - tickLabelBounds.getWidth() / 2;
-            }
-            else if (valueAngle < 90 || valueAngle > 270) {
-                x = x - tickLabelBounds.getWidth();
-            }
-            if ((valueAngle > 135 && valueAngle < 225)
-                    || valueAngle > 315 || valueAngle < 45) {
-                y = y - tickLabelBounds.getHeight() / 2;
-            }
-            else {
-                y = y + tickLabelBounds.getHeight() / 2;
-            }
-            g2.drawString(tickLabel, (float) x, (float) y);
-        }
+    protected void drawTick(Graphics2D g2, Rectangle2D meterArea, double value, boolean label) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1130,20 +855,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @param area  the plot area.
      */
     protected void drawValueLabel(Graphics2D g2, Rectangle2D area) {
-        g2.setFont(this.valueFont);
-        g2.setPaint(this.valuePaint);
-        String valueStr = "No value";
-        if (this.dataset != null) {
-            Number n = this.dataset.getValue();
-            if (n != null) {
-                valueStr = this.tickLabelFormat.format(n.doubleValue()) + " "
-                         + this.units;
-            }
-        }
-        float x = (float) area.getCenterX();
-        float y = (float) area.getCenterY() + DEFAULT_CIRCLE_SIZE;
-        TextUtilities.drawAlignedString(valueStr, g2, x, y,
-                TextAnchor.TOP_CENTER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1153,7 +865,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      */
     @Override
     public String getPlotType() {
-        return localizationResources.getString("Meter_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1165,7 +877,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      */
     @Override
     public void zoom(double percent) {
-        // intentionally blank
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1178,71 +890,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MeterPlot)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        MeterPlot that = (MeterPlot) obj;
-        if (!ObjectUtils.equal(this.units, that.units)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.range, that.range)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.intervals, that.intervals)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.dialOutlinePaint,
-                that.dialOutlinePaint)) {
-            return false;
-        }
-        if (this.shape != that.shape) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.dialBackgroundPaint,
-                that.dialBackgroundPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.needlePaint, that.needlePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.valueFont, that.valueFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.valuePaint, that.valuePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.tickPaint, that.tickPaint)) {
-            return false;
-        }
-        if (this.tickSize != that.tickSize) {
-            return false;
-        }
-        if (this.tickLabelsVisible != that.tickLabelsVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.tickLabelFont, that.tickLabelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.tickLabelPaint, that.tickLabelPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.tickLabelFormat,
-                that.tickLabelFormat)) {
-            return false;
-        }
-        if (this.drawBorder != that.drawBorder) {
-            return false;
-        }
-        if (this.meterAngle != that.meterAngle) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1270,8 +918,7 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.dialBackgroundPaint = SerialUtils.readPaint(stream);
         this.dialOutlinePaint = SerialUtils.readPaint(stream);
@@ -1296,14 +943,6 @@ public class MeterPlot extends Plot implements Serializable, Cloneable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        MeterPlot clone = (MeterPlot) super.clone();
-        clone.tickLabelFormat = (NumberFormat) this.tickLabelFormat.clone();
-        // the following relies on the fact that the intervals are immutable
-        clone.intervals = new java.util.ArrayList<MeterInterval>(this.intervals);
-        if (clone.dataset != null) {
-            clone.dataset.addChangeListener(clone);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

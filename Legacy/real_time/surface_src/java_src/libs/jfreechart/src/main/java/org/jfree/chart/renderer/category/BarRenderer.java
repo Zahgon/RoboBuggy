@@ -92,7 +92,6 @@
  * 15-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import java.awt.BasicStroke;
@@ -109,7 +108,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.axis.ValueAxis;
@@ -140,13 +138,16 @@ import org.jfree.data.category.CategoryDataset;
  * <img src="../../../../../images/BarRendererSample.png"
  * alt="BarRendererSample.png">
  */
-public class BarRenderer extends AbstractCategoryItemRenderer
-        implements Cloneable, PublicCloneable, Serializable {
+public class BarRenderer extends AbstractCategoryItemRenderer implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 6000649414965887481L;
 
-    /** The default item margin percentage. */
+    /**
+     * The default item margin percentage.
+     */
     public static final double DEFAULT_ITEM_MARGIN = 0.20;
 
     /**
@@ -170,7 +171,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public static BarPainter getDefaultBarPainter() {
-        return BarRenderer.defaultBarPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,10 +182,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public static void setDefaultBarPainter(BarPainter painter) {
-        if (painter == null) {
-            throw new IllegalArgumentException("Null 'painter' argument.");
-        }
-        BarRenderer.defaultBarPainter = painter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +200,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.13
      */
     public static boolean getDefaultShadowsVisible() {
-        return BarRenderer.defaultShadowsVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,19 +213,27 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.13
      */
     public static void setDefaultShadowsVisible(boolean visible) {
-        BarRenderer.defaultShadowsVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The margin between items (bars) within a category. */
+    /**
+     * The margin between items (bars) within a category.
+     */
     private double itemMargin;
 
-    /** A flag that controls whether or not bar outlines are drawn. */
+    /**
+     * A flag that controls whether or not bar outlines are drawn.
+     */
     private boolean drawBarOutline;
 
-    /** The maximum bar width as a percentage of the available space. */
+    /**
+     * The maximum bar width as a percentage of the available space.
+     */
     private double maximumBarWidth;
 
-    /** The minimum bar length (in Java2D units). */
+    /**
+     * The minimum bar length (in Java2D units).
+     */
     private double minimumBarLength;
 
     /**
@@ -248,15 +254,21 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      */
     private ItemLabelPosition negativeItemLabelPositionFallback;
 
-    /** The upper clip (axis) value for the axis. */
+    /**
+     * The upper clip (axis) value for the axis.
+     */
     private double upperClip;
-    // TODO:  this needs to move into the renderer state
 
-    /** The lower clip (axis) value for the axis. */
+    // TODO:  this needs to move into the renderer state
+    /**
+     * The lower clip (axis) value for the axis.
+     */
     private double lowerClip;
-    // TODO:  this needs to move into the renderer state
 
-    /** The base value for the bars (defaults to 0.0). */
+    // TODO:  this needs to move into the renderer state
+    /**
+     * The base value for the bars (defaults to 0.0).
+     */
     private double base;
 
     /**
@@ -310,7 +322,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
         this.itemMargin = DEFAULT_ITEM_MARGIN;
         this.drawBarOutline = false;
         this.maximumBarWidth = 1.0;
-            // 100 percent, so it will not apply unless changed
+        // 100 percent, so it will not apply unless changed
         this.positiveItemLabelPositionFallback = null;
         this.negativeItemLabelPositionFallback = null;
         this.gradientPaintTransformer = new StandardGradientPaintTransformer();
@@ -332,7 +344,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setBase(double)
      */
     public double getBase() {
-        return this.base;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,8 +356,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #getBase()
      */
     public void setBase(double base) {
-        this.base = base;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -357,7 +368,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setItemMargin(double)
      */
     public double getItemMargin() {
-        return this.itemMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,8 +382,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #getItemMargin()
      */
     public void setItemMargin(double percent) {
-        this.itemMargin = percent;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,7 +393,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setDrawBarOutline(boolean)
      */
     public boolean isDrawBarOutline() {
-        return this.drawBarOutline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -395,8 +405,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #isDrawBarOutline()
      */
     public void setDrawBarOutline(boolean draw) {
-        this.drawBarOutline = draw;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,7 +417,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setMaximumBarWidth(double)
      */
     public double getMaximumBarWidth() {
-        return this.maximumBarWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -421,8 +430,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #getMaximumBarWidth()
      */
     public void setMaximumBarWidth(double percent) {
-        this.maximumBarWidth = percent;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,7 +442,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setMinimumBarLength(double)
      */
     public double getMinimumBarLength() {
-        return this.minimumBarLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -452,11 +460,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #getMinimumBarLength()
      */
     public void setMinimumBarLength(double min) {
-        if (min < 0.0) {
-            throw new IllegalArgumentException("Requires 'min' >= 0.0");
-        }
-        this.minimumBarLength = min;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -468,7 +472,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setGradientPaintTransformer(GradientPaintTransformer)
      */
     public GradientPaintTransformer getGradientPaintTransformer() {
-        return this.gradientPaintTransformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,10 +483,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *
      * @see #getGradientPaintTransformer()
      */
-    public void setGradientPaintTransformer(
-            GradientPaintTransformer transformer) {
-        this.gradientPaintTransformer = transformer;
-        fireChangeEvent();
+    public void setGradientPaintTransformer(GradientPaintTransformer transformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,7 +496,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setPositiveItemLabelPositionFallback(ItemLabelPosition)
      */
     public ItemLabelPosition getPositiveItemLabelPositionFallback() {
-        return this.positiveItemLabelPositionFallback;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -506,10 +508,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *
      * @see #getPositiveItemLabelPositionFallback()
      */
-    public void setPositiveItemLabelPositionFallback(
-            ItemLabelPosition position) {
-        this.positiveItemLabelPositionFallback = position;
-        fireChangeEvent();
+    public void setPositiveItemLabelPositionFallback(ItemLabelPosition position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -521,7 +521,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setPositiveItemLabelPositionFallback(ItemLabelPosition)
      */
     public ItemLabelPosition getNegativeItemLabelPositionFallback() {
-        return this.negativeItemLabelPositionFallback;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -533,10 +533,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *
      * @see #getNegativeItemLabelPositionFallback()
      */
-    public void setNegativeItemLabelPositionFallback(
-            ItemLabelPosition position) {
-        this.negativeItemLabelPositionFallback = position;
-        fireChangeEvent();
+    public void setNegativeItemLabelPositionFallback(ItemLabelPosition position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -552,7 +550,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #setIncludeBaseInRange(boolean)
      */
     public boolean getIncludeBaseInRange() {
-        return this.includeBaseInRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -568,10 +566,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @see #getIncludeBaseInRange()
      */
     public void setIncludeBaseInRange(boolean include) {
-        if (this.includeBaseInRange != include) {
-            this.includeBaseInRange = include;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -584,7 +579,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public BarPainter getBarPainter() {
-        return this.barPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,11 +593,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public void setBarPainter(BarPainter painter) {
-        if (painter == null) {
-            throw new IllegalArgumentException("Null 'painter' argument.");
-        }
-        this.barPainter = painter;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -614,7 +605,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public boolean getShadowsVisible() {
-        return this.shadowsVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -626,8 +617,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public void setShadowVisible(boolean visible) {
-        this.shadowsVisible = visible;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -640,7 +630,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public Paint getShadowPaint() {
-        return this.shadowPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -654,11 +644,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public void setShadowPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.shadowPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -669,7 +655,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public double getShadowXOffset() {
-        return this.shadowXOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -681,8 +667,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public void setShadowXOffset(double offset) {
-        this.shadowXOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -693,7 +678,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public double getShadowYOffset() {
-        return this.shadowYOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -705,8 +690,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @since 1.0.11
      */
     public void setShadowYOffset(double offset) {
-        this.shadowYOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -716,8 +700,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @return The value.
      */
     public double getLowerClip() {
-        // TODO:  this attribute should be transferred to the renderer state.
-        return this.lowerClip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -727,8 +710,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @return The value.
      */
     public double getUpperClip() {
-        // TODO:  this attribute should be transferred to the renderer state.
-        return this.upperClip;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -745,25 +727,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @return The renderer state.
      */
     @Override
-    public CategoryItemRendererState initialise(Graphics2D g2,
-                                                Rectangle2D dataArea,
-                                                CategoryPlot plot,
-                                                int rendererIndex,
-                                                PlotRenderingInfo info) {
-
-        CategoryItemRendererState state = super.initialise(g2, dataArea, plot,
-                rendererIndex, info);
-
-        // get the clipping values...
-        ValueAxis rangeAxis = plot.getRangeAxisForDataset(rendererIndex);
-        this.lowerClip = rangeAxis.getRange().getLowerBound();
-        this.upperClip = rangeAxis.getRange().getUpperBound();
-
-        // calculate the bar width
-        calculateBarWidth(plot, dataArea, rendererIndex, state);
-
-        return state;
-
+    public CategoryItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, CategoryPlot plot, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -774,44 +739,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @param rendererIndex  the renderer index.
      * @param state  the renderer state.
      */
-    protected void calculateBarWidth(CategoryPlot plot,
-                                     Rectangle2D dataArea,
-                                     int rendererIndex,
-                                     CategoryItemRendererState state) {
-
-        CategoryAxis domainAxis = getDomainAxis(plot, rendererIndex);
-        CategoryDataset dataset = plot.getDataset(rendererIndex);
-        if (dataset != null) {
-            int columns = dataset.getColumnCount();
-            int rows = state.getVisibleSeriesCount() >= 0
-                    ? state.getVisibleSeriesCount() : dataset.getRowCount();
-            double space = 0.0;
-            PlotOrientation orientation = plot.getOrientation();
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                space = dataArea.getHeight();
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                space = dataArea.getWidth();
-            }
-            double maxWidth = space * getMaximumBarWidth();
-            double categoryMargin = 0.0;
-            double currentItemMargin = 0.0;
-            if (columns > 1) {
-                categoryMargin = domainAxis.getCategoryMargin();
-            }
-            if (rows > 1) {
-                currentItemMargin = getItemMargin();
-            }
-            double used = space * (1 - domainAxis.getLowerMargin()
-                                     - domainAxis.getUpperMargin()
-                                     - categoryMargin - currentItemMargin);
-            if ((rows * columns) > 0) {
-                state.setBarWidth(Math.min(used / (rows * columns), maxWidth));
-            }
-            else {
-                state.setBarWidth(Math.min(used, maxWidth));
-            }
-        }
+    protected void calculateBarWidth(CategoryPlot plot, Rectangle2D dataArea, int rendererIndex, CategoryItemRendererState state) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -829,40 +758,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *
      * @return The coordinate.
      */
-    protected double calculateBarW0(CategoryPlot plot,
-                                    PlotOrientation orientation,
-                                    Rectangle2D dataArea,
-                                    CategoryAxis domainAxis,
-                                    CategoryItemRendererState state,
-                                    int row,
-                                    int column) {
-        // calculate bar width...
-        double space;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            space = dataArea.getHeight();
-        }
-        else {
-            space = dataArea.getWidth();
-        }
-        double barW0 = domainAxis.getCategoryStart(column, getColumnCount(),
-                dataArea, plot.getDomainAxisEdge());
-        int seriesCount = state.getVisibleSeriesCount() >= 0
-                ? state.getVisibleSeriesCount() : getRowCount();
-        int categoryCount = getColumnCount();
-        if (seriesCount > 1) {
-            double seriesGap = space * getItemMargin()
-                               / (categoryCount * (seriesCount - 1));
-            double seriesW = calculateSeriesWidth(space, domainAxis,
-                    categoryCount, seriesCount);
-            barW0 = barW0 + row * (seriesW + seriesGap)
-                          + (seriesW / 2.0) - (state.getBarWidth() / 2.0);
-        }
-        else {
-            barW0 = domainAxis.getCategoryMiddle(column, getColumnCount(),
-                    dataArea, plot.getDomainAxisEdge()) - state.getBarWidth()
-                    / 2.0;
-        }
-        return barW0;
+    protected double calculateBarW0(CategoryPlot plot, PlotOrientation orientation, Rectangle2D dataArea, CategoryAxis domainAxis, CategoryItemRendererState state, int row, int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -874,19 +771,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *         the bar is not visible for the current axis range).
      */
     protected double[] calculateBarL0L1(double value) {
-        double lclip = getLowerClip();
-        double uclip = getUpperClip();
-        double barLow = Math.min(this.base, value);
-        double barHigh = Math.max(this.base, value);
-        if (barHigh < lclip) {  // bar is not visible
-            return null;
-        }
-        if (barLow > uclip) {   // bar is not visible
-            return null;
-        }
-        barLow = Math.max(barLow, lclip);
-        barHigh = Math.min(barHigh, uclip);
-        return new double[] {barLow, barHigh};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -902,18 +787,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *         <code>null</code> or empty).
      */
     @Override
-    public Range findRangeBounds(CategoryDataset dataset,
-            boolean includeInterval) {
-        if (dataset == null) {
-            return null;
-        }
-        Range result = super.findRangeBounds(dataset, includeInterval);
-        if (result != null) {
-            if (this.includeBaseInRange) {
-                result = Range.expandToInclude(result, this.base);
-            }
-        }
-        return result;
+    public Range findRangeBounds(CategoryDataset dataset, boolean includeInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -926,53 +801,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-
-        CategoryPlot cp = getPlot();
-        if (cp == null) {
-            return null;
-        }
-
-        // check that a legend item needs to be displayed...
-        if (!isSeriesVisible(series) || !isSeriesVisibleInLegend(series)) {
-            return null;
-        }
-
-        CategoryDataset dataset = cp.getDataset(datasetIndex);
-        String label = getLegendItemLabelGenerator().generateLabel(dataset,
-                series);
-        String description = label;
-        String toolTipText = null;
-        if (getLegendItemToolTipGenerator() != null) {
-            toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                    dataset, series);
-        }
-        String urlText = null;
-        if (getLegendItemURLGenerator() != null) {
-            urlText = getLegendItemURLGenerator().generateLabel(dataset,
-                    series);
-        }
-        Shape shape = lookupLegendShape(series);
-        Paint paint = lookupSeriesPaint(series);
-        Paint outlinePaint = lookupSeriesOutlinePaint(series);
-        Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-
-        LegendItem result = new LegendItem(label, description, toolTipText,
-                urlText, true, shape, true, paint, isDrawBarOutline(),
-                outlinePaint, outlineStroke, false, new Line2D.Float(),
-                new BasicStroke(1.0f), Color.BLACK);
-        result.setLabelFont(lookupLegendTextFont(series));
-        Paint labelPaint = lookupLegendTextPaint(series);
-        if (labelPaint != null) {
-            result.setLabelPaint(labelPaint);
-        }
-        result.setDataset(dataset);
-        result.setDatasetIndex(datasetIndex);
-        result.setSeriesKey(dataset.getRowKey(series));
-        result.setSeriesIndex(series);
-        if (this.gradientPaintTransformer != null) {
-            result.setFillPaintTransformer(this.gradientPaintTransformer);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -990,113 +819,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2,
-                         CategoryItemRendererState state,
-                         Rectangle2D dataArea,
-                         CategoryPlot plot,
-                         CategoryAxis domainAxis,
-                         ValueAxis rangeAxis,
-                         CategoryDataset dataset,
-                         int row,
-                         int column,
-                         int pass) {
-
-        // nothing is drawn if the row index is not included in the list with
-        // the indices of the visible rows...
-        int visibleRow = state.getVisibleSeriesIndex(row);
-        if (visibleRow < 0) {
-            return;
-        }
-        // nothing is drawn for null values...
-        Number dataValue = dataset.getValue(row, column);
-        if (dataValue == null) {
-            return;
-        }
-
-        final double value = dataValue.doubleValue();
-        PlotOrientation orientation = plot.getOrientation();
-        double barW0 = calculateBarW0(plot, orientation, dataArea, domainAxis,
-                state, visibleRow, column);
-        double[] barL0L1 = calculateBarL0L1(value);
-        if (barL0L1 == null) {
-            return;  // the bar is not visible
-        }
-
-        RectangleEdge edge = plot.getRangeAxisEdge();
-        double transL0 = rangeAxis.valueToJava2D(barL0L1[0], dataArea, edge);
-        double transL1 = rangeAxis.valueToJava2D(barL0L1[1], dataArea, edge);
-
-        // in the following code, barL0 is (in Java2D coordinates) the LEFT
-        // end of the bar for a horizontal bar chart, and the TOP end of the
-        // bar for a vertical bar chart.  Whether this is the BASE of the bar
-        // or not depends also on (a) whether the data value is 'negative'
-        // relative to the base value and (b) whether or not the range axis is
-        // inverted.  This only matters if/when we apply the minimumBarLength
-        // attribute, because we should extend the non-base end of the bar
-        boolean positive = (value >= this.base);
-        boolean inverted = rangeAxis.isInverted();
-        double barL0 = Math.min(transL0, transL1);
-        double barLength = Math.abs(transL1 - transL0);
-        double barLengthAdj = 0.0;
-        if (barLength > 0.0 && barLength < getMinimumBarLength()) {
-            barLengthAdj = getMinimumBarLength() - barLength;
-        }
-        double barL0Adj = 0.0;
-        RectangleEdge barBase;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            if (positive && inverted || !positive && !inverted) {
-                barL0Adj = barLengthAdj;
-                barBase = RectangleEdge.RIGHT;
-            }
-            else {
-                barBase = RectangleEdge.LEFT;
-            }
-        }
-        else {
-            if (positive && !inverted || !positive && inverted) {
-                barL0Adj = barLengthAdj;
-                barBase = RectangleEdge.BOTTOM;
-            }
-            else {
-                barBase = RectangleEdge.TOP;
-            }
-        }
-
-        // draw the bar...
-        Rectangle2D bar;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            bar = new Rectangle2D.Double(barL0 - barL0Adj, barW0,
-                    barLength + barLengthAdj, state.getBarWidth());
-        }
-        else {
-            bar = new Rectangle2D.Double(barW0, barL0 - barL0Adj,
-                    state.getBarWidth(), barLength + barLengthAdj);
-        }
-        if (getShadowsVisible()) {
-            this.barPainter.paintBarShadow(g2, this, row, column, bar, barBase,
-                true);
-        }
-        this.barPainter.paintBar(g2, this, row, column, bar, barBase);
-
-        CategoryItemLabelGenerator generator = getItemLabelGenerator(row,
-                column);
-        if (generator != null && isItemLabelVisible(row, column)) {
-            drawItemLabel(g2, dataset, row, column, plot, generator, bar,
-                    (value < 0.0));
-        }
-
-        // submit the current data point as a crosshair candidate
-        int datasetIndex = plot.findDatasetIndex(dataset);
-        updateCrosshairValues(state.getCrosshairState(),
-                dataset.getRowKey(row), dataset.getColumnKey(column), value,
-                datasetIndex, barW0, barL0, orientation);
-
-        // add an item entity, if this information is being collected
-        EntityCollection entities = state.getEntityCollection();
-        if (entities != null) {
-            addItemEntity(entities, dataset, row, column, bar);
-        }
-
+    public void drawItem(Graphics2D g2, CategoryItemRendererState state, Rectangle2D dataArea, CategoryPlot plot, CategoryAxis domainAxis, ValueAxis rangeAxis, CategoryDataset dataset, int row, int column, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1109,14 +833,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *
      * @return The width of one series.
      */
-    protected double calculateSeriesWidth(double space, CategoryAxis axis,
-                                          int categories, int series) {
-        double factor = 1.0 - getItemMargin() - axis.getLowerMargin()
-                            - axis.getUpperMargin();
-        if (categories > 1) {
-            factor = factor - axis.getCategoryMargin();
-        }
-        return (space * factor) / (categories * series);
+    protected double calculateSeriesWidth(double space, CategoryAxis axis, int categories, int series) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1132,68 +850,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @param bar  the bar.
      * @param negative  a flag indicating a negative value.
      */
-    protected void drawItemLabel(Graphics2D g2,
-                                 CategoryDataset data,
-                                 int row,
-                                 int column,
-                                 CategoryPlot plot,
-                                 CategoryItemLabelGenerator generator,
-                                 Rectangle2D bar,
-                                 boolean negative) {
-
-        String label = generator.generateLabel(data, row, column);
-        if (label == null) {
-            return;  // nothing to do
-        }
-
-        Font labelFont = getItemLabelFont(row, column);
-        g2.setFont(labelFont);
-        Paint paint = getItemLabelPaint(row, column);
-        g2.setPaint(paint);
-
-        // find out where to place the label...
-        ItemLabelPosition position;
-        if (!negative) {
-            position = getPositiveItemLabelPosition(row, column);
-        }
-        else {
-            position = getNegativeItemLabelPosition(row, column);
-        }
-
-        // work out the label anchor point...
-        Point2D anchorPoint = calculateLabelAnchorPoint(
-                position.getItemLabelAnchor(), bar, plot.getOrientation());
-
-        if (isInternalAnchor(position.getItemLabelAnchor())) {
-            Shape bounds = TextUtilities.calculateRotatedStringBounds(label,
-                    g2, (float) anchorPoint.getX(), (float) anchorPoint.getY(),
-                    position.getTextAnchor(), position.getAngle(),
-                    position.getRotationAnchor());
-
-            if (bounds != null) {
-                if (!bar.contains(bounds.getBounds2D())) {
-                    if (!negative) {
-                        position = getPositiveItemLabelPositionFallback();
-                    }
-                    else {
-                        position = getNegativeItemLabelPositionFallback();
-                    }
-                    if (position != null) {
-                        anchorPoint = calculateLabelAnchorPoint(
-                                position.getItemLabelAnchor(), bar,
-                                plot.getOrientation());
-                    }
-                }
-            }
-
-        }
-
-        if (position != null) {
-            TextUtilities.drawRotatedString(label, g2,
-                    (float) anchorPoint.getX(), (float) anchorPoint.getY(),
-                    position.getTextAnchor(), position.getAngle(),
-                    position.getRotationAnchor());
-        }
+    protected void drawItemLabel(Graphics2D g2, CategoryDataset data, int row, int column, CategoryPlot plot, CategoryItemLabelGenerator generator, Rectangle2D bar, boolean negative) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1205,10 +863,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      *
      * @return The anchor point.
      */
-    private Point2D calculateLabelAnchorPoint(ItemLabelAnchor anchor,
-                                              Rectangle2D bar,
-                                              PlotOrientation orientation) {
-
+    private Point2D calculateLabelAnchorPoint(ItemLabelAnchor anchor, Rectangle2D bar, PlotOrientation orientation) {
         Point2D result = null;
         double offset = getItemLabelAnchorOffset();
         double x0 = bar.getX() - offset;
@@ -1218,7 +873,6 @@ public class BarRenderer extends AbstractCategoryItemRenderer
         double x4 = bar.getMaxX() - offset;
         double x5 = bar.getMaxX();
         double x6 = bar.getMaxX() + offset;
-
         double y0 = bar.getMaxY() + offset;
         double y1 = bar.getMaxY();
         double y2 = bar.getMaxY() - offset;
@@ -1226,85 +880,58 @@ public class BarRenderer extends AbstractCategoryItemRenderer
         double y4 = bar.getMinY() + offset;
         double y5 = bar.getMinY();
         double y6 = bar.getMinY() - offset;
-
         if (anchor == ItemLabelAnchor.CENTER) {
             result = new Point2D.Double(x3, y3);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE1) {
+        } else if (anchor == ItemLabelAnchor.INSIDE1) {
             result = new Point2D.Double(x4, y4);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE2) {
+        } else if (anchor == ItemLabelAnchor.INSIDE2) {
             result = new Point2D.Double(x4, y4);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE3) {
+        } else if (anchor == ItemLabelAnchor.INSIDE3) {
             result = new Point2D.Double(x4, y3);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE4) {
+        } else if (anchor == ItemLabelAnchor.INSIDE4) {
             result = new Point2D.Double(x4, y2);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE5) {
+        } else if (anchor == ItemLabelAnchor.INSIDE5) {
             result = new Point2D.Double(x4, y2);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE6) {
+        } else if (anchor == ItemLabelAnchor.INSIDE6) {
             result = new Point2D.Double(x3, y2);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE7) {
+        } else if (anchor == ItemLabelAnchor.INSIDE7) {
             result = new Point2D.Double(x2, y2);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE8) {
+        } else if (anchor == ItemLabelAnchor.INSIDE8) {
             result = new Point2D.Double(x2, y2);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE9) {
+        } else if (anchor == ItemLabelAnchor.INSIDE9) {
             result = new Point2D.Double(x2, y3);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE10) {
+        } else if (anchor == ItemLabelAnchor.INSIDE10) {
             result = new Point2D.Double(x2, y4);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE11) {
+        } else if (anchor == ItemLabelAnchor.INSIDE11) {
             result = new Point2D.Double(x2, y4);
-        }
-        else if (anchor == ItemLabelAnchor.INSIDE12) {
+        } else if (anchor == ItemLabelAnchor.INSIDE12) {
             result = new Point2D.Double(x3, y4);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE1) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE1) {
             result = new Point2D.Double(x5, y6);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE2) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE2) {
             result = new Point2D.Double(x6, y5);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE3) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE3) {
             result = new Point2D.Double(x6, y3);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE4) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE4) {
             result = new Point2D.Double(x6, y1);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE5) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE5) {
             result = new Point2D.Double(x5, y0);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE6) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE6) {
             result = new Point2D.Double(x3, y0);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE7) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE7) {
             result = new Point2D.Double(x1, y0);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE8) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE8) {
             result = new Point2D.Double(x0, y1);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE9) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE9) {
             result = new Point2D.Double(x0, y3);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE10) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE10) {
             result = new Point2D.Double(x0, y5);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE11) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE11) {
             result = new Point2D.Double(x1, y6);
-        }
-        else if (anchor == ItemLabelAnchor.OUTSIDE12) {
+        } else if (anchor == ItemLabelAnchor.OUTSIDE12) {
             result = new Point2D.Double(x3, y6);
         }
-
         return result;
-
     }
 
     /**
@@ -1315,19 +942,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     private boolean isInternalAnchor(ItemLabelAnchor anchor) {
-        return anchor == ItemLabelAnchor.CENTER
-               || anchor == ItemLabelAnchor.INSIDE1
-               || anchor == ItemLabelAnchor.INSIDE2
-               || anchor == ItemLabelAnchor.INSIDE3
-               || anchor == ItemLabelAnchor.INSIDE4
-               || anchor == ItemLabelAnchor.INSIDE5
-               || anchor == ItemLabelAnchor.INSIDE6
-               || anchor == ItemLabelAnchor.INSIDE7
-               || anchor == ItemLabelAnchor.INSIDE8
-               || anchor == ItemLabelAnchor.INSIDE9
-               || anchor == ItemLabelAnchor.INSIDE10
-               || anchor == ItemLabelAnchor.INSIDE11
-               || anchor == ItemLabelAnchor.INSIDE12;
+        return anchor == ItemLabelAnchor.CENTER || anchor == ItemLabelAnchor.INSIDE1 || anchor == ItemLabelAnchor.INSIDE2 || anchor == ItemLabelAnchor.INSIDE3 || anchor == ItemLabelAnchor.INSIDE4 || anchor == ItemLabelAnchor.INSIDE5 || anchor == ItemLabelAnchor.INSIDE6 || anchor == ItemLabelAnchor.INSIDE7 || anchor == ItemLabelAnchor.INSIDE8 || anchor == ItemLabelAnchor.INSIDE9 || anchor == ItemLabelAnchor.INSIDE10 || anchor == ItemLabelAnchor.INSIDE11 || anchor == ItemLabelAnchor.INSIDE12;
     }
 
     /**
@@ -1339,56 +954,7 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof BarRenderer)) {
-            return false;
-        }
-        BarRenderer that = (BarRenderer) obj;
-        if (this.base != that.base) {
-            return false;
-        }
-        if (this.itemMargin != that.itemMargin) {
-            return false;
-        }
-        if (this.drawBarOutline != that.drawBarOutline) {
-            return false;
-        }
-        if (this.maximumBarWidth != that.maximumBarWidth) {
-            return false;
-        }
-        if (this.minimumBarLength != that.minimumBarLength) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.gradientPaintTransformer,
-                that.gradientPaintTransformer)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.positiveItemLabelPositionFallback,
-            that.positiveItemLabelPositionFallback)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.negativeItemLabelPositionFallback,
-            that.negativeItemLabelPositionFallback)) {
-            return false;
-        }
-        if (!this.barPainter.equals(that.barPainter)) {
-            return false;
-        }
-        if (this.shadowsVisible != that.shadowsVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.shadowPaint, that.shadowPaint)) {
-            return false;
-        }
-        if (this.shadowXOffset != that.shadowXOffset) {
-            return false;
-        }
-        if (this.shadowYOffset != that.shadowYOffset) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1411,10 +977,8 @@ public class BarRenderer extends AbstractCategoryItemRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.shadowPaint = SerialUtils.readPaint(stream);
     }
-
 }

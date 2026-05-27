@@ -55,7 +55,6 @@
  * 19-May-2009 : Fixed FindBugs warnings, patch by Michal Wozniak (DG);
  *
  */
-
 package org.jfree.data.jdbc;
 
 import java.sql.Connection;
@@ -66,7 +65,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.sql.Types;
-
 import org.jfree.data.general.DefaultPieDataset;
 import org.jfree.data.general.PieDataset;
 
@@ -79,10 +77,14 @@ import org.jfree.data.general.PieDataset;
  */
 public class JDBCPieDataset extends DefaultPieDataset {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -8753216855496746108L;
 
-    /** The database connection. */
+    /**
+     * The database connection.
+     */
     private transient Connection connection;
 
     /**
@@ -97,12 +99,7 @@ public class JDBCPieDataset extends DefaultPieDataset {
      * @throws SQLException if there is a problem obtaining a database
      *                      connection.
      */
-    public JDBCPieDataset(String url,
-                          String driverName,
-                          String user,
-                          String password)
-        throws SQLException, ClassNotFoundException {
-
+    public JDBCPieDataset(String url, String driverName, String user, String password) throws SQLException, ClassNotFoundException {
         Class.forName(driverName);
         this.connection = DriverManager.getConnection(url, user, password);
     }
@@ -120,7 +117,6 @@ public class JDBCPieDataset extends DefaultPieDataset {
         }
         this.connection = con;
     }
-
 
     /**
      * Creates a new JDBCPieDataset using a pre-existing database connection.
@@ -149,7 +145,7 @@ public class JDBCPieDataset extends DefaultPieDataset {
      * @throws SQLException if there is a problem executing the query.
      */
     public void executeQuery(String query) throws SQLException {
-      executeQuery(this.connection, query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,86 +161,13 @@ public class JDBCPieDataset extends DefaultPieDataset {
      * @throws SQLException if there is a problem executing the query.
      */
     public void executeQuery(Connection con, String query) throws SQLException {
-
-        Statement statement = null;
-        ResultSet resultSet = null;
-
-        try {
-            statement = con.createStatement();
-            resultSet = statement.executeQuery(query);
-            ResultSetMetaData metaData = resultSet.getMetaData();
-
-            int columnCount = metaData.getColumnCount();
-            if (columnCount != 2) {
-                throw new SQLException(
-                    "Invalid sql generated.  PieDataSet requires 2 columns only"
-                );
-            }
-
-            int columnType = metaData.getColumnType(2);
-            double value;
-            while (resultSet.next()) {
-                Comparable key = resultSet.getString(1);
-                switch (columnType) {
-                    case Types.NUMERIC:
-                    case Types.REAL:
-                    case Types.INTEGER:
-                    case Types.DOUBLE:
-                    case Types.FLOAT:
-                    case Types.DECIMAL:
-                    case Types.BIGINT:
-                        value = resultSet.getDouble(2);
-                        setValue(key, value);
-                        break;
-
-                    case Types.DATE:
-                    case Types.TIME:
-                    case Types.TIMESTAMP:
-                        Timestamp date = resultSet.getTimestamp(2);
-                        value = date.getTime();
-                        setValue(key, value);
-                        break;
-
-                    default:
-                        System.err.println(
-                                "JDBCPieDataset - unknown data type");
-                        break;
-                }
-            }
-
-            fireDatasetChanged();
-
-        }
-        finally {
-            if (resultSet != null) {
-                try {
-                    resultSet.close();
-                }
-                catch (Exception e) {
-                    System.err.println("JDBCPieDataset: swallowing exception.");
-                }
-            }
-            if (statement != null) {
-                try {
-                    statement.close();
-                }
-                catch (Exception e) {
-                    System.err.println("JDBCPieDataset: swallowing exception.");
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Close the database connection
      */
     public void close() {
-        try {
-            this.connection.close();
-        }
-        catch (Exception e) {
-            System.err.println("JdbcXYDataset: swallowing exception.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

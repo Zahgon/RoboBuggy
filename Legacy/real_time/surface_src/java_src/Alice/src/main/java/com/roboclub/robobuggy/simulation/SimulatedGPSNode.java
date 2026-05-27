@@ -6,7 +6,6 @@ import com.roboclub.robobuggy.nodes.baseNodes.PeriodicNode;
 import com.roboclub.robobuggy.nodes.localizers.LocalizerUtil;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
-
 import java.util.Date;
 
 /**
@@ -15,7 +14,9 @@ import java.util.Date;
  * @author Trevor Decker
  */
 public class SimulatedGPSNode extends PeriodicNode {
+
     private Publisher gpsPub = new Publisher(NodeChannel.GPS.getMsgPath());
+
     private double noise = 0.5;
 
     /**
@@ -25,34 +26,22 @@ public class SimulatedGPSNode extends PeriodicNode {
      */
     public SimulatedGPSNode(int period) {
         super(new BuggyBaseNode(NodeChannel.GPS), period, "simulated_GPS");
-
         resume();
         // TODO Auto-generated constructor stub
     }
 
     @Override
     protected void update() {
-        SimulatedBuggy simBuggy = SimulatedBuggy.getInstance();
-        synchronized (this) {
-            //TODO convert to lat lon
-
-            double xVal = LocalizerUtil.convertMetersToLon(simBuggy.getX() + (2 * Math.random() - 1) * noise);
-            double yVal = LocalizerUtil.convertMetersToLat(simBuggy.getY() + (2 * Math.random() - 1) * noise);
-            gpsPub.publish(new GpsMeasurement(new Date(), new Date(), yVal, true, xVal, true, 0, 0, 0.0, 0.0));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean startDecoratorNode() {
-        // TODO Auto-generated method stub
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean shutdownDecoratorNode() {
-        // TODO Auto-generated method stub
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

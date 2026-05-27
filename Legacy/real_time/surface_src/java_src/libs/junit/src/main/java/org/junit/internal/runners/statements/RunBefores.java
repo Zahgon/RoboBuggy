@@ -1,11 +1,11 @@
 package org.junit.internal.runners.statements;
 
 import java.util.List;
-
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.Statement;
 
 public class RunBefores extends Statement {
+
     private final Statement next;
 
     private final Object target;
@@ -20,9 +20,6 @@ public class RunBefores extends Statement {
 
     @Override
     public void evaluate() throws Throwable {
-        for (FrameworkMethod before : befores) {
-            before.invokeExplosively(target);
-        }
-        next.evaluate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

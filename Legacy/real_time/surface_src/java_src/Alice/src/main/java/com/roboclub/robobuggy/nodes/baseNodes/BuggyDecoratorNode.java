@@ -9,7 +9,9 @@ import com.roboclub.robobuggy.ros.Node;
  * @author Zachary Dawson
  */
 public abstract class BuggyDecoratorNode implements BuggyNode {
+
     private String name;
+
     private BuggyNode node;
 
     /**
@@ -30,9 +32,7 @@ public abstract class BuggyDecoratorNode implements BuggyNode {
      * @return the {@link Node} that was the old base node
      */
     public final Node setBaseNode(BuggyNode base) {
-        Node oldBase = node;
-        node = base;
-        return oldBase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,8 +41,7 @@ public abstract class BuggyDecoratorNode implements BuggyNode {
      */
     @Override
     public final boolean startNode() {
-        boolean nodeStartResult = node.startNode();
-        return nodeStartResult && startDecoratorNode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,8 +50,7 @@ public abstract class BuggyDecoratorNode implements BuggyNode {
      */
     @Override
     public final boolean shutdown() {
-        boolean nodeShutdownResult = node.shutdown();
-        return shutdownDecoratorNode() && nodeShutdownResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +58,7 @@ public abstract class BuggyDecoratorNode implements BuggyNode {
      */
     @Override
     public final void setNodeState(NodeState state) {
-        node.setNodeState(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +83,7 @@ public abstract class BuggyDecoratorNode implements BuggyNode {
      * @param newName the new name for this node
      */
     public void setName(String newName) {
-        name = newName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +92,6 @@ public abstract class BuggyDecoratorNode implements BuggyNode {
      * @return the name of this node
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

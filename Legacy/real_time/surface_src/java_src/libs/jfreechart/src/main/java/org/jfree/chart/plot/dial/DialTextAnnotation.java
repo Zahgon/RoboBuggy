@@ -41,7 +41,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.Color;
@@ -55,7 +54,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.PaintUtils;
@@ -68,16 +66,21 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
-        Cloneable, PublicCloneable, Serializable {
+public class DialTextAnnotation extends AbstractDialLayer implements DialLayer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 3065267524054428071L;
 
-    /** The label text. */
+    /**
+     * The label text.
+     */
     private String label;
 
-    /** The font. */
+    /**
+     * The font.
+     */
     private Font font;
 
     /**
@@ -86,13 +89,19 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      */
     private transient Paint paint;
 
-    /** The angle that defines the anchor point for the annotation. */
+    /**
+     * The angle that defines the anchor point for the annotation.
+     */
     private double angle;
 
-    /** The radius that defines the anchor point for the annotation. */
+    /**
+     * The radius that defines the anchor point for the annotation.
+     */
     private double radius;
 
-    /** The text anchor to be aligned to the annotation's anchor point. */
+    /**
+     * The text anchor to be aligned to the annotation's anchor point.
+     */
     private TextAnchor anchor;
 
     /**
@@ -120,7 +129,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #setLabel(String)
      */
     public String getLabel() {
-        return this.label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,11 +141,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #getLabel()
      */
     public void setLabel(String label) {
-        if (label == null) {
-            throw new IllegalArgumentException("Null 'label' argument.");
-        }
-        this.label = label;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +152,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #setFont(Font)
      */
     public Font getFont() {
-        return this.font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,11 +164,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #getFont()
      */
     public void setFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.font = font;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +175,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,11 +187,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.paint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +199,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #getRadius()
      */
     public double getAngle() {
-        return this.angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,8 +212,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #setRadius(double)
      */
     public void setAngle(double angle) {
-        this.angle = angle;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,7 +225,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #getAngle()
      */
     public double getRadius() {
-        return this.radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,12 +239,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #setAngle(double)
      */
     public void setRadius(double radius) {
-        if (radius < 0.0) {
-            throw new IllegalArgumentException(
-                    "The 'radius' cannot be negative.");
-        }
-        this.radius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,7 +251,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #setAnchor(TextAnchor)
      */
     public TextAnchor getAnchor() {
-        return this.anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,11 +263,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @see #getAnchor()
      */
     public void setAnchor(TextAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.anchor = anchor;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,7 +274,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean isClippedToWindow() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,19 +288,8 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @param view  the view rectangle ({@code null} not permitted).
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        // work out the anchor point
-        Rectangle2D f = DialPlot.rectangleByRadius(frame, this.radius,
-                this.radius);
-        Arc2D arc = new Arc2D.Double(f, this.angle, 0.0, Arc2D.OPEN);
-        Point2D pt = arc.getStartPoint();
-        g2.setPaint(this.paint);
-        g2.setFont(this.font);
-        TextUtilities.drawAlignedString(this.label, g2, (float) pt.getX(),
-                (float) pt.getY(), this.anchor);
-
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,32 +301,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DialTextAnnotation)) {
-            return false;
-        }
-        DialTextAnnotation that = (DialTextAnnotation) obj;
-        if (!this.label.equals(that.label)) {
-            return false;
-        }
-        if (!this.font.equals(that.font)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (this.radius != that.radius) {
-            return false;
-        }
-        if (this.angle != that.angle) {
-            return false;
-        }
-        if (!this.anchor.equals(that.anchor)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -360,16 +311,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + HashUtils.hashCodeForPaint(this.paint);
-        result = 37 * result + this.font.hashCode();
-        result = 37 * result + this.label.hashCode();
-        result = 37 * result + this.anchor.hashCode();
-        long temp = Double.doubleToLongBits(this.angle);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.radius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,7 +324,7 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -405,10 +347,8 @@ public class DialTextAnnotation extends AbstractDialLayer implements DialLayer,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
     }
-
 }

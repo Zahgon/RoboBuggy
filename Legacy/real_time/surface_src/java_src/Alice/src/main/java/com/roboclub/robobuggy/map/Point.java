@@ -5,7 +5,9 @@ package com.roboclub.robobuggy.map;
  * For now this value will be stored as a 2d (x,y) pair
  */
 public class Point {
+
     private double x;
+
     private double y;
 
     /**
@@ -25,7 +27,7 @@ public class Point {
      * @return the x-coordinate of the {@link Point}
      */
     public double getX() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,7 +36,7 @@ public class Point {
      * @return the y-coordinate of the {@link Point}
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,7 +45,7 @@ public class Point {
      * @param x x-coordinate
      */
     public void setX(double x) {
-        this.x = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +54,7 @@ public class Point {
      * @param y y-coordinate
      */
     public void setY(double y) {
-        this.y = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,8 +64,7 @@ public class Point {
      * @return the distance to another {@link Point}
      */
     public double getDistance(Point point) {
-        return Math.sqrt(Math.pow((point.x - x), 2) +
-                Math.pow((point.y - y), 2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,6 +74,6 @@ public class Point {
      * @return the dot product of aPoint and the calling point
      */
     public double dotProduct(Point aPoint) {
-        return this.x * aPoint.x + this.y * aPoint.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

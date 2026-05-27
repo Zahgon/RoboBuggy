@@ -40,7 +40,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.BasicStroke;
@@ -56,7 +55,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -67,13 +65,16 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
-        Cloneable, PublicCloneable, Serializable {
+public class StandardDialFrame extends AbstractDialLayer implements DialFrame, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 1016585407507121596L;
 
-    /** The outer radius, relative to the framing rectangle. */
+    /**
+     * The outer radius, relative to the framing rectangle.
+     */
     private double radius;
 
     /**
@@ -112,7 +113,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setRadius(double)
      */
     public double getRadius() {
-        return this.radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,12 +125,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getRadius()
      */
     public void setRadius(double radius) {
-        if (radius <= 0) {
-            throw new IllegalArgumentException(
-                    "The 'radius' must be positive.");
-        }
-        this.radius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +136,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setBackgroundPaint(Paint)
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,11 +148,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getBackgroundPaint()
      */
     public void setBackgroundPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.backgroundPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,7 +159,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setForegroundPaint(Paint)
      */
     public Paint getForegroundPaint() {
-        return this.foregroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,11 +171,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getForegroundPaint()
      */
     public void setForegroundPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.foregroundPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +182,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #setStroke(Stroke)
      */
     public Stroke getStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,11 +194,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @see #getStroke()
      */
     public void setStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.stroke = stroke;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,10 +207,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public Shape getWindow(Rectangle2D frame) {
-        Rectangle2D f = DialPlot.rectangleByRadius(frame, this.radius,
-                this.radius);
-        return new Ellipse2D.Double(f.getX(), f.getY(), f.getWidth(),
-                f.getHeight());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,7 +218,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public boolean isClippedToWindow() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,26 +231,8 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @param view  the view (<code>null</code> not permitted).
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        Shape window = getWindow(frame);
-
-        Rectangle2D f = DialPlot.rectangleByRadius(frame, this.radius + 0.02,
-                this.radius + 0.02);
-        Ellipse2D e = new Ellipse2D.Double(f.getX(), f.getY(), f.getWidth(),
-                f.getHeight());
-
-        Area area = new Area(e);
-        Area area2 = new Area(window);
-        area.subtract(area2);
-        g2.setPaint(this.backgroundPaint);
-        g2.fill(area);
-
-        g2.setStroke(this.stroke);
-        g2.setPaint(this.foregroundPaint);
-        g2.draw(window);
-        g2.draw(e);
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,26 +244,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardDialFrame)) {
-            return false;
-        }
-        StandardDialFrame that = (StandardDialFrame) obj;
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.foregroundPaint, that.foregroundPaint)) {
-            return false;
-        }
-        if (this.radius != that.radius) {
-            return false;
-        }
-        if (!this.stroke.equals(that.stroke)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,15 +254,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        long temp = Double.doubleToLongBits(this.radius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.backgroundPaint);
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.foregroundPaint);
-        result = 37 * result + this.stroke.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,7 +267,7 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,12 +292,10 @@ public class StandardDialFrame extends AbstractDialLayer implements DialFrame,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.backgroundPaint = SerialUtils.readPaint(stream);
         this.foregroundPaint = SerialUtils.readPaint(stream);
         this.stroke = SerialUtils.readStroke(stream);
     }
-
 }

@@ -12,7 +12,6 @@ import com.roboclub.robobuggy.ros.MessageListener;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import java.util.Date;
 
 /**
@@ -24,6 +23,7 @@ import java.util.Date;
 public abstract class PathPlannerNode extends BuggyDecoratorNode {
 
     private Publisher steeringCommandPub;
+
     private Publisher brakingCommandPub;
 
     /**
@@ -43,18 +43,7 @@ public abstract class PathPlannerNode extends BuggyDecoratorNode {
      */
     @Override
     protected final boolean startDecoratorNode() {
-        //Initialize subscribers to pose estimations
-        new Subscriber("pathPlanner", NodeChannel.POSE.getMsgPath(), new MessageListener() {
-            @Override
-            public void actionPerformed(String topicName, Message m) {
-                updatePositionEstimate((GPSPoseMessage) m);
-                steeringCommandPub.publish(new DriveControlMessage(new Date(),
-                        getCommandedSteeringAngle(), getTargetWaypoint()));
-                brakingCommandPub.publish(new BrakeControlMessage(new Date(),
-                        getDeployBrakeValue()));
-            }
-        });
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,8 +51,7 @@ public abstract class PathPlannerNode extends BuggyDecoratorNode {
      */
     @Override
     protected boolean shutdownDecoratorNode() {
-        //Always shuts down properly
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,6 +80,6 @@ public abstract class PathPlannerNode extends BuggyDecoratorNode {
     protected abstract boolean getDeployBrakeValue();
 
     protected GpsMeasurement getTargetWaypoint() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

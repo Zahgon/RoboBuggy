@@ -39,14 +39,12 @@
  * 13-Dec-2007 : Revert change from 04-Dec-2007 (DG);
  *
  */
-
 package org.jfree.chart.imagemap;
 
 /**
  * Generates URLs using the HTML href attribute for image map area tags.
  */
-public class StandardURLTagFragmentGenerator
-        implements URLTagFragmentGenerator {
+public class StandardURLTagFragmentGenerator implements URLTagFragmentGenerator {
 
     /**
      * Creates a new instance.
@@ -64,8 +62,6 @@ public class StandardURLTagFragmentGenerator
      */
     @Override
     public String generateURLFragment(String urlText) {
-        // the URL text should already have been escaped by the URL generator
-        return " href=\"" + urlText + "\"";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

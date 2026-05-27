@@ -38,11 +38,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.general;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.DataUtilities;
 
@@ -51,28 +49,41 @@ import org.jfree.data.DataUtilities;
  *
  * @since 1.0.13
  */
-public class DefaultHeatMapDataset extends AbstractDataset
-        implements HeatMapDataset, Cloneable, PublicCloneable, Serializable {
+public class DefaultHeatMapDataset extends AbstractDataset implements HeatMapDataset, Cloneable, PublicCloneable, Serializable {
 
-    /** The number of samples in this dataset for the x-dimension. */
+    /**
+     * The number of samples in this dataset for the x-dimension.
+     */
     private int xSamples;
 
-    /** The number of samples in this dataset for the y-dimension. */
+    /**
+     * The number of samples in this dataset for the y-dimension.
+     */
     private int ySamples;
 
-    /** The minimum x-value in the dataset. */
+    /**
+     * The minimum x-value in the dataset.
+     */
     private double minX;
 
-    /** The maximum x-value in the dataset. */
+    /**
+     * The maximum x-value in the dataset.
+     */
     private double maxX;
 
-    /** The minimum y-value in the dataset. */
+    /**
+     * The minimum y-value in the dataset.
+     */
     private double minY;
 
-    /** The maximum y-value in the dataset. */
+    /**
+     * The maximum y-value in the dataset.
+     */
     private double maxY;
 
-    /** Storage for the z-values. */
+    /**
+     * Storage for the z-values.
+     */
     private double[][] zValues;
 
     /**
@@ -86,9 +97,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      * @param minY  the minimum y-value in the dataset.
      * @param maxY  the maximum y-value in the dataset.
      */
-    public DefaultHeatMapDataset(int xSamples, int ySamples, double minX,
-            double maxX, double minY, double maxY) {
-
+    public DefaultHeatMapDataset(int xSamples, int ySamples, double minX, double maxX, double minY, double maxY) {
         if (xSamples < 1) {
             throw new IllegalArgumentException("Requires 'xSamples' > 0");
         }
@@ -107,7 +116,6 @@ public class DefaultHeatMapDataset extends AbstractDataset
         if (Double.isInfinite(maxY) || Double.isNaN(maxY)) {
             throw new IllegalArgumentException("'maxY' cannot be INF or NaN.");
         }
-
         this.xSamples = xSamples;
         this.ySamples = ySamples;
         this.minX = minX;
@@ -129,7 +137,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public int getXSampleCount() {
-        return this.xSamples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +149,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public int getYSampleCount() {
-        return this.ySamples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +161,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public double getMinimumXValue() {
-        return this.minX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,7 +173,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public double getMaximumXValue() {
-        return this.maxX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +185,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public double getMinimumYValue() {
-        return this.minY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +197,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public double getMaximumYValue() {
-        return this.maxY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,9 +209,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public double getXValue(int xIndex) {
-        double x = this.minX
-                + (this.maxX - this.minX) * (xIndex / (double) this.xSamples);
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,9 +221,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public double getYValue(int yIndex) {
-        double y = this.minY
-                + (this.maxY - this.minY) * (yIndex / (double) this.ySamples);
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,7 +235,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public double getZValue(int xIndex, int yIndex) {
-        return this.zValues[xIndex][yIndex];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +251,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public Number getZ(int xIndex, int yIndex) {
-        return getZValue(xIndex, yIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,7 +263,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      * @param z  the new z-value.
      */
     public void setZValue(int xIndex, int yIndex, double z) {
-        setZValue(xIndex, yIndex, z, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,10 +276,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      * @param notify  notify listeners?
      */
     public void setZValue(int xIndex, int yIndex, double z, boolean notify) {
-        this.zValues[xIndex][yIndex] = z;
-        if (notify) {
-            fireDatasetChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,36 +288,7 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DefaultHeatMapDataset)) {
-            return false;
-        }
-        DefaultHeatMapDataset that = (DefaultHeatMapDataset) obj;
-        if (this.xSamples != that.xSamples) {
-            return false;
-        }
-        if (this.ySamples != that.ySamples) {
-            return false;
-        }
-        if (this.minX != that.minX) {
-            return false;
-        }
-        if (this.maxX != that.maxX) {
-            return false;
-        }
-        if (this.minY != that.minY) {
-            return false;
-        }
-        if (this.maxY != that.maxY) {
-            return false;
-        }
-        if (!DataUtilities.equal(this.zValues, that.zValues)) {
-            return false;
-        }
-        // can't find any differences
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,9 +301,6 @@ public class DefaultHeatMapDataset extends AbstractDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        DefaultHeatMapDataset clone = (DefaultHeatMapDataset) super.clone();
-        clone.zValues = DataUtilities.clone(this.zValues);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

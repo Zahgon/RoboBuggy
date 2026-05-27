@@ -44,7 +44,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -55,16 +54,21 @@ import org.jfree.chart.util.ParamChecks;
  * Represents one (x, y) data item for an {@link XYSeries}.  Note that
  * subclasses are REQUIRED to support cloning.
  */
-public class XYDataItem implements Cloneable, Comparable<XYDataItem>, 
-        Serializable {
+public class XYDataItem implements Cloneable, Comparable<XYDataItem>, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2751513470325494890L;
 
-    /** The x-value (<code>null</code> not permitted). */
+    /**
+     * The x-value (<code>null</code> not permitted).
+     */
     private Number x;
 
-    /** The y-value. */
+    /**
+     * The y-value.
+     */
     private Number y;
 
     /**
@@ -95,7 +99,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      * @return The x-value (never <code>null</code>).
      */
     public Number getX() {
-        return this.x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,8 +113,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      * @since 1.0.9
      */
     public double getXValue() {
-        // this.x is not allowed to be null...
-        return this.x.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +122,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      * @return The y-value (possibly <code>null</code>).
      */
     public Number getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,11 +136,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      * @since 1.0.9
      */
     public double getYValue() {
-        double result = Double.NaN;
-        if (this.y != null) {
-            result = this.y.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +146,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      * @param y  the new y-value.
      */
     public void setY(double y) {
-        setY(new Double(y));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +156,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      * @param y  the new y-value (<code>null</code> permitted).
      */
     public void setY(Number y) {
-        this.y = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,20 +173,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      */
     @Override
     public int compareTo(XYDataItem dataItem) {
-        int result;
-        double compare = this.x.doubleValue()
-                         - dataItem.getX().doubleValue();
-        if (compare > 0.0) {
-            result = 1;
-        } else {
-            if (compare < 0.0) {
-                result = -1;
-            }
-            else {
-                result = 0;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,15 +183,11 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public XYDataItem copy() {
-        try {
-            return (XYDataItem) clone();
-        } catch (CloneNotSupportedException e) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,20 +200,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYDataItem)) {
-            return false;
-        }
-        XYDataItem that = (XYDataItem) obj;
-        if (!this.x.equals(that.x)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.y, that.y)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,10 +210,7 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      */
     @Override
     public int hashCode() {
-        int result;
-        result = this.x.hashCode();
-        result = 29 * result + (this.y != null ? this.y.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,7 +221,6 @@ public class XYDataItem implements Cloneable, Comparable<XYDataItem>,
      */
     @Override
     public String toString() {
-        return "[" + getXValue() + ", " + getYValue() + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

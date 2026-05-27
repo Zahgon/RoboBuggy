@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
@@ -50,7 +49,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.SerialUtils;
@@ -62,22 +60,34 @@ import org.jfree.data.Range;
  */
 public class MeterInterval implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1530982090622488257L;
 
-    /** The interval label. */
+    /**
+     * The interval label.
+     */
     private String label;
 
-    /** The interval range. */
+    /**
+     * The interval range.
+     */
     private Range range;
 
-    /** The outline paint (used for the arc marking the interval). */
+    /**
+     * The outline paint (used for the arc marking the interval).
+     */
     private transient Paint outlinePaint;
 
-    /** The outline stroke (used for the arc marking the interval). */
+    /**
+     * The outline stroke (used for the arc marking the interval).
+     */
     private transient Stroke outlineStroke;
 
-    /** The background paint for the interval. */
+    /**
+     * The background paint for the interval.
+     */
     private transient Paint backgroundPaint;
 
     /**
@@ -100,8 +110,7 @@ public class MeterInterval implements Serializable {
      * @param backgroundPaint  the background paint (<code>null</code>
      *                         permitted).
      */
-    public MeterInterval(String label, Range range, Paint outlinePaint,
-                         Stroke outlineStroke, Paint backgroundPaint) {
+    public MeterInterval(String label, Range range, Paint outlinePaint, Stroke outlineStroke, Paint backgroundPaint) {
         if (label == null) {
             throw new IllegalArgumentException("Null 'label' argument.");
         }
@@ -121,7 +130,7 @@ public class MeterInterval implements Serializable {
      * @return The label (never <code>null</code>).
      */
     public String getLabel() {
-        return this.label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +139,7 @@ public class MeterInterval implements Serializable {
      * @return The range (never <code>null</code>).
      */
     public Range getRange() {
-        return this.range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +149,7 @@ public class MeterInterval implements Serializable {
      * @return The background paint (possibly <code>null</code>).
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +158,7 @@ public class MeterInterval implements Serializable {
      * @return The outline paint (possibly <code>null</code>).
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,7 +167,7 @@ public class MeterInterval implements Serializable {
      * @return The outline stroke (possibly <code>null</code>).
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,29 +179,7 @@ public class MeterInterval implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof MeterInterval)) {
-            return false;
-        }
-        MeterInterval that = (MeterInterval) obj;
-        if (!this.label.equals(that.label)) {
-            return false;
-        }
-        if (!this.range.equals(that.range)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.outlineStroke, that.outlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,12 +204,10 @@ public class MeterInterval implements Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.outlineStroke = SerialUtils.readStroke(stream);
         this.backgroundPaint = SerialUtils.readPaint(stream);
     }
-
 }

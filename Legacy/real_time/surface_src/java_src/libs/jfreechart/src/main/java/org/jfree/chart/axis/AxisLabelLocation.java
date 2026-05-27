@@ -37,7 +37,6 @@
  * 05-Aug-2013 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.geom.Rectangle2D;
@@ -48,16 +47,22 @@ import org.jfree.chart.ui.TextAnchor;
  */
 public enum AxisLabelLocation {
 
-    /** Axis label at the top. */
+    /**
+     * Axis label at the top.
+     */
     HIGH_END("HIGH_END"),
-
-    /** Axis label at the middle. */
+    /**
+     * Axis label at the middle.
+     */
     MIDDLE("MIDDLE"),
-
-    /** Axis label at the bottom. */
+    /**
+     * Axis label at the bottom.
+     */
     LOW_END("LOW_END");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -76,59 +81,22 @@ public enum AxisLabelLocation {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public double labelLocationX(Rectangle2D dataArea) {
-        if (this == LOW_END) {
-            return dataArea.getMinX();
-        }
-        if (this == MIDDLE) {
-            return dataArea.getCenterX();
-        }
-        if (this == HIGH_END) {
-            return dataArea.getMaxX();
-        }
-        throw new IllegalStateException("Unrecognised AxisLabelLocation.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double labelLocationY(Rectangle2D dataArea) {
-        if (this == LOW_END) {
-            return dataArea.getMaxY();
-        }
-        if (this == MIDDLE) {
-            return dataArea.getCenterY();
-        }
-        if (this == HIGH_END) {
-            return dataArea.getMinY();
-        }
-        throw new IllegalStateException("Unrecognised AxisLabelLocation.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TextAnchor labelAnchorH() {
-        if (this == HIGH_END) {
-            return TextAnchor.CENTER_RIGHT;
-        }
-        if (this == MIDDLE) {
-            return TextAnchor.CENTER;
-        }
-        if (this == LOW_END) {
-            return TextAnchor.CENTER_LEFT;
-        }
-        throw new RuntimeException("Unexpected AxisLabelLocation: " + this);
-    }
-    
-    public TextAnchor labelAnchorV() {
-        if (this == HIGH_END) {
-            return TextAnchor.CENTER_RIGHT;
-        }
-        if (this == MIDDLE) {
-            return TextAnchor.CENTER;
-        }
-        if (this == LOW_END) {
-            return TextAnchor.CENTER_LEFT;
-        }
-        throw new RuntimeException("Unexpected AxisLabelLocation: " + this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    public TextAnchor labelAnchorV() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

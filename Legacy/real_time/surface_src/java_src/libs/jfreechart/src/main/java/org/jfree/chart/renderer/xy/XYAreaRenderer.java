@@ -82,7 +82,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.BasicStroke;
@@ -98,7 +97,6 @@ import java.awt.geom.Rectangle2D;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.ValueAxis;
@@ -128,10 +126,11 @@ import org.jfree.data.xy.XYDataset;
  * <img src="../../../../../images/XYAreaRendererSample.png"
  * alt="XYAreaRendererSample.png">
  */
-public class XYAreaRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, PublicCloneable {
+public class XYAreaRenderer extends AbstractXYItemRenderer implements XYItemRenderer, PublicCloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4481971353973876747L;
 
     /**
@@ -139,10 +138,14 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      */
     static class XYAreaRendererState extends XYItemRendererState {
 
-        /** Working storage for the area under one series. */
+        /**
+         * Working storage for the area under one series.
+         */
         public GeneralPath area;
 
-        /** Working line that can be recycled. */
+        /**
+         * Working line that can be recycled.
+         */
         public Line2D line;
 
         /**
@@ -155,13 +158,16 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
             this.area = new GeneralPath();
             this.line = new Line2D.Double();
         }
-
     }
 
-    /** Useful constant for specifying the type of rendering (shapes only). */
+    /**
+     * Useful constant for specifying the type of rendering (shapes only).
+     */
     public static final int SHAPES = 1;
 
-    /** Useful constant for specifying the type of rendering (lines only). */
+    /**
+     * Useful constant for specifying the type of rendering (lines only).
+     */
     public static final int LINES = 2;
 
     /**
@@ -169,7 +175,9 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      */
     public static final int SHAPES_AND_LINES = 3;
 
-    /** Useful constant for specifying the type of rendering (area only). */
+    /**
+     * Useful constant for specifying the type of rendering (area only).
+     */
     public static final int AREA = 4;
 
     /**
@@ -177,16 +185,24 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      */
     public static final int AREA_AND_SHAPES = 5;
 
-    /** A flag indicating whether or not shapes are drawn at each XY point. */
+    /**
+     * A flag indicating whether or not shapes are drawn at each XY point.
+     */
     private boolean plotShapes;
 
-    /** A flag indicating whether or not lines are drawn between XY points. */
+    /**
+     * A flag indicating whether or not lines are drawn between XY points.
+     */
     private boolean plotLines;
 
-    /** A flag indicating whether or not Area are drawn at each XY point. */
+    /**
+     * A flag indicating whether or not Area are drawn at each XY point.
+     */
     private boolean plotArea;
 
-    /** A flag that controls whether or not the outline is shown. */
+    /**
+     * A flag that controls whether or not the outline is shown.
+     */
     private boolean showOutline;
 
     /**
@@ -238,13 +254,10 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      *                          (<code>null</code> permitted).
      * @param urlGenerator  the URL generator (<code>null</code> permitted).
      */
-    public XYAreaRenderer(int type, XYToolTipGenerator toolTipGenerator,
-                          XYURLGenerator urlGenerator) {
-
+    public XYAreaRenderer(int type, XYToolTipGenerator toolTipGenerator, XYURLGenerator urlGenerator) {
         super();
         setDefaultToolTipGenerator(toolTipGenerator);
         setURLGenerator(urlGenerator);
-
         if (type == SHAPES) {
             this.plotShapes = true;
         }
@@ -281,7 +294,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @return <code>true</code> if shapes are being plotted by the renderer.
      */
     public boolean getPlotShapes() {
-        return this.plotShapes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +303,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @return <code>true</code> if lines are being plotted by the renderer.
      */
     public boolean getPlotLines() {
-        return this.plotLines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,7 +312,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @return <code>true</code> if Area is being plotted by the renderer.
      */
     public boolean getPlotArea() {
-        return this.plotArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,7 +324,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @see #setOutline(boolean)
      */
     public boolean isOutline() {
-        return this.showOutline;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -323,8 +336,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @see #isOutline()
      */
     public void setOutline(boolean show) {
-        this.showOutline = show;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,7 +345,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @return The legend area (never <code>null</code>).
      */
     public Shape getLegendArea() {
-        return this.legendArea;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -343,11 +355,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @param area  the area (<code>null</code> not permitted).
      */
     public void setLegendArea(Shape area) {
-        if (area == null) {
-            throw new IllegalArgumentException("Null 'area' argument.");
-        }
-        this.legendArea = area;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +367,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @since 1.0.14
      */
     public boolean getUseFillPaint() {
-        return this.useFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,8 +380,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @since 1.0.14
      */
     public void setUseFillPaint(boolean use) {
-        this.useFillPaint = use;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -384,7 +391,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @since 1.0.14
      */
     public GradientPaintTransformer getGradientTransformer() {
-        return this.gradientTransformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,11 +403,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @since 1.0.14
      */
     public void setGradientTransformer(GradientPaintTransformer transformer) {
-        if (transformer == null) {
-            throw new IllegalArgumentException("Null 'transformer' argument.");
-        }
-        this.gradientTransformer = transformer;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,14 +420,8 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @return A state object for use by the renderer.
      */
     @Override
-    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea,
-            XYPlot plot, XYDataset data, PlotRenderingInfo info) {
-        XYAreaRendererState state = new XYAreaRendererState(info);
-
-        // in the rendering process, there is special handling for item
-        // zero, so we can't support processing of visible data items only
-        state.setProcessVisibleItemsOnly(false);
-        return state;
+    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, XYPlot plot, XYDataset data, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,39 +435,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-        LegendItem result = null;
-        XYPlot xyplot = getPlot();
-        if (xyplot != null) {
-            XYDataset dataset = xyplot.getDataset(datasetIndex);
-            if (dataset != null) {
-                XYSeriesLabelGenerator lg = getLegendItemLabelGenerator();
-                String label = lg.generateLabel(dataset, series);
-                String description = label;
-                String toolTipText = null;
-                if (getLegendItemToolTipGenerator() != null) {
-                    toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                            dataset, series);
-                }
-                String urlText = null;
-                if (getLegendItemURLGenerator() != null) {
-                    urlText = getLegendItemURLGenerator().generateLabel(
-                            dataset, series);
-                }
-                Paint paint = lookupSeriesPaint(series);
-                result = new LegendItem(label, description, toolTipText,
-                        urlText, this.legendArea, paint);
-                result.setLabelFont(lookupLegendTextFont(series));
-                Paint labelPaint = lookupLegendTextPaint(series);
-                if (labelPaint != null) {
-                    result.setLabelPaint(labelPaint);
-                }
-                result.setDataset(dataset);
-                result.setDatasetIndex(datasetIndex);
-                result.setSeriesKey(dataset.getSeriesKey(series));
-                result.setSeriesIndex(series);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -492,196 +457,8 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, XYItemRendererState state,
-            Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot,
-            ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset,
-            int series, int item, CrosshairState crosshairState, int pass) {
-
-        if (!getItemVisible(series, item)) {
-            return;
-        }
-        XYAreaRendererState areaState = (XYAreaRendererState) state;
-
-        // get the data point...
-        double x1 = dataset.getXValue(series, item);
-        double y1 = dataset.getYValue(series, item);
-        if (Double.isNaN(y1)) {
-            y1 = 0.0;
-        }
-        double transX1 = domainAxis.valueToJava2D(x1, dataArea,
-                plot.getDomainAxisEdge());
-        double transY1 = rangeAxis.valueToJava2D(y1, dataArea,
-                plot.getRangeAxisEdge());
-
-        // get the previous point and the next point so we can calculate a
-        // "hot spot" for the area (used by the chart entity)...
-        int itemCount = dataset.getItemCount(series);
-        double x0 = dataset.getXValue(series, Math.max(item - 1, 0));
-        double y0 = dataset.getYValue(series, Math.max(item - 1, 0));
-        if (Double.isNaN(y0)) {
-            y0 = 0.0;
-        }
-        double transX0 = domainAxis.valueToJava2D(x0, dataArea,
-                plot.getDomainAxisEdge());
-        double transY0 = rangeAxis.valueToJava2D(y0, dataArea,
-                plot.getRangeAxisEdge());
-
-        double x2 = dataset.getXValue(series, Math.min(item + 1,
-                itemCount - 1));
-        double y2 = dataset.getYValue(series, Math.min(item + 1,
-                itemCount - 1));
-        if (Double.isNaN(y2)) {
-            y2 = 0.0;
-        }
-        double transX2 = domainAxis.valueToJava2D(x2, dataArea,
-                plot.getDomainAxisEdge());
-        double transY2 = rangeAxis.valueToJava2D(y2, dataArea,
-                plot.getRangeAxisEdge());
-
-        double transZero = rangeAxis.valueToJava2D(0.0, dataArea,
-                plot.getRangeAxisEdge());
-        GeneralPath hotspot = new GeneralPath();
-        if (plot.getOrientation() == PlotOrientation.HORIZONTAL) {
-            moveTo(hotspot, transZero, ((transX0 + transX1) / 2.0));
-            lineTo(hotspot, ((transY0 + transY1) / 2.0),
-                            ((transX0 + transX1) / 2.0));
-            lineTo(hotspot, transY1, transX1);
-            lineTo(hotspot, ((transY1 + transY2) / 2.0),
-                            ((transX1 + transX2) / 2.0));
-            lineTo(hotspot, transZero, ((transX1 + transX2) / 2.0));
-        }
-        else {  // vertical orientation
-            moveTo(hotspot, ((transX0 + transX1) / 2.0), transZero);
-            lineTo(hotspot, ((transX0 + transX1) / 2.0),
-                            ((transY0 + transY1) / 2.0));
-            lineTo(hotspot, transX1, transY1);
-            lineTo(hotspot, ((transX1 + transX2) / 2.0),
-                            ((transY1 + transY2) / 2.0));
-            lineTo(hotspot, ((transX1 + transX2) / 2.0), transZero);
-        }
-        hotspot.closePath();
-
-        if (item == 0) {  // create a new area polygon for the series
-            areaState.area = new GeneralPath();
-            // the first point is (x, 0)
-            double zero = rangeAxis.valueToJava2D(0.0, dataArea,
-                    plot.getRangeAxisEdge());
-            if (plot.getOrientation() == PlotOrientation.VERTICAL) {
-                moveTo(areaState.area, transX1, zero);
-            }
-            else if (plot.getOrientation() == PlotOrientation.HORIZONTAL) {
-                moveTo(areaState.area, zero, transX1);
-            }
-        }
-
-        // Add each point to Area (x, y)
-        if (plot.getOrientation() == PlotOrientation.VERTICAL) {
-            lineTo(areaState.area, transX1, transY1);
-        }
-        else if (plot.getOrientation() == PlotOrientation.HORIZONTAL) {
-            lineTo(areaState.area, transY1, transX1);
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        Paint paint = getItemPaint(series, item);
-        Stroke stroke = getItemStroke(series, item);
-        g2.setPaint(paint);
-        g2.setStroke(stroke);
-
-        Shape shape;
-        if (getPlotShapes()) {
-            shape = getItemShape(series, item);
-            if (orientation == PlotOrientation.VERTICAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, transX1, 
-                        transY1);
-            } else if (orientation == PlotOrientation.HORIZONTAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, transY1,
-                        transX1);
-            }
-            g2.draw(shape);
-        }
-
-        if (getPlotLines()) {
-            if (item > 0) {
-                if (plot.getOrientation() == PlotOrientation.VERTICAL) {
-                    areaState.line.setLine(transX0, transY0, transX1, transY1);
-                }
-                else if (plot.getOrientation() == PlotOrientation.HORIZONTAL) {
-                    areaState.line.setLine(transY0, transX0, transY1, transX1);
-                }
-                g2.draw(areaState.line);
-            }
-        }
-
-        // Check if the item is the last item for the series.
-        // and number of items > 0.  We can't draw an area for a single point.
-        if (getPlotArea() && item > 0 && item == (itemCount - 1)) {
-
-            if (orientation == PlotOrientation.VERTICAL) {
-                // Add the last point (x,0)
-                lineTo(areaState.area, transX1, transZero);
-                areaState.area.closePath();
-            }
-            else if (orientation == PlotOrientation.HORIZONTAL) {
-                // Add the last point (x,0)
-                lineTo(areaState.area, transZero, transX1);
-                areaState.area.closePath();
-            }
-
-            if (this.useFillPaint) {
-                paint = lookupSeriesFillPaint(series);
-            }
-            if (paint instanceof GradientPaint) {
-                GradientPaint gp = (GradientPaint) paint;
-                GradientPaint adjGP = this.gradientTransformer.transform(gp,
-                        dataArea);
-                g2.setPaint(adjGP);
-            }
-            g2.fill(areaState.area);
-
-            // draw an outline around the Area.
-            if (isOutline()) {
-                Shape area = areaState.area;
-
-                // Java2D has some issues drawing dashed lines around "large"
-                // geometrical shapes - for example, see bug 6620013 in the
-                // Java bug database.  So, we'll check if the outline is
-                // dashed and, if it is, do our own clipping before drawing
-                // the outline...
-                Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-                if (outlineStroke instanceof BasicStroke) {
-                    BasicStroke bs = (BasicStroke) outlineStroke;
-                    if (bs.getDashArray() != null) {
-                        Area poly = new Area(areaState.area);
-                        // we make the clip region slightly larger than the
-                        // dataArea so that the clipped edges don't show lines
-                        // on the chart
-                        Area clip = new Area(new Rectangle2D.Double(
-                                dataArea.getX() - 5.0, dataArea.getY() - 5.0,
-                                dataArea.getWidth() + 10.0,
-                                dataArea.getHeight() + 10.0));
-                        poly.intersect(clip);
-                        area = poly;
-                    }
-                } // end of workaround
-
-                g2.setStroke(outlineStroke);
-                g2.setPaint(lookupSeriesOutlinePaint(series));
-                g2.draw(area);
-            }
-        }
-
-        int domainAxisIndex = plot.getDomainAxisIndex(domainAxis);
-        int rangeAxisIndex = plot.getRangeAxisIndex(rangeAxis);
-        updateCrosshairValues(crosshairState, x1, y1, domainAxisIndex,
-                rangeAxisIndex, transX1, transY1, orientation);
-
-        // collect entity and tool tip information...
-        EntityCollection entities = state.getEntityCollection();
-        if (entities != null) {
-            addEntity(entities, hotspot, dataset, series, item, 0.0, 0.0);
-        }
-
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -693,9 +470,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYAreaRenderer clone = (XYAreaRenderer) super.clone();
-        clone.legendArea = ShapeUtils.clone(this.legendArea);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -707,35 +482,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYAreaRenderer)) {
-            return false;
-        }
-        XYAreaRenderer that = (XYAreaRenderer) obj;
-        if (this.plotArea != that.plotArea) {
-            return false;
-        }
-        if (this.plotLines != that.plotLines) {
-            return false;
-        }
-        if (this.plotShapes != that.plotShapes) {
-            return false;
-        }
-        if (this.showOutline != that.showOutline) {
-            return false;
-        }
-        if (this.useFillPaint != that.useFillPaint) {
-            return false;
-        }
-        if (!this.gradientTransformer.equals(that.gradientTransformer)) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.legendArea, that.legendArea)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -745,12 +492,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = HashUtils.hashCode(result, this.plotArea);
-        result = HashUtils.hashCode(result, this.plotLines);
-        result = HashUtils.hashCode(result, this.plotShapes);
-        result = HashUtils.hashCode(result, this.useFillPaint);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -761,8 +503,7 @@ public class XYAreaRenderer extends AbstractXYItemRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.legendArea = SerialUtils.readShape(stream);
     }

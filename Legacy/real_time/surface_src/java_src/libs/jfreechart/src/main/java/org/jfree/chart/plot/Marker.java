@@ -58,7 +58,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
@@ -71,9 +70,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.EventListener;
-
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.ui.LengthAdjustmentType;
 import org.jfree.chart.ui.RectangleAnchor;
 import org.jfree.chart.ui.RectangleInsets;
@@ -94,43 +91,69 @@ import org.jfree.chart.util.SerialUtils;
  */
 public abstract class Marker implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -734389651405327166L;
 
-    /** The paint (null is not allowed). */
+    /**
+     * The paint (null is not allowed).
+     */
     private transient Paint paint;
 
-    /** The stroke (null is not allowed). */
+    /**
+     * The stroke (null is not allowed).
+     */
     private transient Stroke stroke;
 
-    /** The outline paint. */
+    /**
+     * The outline paint.
+     */
     private transient Paint outlinePaint;
 
-    /** The outline stroke. */
+    /**
+     * The outline stroke.
+     */
     private transient Stroke outlineStroke;
 
-    /** The alpha transparency. */
+    /**
+     * The alpha transparency.
+     */
     private float alpha;
 
-    /** The label. */
+    /**
+     * The label.
+     */
     private String label = null;
 
-    /** The label font. */
+    /**
+     * The label font.
+     */
     private Font labelFont;
 
-    /** The label paint. */
+    /**
+     * The label paint.
+     */
     private transient Paint labelPaint;
 
-    /** The label background color. */
+    /**
+     * The label background color.
+     */
     private Color labelBackgroundColor;
 
-    /** The label position. */
+    /**
+     * The label position.
+     */
     private RectangleAnchor labelAnchor;
 
-    /** The text anchor for the label. */
+    /**
+     * The text anchor for the label.
+     */
     private TextAnchor labelTextAnchor;
 
-    /** The label offset from the marker rectangle. */
+    /**
+     * The label offset from the marker rectangle.
+     */
     private RectangleInsets labelOffset;
 
     /**
@@ -138,7 +161,9 @@ public abstract class Marker implements Cloneable, Serializable {
      */
     private LengthAdjustmentType labelOffsetType;
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private transient EventListenerList listenerList;
 
     /**
@@ -154,8 +179,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @param paint  the paint ({@code null} not permitted).
      */
     protected Marker(Paint paint) {
-        this(paint, new BasicStroke(0.5f), Color.GRAY, new BasicStroke(0.5f),
-                0.80f);
+        this(paint, new BasicStroke(0.5f), Color.GRAY, new BasicStroke(0.5f), 0.80f);
     }
 
     /**
@@ -172,23 +196,17 @@ public abstract class Marker implements Cloneable, Serializable {
      *     {@code stroke} is {@code null}, or {@code alpha} is
      *     not in the specified range.
      */
-    protected Marker(Paint paint, Stroke stroke,
-                     Paint outlinePaint, Stroke outlineStroke,
-                     float alpha) {
-
+    protected Marker(Paint paint, Stroke stroke, Paint outlinePaint, Stroke outlineStroke, float alpha) {
         ParamChecks.nullNotPermitted(paint, "paint");
         ParamChecks.nullNotPermitted(stroke, "stroke");
         if (alpha < 0.0f || alpha > 1.0f) {
-            throw new IllegalArgumentException(
-                    "The 'alpha' value must be in the range 0.0f to 1.0f");
+            throw new IllegalArgumentException("The 'alpha' value must be in the range 0.0f to 1.0f");
         }
-
         this.paint = paint;
         this.stroke = stroke;
         this.outlinePaint = outlinePaint;
         this.outlineStroke = outlineStroke;
         this.alpha = alpha;
-
         this.labelFont = new Font("SansSerif", Font.PLAIN, 9);
         this.labelPaint = Color.BLACK;
         this.labelBackgroundColor = new Color(100, 100, 100, 100);
@@ -196,7 +214,6 @@ public abstract class Marker implements Cloneable, Serializable {
         this.labelOffset = new RectangleInsets(3.0, 3.0, 3.0, 3.0);
         this.labelOffsetType = LengthAdjustmentType.CONTRACT;
         this.labelTextAnchor = TextAnchor.CENTER;
-
         this.listenerList = new EventListenerList();
     }
 
@@ -208,7 +225,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,9 +237,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.paint = paint;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,7 +248,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setStroke(Stroke)
      */
     public Stroke getStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,9 +260,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getStroke()
      */
     public void setStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.stroke = stroke;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,7 +271,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setOutlinePaint(Paint)
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,8 +283,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getOutlinePaint()
      */
     public void setOutlinePaint(Paint paint) {
-        this.outlinePaint = paint;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,7 +294,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setOutlineStroke(Stroke)
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,8 +306,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getOutlineStroke()
      */
     public void setOutlineStroke(Stroke stroke) {
-        this.outlineStroke = stroke;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +317,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setAlpha(float)
      */
     public float getAlpha() {
-        return this.alpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -324,12 +335,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getAlpha()
      */
     public void setAlpha(float alpha) {
-        if (alpha < 0.0f || alpha > 1.0f) {
-            throw new IllegalArgumentException(
-                    "The 'alpha' value must be in the range 0.0f to 1.0f");
-        }
-        this.alpha = alpha;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,7 +346,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setLabel(String)
      */
     public String getLabel() {
-        return this.label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,8 +358,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getLabel()
      */
     public void setLabel(String label) {
-        this.label = label;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,7 +369,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setLabelFont(Font)
      */
     public Font getLabelFont() {
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,9 +381,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getLabelFont()
      */
     public void setLabelFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.labelFont = font;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,7 +392,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setLabelPaint(Paint)
      */
     public Paint getLabelPaint() {
-        return this.labelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,33 +404,30 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getLabelPaint()
      */
     public void setLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.labelPaint = paint;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the label background color.  The default value is 
+     * Returns the label background color.  The default value is
      * {@code Color(100, 100, 100, 100)}..
-     * 
+     *
      * @return The label background color (never {@code null}).
-     * 
+     *
      * @since 1.0.18
      */
     public Color getLabelBackgroundColor() {
-        return this.labelBackgroundColor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the label background color.
-     * 
+     *
      * @param color  the color ({@code null} not permitted).
-     * 
+     *
      * @since 1.0.18
      */
     public void setLabelBackgroundColor(Color color) {
-        ParamChecks.nullNotPermitted(color, "color");
-        this.labelBackgroundColor = color;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -439,7 +439,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setLabelAnchor(RectangleAnchor)
      */
     public RectangleAnchor getLabelAnchor() {
-        return this.labelAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -452,9 +452,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getLabelAnchor()
      */
     public void setLabelAnchor(RectangleAnchor anchor) {
-        ParamChecks.nullNotPermitted(anchor, "anchor");
-        this.labelAnchor = anchor;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -465,7 +463,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setLabelOffset(RectangleInsets)
      */
     public RectangleInsets getLabelOffset() {
-        return this.labelOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -477,9 +475,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getLabelOffset()
      */
     public void setLabelOffset(RectangleInsets offset) {
-        ParamChecks.nullNotPermitted(offset, "offset");
-        this.labelOffset = offset;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,7 +486,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setLabelOffsetType(LengthAdjustmentType)
      */
     public LengthAdjustmentType getLabelOffsetType() {
-        return this.labelOffsetType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -502,9 +498,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getLabelOffsetType()
      */
     public void setLabelOffsetType(LengthAdjustmentType adj) {
-        ParamChecks.nullNotPermitted(adj, "adj");
-        this.labelOffsetType = adj;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,7 +509,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #setLabelTextAnchor(TextAnchor)
      */
     public TextAnchor getLabelTextAnchor() {
-        return this.labelTextAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -527,9 +521,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @see #getLabelTextAnchor()
      */
     public void setLabelTextAnchor(TextAnchor anchor) {
-        ParamChecks.nullNotPermitted(anchor, "anchor");
-        this.labelTextAnchor = anchor;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -542,7 +534,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void addChangeListener(MarkerChangeListener listener) {
-        this.listenerList.add(MarkerChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -555,7 +547,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void removeChangeListener(MarkerChangeListener listener) {
-        this.listenerList.remove(MarkerChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -566,14 +558,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void notifyListeners(MarkerChangeEvent event) {
-
-        Object[] listeners = this.listenerList.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == MarkerChangeListener.class) {
-                ((MarkerChangeListener) listeners[i + 1]).markerChanged(event);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -586,7 +571,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public EventListener[] getListeners(Class listenerType) {
-        return this.listenerList.getListeners(listenerType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,53 +583,7 @@ public abstract class Marker implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Marker)) {
-            return false;
-        }
-        Marker that = (Marker) obj;
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.stroke, that.stroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.outlineStroke, that.outlineStroke)) {
-            return false;
-        }
-        if (this.alpha != that.alpha) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.label, that.label)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelFont, that.labelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelPaint, that.labelPaint)) {
-            return false;
-        }
-        if (!this.labelBackgroundColor.equals(that.labelBackgroundColor)) {
-            return false;
-        }
-        if (this.labelAnchor != that.labelAnchor) {
-            return false;
-        }
-        if (this.labelTextAnchor != that.labelTextAnchor) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelOffset, that.labelOffset)) {
-            return false;
-        }
-        if (!this.labelOffsetType.equals(that.labelOffsetType)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -656,7 +595,7 @@ public abstract class Marker implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -683,8 +622,7 @@ public abstract class Marker implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
         this.stroke = SerialUtils.readStroke(stream);
@@ -693,5 +631,4 @@ public abstract class Marker implements Cloneable, Serializable {
         this.labelPaint = SerialUtils.readPaint(stream);
         this.listenerList = new EventListenerList();
     }
-
 }

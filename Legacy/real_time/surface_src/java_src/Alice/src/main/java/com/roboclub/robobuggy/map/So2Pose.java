@@ -8,8 +8,11 @@ import com.roboclub.robobuggy.main.Util;
  *         Representation of a so2 point (x,y,orientation)
  */
 public class So2Pose {
+
     private Point location;
-    private double orientation; //in radians
+
+    //in radians
+    private double orientation;
 
     /**
      * @param newLocation    the new location
@@ -35,18 +38,7 @@ public class So2Pose {
      * @return the new So2Pose TODO
      */
     public So2Pose mult(So2Pose postPose) {
-        double[][] aM = { { Math.cos(orientation), -Math.sin(orientation), getX() },
-                { Math.sin(orientation), Math.cos(orientation), getY() },
-                { 0, 0, 1 } };
-        double[][] bM = { { Math.cos(postPose.orientation), -Math.sin(postPose.orientation), postPose.getX() },
-                { Math.sin(postPose.orientation), Math.cos(postPose.orientation), postPose.getY() },
-                { 0, 0, 1 } };
-        Matrix a = new Matrix(aM);
-        Matrix b = new Matrix(bM);
-        Matrix c = a.times(b);
-        double th = Util.normalizeAngleRad(Math.atan2(c.get(1, 0), c.get(0, 0)));
-        return new So2Pose(c.get(0, 2), c.get(1, 2), th);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,15 +47,8 @@ public class So2Pose {
      * @return an So2Pose object that is the inverse of the current object
      */
     public So2Pose inverse() {
-        double[][] mArray = { { Math.cos(orientation), -Math.sin(orientation), getX() },
-                { Math.sin(orientation), Math.cos(orientation), getY() },
-                { 0, 0, 1 } };
-        Matrix mMatrix = new Matrix(mArray);
-        Matrix mMatrixInv = mMatrix.inverse();
-        double th = Util.normalizeAngleRad(Math.atan2(mMatrixInv.get(1, 0), mMatrixInv.get(0, 0)));
-        return new So2Pose(mMatrixInv.get(0, 2), mMatrixInv.get(1, 2), th);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * updates the values of the pose
@@ -72,9 +57,7 @@ public class So2Pose {
      * @param newOrientation the new orientation
      */
     public void updatePoint(Point newPoint, double newOrientation) {
-        this.orientation = Util.normalizeAngleRad(newOrientation);
-        this.location = newPoint;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,28 +66,28 @@ public class So2Pose {
      * @return se2 Point
      */
     public Point getSe2Point() {
-        return location;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the x coordinate of the of the se2 position of the pose
      */
     public double getX() {
-        return location.getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the y coordinate of the se2 position of the pose
      */
     public double getY() {
-        return location.getY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the orientation of the pose
      */
     public double getOrientation() {
-        return orientation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +96,7 @@ public class So2Pose {
      * @return the Identity So2Pose
      */
     public static So2Pose identity() {
-        return new So2Pose(0.0, 0.0, 0.0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,9 +104,8 @@ public class So2Pose {
      */
     @Override
     public int hashCode() {
-        return (int) (getOrientation() * getX() * 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * equals function for So2Pose that can be used to check if two poses are the same
@@ -132,28 +114,8 @@ public class So2Pose {
      */
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof So2Pose)) {
-            return false;
-        }
-
-
-        So2Pose otherPose = (So2Pose) o;
-        if (Math.abs(otherPose.getX() - getX()) > .0001) {
-            return false;
-        }
-
-        if (Math.abs(otherPose.getY() - getY()) > .0001) {
-            return false;
-        }
-
-        if (Math.abs(otherPose.getOrientation() - getOrientation()) > .0001) {
-            return false;
-        }
-
-        //all values were equal so the two poses represent the same pose aka they are equal
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * evaluates to a string encoding information about this class
@@ -161,7 +123,6 @@ public class So2Pose {
      * @return a string encoding what this objects information
      */
     public String toString() {
-        return "{So2Pose | x: " + getX() + ", y: " + getY() + ", orintation:" + getOrientation() + "}";
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@ import com.roboclub.robobuggy.ros.Node;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import java.util.Date;
 
 /**
@@ -22,14 +21,20 @@ import java.util.Date;
  * @author Trevor Decker
  */
 public class HighTrustGPSLocalizer implements Node {
-    private double buggyFrameGpsX;
-    private double buggyFrameGpsY;
-    private double buggyFrameRotZ;
-    private double lastEncoderReading;
-    private double buggySteeringAngle;
-    private double oldGPSX = 0.0;
-    private double oldGPSY = 0.0;
 
+    private double buggyFrameGpsX;
+
+    private double buggyFrameGpsY;
+
+    private double buggyFrameRotZ;
+
+    private double lastEncoderReading;
+
+    private double buggySteeringAngle;
+
+    private double oldGPSX = 0.0;
+
+    private double oldGPSY = 0.0;
 
     private Publisher posePub;
 
@@ -41,90 +46,50 @@ public class HighTrustGPSLocalizer implements Node {
         buggyFrameGpsX = 0.0;
         buggyFrameGpsY = 0.0;
         buggyFrameRotZ = 0.0;
-        buggySteeringAngle = 0.0;// wheel direction in buggy frame
+        // wheel direction in buggy frame
+        buggySteeringAngle = 0.0;
         lastEncoderReading = 0.0;
         posePub = new Publisher(NodeChannel.POSE.getMsgPath());
-
         //Read all the steering messages we're getting and adjust our stored steering angle accordingly
         new Subscriber("htGpsLoc", NodeChannel.STEERING.getMsgPath(), new MessageListener() {
+
             @Override
             public void actionPerformed(String topicName, Message m) {
-                SteeringMeasurement steerM = (SteeringMeasurement) m;
-                // TODO Auto-generated method stub
-                buggySteeringAngle = steerM.getAngle();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
         //Initialize subscriber to GPS measurements
         new Subscriber("htGpsLoc", NodeChannel.GPS.getMsgPath(), new MessageListener() {
+
             @Override
             public void actionPerformed(String topicName, Message m) {
-                GpsMeasurement newGPSData = (GpsMeasurement) m;
-                synchronized (this) {
-                    // Get the delta latitude and longitude, use that to figure out how far we've travelled
-                    buggyFrameGpsY = newGPSData.getLatitude();
-                    buggyFrameGpsX = newGPSData.getLongitude();
-                    double dLat = buggyFrameGpsY - oldGPSY;
-                    double dLon = buggyFrameGpsX - oldGPSX;
-                    oldGPSX = buggyFrameGpsX;
-                    oldGPSY = buggyFrameGpsY;
-
-                    // take the arctangent in order to get the heading (in degrees)
-                    buggyFrameRotZ = Math.toDegrees(Math.atan2(LocalizerUtil.convertLatToMeters(dLat), LocalizerUtil.convertLonToMeters(dLon)));
-
-                    publishUpdate();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
         new Subscriber("HighTrustGpsLoc", NodeChannel.IMU_ANG_POS.getMsgPath(), ((topicName, m) -> {
             IMUAngularPositionMessage mes = ((IMUAngularPositionMessage) m);
-//            double y = mes.getRot()[0][1];
-//            double x = mes.getRot()[0][0];
-//
-//          buggyFrameRotZ = Util.normalizeAngleDeg(-Math.toDegrees(Math.atan2(y, x))+90);
-
+            //            double y = mes.getRot()[0][1];
+            //            double x = mes.getRot()[0][0];
+            //
+            //          buggyFrameRotZ = Util.normalizeAngleDeg(-Math.toDegrees(Math.atan2(y, x))+90);
             Matrix r = new Matrix(mes.getRot());
             double[][] xVec = { { 1 }, { 0 }, { 0 } };
             double[][] yVec = { { 0 }, { 1 }, { 0 } };
-
             double x = r.times(new Matrix(xVec)).get(0, 0);
             double y = r.times(new Matrix(yVec)).get(0, 0);
             buggyFrameRotZ = Util.normalizeAngleDeg(Math.toDegrees(-Math.atan2(y, x)) + 90);
-
-
             publishUpdate();
         }));
-
-
         //Update our position based on encoder readings
-
         // TODO note that we will probably run into precision errors since the changes are so small
         // would be good to batch up the encoder updates until we get a margin that we know can be represented proeprly
         new Subscriber("htGpsLoc", NodeChannel.ENCODER.getMsgPath(), new MessageListener() {
+
             @Override
             public void actionPerformed(String topicName, Message m) {
-
-                EncoderMeasurement measurement = (EncoderMeasurement) m;
-
-                // convert the feet from the last message into a delta degree, and update our position
-                double currentEncoderMeasurement = measurement.getDistance();
-                double deltaDistance = currentEncoderMeasurement - lastEncoderReading;
-                // update heading around curve
-                buggyFrameRotZ += MotionModel.getHeadingChange(deltaDistance, buggySteeringAngle);
-                // advance by foward in new heading
-                LocTuple deltaPos = LocalizerUtil.convertMetersToLatLng(deltaDistance, buggyFrameRotZ);
-
-                //Update our position estimate
-                buggyFrameGpsY += deltaPos.getLatitude();
-                buggyFrameGpsX += deltaPos.getLongitude();
-                lastEncoderReading = currentEncoderMeasurement;
-
-                publishUpdate();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
-
     }
 
     private void publishUpdate() {
@@ -133,26 +98,21 @@ public class HighTrustGPSLocalizer implements Node {
 
     @Override
     public boolean startNode() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean shutdown() {
-        posePub = null;
-        buggyFrameGpsX = 0.0;
-        buggyFrameGpsY = 0.0;
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setName(String newName) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getName() {
-        return "High Trust GPS Localizer";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

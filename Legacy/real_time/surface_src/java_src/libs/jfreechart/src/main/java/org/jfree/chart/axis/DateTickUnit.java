@@ -53,7 +53,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.io.Serializable;
@@ -61,7 +60,6 @@ import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.TimeZone;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 
@@ -71,7 +69,9 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class DateTickUnit extends TickUnit implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7289292157229621901L;
 
     /**
@@ -81,7 +81,9 @@ public class DateTickUnit extends TickUnit implements Serializable {
      */
     private DateTickUnitType unitType;
 
-    /** The unit count. */
+    /**
+     * The unit count.
+     */
     private int count;
 
     /**
@@ -91,10 +93,14 @@ public class DateTickUnit extends TickUnit implements Serializable {
      */
     private DateTickUnitType rollUnitType;
 
-    /** The roll count. */
+    /**
+     * The roll count.
+     */
     private int rollCount;
 
-    /** The date formatter. */
+    /**
+     * The date formatter.
+     */
     private DateFormat formatter;
 
     /**
@@ -118,8 +124,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      *
      * @since 1.0.13
      */
-    public DateTickUnit(DateTickUnitType unitType, int multiple,
-            DateFormat formatter) {
+    public DateTickUnit(DateTickUnitType unitType, int multiple, DateFormat formatter) {
         this(unitType, multiple, unitType, multiple, formatter);
     }
 
@@ -134,9 +139,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      *
      * @since 1.0.13
      */
-    public DateTickUnit(DateTickUnitType unitType, int multiple,
-            DateTickUnitType rollUnitType, int rollMultiple,
-            DateFormat formatter) {
+    public DateTickUnit(DateTickUnitType unitType, int multiple, DateTickUnitType rollUnitType, int rollMultiple, DateFormat formatter) {
         super(DateTickUnit.getMillisecondCount(unitType, multiple));
         ParamChecks.nullNotPermitted(formatter, "formatter");
         if (multiple <= 0) {
@@ -160,7 +163,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @since 1.0.13
      */
     public DateTickUnitType getUnitType() {
-        return this.unitType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +172,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @return The unit multiple (always &gt; 0).
      */
     public int getMultiple() {
-        return this.count;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +183,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @since 1.0.13
      */
     public DateTickUnitType getRollUnitType() {
-        return this.rollUnitType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,7 +194,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @since 1.0.13
      */
     public int getRollMultiple() {
-        return this.rollCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +206,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public String valueToString(double milliseconds) {
-        return this.formatter.format(new Date((long) milliseconds));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +217,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @return The formatted date.
      */
     public String dateToString(Date date) {
-        return this.formatter.format(date);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,14 +231,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @since 1.0.6
      */
     public Date addToDate(Date base, TimeZone zone) {
-        // as far as I know, the Locale for the calendar only affects week
-        // number calculations, and since DateTickUnit doesn't do week
-        // arithmetic, the default locale (whatever it is) should be fine
-        // here...
-        Calendar calendar = Calendar.getInstance(zone);
-        calendar.setTime(base);
-        calendar.add(this.unitType.getCalendarField(), this.count);
-        return calendar.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,13 +239,13 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * count.
      *
      * @param base  the base date.
-
+     *
      * @return The rolled date.
      *
      * @see #rollDate(Date, TimeZone)
      */
     public Date rollDate(Date base) {
-        return rollDate(base, TimeZone.getDefault());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,14 +260,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @since 1.0.6
      */
     public Date rollDate(Date base, TimeZone zone) {
-        // as far as I know, the Locale for the calendar only affects week
-        // number calculations, and since DateTickUnit doesn't do week
-        // arithmetic, the default locale (whatever it is) should be fine
-        // here...
-        Calendar calendar = Calendar.getInstance(zone);
-        calendar.setTime(base);
-        calendar.add(this.rollUnitType.getCalendarField(), this.rollCount);
-        return calendar.getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,7 +270,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @return The field code.
      */
     public int getCalendarField() {
-        return this.unitType.getCalendarField();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,33 +288,23 @@ public class DateTickUnit extends TickUnit implements Serializable {
      * @since 1.0.13
      */
     private static long getMillisecondCount(DateTickUnitType unit, int count) {
-
         if (unit.equals(DateTickUnitType.YEAR)) {
             return (365L * 24L * 60L * 60L * 1000L) * count;
-        }
-        else if (unit.equals(DateTickUnitType.MONTH)) {
+        } else if (unit.equals(DateTickUnitType.MONTH)) {
             return (31L * 24L * 60L * 60L * 1000L) * count;
-        }
-        else if (unit.equals(DateTickUnitType.DAY)) {
+        } else if (unit.equals(DateTickUnitType.DAY)) {
             return (24L * 60L * 60L * 1000L) * count;
-        }
-        else if (unit.equals(DateTickUnitType.HOUR)) {
+        } else if (unit.equals(DateTickUnitType.HOUR)) {
             return (60L * 60L * 1000L) * count;
-        }
-        else if (unit.equals(DateTickUnitType.MINUTE)) {
+        } else if (unit.equals(DateTickUnitType.MINUTE)) {
             return (60L * 1000L) * count;
-        }
-        else if (unit.equals(DateTickUnitType.SECOND)) {
+        } else if (unit.equals(DateTickUnitType.SECOND)) {
             return 1000L * count;
-        }
-        else if (unit.equals(DateTickUnitType.MILLISECOND)) {
+        } else if (unit.equals(DateTickUnitType.MILLISECOND)) {
             return count;
+        } else {
+            throw new IllegalArgumentException("The 'unit' argument has a " + "value that is not recognised.");
         }
-        else {
-            throw new IllegalArgumentException("The 'unit' argument has a "
-                    + "value that is not recognised.");
-        }
-
     }
 
     /**
@@ -339,8 +318,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
     private static DateFormat notNull(DateFormat formatter) {
         if (formatter == null) {
             return DateFormat.getDateInstance(DateFormat.SHORT);
-        }
-        else {
+        } else {
             return formatter;
         }
     }
@@ -354,26 +332,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DateTickUnit)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        DateTickUnit that = (DateTickUnit) obj;
-        if (!(this.unitType.equals(that.unitType))) {
-            return false;
-        }
-        if (this.count != that.count) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.formatter, that.formatter)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,11 +342,7 @@ public class DateTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 19;
-        result = 37 * result + this.unitType.hashCode();
-        result = 37 * result + this.count;
-        result = 37 * result + this.formatter.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -398,8 +353,6 @@ public class DateTickUnit extends TickUnit implements Serializable {
      */
     @Override
     public String toString() {
-        return "DateTickUnit[" + this.unitType.toString() + ", "
-                + this.count + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

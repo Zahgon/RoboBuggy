@@ -42,14 +42,11 @@
  *               Jess Thrysoee (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 import java.awt.Font;
 import java.util.ResourceBundle;
-
 import javax.swing.JTextField;
-
 import org.jfree.chart.util.ResourceBundleWrapper;
 
 /**
@@ -61,12 +58,15 @@ public class FontDisplayField extends JTextField {
 
     private static final long serialVersionUID = 1L;
 
-    /** The current font. */
+    /**
+     * The current font.
+     */
     private Font displayFont;
 
-    /** The resourceBundle for the localization. */
-    protected static final ResourceBundle localizationResources =
-            ResourceBundleWrapper.getBundle("org.jfree.chart.ui.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static final ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.ui.LocalizationBundle");
 
     /**
      * Standard constructor - builds a FontDescriptionField initialised with
@@ -86,7 +86,7 @@ public class FontDisplayField extends JTextField {
      * @return the font.
      */
     public Font getDisplayFont() {
-        return this.displayFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,8 +95,7 @@ public class FontDisplayField extends JTextField {
      * @param font  the font.
      */
     public void setDisplayFont(Font font) {
-        this.displayFont = font;
-        setText(fontToString(this.displayFont));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,10 +108,8 @@ public class FontDisplayField extends JTextField {
     private String fontToString(Font font) {
         if (font != null) {
             return font.getFontName() + ", " + font.getSize();
-        }
-        else {
+        } else {
             return localizationResources.getString("No_Font_Selected");
         }
     }
-
 }

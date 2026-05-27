@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -48,13 +47,18 @@ package org.jfree.chart.util;
  */
 public enum Rotation {
 
-    /** Clockwise. */
+    /**
+     * Clockwise.
+     */
     CLOCKWISE("Rotation.CLOCKWISE", -1.0),
-
-    /** The reverse order renders the primary dataset first. */
+    /**
+     * The reverse order renders the primary dataset first.
+     */
     ANTICLOCKWISE("Rotation.ANTICLOCKWISE", 1.0);
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -81,7 +85,7 @@ public enum Rotation {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +95,6 @@ public enum Rotation {
      * @return the rotation factor.
      */
     public double getFactor() {
-        return this.factor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

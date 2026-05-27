@@ -42,27 +42,34 @@
  * 22-Mar-2007 : Added getOpposite() method, suggested by Nick Guenther (DG);
  *
  */
-
 package org.jfree.chart.axis;
+
 /**
  * Used to indicate the location of an axis on a 2D plot, prior to knowing the
  * orientation of the plot.
  */
 public enum AxisLocation {
 
-    /** Axis at the top or left. */
+    /**
+     * Axis at the top or left.
+     */
     TOP_OR_LEFT("AxisLocation.TOP_OR_LEFT"),
-
-    /** Axis at the top or right. */
+    /**
+     * Axis at the top or right.
+     */
     TOP_OR_RIGHT("AxisLocation.TOP_OR_RIGHT"),
-
-    /** Axis at the bottom or left. */
+    /**
+     * Axis at the bottom or left.
+     */
     BOTTOM_OR_LEFT("AxisLocation.BOTTOM_OR_LEFT"),
-
-    /** Axis at the bottom or right. */
+    /**
+     * Axis at the bottom or right.
+     */
     BOTTOM_OR_RIGHT("AxisLocation.BOTTOM_OR_RIGHT");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -82,7 +89,7 @@ public enum AxisLocation {
      * @since 1.0.5
      */
     public AxisLocation getOpposite() {
-        return getOpposite(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +99,7 @@ public enum AxisLocation {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,26 +110,6 @@ public enum AxisLocation {
      * @return The opposite location.
      */
     public static AxisLocation getOpposite(AxisLocation location) {
-        if (location == null) {
-            throw new IllegalArgumentException("Null 'location' argument.");
-        }
-        AxisLocation result;
-        if (location == AxisLocation.TOP_OR_LEFT) {
-            result = AxisLocation.BOTTOM_OR_RIGHT;
-        }
-        else if (location == AxisLocation.TOP_OR_RIGHT) {
-            result = AxisLocation.BOTTOM_OR_LEFT;
-        }
-        else if (location == AxisLocation.BOTTOM_OR_LEFT) {
-            result = AxisLocation.TOP_OR_RIGHT;
-        }
-        else if (location == AxisLocation.BOTTOM_OR_RIGHT) {
-            result = AxisLocation.TOP_OR_LEFT;
-        }
-        else {
-            throw new IllegalStateException("AxisLocation not recognised.");
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

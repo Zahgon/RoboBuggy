@@ -37,7 +37,6 @@
  * 23-Jan-2003 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xml;
 
 import org.jfree.data.DefaultKeyedValues;
@@ -48,16 +47,21 @@ import org.xml.sax.helpers.DefaultHandler;
 /**
  * A handler for reading a series for a category dataset.
  */
-public class CategorySeriesHandler extends DefaultHandler
-        implements DatasetTags {
+public class CategorySeriesHandler extends DefaultHandler implements DatasetTags {
 
-    /** The root handler. */
+    /**
+     * The root handler.
+     */
     private RootHandler root;
 
-    /** The series key. */
+    /**
+     * The series key.
+     */
     private Comparable seriesKey;
 
-    /** The values. */
+    /**
+     * The values.
+     */
     private DefaultKeyedValues values;
 
     /**
@@ -76,7 +80,7 @@ public class CategorySeriesHandler extends DefaultHandler
      * @param key  the key.
      */
     public void setSeriesKey(Comparable key) {
-        this.seriesKey = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +90,7 @@ public class CategorySeriesHandler extends DefaultHandler
      * @param value  the value.
      */
     public void addItem(Comparable key, final Number value) {
-        this.values.addValue(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,27 +104,8 @@ public class CategorySeriesHandler extends DefaultHandler
      * @throws SAXException for errors.
      */
     @Override
-    public void startElement(String namespaceURI,
-                             String localName,
-                             String qName,
-                             Attributes atts) throws SAXException {
-
-        if (qName.equals(SERIES_TAG)) {
-            setSeriesKey(atts.getValue("name"));
-            ItemHandler subhandler = new ItemHandler(this.root, this);
-            this.root.pushSubHandler(subhandler);
-        }
-        else if (qName.equals(ITEM_TAG)) {
-            ItemHandler subhandler = new ItemHandler(this.root, this);
-            this.root.pushSubHandler(subhandler);
-            subhandler.startElement(namespaceURI, localName, qName, atts);
-        }
-
-        else {
-            throw new SAXException(
-                "Expecting <Series> or <Item> tag...found " + qName
-            );
-        }
+    public void startElement(String namespaceURI, String localName, String qName, Attributes atts) throws SAXException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,21 +116,7 @@ public class CategorySeriesHandler extends DefaultHandler
      * @param qName  the element name.
      */
     @Override
-    public void endElement(String namespaceURI,
-                           String localName,
-                           String qName) {
-
-        if (this.root instanceof CategoryDatasetHandler) {
-            CategoryDatasetHandler handler = (CategoryDatasetHandler) this.root;
-
-            for (Comparable key : this.values.getKeys()) {
-                Number value = this.values.getValue(key);
-                handler.addItem(this.seriesKey, key, value);
-            }
-
-            this.root.popSubHandler();
-        }
-
+    public void endElement(String namespaceURI, String localName, String qName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

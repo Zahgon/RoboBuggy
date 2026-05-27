@@ -10,7 +10,9 @@ import org.junit.runner.manipulation.NoTestsRemainException;
  * A filtered {@link Request}.
  */
 public final class FilterRequest extends Request {
+
     private final Request request;
+
     /*
      * We have to use the f prefix, because IntelliJ's JUnit4IdeaTestRunner uses
      * reflection to access this field. See
@@ -32,14 +34,6 @@ public final class FilterRequest extends Request {
 
     @Override
     public Runner getRunner() {
-        try {
-            Runner runner = request.getRunner();
-            fFilter.apply(runner);
-            return runner;
-        } catch (NoTestsRemainException e) {
-            return new ErrorReportingRunner(Filter.class, new Exception(String
-                    .format("No tests found matching %s from %s", fFilter
-                            .describe(), request.toString())));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

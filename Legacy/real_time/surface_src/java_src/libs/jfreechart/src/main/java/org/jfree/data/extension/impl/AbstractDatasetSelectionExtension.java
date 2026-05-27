@@ -37,12 +37,10 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.data.extension.impl;
 
 import javax.swing.event.EventListenerList;
 import org.jfree.chart.util.ParamChecks;
-
 import org.jfree.data.extension.DatasetCursor;
 import org.jfree.data.extension.DatasetExtension;
 import org.jfree.data.extension.DatasetSelectionExtension;
@@ -53,34 +51,40 @@ import org.jfree.data.general.SelectionChangeEvent;
 import org.jfree.data.general.SelectionChangeListener;
 
 /**
- * Base class for separate selection extension implementations. Provides 
- * notification handling and listener support. 
+ * Base class for separate selection extension implementations. Provides
+ * notification handling and listener support.
  */
-public abstract class AbstractDatasetSelectionExtension<CURSOR extends 
-        DatasetCursor, DATASET extends Dataset> implements 
-        DatasetSelectionExtension<CURSOR>, DatasetChangeListener {
+public abstract class AbstractDatasetSelectionExtension<CURSOR extends DatasetCursor, DATASET extends Dataset> implements DatasetSelectionExtension<CURSOR>, DatasetChangeListener {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = 4206903652292146757L;
 
-    /** Storage for registered listeners. */
+    /**
+     * Storage for registered listeners.
+     */
     private transient EventListenerList listenerList = new EventListenerList();
 
-    /** notify flag {@link #isNotify()} */
+    /**
+     * notify flag {@link #isNotify()}
+     */
     private boolean notify;
-    
-    /** 
-     * dirty flag true if changes occurred is used to trigger a queued change 
+
+    /**
+     * dirty flag true if changes occurred is used to trigger a queued change
      * event if notify is reset to true.
      */
     private boolean dirty;
-    
-    /** reference to the extended dataset */
+
+    /**
+     * reference to the extended dataset
+     */
     private final DATASET dataset;
-    
+
     /**
      * Creates a new instance.
-     * 
+     *
      * @param dataset  the underlying dataset ({@code null} not permitted).
      */
     public AbstractDatasetSelectionExtension(DATASET dataset) {
@@ -88,23 +92,22 @@ public abstract class AbstractDatasetSelectionExtension<CURSOR extends
         this.dataset = dataset;
         this.dataset.addChangeListener(this);
     }
-    
+
     /**
      * {@link DatasetExtension#getDataset}
      */
     @Override
     public DATASET getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /** 
+
+    /**
      * {@link DatasetSelectionExtension#addChangeListener(
      * java.util.EventListener)}
      */
     @Override
     public void addChangeListener(SelectionChangeListener<CURSOR> listener) {
-        this.notify = true;
-           this.listenerList.add(SelectionChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +115,7 @@ public abstract class AbstractDatasetSelectionExtension<CURSOR extends
      */
     @Override
     public void removeChangeListener(SelectionChangeListener<CURSOR> listener) {
-           this.listenerList.remove(SelectionChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,52 +123,37 @@ public abstract class AbstractDatasetSelectionExtension<CURSOR extends
      */
     @Override
     public void setNotify(boolean notify) {
-        if (this.notify != notify) {
-            if (notify == false) {
-                //switch notification temporary off
-                this.dirty = false;
-            } else {
-                //switch notification on
-                if (this.dirty == true) {
-                    notifyListeners();    
-                }
-            }            
-            this.notify = notify;
-        }
-   }
-   
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
      * {@link WithChangeListener#isNotify()}
      */
     @Override
-   public boolean isNotify() {
-       return this.notify;
-   }
-   
-   /**
-    * can be called by subclasses to trigger notify events depending on the
-    * notify flag.
-    */
-   protected void notifyIfRequired() {
-       if (this.notify) {
-           notifyListeners();
-       } else {
-           this.dirty = true;
-       }
-   }
-    
-   /**
-    * notifies all registered listeners 
-    * @param event
-    */
-    @SuppressWarnings("unchecked") //add method accepts only SelectionChangeListeners<CURSOR>
+    public boolean isNotify() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * can be called by subclasses to trigger notify events depending on the
+     * notify flag.
+     */
+    protected void notifyIfRequired() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * notifies all registered listeners
+     * @param event
+     */
+    //add method accepts only SelectionChangeListeners<CURSOR>
+    @SuppressWarnings("unchecked")
     private void notifyListeners() {
         Object[] listeners = this.listenerList.getListenerList();
         for (int i = listeners.length - 2; i >= 0; i -= 2) {
             if (listeners[i] == SelectionChangeListener.class) {
-                ((SelectionChangeListener<CURSOR>) listeners[i + 1])
-                    .selectionChanged(new SelectionChangeEvent<CURSOR>(this));
+                ((SelectionChangeListener<CURSOR>) listeners[i + 1]).selectionChanged(new SelectionChangeEvent<CURSOR>(this));
             }
         }
-   }
+    }
 }

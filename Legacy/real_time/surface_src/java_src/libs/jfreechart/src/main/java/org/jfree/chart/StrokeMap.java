@@ -38,7 +38,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.Stroke;
@@ -50,7 +49,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.chart.util.SerialUtils;
@@ -67,10 +65,14 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class StrokeMap implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -8148916785963525169L;
 
-    /** Storage for the keys and values. */
+    /**
+     * Storage for the keys and values.
+     */
     private transient Map<Comparable<?>, Stroke> store;
 
     /**
@@ -92,8 +94,7 @@ public class StrokeMap implements Cloneable, Serializable {
      *     <code>null</code>.
      */
     public Stroke getStroke(Comparable key) {
-        ParamChecks.nullNotPermitted(key, "key");
-        return this.store.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +107,7 @@ public class StrokeMap implements Cloneable, Serializable {
      * <code>false</code> otherwise.
      */
     public boolean containsKey(Comparable key) {
-        return this.store.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,15 +118,14 @@ public class StrokeMap implements Cloneable, Serializable {
      * @param stroke  the stroke.
      */
     public void put(Comparable key, Stroke stroke) {
-        ParamChecks.nullNotPermitted(key, "key");
-        this.store.put(key, stroke);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Resets the map to empty.
      */
     public void clear() {
-        this.store.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,25 +137,7 @@ public class StrokeMap implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StrokeMap)) {
-            return false;
-        }
-        StrokeMap that = (StrokeMap) obj;
-        if (this.store.size() != that.store.size()) {
-            return false;
-        }
-        Set<Comparable<?>> keys = this.store.keySet();
-        for (Comparable key : keys) {
-            Stroke s1 = getStroke(key);
-            Stroke s2 = that.getStroke(key);
-            if (!ObjectUtils.equal(s1, s2)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,12 +149,7 @@ public class StrokeMap implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        StrokeMap clone = (StrokeMap) super.clone();
-        clone.store = new TreeMap<Comparable<?>, Stroke>();
-        clone.store.putAll(this.store);
-        // TODO: I think we need to make sure the keys are actually cloned,
-        // whereas the stroke instances are always immutable so they're OK
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,8 +178,7 @@ public class StrokeMap implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.store = new TreeMap<Comparable<?>, Stroke>();
         int keyCount = stream.readInt();
@@ -212,5 +188,4 @@ public class StrokeMap implements Cloneable, Serializable {
             this.store.put(key, stroke);
         }
     }
-
 }

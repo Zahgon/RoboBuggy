@@ -39,7 +39,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import org.jfree.chart.ui.TextAnchor;
@@ -49,7 +48,9 @@ import org.jfree.chart.ui.TextAnchor;
  */
 public abstract class ValueTick extends Tick {
 
-    /** The value. */
+    /**
+     * The value.
+     */
     private double value;
 
     /**
@@ -69,9 +70,7 @@ public abstract class ValueTick extends Tick {
      * @param rotationAnchor  defines the rotation point relative to the label.
      * @param angle  the rotation angle (in radians).
      */
-    public ValueTick(double value, String label,
-                     TextAnchor textAnchor, TextAnchor rotationAnchor,
-                     double angle) {
+    public ValueTick(double value, String label, TextAnchor textAnchor, TextAnchor rotationAnchor, double angle) {
         this(TickType.MAJOR, value, label, textAnchor, rotationAnchor, angle);
         this.value = value;
     }
@@ -79,7 +78,7 @@ public abstract class ValueTick extends Tick {
     /**
      * Creates a new value tick.
      *
-     * @param tickType  the tick type (major or minor, <code>null</code> not 
+     * @param tickType  the tick type (major or minor, <code>null</code> not
      *     permitted).
      * @param value  the value.
      * @param label  the label (<code>null</code> permitted).
@@ -90,9 +89,7 @@ public abstract class ValueTick extends Tick {
      *
      * @since 1.0.7
      */
-    public ValueTick(TickType tickType, double value, String label,
-                     TextAnchor textAnchor, TextAnchor rotationAnchor,
-                     double angle) {
+    public ValueTick(TickType tickType, double value, String label, TextAnchor textAnchor, TextAnchor rotationAnchor, double angle) {
         super(label, textAnchor, rotationAnchor, angle);
         this.value = value;
         this.tickType = tickType;
@@ -104,7 +101,7 @@ public abstract class ValueTick extends Tick {
      * @return The value.
      */
     public double getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +112,7 @@ public abstract class ValueTick extends Tick {
      * @since 1.0.7
      */
     public TickType getTickType() {
-        return this.tickType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,20 +124,6 @@ public abstract class ValueTick extends Tick {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ValueTick)) {
-            return false;
-        }
-        ValueTick that = (ValueTick) obj;
-        if (this.value != that.value) {
-            return false;
-        }
-        if (!this.tickType.equals(that.tickType)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

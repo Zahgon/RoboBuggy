@@ -37,28 +37,27 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.chart.renderer.item;
 
 import java.awt.Font;
-
 import org.jfree.chart.labels.ItemLabelPosition;
 import org.jfree.chart.renderer.AbstractRenderer;
 
 /**
- * Implements a per series default item rendering strategy for labels. 
+ * Implements a per series default item rendering strategy for labels.
  * {@link DefaultItemRenderingStrategy}
  */
-public class DefaultLabelIRS extends DefaultItemRenderingStrategy 
-        implements LabelIRS {
+public class DefaultLabelIRS extends DefaultItemRenderingStrategy implements LabelIRS {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = 5516468638404616499L;
 
     /**
-     * Creates a new rendering strategy for the submitted renderer using its 
+     * Creates a new rendering strategy for the submitted renderer using its
      * per series properties.
-     * 
+     *
      * @param renderer  the renderer.
      */
     public DefaultLabelIRS(AbstractRenderer renderer) {
@@ -66,31 +65,27 @@ public class DefaultLabelIRS extends DefaultItemRenderingStrategy
     }
 
     /**
-     * @return the label font the renderer defines for the series (or the base 
+     * @return the label font the renderer defines for the series (or the base
      *     item label font if no series font is specified)
      */
     @Override
     public Font getItemLabelFont(int row, int column) {
-        Font result = renderer.getSeriesItemLabelFont(row);
-        if (result == null) {
-            result = renderer.getDefaultItemLabelFont();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the visibility the renderer defines for the series
      */
     public boolean isItemLabelVisible(int row, int column) {
-        return renderer.isSeriesItemLabelsVisible(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * @return the item label position that is defined in the renderer for the 
+     * @return the item label position that is defined in the renderer for the
      *     series
      */
     public ItemLabelPosition getPositiveItemLabelPosition(int row, int column) {
-        return renderer.getSeriesPositiveItemLabelPosition(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +93,6 @@ public class DefaultLabelIRS extends DefaultItemRenderingStrategy
      *     series
      */
     public ItemLabelPosition getNegativeItemLabelPosition(int row, int column) {
-        return renderer.getSeriesNegativeItemLabelPosition(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

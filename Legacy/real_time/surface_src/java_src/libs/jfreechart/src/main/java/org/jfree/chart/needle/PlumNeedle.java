@@ -42,7 +42,6 @@
  * 22-Nov-2007 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.chart.needle;
 
 import java.awt.Graphics2D;
@@ -55,10 +54,11 @@ import java.io.Serializable;
 /**
  * A needle for use with the {@link org.jfree.chart.plot.CompassPlot} class.
  */
-public class PlumNeedle extends MeterNeedle
-                        implements Cloneable, Serializable {
+public class PlumNeedle extends MeterNeedle implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -3082660488660600718L;
 
     /**
@@ -70,30 +70,8 @@ public class PlumNeedle extends MeterNeedle
      * @param angle  the angle.
      */
     @Override
-    protected void drawNeedle(Graphics2D g2, Rectangle2D plotArea,
-                              Point2D rotate, double angle) {
-
-        Arc2D shape = new Arc2D.Double(Arc2D.PIE);
-        double radius = plotArea.getHeight();
-        double halfX = plotArea.getWidth() / 2;
-        double diameter = 2 * radius;
-
-        shape.setFrame(plotArea.getMinX() + halfX - radius ,
-                       plotArea.getMinY() - radius,
-                       diameter, diameter);
-        radius = Math.toDegrees(Math.asin(halfX / radius));
-        shape.setAngleStart(270 - radius);
-        shape.setAngleExtent(2 * radius);
-
-        Area s = new Area(shape);
-
-        if ((rotate != null) && (angle != 0)) {
-            /// we have rotation houston, please spin me
-            getTransform().setToRotation(angle, rotate.getX(), rotate.getY());
-            s.transform(getTransform());
-        }
-
-        defaultDisplay(g2, s);
+    protected void drawNeedle(Graphics2D g2, Rectangle2D plotArea, Point2D rotate, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,16 +83,7 @@ public class PlumNeedle extends MeterNeedle
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof PlumNeedle)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +93,7 @@ public class PlumNeedle extends MeterNeedle
      */
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +106,6 @@ public class PlumNeedle extends MeterNeedle
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

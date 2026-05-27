@@ -39,13 +39,11 @@
  * 18-May-2007 : Added seriesKey and dataset fields (DG);
  *
  */
-
 package org.jfree.chart.title;
 
 import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.block.Arrangement;
 import org.jfree.chart.block.BlockContainer;
 import org.jfree.chart.block.BlockResult;
@@ -77,16 +75,24 @@ public class LegendItemBlockContainer extends BlockContainer {
      */
     private Comparable seriesKey;
 
-    /** The dataset index. */
+    /**
+     * The dataset index.
+     */
     private int datasetIndex;
 
-    /** The series index. */
+    /**
+     * The series index.
+     */
     private int series;
 
-    /** The tool tip text (can be <code>null</code>). */
+    /**
+     * The tool tip text (can be <code>null</code>).
+     */
     private String toolTipText;
 
-    /** The URL text (can be <code>null</code>). */
+    /**
+     * The URL text (can be <code>null</code>).
+     */
     private String urlText;
 
     /**
@@ -98,8 +104,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      *
      * @since 1.0.6
      */
-    public LegendItemBlockContainer(Arrangement arrangement, Dataset dataset,
-            Comparable seriesKey) {
+    public LegendItemBlockContainer(Arrangement arrangement, Dataset dataset, Comparable seriesKey) {
         super(arrangement);
         this.dataset = dataset;
         this.seriesKey = seriesKey;
@@ -113,7 +118,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      * @since 1.0.6
      */
     public Dataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +129,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      * @since 1.0.6
      */
     public Comparable getSeriesKey() {
-        return this.seriesKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +138,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      * @return The series index.
      */
     public int getSeriesIndex() {
-        return this.series;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +149,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      * @since 1.0.3
      */
     public String getToolTipText() {
-        return this.toolTipText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +160,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      * @since 1.0.3
      */
     public void setToolTipText(String text) {
-        this.toolTipText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +171,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      * @since 1.0.3
      */
     public String getURLText() {
-        return this.urlText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +182,7 @@ public class LegendItemBlockContainer extends BlockContainer {
      * @since 1.0.3
      */
     public void setURLText(String text) {
-        this.urlText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,24 +197,6 @@ public class LegendItemBlockContainer extends BlockContainer {
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        // draw the block without collecting entities
-        super.draw(g2, area, null);
-        EntityBlockParams ebp = null;
-        BlockResult r = new BlockResult();
-        if (params instanceof EntityBlockParams) {
-            ebp = (EntityBlockParams) params;
-            if (ebp.getGenerateEntities()) {
-                EntityCollection ec = new StandardEntityCollection();
-                LegendItemEntity entity = new LegendItemEntity(
-                        (Shape) area.clone());
-                entity.setSeriesKey(this.seriesKey);
-                entity.setDataset(this.dataset);
-                entity.setToolTipText(getToolTipText());
-                entity.setURLText(getURLText());
-                ec.add(entity);
-                r.setEntityCollection(ec);
-            }
-        }
-        return r;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -65,7 +65,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  * 
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
@@ -87,7 +86,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.ResourceBundle;
 import org.jfree.chart.LegendItem;
-
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PaintUtils;
@@ -113,65 +111,100 @@ import org.jfree.data.general.ValueDataset;
  */
 public class CompassPlot extends Plot implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 6924382802125527395L;
 
-    /** The default label font. */
-    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif",
-            Font.BOLD, 10);
+    /**
+     * The default label font.
+     */
+    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif", Font.BOLD, 10);
 
-    /** A constant for the label type. */
+    /**
+     * A constant for the label type.
+     */
     public static final int NO_LABELS = 0;
 
-    /** A constant for the label type. */
+    /**
+     * A constant for the label type.
+     */
     public static final int VALUE_LABELS = 1;
 
-    /** The label type (NO_LABELS, VALUE_LABELS). */
+    /**
+     * The label type (NO_LABELS, VALUE_LABELS).
+     */
     private int labelType;
 
-    /** The label font. */
+    /**
+     * The label font.
+     */
     private Font labelFont;
 
-    /** A flag that controls whether or not a border is drawn. */
+    /**
+     * A flag that controls whether or not a border is drawn.
+     */
     private boolean drawBorder = false;
 
-    /** The rose highlight paint. */
+    /**
+     * The rose highlight paint.
+     */
     private transient Paint roseHighlightPaint = Color.BLACK;
 
-    /** The rose paint. */
+    /**
+     * The rose paint.
+     */
     private transient Paint rosePaint = Color.YELLOW;
 
-    /** The rose center paint. */
+    /**
+     * The rose center paint.
+     */
     private transient Paint roseCenterPaint = Color.WHITE;
 
-    /** The compass font. */
+    /**
+     * The compass font.
+     */
     private Font compassFont = new Font("Arial", Font.PLAIN, 10);
 
-    /** A working shape. */
+    /**
+     * A working shape.
+     */
     private transient Ellipse2D circle1;
 
-    /** A working shape. */
+    /**
+     * A working shape.
+     */
     private transient Ellipse2D circle2;
 
-    /** A working area. */
+    /**
+     * A working area.
+     */
     private transient Area a1;
 
-    /** A working area. */
+    /**
+     * A working area.
+     */
     private transient Area a2;
 
-    /** A working shape. */
+    /**
+     * A working shape.
+     */
     private transient Rectangle2D rect1;
 
-    /** An array of value datasets. */
+    /**
+     * An array of value datasets.
+     */
     private ValueDataset[] datasets = new ValueDataset[1];
 
-    /** An array of needles. */
+    /**
+     * An array of needles.
+     */
     private MeterNeedle[] seriesNeedle = new MeterNeedle[1];
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-                    "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
     /**
      * The count to complete one revolution.  Can be arbitrarily set
@@ -199,7 +232,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
         }
         this.circle1 = new Ellipse2D.Double();
         this.circle2 = new Ellipse2D.Double();
-        this.rect1   = new Rectangle2D.Double();
+        this.rect1 = new Rectangle2D.Double();
         setSeriesNeedle(0);
     }
 
@@ -212,8 +245,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelType(int)
      */
     public int getLabelType() {
-        // FIXME: this attribute is never used - deprecate?
-        return this.labelType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,15 +256,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelType()
      */
     public void setLabelType(int type) {
-        // FIXME: this attribute is never used - deprecate?
-        if ((type != NO_LABELS) && (type != VALUE_LABELS)) {
-            throw new IllegalArgumentException(
-                    "MeterPlot.setLabelType(int): unrecognised type.");
-        }
-        if (this.labelType != type) {
-            this.labelType = type;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,8 +267,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelFont(Font)
      */
     public Font getLabelFont() {
-        // FIXME: this attribute is not used - deprecate?
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,12 +279,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelFont()
      */
     public void setLabelFont(Font font) {
-        // FIXME: this attribute is not used - deprecate?
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' not allowed.");
-        }
-        this.labelFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,7 +290,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setRosePaint(Paint)
      */
     public Paint getRosePaint() {
-        return this.rosePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,11 +302,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #getRosePaint()
      */
     public void setRosePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.rosePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,7 +314,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setRoseCenterPaint(Paint)
      */
     public Paint getRoseCenterPaint() {
-        return this.roseCenterPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,11 +326,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #getRoseCenterPaint()
      */
     public void setRoseCenterPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.roseCenterPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +338,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setRoseHighlightPaint(Paint)
      */
     public Paint getRoseHighlightPaint() {
-        return this.roseHighlightPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,11 +350,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #getRoseHighlightPaint()
      */
     public void setRoseHighlightPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.roseHighlightPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,7 +361,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setDrawBorder(boolean)
      */
     public boolean getDrawBorder() {
-        return this.drawBorder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,8 +372,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #getDrawBorder()
      */
     public void setDrawBorder(boolean status) {
-        this.drawBorder = status;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -379,10 +384,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setSeriesOutlinePaint(int, Paint)
      */
     public void setSeriesPaint(int series, Paint paint) {
-       // super.setSeriesPaint(series, paint);
-        if ((series >= 0) && (series < this.seriesNeedle.length)) {
-            this.seriesNeedle[series].setFillPaint(paint);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,11 +396,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setSeriesPaint(int, Paint)
      */
     public void setSeriesOutlinePaint(int series, Paint p) {
-
-        if ((series >= 0) && (series < this.seriesNeedle.length)) {
-            this.seriesNeedle[series].setOutlinePaint(p);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -410,11 +408,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setSeriesOutlinePaint(int, Paint)
      */
     public void setSeriesOutlineStroke(int series, Stroke stroke) {
-
-        if ((series >= 0) && (series < this.seriesNeedle.length)) {
-            this.seriesNeedle[series].setOutlineStroke(stroke);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,7 +419,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setSeriesNeedle(int, int)
      */
     public void setSeriesNeedle(int type) {
-        setSeriesNeedle(0, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -448,49 +442,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setSeriesNeedle(int)
      */
     public void setSeriesNeedle(int index, int type) {
-        switch (type) {
-            case 0:
-                setSeriesNeedle(index, new ArrowNeedle(true));
-                setSeriesPaint(index, Color.RED);
-                this.seriesNeedle[index].setHighlightPaint(Color.WHITE);
-                break;
-            case 1:
-                setSeriesNeedle(index, new LineNeedle());
-                break;
-            case 2:
-                MeterNeedle longNeedle = new LongNeedle();
-                longNeedle.setRotateY(0.5);
-                setSeriesNeedle(index, longNeedle);
-                break;
-            case 3:
-                setSeriesNeedle(index, new PinNeedle());
-                break;
-            case 4:
-                setSeriesNeedle(index, new PlumNeedle());
-                break;
-            case 5:
-                setSeriesNeedle(index, new PointerNeedle());
-                break;
-            case 6:
-                setSeriesPaint(index, null);
-                setSeriesOutlineStroke(index, new BasicStroke(3));
-                setSeriesNeedle(index, new ShipNeedle());
-                break;
-            case 7:
-                setSeriesPaint(index, Color.BLUE);
-                setSeriesNeedle(index, new WindNeedle());
-                break;
-            case 8:
-                setSeriesNeedle(index, new ArrowNeedle(true));
-                break;
-            case 9:
-                setSeriesNeedle(index, new MiddlePinNeedle());
-                break;
-
-            default:
-                throw new IllegalArgumentException("Unrecognised type.");
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,10 +453,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @param needle  the needle.
      */
     public void setSeriesNeedle(int index, MeterNeedle needle) {
-        if ((needle != null) && (index < this.seriesNeedle.length)) {
-            this.seriesNeedle[index] = needle;
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,7 +464,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #addDataset(ValueDataset)
      */
     public ValueDataset[] getDatasets() {
-        return this.datasets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -526,7 +475,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #addDataset(ValueDataset, MeterNeedle)
      */
     public void addDataset(ValueDataset dataset) {
-        addDataset(dataset, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -536,31 +485,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @param needle  the needle (<code>null</code> permitted).
      */
     public void addDataset(ValueDataset dataset, MeterNeedle needle) {
-
-        if (dataset != null) {
-            int i = this.datasets.length + 1;
-            ValueDataset[] t = new ValueDataset[i];
-            MeterNeedle[] p = new MeterNeedle[i];
-            i = i - 2;
-            for (; i >= 0; --i) {
-                t[i] = this.datasets[i];
-                p[i] = this.seriesNeedle[i];
-            }
-            i = this.datasets.length;
-            t[i] = dataset;
-            p[i] = ((needle != null) ? needle : p[i - 1]);
-
-            ValueDataset[] a = this.datasets;
-            MeterNeedle[] b = this.seriesNeedle;
-            this.datasets = t;
-            this.seriesNeedle = p;
-
-            for (--i; i >= 0; --i) {
-                a[i] = null;
-                b[i] = null;
-            }
-            dataset.addChangeListener(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,134 +499,8 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @param info  collects info about the drawing.
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-                     PlotState parentState,
-                     PlotRenderingInfo info) {
-
-        int outerRadius = 0;
-        int innerRadius = 0;
-        int x1, y1, x2, y2;
-        double a;
-
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust for insets...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        // draw the background
-        if (this.drawBorder) {
-            drawBackground(g2, area);
-        }
-
-        int midX = (int) (area.getWidth() / 2);
-        int midY = (int) (area.getHeight() / 2);
-        int radius = midX;
-        if (midY < midX) {
-            radius = midY;
-        }
-        --radius;
-        int diameter = 2 * radius;
-
-        midX += (int) area.getMinX();
-        midY += (int) area.getMinY();
-
-        this.circle1.setFrame(midX - radius, midY - radius, diameter, diameter);
-        this.circle2.setFrame(
-            midX - radius + 15, midY - radius + 15,
-            diameter - 30, diameter - 30
-        );
-        g2.setPaint(this.rosePaint);
-        this.a1 = new Area(this.circle1);
-        this.a2 = new Area(this.circle2);
-        this.a1.subtract(this.a2);
-        g2.fill(this.a1);
-
-        g2.setPaint(this.roseCenterPaint);
-        x1 = diameter - 30;
-        g2.fillOval(midX - radius + 15, midY - radius + 15, x1, x1);
-        g2.setPaint(this.roseHighlightPaint);
-        g2.drawOval(midX - radius, midY - radius, diameter, diameter);
-        x1 = diameter - 20;
-        g2.drawOval(midX - radius + 10, midY - radius + 10, x1, x1);
-        x1 = diameter - 30;
-        g2.drawOval(midX - radius + 15, midY - radius + 15, x1, x1);
-        x1 = diameter - 80;
-        g2.drawOval(midX - radius + 40, midY - radius + 40, x1, x1);
-
-        outerRadius = radius - 20;
-        innerRadius = radius - 32;
-        for (int w = 0; w < 360; w += 15) {
-            a = Math.toRadians(w);
-            x1 = midX - ((int) (Math.sin(a) * innerRadius));
-            x2 = midX - ((int) (Math.sin(a) * outerRadius));
-            y1 = midY - ((int) (Math.cos(a) * innerRadius));
-            y2 = midY - ((int) (Math.cos(a) * outerRadius));
-            g2.drawLine(x1, y1, x2, y2);
-        }
-
-        g2.setPaint(this.roseHighlightPaint);
-        innerRadius = radius - 26;
-        outerRadius = 7;
-        for (int w = 45; w < 360; w += 90) {
-            a = Math.toRadians(w);
-            x1 = midX - ((int) (Math.sin(a) * innerRadius));
-            y1 = midY - ((int) (Math.cos(a) * innerRadius));
-            g2.fillOval(x1 - outerRadius, y1 - outerRadius, 2 * outerRadius,
-                    2 * outerRadius);
-        }
-
-        /// Squares
-        for (int w = 0; w < 360; w += 90) {
-            a = Math.toRadians(w);
-            x1 = midX - ((int) (Math.sin(a) * innerRadius));
-            y1 = midY - ((int) (Math.cos(a) * innerRadius));
-
-            Polygon p = new Polygon();
-            p.addPoint(x1 - outerRadius, y1);
-            p.addPoint(x1, y1 + outerRadius);
-            p.addPoint(x1 + outerRadius, y1);
-            p.addPoint(x1, y1 - outerRadius);
-            g2.fillPolygon(p);
-        }
-
-        /// Draw N, S, E, W
-        innerRadius = radius - 42;
-        Font f = getCompassFont(radius);
-        g2.setFont(f);
-        g2.drawString(localizationResources.getString("N"), midX - 5, midY - innerRadius + f.getSize());
-        g2.drawString(localizationResources.getString("S"), midX - 5, midY + innerRadius - 5);
-        g2.drawString(localizationResources.getString("W"), midX - innerRadius + 5, midY + 5);
-        g2.drawString(localizationResources.getString("E"), midX + innerRadius - f.getSize(), midY + 5);
-
-        // plot the data (unless the dataset is null)...
-        y1 = radius / 2;
-        x1 = radius / 6;
-        Rectangle2D needleArea = new Rectangle2D.Double(
-            (midX - x1), (midY - y1), (2 * x1), (2 * y1)
-        );
-        int x = this.seriesNeedle.length;
-        int current = 0;
-        double value = 0;
-        int i = (this.datasets.length - 1);
-        for (; i >= 0; --i) {
-            ValueDataset data = this.datasets[i];
-
-            if (data != null && data.getValue() != null) {
-                value = (data.getValue().doubleValue())
-                    % this.revolutionDistance;
-                value = value / this.revolutionDistance * 360;
-                current = i % x;
-                this.seriesNeedle[current].draw(g2, needleArea, value);
-            }
-        }
-
-        if (this.drawBorder) {
-            drawOutline(g2, area);
-        }
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -711,7 +510,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public String getPlotType() {
-        return localizationResources.getString("Compass_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -722,7 +521,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -732,7 +531,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public void zoom(double percent) {
-        // no zooming possible
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -743,12 +542,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @return The font.
      */
     protected Font getCompassFont(int radius) {
-        float fontSize = radius / 10.0f;
-        if (fontSize < 8) {
-            fontSize = 8;
-        }
-        Font newFont = this.compassFont.deriveFont(fontSize);
-        return newFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -760,47 +554,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CompassPlot)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        CompassPlot that = (CompassPlot) obj;
-        if (this.labelType != that.labelType) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelFont, that.labelFont)) {
-            return false;
-        }
-        if (this.drawBorder != that.drawBorder) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.roseHighlightPaint,
-                that.roseHighlightPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rosePaint, that.rosePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.roseCenterPaint,
-                that.roseCenterPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.compassFont, that.compassFont)) {
-            return false;
-        }
-        if (!Arrays.equals(this.seriesNeedle, that.seriesNeedle)) {
-            return false;
-        }
-        if (getRevolutionDistance() != that.getRevolutionDistance()) {
-            return false;
-        }
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -813,34 +567,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-
-        CompassPlot clone = (CompassPlot) super.clone();
-        if (this.circle1 != null) {
-            clone.circle1 = (Ellipse2D) this.circle1.clone();
-        }
-        if (this.circle2 != null) {
-            clone.circle2 = (Ellipse2D) this.circle2.clone();
-        }
-        if (this.a1 != null) {
-            clone.a1 = (Area) this.a1.clone();
-        }
-        if (this.a2 != null) {
-            clone.a2 = (Area) this.a2.clone();
-        }
-        if (this.rect1 != null) {
-            clone.rect1 = (Rectangle2D) this.rect1.clone();
-        }
-        clone.datasets = this.datasets.clone();
-        clone.seriesNeedle = this.seriesNeedle.clone();
-
-        // clone share data sets => add the clone as listener to the dataset
-        for (int i = 0; i < this.datasets.length; ++i) {
-            if (clone.datasets[i] != null) {
-                clone.datasets[i].addChangeListener(clone);
-            }
-        }
-        return clone;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -852,9 +579,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #getRevolutionDistance()
      */
     public void setRevolutionDistance(double size) {
-        if (size > 0) {
-            this.revolutionDistance = size;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -865,7 +590,7 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @see #setRevolutionDistance(double)
      */
     public double getRevolutionDistance() {
-        return this.revolutionDistance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -890,12 +615,10 @@ public class CompassPlot extends Plot implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.rosePaint = SerialUtils.readPaint(stream);
         this.roseCenterPaint = SerialUtils.readPaint(stream);
         this.roseHighlightPaint = SerialUtils.readPaint(stream);
     }
-
 }

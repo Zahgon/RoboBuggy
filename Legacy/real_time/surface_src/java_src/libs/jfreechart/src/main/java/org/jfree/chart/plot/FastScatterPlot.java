@@ -63,7 +63,6 @@
  * 15-Jun-2012 : Remove JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -84,7 +83,6 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.List;
 import java.util.ResourceBundle;
-
 import org.jfree.chart.axis.AxisSpace;
 import org.jfree.chart.axis.AxisState;
 import org.jfree.chart.axis.NumberAxis;
@@ -104,54 +102,81 @@ import org.jfree.data.Range;
 /**
  * A fast scatter plot.
  */
-public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
-        Zoomable, Cloneable, Serializable {
+public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable, Zoomable, Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7871545897358563521L;
 
-    /** The default grid line stroke. */
-    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(0.5f,
-            BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0.0f, new float[]
-            {2.0f, 2.0f}, 0.0f);
+    /**
+     * The default grid line stroke.
+     */
+    public static final Stroke DEFAULT_GRIDLINE_STROKE = new BasicStroke(0.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0.0f, new float[] { 2.0f, 2.0f }, 0.0f);
 
-    /** The default grid line paint. */
+    /**
+     * The default grid line paint.
+     */
     public static final Paint DEFAULT_GRIDLINE_PAINT = Color.LIGHT_GRAY;
 
-    /** The data. */
+    /**
+     * The data.
+     */
     private float[][] data;
 
-    /** The x data range. */
+    /**
+     * The x data range.
+     */
     private Range xDataRange;
 
-    /** The y data range. */
+    /**
+     * The y data range.
+     */
     private Range yDataRange;
 
-    /** The domain axis (used for the x-values). */
+    /**
+     * The domain axis (used for the x-values).
+     */
     private ValueAxis domainAxis;
 
-    /** The range axis (used for the y-values). */
+    /**
+     * The range axis (used for the y-values).
+     */
     private ValueAxis rangeAxis;
 
-    /** The paint used to plot data points. */
+    /**
+     * The paint used to plot data points.
+     */
     private transient Paint paint;
 
-    /** A flag that controls whether the domain grid-lines are visible. */
+    /**
+     * A flag that controls whether the domain grid-lines are visible.
+     */
     private boolean domainGridlinesVisible;
 
-    /** The stroke used to draw the domain grid-lines. */
+    /**
+     * The stroke used to draw the domain grid-lines.
+     */
     private transient Stroke domainGridlineStroke;
 
-    /** The paint used to draw the domain grid-lines. */
+    /**
+     * The paint used to draw the domain grid-lines.
+     */
     private transient Paint domainGridlinePaint;
 
-    /** A flag that controls whether the range grid-lines are visible. */
+    /**
+     * A flag that controls whether the range grid-lines are visible.
+     */
     private boolean rangeGridlinesVisible;
 
-    /** The stroke used to draw the range grid-lines. */
+    /**
+     * The stroke used to draw the range grid-lines.
+     */
     private transient Stroke rangeGridlineStroke;
 
-    /** The paint used to draw the range grid-lines. */
+    /**
+     * The paint used to draw the range grid-lines.
+     */
     private transient Paint rangeGridlinePaint;
 
     /**
@@ -170,10 +195,10 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     private boolean rangePannable;
 
-    /** The resourceBundle for the localization. */
-    protected static ResourceBundle localizationResources
-            = ResourceBundleWrapper.getBundle(
-            "org.jfree.chart.plot.LocalizationBundle");
+    /**
+     * The resourceBundle for the localization.
+     */
+    protected static ResourceBundle localizationResources = ResourceBundleWrapper.getBundle("org.jfree.chart.plot.LocalizationBundle");
 
     /**
      * Creates a new instance of <code>FastScatterPlot</code> with default
@@ -192,13 +217,10 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param domainAxis  the domain (x) axis (<code>null</code> not permitted).
      * @param rangeAxis  the range (y) axis (<code>null</code> not permitted).
      */
-    public FastScatterPlot(float[][] data,
-                           ValueAxis domainAxis, ValueAxis rangeAxis) {
-
+    public FastScatterPlot(float[][] data, ValueAxis domainAxis, ValueAxis rangeAxis) {
         super();
         ParamChecks.nullNotPermitted(domainAxis, "domainAxis");
         ParamChecks.nullNotPermitted(rangeAxis, "rangeAxis");
-
         this.data = data;
         this.xDataRange = calculateXDataRange(data);
         this.yDataRange = calculateYDataRange(data);
@@ -208,13 +230,10 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
         this.rangeAxis = rangeAxis;
         this.rangeAxis.setPlot(this);
         this.rangeAxis.addChangeListener(this);
-
         this.paint = Color.RED;
-
         this.domainGridlinesVisible = true;
         this.domainGridlinePaint = FastScatterPlot.DEFAULT_GRIDLINE_PAINT;
         this.domainGridlineStroke = FastScatterPlot.DEFAULT_GRIDLINE_STROKE;
-
         this.rangeGridlinesVisible = true;
         this.rangeGridlinePaint = FastScatterPlot.DEFAULT_GRIDLINE_PAINT;
         this.rangeGridlineStroke = FastScatterPlot.DEFAULT_GRIDLINE_STROKE;
@@ -227,7 +246,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public String getPlotType() {
-        return localizationResources.getString("Fast_Scatter_Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,7 +257,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setData(float[][])
      */
     public float[][] getData() {
-        return this.data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,8 +269,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getData()
      */
     public void setData(float[][] data) {
-        this.data = data;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,7 +279,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public PlotOrientation getOrientation() {
-        return PlotOrientation.VERTICAL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,7 +290,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainAxis(ValueAxis)
      */
     public ValueAxis getDomainAxis() {
-        return this.domainAxis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,9 +304,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainAxis()
      */
     public void setDomainAxis(ValueAxis axis) {
-        ParamChecks.nullNotPermitted(axis, "axis");
-        this.domainAxis = axis;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,7 +315,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeAxis(ValueAxis)
      */
     public ValueAxis getRangeAxis() {
-        return this.rangeAxis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,9 +329,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeAxis()
      */
     public void setRangeAxis(ValueAxis axis) {
-        ParamChecks.nullNotPermitted(axis, "axis");
-        this.rangeAxis = axis;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -327,7 +341,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,9 +353,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.paint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,7 +366,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainGridlinePaint(Paint)
      */
     public boolean isDomainGridlinesVisible() {
-        return this.domainGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,10 +379,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainGridlinePaint()
      */
     public void setDomainGridlinesVisible(boolean visible) {
-        if (this.domainGridlinesVisible != visible) {
-            this.domainGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,7 +391,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainGridlineStroke(Stroke)
      */
     public Stroke getDomainGridlineStroke() {
-        return this.domainGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,9 +403,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainGridlineStroke()
      */
     public void setDomainGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.domainGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,7 +415,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setDomainGridlinePaint(Paint)
      */
     public Paint getDomainGridlinePaint() {
-        return this.domainGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -420,11 +427,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getDomainGridlinePaint()
      */
     public void setDomainGridlinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.domainGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -436,7 +439,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeGridlinesVisible(boolean)
      */
     public boolean isRangeGridlinesVisible() {
-        return this.rangeGridlinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,10 +452,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #isRangeGridlinesVisible()
      */
     public void setRangeGridlinesVisible(boolean visible) {
-        if (this.rangeGridlinesVisible != visible) {
-            this.rangeGridlinesVisible = visible;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,7 +464,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeGridlineStroke(Stroke)
      */
     public Stroke getRangeGridlineStroke() {
-        return this.rangeGridlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -476,9 +476,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeGridlineStroke()
      */
     public void setRangeGridlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.rangeGridlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,7 +488,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #setRangeGridlinePaint(Paint)
      */
     public Paint getRangeGridlinePaint() {
-        return this.rangeGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -502,9 +500,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @see #getRangeGridlinePaint()
      */
     public void setRangeGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeGridlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -520,52 +516,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      *              permitted).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        // set up info collection...
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust the drawing area for plot insets (if any)...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        AxisSpace space = new AxisSpace();
-        space = this.domainAxis.reserveSpace(g2, this, area,
-                RectangleEdge.BOTTOM, space);
-        space = this.rangeAxis.reserveSpace(g2, this, area, RectangleEdge.LEFT,
-                space);
-        Rectangle2D dataArea = space.shrink(area, null);
-
-        if (info != null) {
-            info.setDataArea(dataArea);
-        }
-
-        // draw the plot background and axes...
-        drawBackground(g2, dataArea);
-
-        AxisState domainAxisState = this.domainAxis.draw(g2,
-                dataArea.getMaxY(), area, dataArea, RectangleEdge.BOTTOM, info);
-        AxisState rangeAxisState = this.rangeAxis.draw(g2, dataArea.getMinX(),
-                area, dataArea, RectangleEdge.LEFT, info);
-        drawDomainGridlines(g2, dataArea, domainAxisState.getTicks());
-        drawRangeGridlines(g2, dataArea, rangeAxisState.getTicks());
-
-        Shape originalClip = g2.getClip();
-        Composite originalComposite = g2.getComposite();
-
-        g2.clip(dataArea);
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                getForegroundAlpha()));
-
-        render(g2, dataArea, info, null);
-
-        g2.setClip(originalClip);
-        g2.setComposite(originalComposite);
-        drawOutline(g2, dataArea);
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -579,41 +531,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param crosshairState  collects crosshair information (<code>null</code>
      *                        permitted).
      */
-    public void render(Graphics2D g2, Rectangle2D dataArea,
-                       PlotRenderingInfo info, CrosshairState crosshairState) {
-
-
-        //long start = System.currentTimeMillis();
-        //System.out.println("Start: " + start);
-        g2.setPaint(this.paint);
-
-        // if the axes use a linear scale, you can uncomment the code below and
-        // switch to the alternative transX/transY calculation inside the loop
-        // that follows - it is a little bit faster then.
-        //
-        // int xx = (int) dataArea.getMinX();
-        // int ww = (int) dataArea.getWidth();
-        // int yy = (int) dataArea.getMaxY();
-        // int hh = (int) dataArea.getHeight();
-        // double domainMin = this.domainAxis.getLowerBound();
-        // double domainLength = this.domainAxis.getUpperBound() - domainMin;
-        // double rangeMin = this.rangeAxis.getLowerBound();
-        // double rangeLength = this.rangeAxis.getUpperBound() - rangeMin;
-
-        if (this.data != null) {
-            for (int i = 0; i < this.data[0].length; i++) {
-                float x = this.data[0][i];
-                float y = this.data[1][i];
-
-                //int transX = (int) (xx + ww * (x - domainMin) / domainLength);
-                //int transY = (int) (yy - hh * (y - rangeMin) / rangeLength);
-                int transX = (int) this.domainAxis.valueToJava2D(x, dataArea,
-                        RectangleEdge.BOTTOM);
-                int transY = (int) this.rangeAxis.valueToJava2D(y, dataArea,
-                        RectangleEdge.LEFT);
-                g2.fillRect(transX, transY, 1, 1);
-            }
-        }
+    public void render(Graphics2D g2, Rectangle2D dataArea, PlotRenderingInfo info, CrosshairState crosshairState) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -623,26 +542,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param dataArea  the data area.
      * @param ticks  the ticks.
      */
-    protected void drawDomainGridlines(Graphics2D g2, Rectangle2D dataArea,
-                                       List<ValueTick> ticks) {
-
-        // draw the domain grid lines, if the flag says they're visible...
-        if (!isDomainGridlinesVisible()) {
-            return;
-        }
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        for (ValueTick tick : ticks) {
-            double v = this.domainAxis.valueToJava2D(tick.getValue(),
-                    dataArea, RectangleEdge.BOTTOM);
-            Line2D line = new Line2D.Double(v, dataArea.getMinY(), v,
-                    dataArea.getMaxY());
-            g2.setPaint(getDomainGridlinePaint());
-            g2.setStroke(getDomainGridlineStroke());
-            g2.draw(line);
-        }
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    protected void drawDomainGridlines(Graphics2D g2, Rectangle2D dataArea, List<ValueTick> ticks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -652,26 +553,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param dataArea  the data area.
      * @param ticks  the ticks.
      */
-    protected void drawRangeGridlines(Graphics2D g2, Rectangle2D dataArea,
-                                      List<ValueTick> ticks) {
-
-        if (!isRangeGridlinesVisible()) {
-            return;
-        }
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-
-        for (ValueTick tick : ticks) {
-            double v = this.rangeAxis.valueToJava2D(tick.getValue(),
-                    dataArea, RectangleEdge.LEFT);
-            Line2D line = new Line2D.Double(dataArea.getMinX(), v,
-                    dataArea.getMaxX(), v);
-            g2.setPaint(getRangeGridlinePaint());
-            g2.setStroke(getRangeGridlineStroke());
-            g2.draw(line);
-        }
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    protected void drawRangeGridlines(Graphics2D g2, Rectangle2D dataArea, List<ValueTick> ticks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -685,14 +568,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public Range getDataRange(ValueAxis axis) {
-        Range result = null;
-        if (axis == this.domainAxis) {
-            result = this.xDataRange;
-        }
-        else if (axis == this.rangeAxis) {
-            result = this.yDataRange;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -703,9 +579,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The range.
      */
     private Range calculateXDataRange(float[][] data) {
-
         Range result = null;
-
         if (data != null) {
             float lowest = Float.POSITIVE_INFINITY;
             float highest = Float.NEGATIVE_INFINITY;
@@ -722,9 +596,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
                 result = new Range(lowest, highest);
             }
         }
-
         return result;
-
     }
 
     /**
@@ -735,7 +607,6 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @return The range.
      */
     private Range calculateYDataRange(float[][] data) {
-
         Range result = null;
         if (data != null) {
             float lowest = Float.POSITIVE_INFINITY;
@@ -754,7 +625,6 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
             }
         }
         return result;
-
     }
 
     /**
@@ -765,9 +635,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point.
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo info,
-                               Point2D source) {
-        this.domainAxis.resizeRange(factor);
+    public void zoomDomainAxes(double factor, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -783,21 +652,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     @Override
-    public void zoomDomainAxes(double factor, PlotRenderingInfo info,
-                               Point2D source, boolean useAnchor) {
-
-        if (useAnchor) {
-            // get the source coordinate - this plot has always a VERTICAL
-            // orientation
-            double sourceX = source.getX();
-            double anchorX = this.domainAxis.java2DToValue(sourceX,
-                    info.getDataArea(), RectangleEdge.BOTTOM);
-            this.domainAxis.resizeRange2(factor, anchorX);
-        }
-        else {
-            this.domainAxis.resizeRange(factor);
-        }
-
+    public void zoomDomainAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -811,9 +667,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point.
      */
     @Override
-    public void zoomDomainAxes(double lowerPercent, double upperPercent,
-                               PlotRenderingInfo info, Point2D source) {
-        this.domainAxis.zoomRange(lowerPercent, upperPercent);
+    public void zoomDomainAxes(double lowerPercent, double upperPercent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -824,9 +679,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point.
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info, 
-            Point2D source) {
-        this.rangeAxis.resizeRange(factor);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -842,21 +696,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.7
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-                              Point2D source, boolean useAnchor) {
-
-        if (useAnchor) {
-            // get the source coordinate - this plot has always a VERTICAL
-            // orientation
-            double sourceY = source.getY();
-            double anchorY = this.rangeAxis.java2DToValue(sourceY,
-                    info.getDataArea(), RectangleEdge.LEFT);
-            this.rangeAxis.resizeRange2(factor, anchorY);
-        }
-        else {
-            this.rangeAxis.resizeRange(factor);
-        }
-
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -870,9 +711,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @param source  the source point.
      */
     @Override
-    public void zoomRangeAxes(double lowerPercent, double upperPercent,
-                              PlotRenderingInfo info, Point2D source) {
-        this.rangeAxis.zoomRange(lowerPercent, upperPercent);
+    public void zoomRangeAxes(double lowerPercent, double upperPercent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -882,7 +722,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isDomainZoomable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -892,7 +732,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isRangeZoomable() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -905,7 +745,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isDomainPannable() {
-        return this.domainPannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -917,7 +757,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setDomainPannable(boolean pannable) {
-        this.domainPannable = pannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -930,7 +770,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean isRangePannable() {
-        return this.rangePannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -942,7 +782,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     public void setRangePannable(boolean pannable) {
-        this.rangePannable = pannable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -955,18 +795,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     @Override
-    public void panDomainAxes(double percent, PlotRenderingInfo info,
-            Point2D source) {
-        if (!isDomainPannable() || this.domainAxis == null) {
-            return;
-        }
-        double length = this.domainAxis.getRange().getLength();
-        double adj = percent * length;
-        if (this.domainAxis.isInverted()) {
-            adj = -adj;
-        }
-        this.domainAxis.setRange(this.domainAxis.getLowerBound() + adj,
-                this.domainAxis.getUpperBound() + adj);
+    public void panDomainAxes(double percent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -979,18 +809,8 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @since 1.0.13
      */
     @Override
-    public void panRangeAxes(double percent, PlotRenderingInfo info,
-            Point2D source) {
-        if (!isRangePannable() || this.rangeAxis == null) {
-            return;
-        }
-        double length = this.rangeAxis.getRange().getLength();
-        double adj = percent * length;
-        if (this.rangeAxis.isInverted()) {
-            adj = -adj;
-        }
-        this.rangeAxis.setRange(this.rangeAxis.getLowerBound() + adj,
-                this.rangeAxis.getUpperBound() + adj);
+    public void panRangeAxes(double percent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1005,57 +825,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof FastScatterPlot)) {
-            return false;
-        }
-        FastScatterPlot that = (FastScatterPlot) obj;
-        if (this.domainPannable != that.domainPannable) {
-            return false;
-        }
-        if (this.rangePannable != that.rangePannable) {
-            return false;
-        }
-        if (!ArrayUtils.equal(this.data, that.data)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainAxis, that.domainAxis)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeAxis, that.rangeAxis)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (this.domainGridlinesVisible != that.domainGridlinesVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainGridlinePaint,
-                that.domainGridlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.domainGridlineStroke,
-                that.domainGridlineStroke)) {
-            return false;
-        }
-        if (!this.rangeGridlinesVisible == that.rangeGridlinesVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeGridlinePaint,
-                that.rangeGridlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.rangeGridlineStroke,
-                that.rangeGridlineStroke)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1068,21 +838,7 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        FastScatterPlot clone = (FastScatterPlot) super.clone();
-        if (this.data != null) {
-            clone.data = ArrayUtils.clone(this.data);
-        }
-        if (this.domainAxis != null) {
-            clone.domainAxis = (ValueAxis) this.domainAxis.clone();
-            clone.domainAxis.setPlot(clone);
-            clone.domainAxis.addChangeListener(clone);
-        }
-        if (this.rangeAxis != null) {
-            clone.rangeAxis = (ValueAxis) this.rangeAxis.clone();
-            clone.rangeAxis.setPlot(clone);
-            clone.rangeAxis.addChangeListener(clone);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1109,24 +865,18 @@ public class FastScatterPlot extends Plot implements ValueAxisPlot, Pannable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
-
         this.paint = SerialUtils.readPaint(stream);
         this.domainGridlineStroke = SerialUtils.readStroke(stream);
         this.domainGridlinePaint = SerialUtils.readPaint(stream);
-
         this.rangeGridlineStroke = SerialUtils.readStroke(stream);
         this.rangeGridlinePaint = SerialUtils.readPaint(stream);
-
         if (this.domainAxis != null) {
             this.domainAxis.addChangeListener(this);
         }
-
         if (this.rangeAxis != null) {
             this.rangeAxis.addChangeListener(this);
         }
     }
-
 }

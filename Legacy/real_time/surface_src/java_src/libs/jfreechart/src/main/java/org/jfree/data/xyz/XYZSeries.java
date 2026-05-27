@@ -38,7 +38,6 @@
  *     (http://www.object-refinery.com/orsoncharts) (DG);
  *
  */
-
 package org.jfree.data.xyz;
 
 import java.util.ArrayList;
@@ -48,27 +47,31 @@ import java.io.Serializable;
 import org.jfree.chart.util.ParamChecks;
 
 /**
- * A data series containing a sequence of <code>(x, y, z)</code> data items.  
- * The series has a key to identify it, and can be added to an 
+ * A data series containing a sequence of <code>(x, y, z)</code> data items.
+ * The series has a key to identify it, and can be added to an
  * {@link XYZSeriesCollection} to create a dataset.
  * <br><br>
- * NOTE: This class is serializable, but the serialization format is subject 
- * to change in future releases and should not be relied upon for persisting 
- * instances of this class. 
+ * NOTE: This class is serializable, but the serialization format is subject
+ * to change in future releases and should not be relied upon for persisting
+ * instances of this class.
  */
 @SuppressWarnings("serial")
 public class XYZSeries implements Serializable {
 
-    /** The series key (never <code>null</code>). */
+    /**
+     * The series key (never <code>null</code>).
+     */
     private final Comparable<?> key;
 
-    /** The data items in the series. */
+    /**
+     * The data items in the series.
+     */
     private final List<XYZDataItem> items;
 
     /**
      * Creates a new series with the specified key.
-     * 
-     * @param key  the key (<code>null</code> not permitted). 
+     *
+     * @param key  the key (<code>null</code> not permitted).
      */
     public XYZSeries(Comparable<?> key) {
         ParamChecks.nullNotPermitted(key, "key");
@@ -78,106 +81,89 @@ public class XYZSeries implements Serializable {
 
     /**
      * Returns the series key.
-     * 
-     * @return The series key (never <code>null</code>). 
+     *
+     * @return The series key (never <code>null</code>).
      */
     public Comparable<?> getKey() {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the number of items in the series.
-     * 
-     * @return The number of items in the series. 
+     *
+     * @return The number of items in the series.
      */
     public int getItemCount() {
-        return this.items.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the x-value for the specified item.
-     * 
+     *
      * @param itemIndex  the item index.
-     * 
-     * @return The x-value. 
+     *
+     * @return The x-value.
      */
     public double getXValue(int itemIndex) {
-        return this.items.get(itemIndex).getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     /**
      * Returns the y-value for the specified item.
-     * 
+     *
      * @param itemIndex  the item index.
-     * 
-     * @return The y-value. 
+     *
+     * @return The y-value.
      */
     public double getYValue(int itemIndex) {
-        return this.items.get(itemIndex).getY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the z-value for the specified item.
-     * 
+     *
      * @param itemIndex  the item index.
-     * 
-     * @return The z-value. 
+     *
+     * @return The z-value.
      */
     public double getZValue(int itemIndex) {
-        return this.items.get(itemIndex).getZ();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a new data item to the series.
-     * 
+     *
      * @param x  the x-value.
      * @param y  the y-value.
      * @param z  the z-value.
      */
     public void add(double x, double y, double z) {
-        add(new XYZDataItem(x, y, z));   
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a new data item to the series.
-     * 
+     *
      * @param item  the data item (<code>null</code> not permitted).
      */
     public void add(XYZDataItem item) {
-        ParamChecks.nullNotPermitted(item, "item");
-        this.items.add(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tests this series for equality with an arbitrary object.
-     * 
+     *
      * @param obj  the object to test (<code>null</code> permitted).
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYZSeries)) {
-            return false;
-        }
-        XYZSeries that = (XYZSeries) obj;
-        if (!this.key.equals(that.key)) {
-            return false;
-        }
-        if (!this.items.equals(that.items)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 41 * hash + Objects.hashCode(this.key);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

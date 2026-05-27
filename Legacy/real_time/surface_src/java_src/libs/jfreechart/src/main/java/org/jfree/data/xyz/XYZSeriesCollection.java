@@ -38,7 +38,6 @@
  *     (http://www.object-refinery.com/orsoncharts) (DG);
  *
  */
-
 package org.jfree.data.xyz;
 
 import java.io.Serializable;
@@ -53,15 +52,16 @@ import org.jfree.data.xy.XYZDataset;
  * A collection of {@link XYZSeries} objects (implements the {@link XYZDataset}
  * interface).
  * <br><br>
- * NOTE: This class is serializable, but the serialization format is subject 
- * to change in future releases and should not be relied upon for persisting 
- * instances of this class. 
+ * NOTE: This class is serializable, but the serialization format is subject
+ * to change in future releases and should not be relied upon for persisting
+ * instances of this class.
  */
 @SuppressWarnings("serial")
-public class XYZSeriesCollection extends AbstractXYDataset 
-        implements XYZDataset, Serializable {
+public class XYZSeriesCollection extends AbstractXYDataset implements XYZDataset, Serializable {
 
-    /** Storage for the data series. */
+    /**
+     * Storage for the data series.
+     */
     private final List<XYZSeries> series;
 
     /**
@@ -73,201 +73,168 @@ public class XYZSeriesCollection extends AbstractXYDataset
 
     /**
      * Returns the number of series in the collection.
-     * 
-     * @return The number of series in the collection. 
+     *
+     * @return The number of series in the collection.
      */
     @Override
     public int getSeriesCount() {
-        return this.series.size();
-    }
-    
-    /**
-     * Returns the index of the series with the specified key, or 
-     * <code>-1</code> if there is no series with the specified key.
-     * 
-     * @param key  the key (<code>null</code> not permitted).
-     * 
-     * @return The series index or <code>-1</code>. 
-     */
-    public int getSeriesIndex(Comparable<?> key) {
-        ParamChecks.nullNotPermitted(key, "key");
-        return getSeriesKeys().indexOf(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns a new list containing all the series keys.  Modifying this list 
+     * Returns the index of the series with the specified key, or
+     * <code>-1</code> if there is no series with the specified key.
+     *
+     * @param key  the key (<code>null</code> not permitted).
+     *
+     * @return The series index or <code>-1</code>.
+     */
+    public int getSeriesIndex(Comparable<?> key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns a new list containing all the series keys.  Modifying this list
      * will have no impact on the <code>XYZSeriesCollection</code> instance.
-     * 
-     * @return A list containing the series keys (possibly empty, but never 
+     *
+     * @return A list containing the series keys (possibly empty, but never
      *     <code>null</code>).
      */
     public List<Comparable<?>> getSeriesKeys() {
-        List<Comparable<?>> result = new ArrayList<Comparable<?>>();
-        for (XYZSeries s : this.series) {
-            result.add(s.getKey());
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the key for the specified series.
-     * 
+     *
      * @param seriesIndex  the series index.
-     * 
+     *
      * @return The series key.
-     * 
+     *
      * @since 1.3
      */
     @Override
     public Comparable<?> getSeriesKey(int seriesIndex) {
-        return getSeries(seriesIndex).getKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a series to the collection (note that the series key must be
      * unique within the collection).
-     * 
-     * @param series  the series (<code>null</code> not permitted). 
+     *
+     * @param series  the series (<code>null</code> not permitted).
      */
     public void add(XYZSeries series) {
-        ParamChecks.nullNotPermitted(series, "series");
-        if (getSeriesIndex(series.getKey()) >= 0) {
-            throw new IllegalArgumentException("Another series with the same key already exists within the collection.");
-        }
-        this.series.add(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Returns the series with the specified index.
-     * 
+     *
      * @param index  the series index.
-     * 
+     *
      * @return The series.
-     * 
+     *
      * @since 1.2
      */
     public XYZSeries getSeries(int index) {
-        return this.series.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns the series with the specified key, or <code>null</code> if 
+     * Returns the series with the specified key, or <code>null</code> if
      * there is no such series.
-     * 
+     *
      * @param key  the key (<code>null</code> not permitted).
-     * 
-     * @return The series. 
-     * 
+     *
+     * @return The series.
+     *
      * @since 1.2
      */
     public XYZSeries getSeries(Comparable<?> key) {
-        ParamChecks.nullNotPermitted(key, "key");
-        for (XYZSeries s : this.series) {
-            if (s.getKey().equals(key)) {
-                return s;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the number of items in the specified series.
-     * 
+     *
      * @param seriesIndex  the series index.
-     * 
-     * @return The number of items in the specified series. 
+     *
+     * @return The number of items in the specified series.
      */
     @Override
     public int getItemCount(int seriesIndex) {
-        ParamChecks.nullNotPermitted(this, null);
-        XYZSeries s = this.series.get(seriesIndex);
-        return s.getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the x-value for one item in a series.
-     * 
+     *
      * @param seriesIndex  the series index.
      * @param itemIndex  the item index.
-     * 
-     * @return The x-value. 
+     *
+     * @return The x-value.
      */
     @Override
     public double getXValue(int seriesIndex, int itemIndex) {
-        XYZSeries s = this.series.get(seriesIndex);
-        return s.getXValue(itemIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the y-value for one item in a series.
-     * 
+     *
      * @param seriesIndex  the series index.
      * @param itemIndex  the item index.
-     * 
-     * @return The y-value. 
+     *
+     * @return The y-value.
      */
     @Override
     public double getYValue(int seriesIndex, int itemIndex) {
-        XYZSeries s = this.series.get(seriesIndex);
-        return s.getYValue(itemIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the z-value for one item in a series.
-     * 
+     *
      * @param seriesIndex  the series index.
      * @param itemIndex  the item index.
-     * 
-     * @return The z-value. 
+     *
+     * @return The z-value.
      */
     @Override
     public double getZValue(int seriesIndex, int itemIndex) {
-        XYZSeries s = this.series.get(seriesIndex);
-        return s.getZValue(itemIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tests this dataset for equality with an arbitrary object.
-     * 
+     *
      * @param obj  the object (<code>null</code> not permitted).
-     * 
-     * @return A boolean. 
+     *
+     * @return A boolean.
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYZSeriesCollection)) {
-            return false;
-        }
-        XYZSeriesCollection that = (XYZSeriesCollection) obj;
-        if (!this.series.equals(that.series)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 5;
-        hash = 59 * hash + ObjectUtils.hashCode(this.series);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getX(int series, int item) {
-        return getXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getY(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number getZ(int series, int item) {
-        return getZValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -37,27 +37,26 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.chart.renderer.item;
 
 import java.awt.Stroke;
-
 import org.jfree.chart.renderer.AbstractRenderer;
 
 /**
- * Implements a per series default item rendering strategy for the item stroke. 
+ * Implements a per series default item rendering strategy for the item stroke.
  * {@link DefaultItemRenderingStrategy}
  */
-public class DefaultStrokeIRS extends DefaultItemRenderingStrategy 
-        implements StrokeIRS {
+public class DefaultStrokeIRS extends DefaultItemRenderingStrategy implements StrokeIRS {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = -8486624082434186176L;
 
     /**
-     * Creates a new rendering strategy for the submitted renderer using its 
+     * Creates a new rendering strategy for the submitted renderer using its
      * per series properties.
-     * 
+     *
      * @param renderer  the renderer.
      */
     public DefaultStrokeIRS(AbstractRenderer renderer) {
@@ -69,14 +68,13 @@ public class DefaultStrokeIRS extends DefaultItemRenderingStrategy
      */
     @Override
     public Stroke getItemStroke(int row, int column) {
-        return renderer.lookupSeriesStroke(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the item outline stroke the renderer defines for the series
      */
     public Stroke getItemOutlineStroke(int row, int column) {
-        return renderer.lookupSeriesOutlineStroke(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

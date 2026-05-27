@@ -60,7 +60,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.title;
 
 import java.awt.Color;
@@ -73,7 +72,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.LegendItemSource;
 import org.jfree.chart.block.Arrangement;
@@ -108,44 +106,66 @@ import org.jfree.chart.util.SerialUtils;
  * reference to the plot, in which case the legend items will be automatically
  * created to match the dataset(s).
  */
-public class LegendTitle extends Title
-        implements Cloneable, PublicCloneable, Serializable {
+public class LegendTitle extends Title implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2644010518533854633L;
 
-    /** The default item font. */
-    public static final Font DEFAULT_ITEM_FONT
-            = new Font("SansSerif", Font.PLAIN, 12);
+    /**
+     * The default item font.
+     */
+    public static final Font DEFAULT_ITEM_FONT = new Font("SansSerif", Font.PLAIN, 12);
 
-    /** The default item paint. */
+    /**
+     * The default item paint.
+     */
     public static final Paint DEFAULT_ITEM_PAINT = Color.BLACK;
 
-    /** The sources for legend items. */
+    /**
+     * The sources for legend items.
+     */
     private LegendItemSource[] sources;
 
-    /** The background paint (possibly <code>null</code>). */
+    /**
+     * The background paint (possibly <code>null</code>).
+     */
     private transient Paint backgroundPaint;
 
-    /** The edge for the legend item graphic relative to the text. */
+    /**
+     * The edge for the legend item graphic relative to the text.
+     */
     private RectangleEdge legendItemGraphicEdge;
 
-    /** The anchor point for the legend item graphic. */
+    /**
+     * The anchor point for the legend item graphic.
+     */
     private RectangleAnchor legendItemGraphicAnchor;
 
-    /** The legend item graphic location. */
+    /**
+     * The legend item graphic location.
+     */
     private RectangleAnchor legendItemGraphicLocation;
 
-    /** The padding for the legend item graphic. */
+    /**
+     * The padding for the legend item graphic.
+     */
     private RectangleInsets legendItemGraphicPadding;
 
-    /** The item font. */
+    /**
+     * The item font.
+     */
     private Font itemFont;
 
-    /** The item paint. */
+    /**
+     * The item paint.
+     */
     private transient Paint itemPaint;
 
-    /** The padding for the item labels. */
+    /**
+     * The padding for the item labels.
+     */
     private RectangleInsets itemLabelPadding;
 
     /**
@@ -195,9 +215,8 @@ public class LegendTitle extends Title
      * @param vLayout  the vertical item arrangement (<code>null</code> not
      *                 permitted).
      */
-    public LegendTitle(LegendItemSource source,
-                       Arrangement hLayout, Arrangement vLayout) {
-        this.sources = new LegendItemSource[] {source};
+    public LegendTitle(LegendItemSource source, Arrangement hLayout, Arrangement vLayout) {
+        this.sources = new LegendItemSource[] { source };
         this.items = new BlockContainer(hLayout);
         this.hLayout = hLayout;
         this.vLayout = vLayout;
@@ -218,7 +237,7 @@ public class LegendTitle extends Title
      * @return The sources.
      */
     public LegendItemSource[] getSources() {
-        return this.sources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,11 +247,7 @@ public class LegendTitle extends Title
      * @param sources  the sources (<code>null</code> not permitted).
      */
     public void setSources(LegendItemSource[] sources) {
-        if (sources == null) {
-            throw new IllegalArgumentException("Null 'sources' argument.");
-        }
-        this.sources = sources;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,7 +256,7 @@ public class LegendTitle extends Title
      * @return The background paint (possibly <code>null</code>).
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,8 +266,7 @@ public class LegendTitle extends Title
      * @param paint  the paint (<code>null</code> permitted).
      */
     public void setBackgroundPaint(Paint paint) {
-        this.backgroundPaint = paint;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,7 +275,7 @@ public class LegendTitle extends Title
      * @return The location (never <code>null</code>).
      */
     public RectangleEdge getLegendItemGraphicEdge() {
-        return this.legendItemGraphicEdge;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,11 +284,7 @@ public class LegendTitle extends Title
      * @param edge  the edge (<code>null</code> not permitted).
      */
     public void setLegendItemGraphicEdge(RectangleEdge edge) {
-        if (edge == null) {
-            throw new IllegalArgumentException("Null 'edge' argument.");
-        }
-        this.legendItemGraphicEdge = edge;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,7 +293,7 @@ public class LegendTitle extends Title
      * @return The graphic anchor (never <code>null</code>).
      */
     public RectangleAnchor getLegendItemGraphicAnchor() {
-        return this.legendItemGraphicAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,10 +302,7 @@ public class LegendTitle extends Title
      * @param anchor  the anchor point (<code>null</code> not permitted).
      */
     public void setLegendItemGraphicAnchor(RectangleAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' point.");
-        }
-        this.legendItemGraphicAnchor = anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,7 +311,7 @@ public class LegendTitle extends Title
      * @return The location (never <code>null</code>).
      */
     public RectangleAnchor getLegendItemGraphicLocation() {
-        return this.legendItemGraphicLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,7 +320,7 @@ public class LegendTitle extends Title
      * @param anchor  the anchor (<code>null</code> not permitted).
      */
     public void setLegendItemGraphicLocation(RectangleAnchor anchor) {
-        this.legendItemGraphicLocation = anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,7 +329,7 @@ public class LegendTitle extends Title
      * @return The padding (never <code>null</code>).
      */
     public RectangleInsets getLegendItemGraphicPadding() {
-        return this.legendItemGraphicPadding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,11 +339,7 @@ public class LegendTitle extends Title
      * @param padding  the padding (<code>null</code> not permitted).
      */
     public void setLegendItemGraphicPadding(RectangleInsets padding) {
-        if (padding == null) {
-            throw new IllegalArgumentException("Null 'padding' argument.");
-        }
-        this.legendItemGraphicPadding = padding;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,7 +348,7 @@ public class LegendTitle extends Title
      * @return The font (never <code>null</code>).
      */
     public Font getItemFont() {
-        return this.itemFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -355,11 +358,7 @@ public class LegendTitle extends Title
      * @param font  the font (<code>null</code> not permitted).
      */
     public void setItemFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.itemFont = font;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,7 +367,7 @@ public class LegendTitle extends Title
      * @return The paint (never <code>null</code>).
      */
     public Paint getItemPaint() {
-        return this.itemPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -377,11 +376,7 @@ public class LegendTitle extends Title
      * @param paint  the paint (<code>null</code> not permitted).
      */
     public void setItemPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.itemPaint = paint;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,7 +385,7 @@ public class LegendTitle extends Title
      * @return The padding (never <code>null</code>).
      */
     public RectangleInsets getItemLabelPadding() {
-        return this.itemLabelPadding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,11 +394,7 @@ public class LegendTitle extends Title
      * @param padding  the padding (<code>null</code> not permitted).
      */
     public void setItemLabelPadding(RectangleInsets padding) {
-        if (padding == null) {
-            throw new IllegalArgumentException("Null 'padding' argument.");
-        }
-        this.itemLabelPadding = padding;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,7 +404,7 @@ public class LegendTitle extends Title
      * @since 1.0.15
      */
     public SortOrder getSortOrder() {
-        return this.sortOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -424,42 +415,14 @@ public class LegendTitle extends Title
      * @since 1.0.15
      */
     public void setSortOrder(SortOrder order) {
-        if (order == null) {
-            throw new IllegalArgumentException("Null 'order' argument.");
-        }
-        this.sortOrder = order;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Fetches the latest legend items.
      */
     protected void fetchLegendItems() {
-        this.items.clear();
-        RectangleEdge p = getPosition();
-        if (RectangleEdge.isTopOrBottom(p)) {
-            this.items.setArrangement(this.hLayout);
-        }
-        else {
-            this.items.setArrangement(this.vLayout);
-        }
-
-        if (this.sortOrder.equals(SortOrder.ASCENDING)) {
-            for (LegendItemSource source : this.sources) {
-                List<LegendItem> legendItems = source.getLegendItems();
-                for (LegendItem item: legendItems) {
-                    addItemBlock(item);
-                }
-            }
-        }
-        else {
-            for (int s = this.sources.length - 1; s >= 0; s--) {
-                List<LegendItem> legendItems = this.sources[s].getLegendItems();
-                for (int i = legendItems.size() - 1; i >= 0; i--) {
-                    addItemBlock(legendItems.get(i));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addItemBlock(LegendItem item) {
@@ -475,46 +438,7 @@ public class LegendTitle extends Title
      * @return The block.
      */
     protected Block createLegendItemBlock(LegendItem item) {
-        BlockContainer result;
-        LegendGraphic lg = new LegendGraphic(item.getShape(),
-                item.getFillPaint());
-        lg.setFillPaintTransformer(item.getFillPaintTransformer());
-        lg.setShapeFilled(item.isShapeFilled());
-        lg.setLine(item.getLine());
-        lg.setLineStroke(item.getLineStroke());
-        lg.setLinePaint(item.getLinePaint());
-        lg.setLineVisible(item.isLineVisible());
-        lg.setShapeVisible(item.isShapeVisible());
-        lg.setShapeOutlineVisible(item.isShapeOutlineVisible());
-        lg.setOutlinePaint(item.getOutlinePaint());
-        lg.setOutlineStroke(item.getOutlineStroke());
-        lg.setPadding(this.legendItemGraphicPadding);
-
-        LegendItemBlockContainer legendItem = new LegendItemBlockContainer(
-                new BorderArrangement(), item.getDataset(),
-                item.getSeriesKey());
-        lg.setShapeAnchor(getLegendItemGraphicAnchor());
-        lg.setShapeLocation(getLegendItemGraphicLocation());
-        legendItem.add(lg, this.legendItemGraphicEdge);
-        Font textFont = item.getLabelFont();
-        if (textFont == null) {
-            textFont = this.itemFont;
-        }
-        Paint textPaint = item.getLabelPaint();
-        if (textPaint == null) {
-            textPaint = this.itemPaint;
-        }
-        LabelBlock labelBlock = new LabelBlock(item.getLabel(), textFont,
-                textPaint);
-        labelBlock.setPadding(this.itemLabelPadding);
-        legendItem.add(labelBlock);
-        legendItem.setToolTipText(item.getToolTipText());
-        legendItem.setURLText(item.getURLText());
-
-        result = new BlockContainer(new CenterArrangement());
-        result.add(legendItem);
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -523,7 +447,7 @@ public class LegendTitle extends Title
      * @return The container for the legend items.
      */
     public BlockContainer getItemContainer() {
-        return this.items;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -537,20 +461,7 @@ public class LegendTitle extends Title
      */
     @Override
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        Size2D result = new Size2D();
-        fetchLegendItems();
-        if (this.items.isEmpty()) {
-            return result;
-        }
-        BlockContainer container = this.wrapper;
-        if (container == null) {
-            container = this.items;
-        }
-        RectangleConstraint c = toContentConstraint(constraint);
-        Size2D size = container.arrange(g2, c);
-        result.height = calculateTotalHeight(size.height);
-        result.width = calculateTotalWidth(size.width);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -562,7 +473,7 @@ public class LegendTitle extends Title
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        draw(g2, area, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -577,36 +488,7 @@ public class LegendTitle extends Title
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        Rectangle2D target = (Rectangle2D) area.clone();
-        Rectangle2D hotspot = (Rectangle2D) area.clone();
-        StandardEntityCollection sec = null;
-        if (params instanceof EntityBlockParams
-                && ((EntityBlockParams) params).getGenerateEntities()) {
-            sec = new StandardEntityCollection();
-            sec.add(new TitleEntity(hotspot, this));
-        }
-        target = trimMargin(target);
-        if (this.backgroundPaint != null) {
-            g2.setPaint(this.backgroundPaint);
-            g2.fill(target);
-        }
-        BlockFrame border = getFrame();
-        border.draw(g2, target);
-        border.getInsets().trim(target);
-        BlockContainer container = this.wrapper;
-        if (container == null) {
-            container = this.items;
-        }
-        target = trimPadding(target);
-        Object val = container.draw(g2, target, params);
-        if (val instanceof BlockResult) {
-            EntityCollection ec = ((BlockResult) val).getEntityCollection();
-            if (ec != null && sec != null) {
-                sec.addAll(ec);
-                ((BlockResult) val).setEntityCollection(sec);
-            }
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -617,7 +499,7 @@ public class LegendTitle extends Title
      * @since 1.0.11
      */
     public BlockContainer getWrapper() {
-        return this.wrapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -626,7 +508,7 @@ public class LegendTitle extends Title
      * @param wrapper  the wrapper container.
      */
     public void setWrapper(BlockContainer wrapper) {
-        this.wrapper = wrapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -638,44 +520,7 @@ public class LegendTitle extends Title
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LegendTitle)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        LegendTitle that = (LegendTitle) obj;
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        if (this.legendItemGraphicEdge != that.legendItemGraphicEdge) {
-            return false;
-        }
-        if (this.legendItemGraphicAnchor != that.legendItemGraphicAnchor) {
-            return false;
-        }
-        if (this.legendItemGraphicLocation != that.legendItemGraphicLocation) {
-            return false;
-        }
-        if (!this.itemFont.equals(that.itemFont)) {
-            return false;
-        }
-        if (!this.itemPaint.equals(that.itemPaint)) {
-            return false;
-        }
-        if (!this.hLayout.equals(that.hLayout)) {
-            return false;
-        }
-        if (!this.vLayout.equals(that.vLayout)) {
-            return false;
-        }
-        if (!this.sortOrder.equals(that.sortOrder)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -699,11 +544,9 @@ public class LegendTitle extends Title
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.backgroundPaint = SerialUtils.readPaint(stream);
         this.itemPaint = SerialUtils.readPaint(stream);
     }
-
 }

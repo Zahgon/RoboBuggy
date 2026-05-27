@@ -5,6 +5,7 @@ import org.junit.runner.Request;
 import org.junit.runner.Runner;
 
 public class ClassRequest extends Request {
+
     private final Object runnerLock = new Object();
 
     /*
@@ -13,7 +14,9 @@ public class ClassRequest extends Request {
      * https://github.com/junit-team/junit/issues/960
      */
     private final Class<?> fTestClass;
+
     private final boolean canUseSuiteMethod;
+
     private volatile Runner runner;
 
     public ClassRequest(Class<?> testClass, boolean canUseSuiteMethod) {
@@ -27,13 +30,6 @@ public class ClassRequest extends Request {
 
     @Override
     public Runner getRunner() {
-        if (runner == null) {
-            synchronized (runnerLock) {
-                if (runner == null) {
-                    runner = new AllDefaultPossibilitiesBuilder(canUseSuiteMethod).safeRunnerForClass(fTestClass);
-                }
-            }
-        }
-        return runner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

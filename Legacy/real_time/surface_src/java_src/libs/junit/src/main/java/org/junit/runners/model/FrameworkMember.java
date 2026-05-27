@@ -8,17 +8,12 @@ import java.util.List;
  *
  * @since 4.7
  */
-public abstract class FrameworkMember<T extends FrameworkMember<T>> implements
-        Annotatable {
+public abstract class FrameworkMember<T extends FrameworkMember<T>> implements Annotatable {
+
     abstract boolean isShadowedBy(T otherMember);
 
     boolean isShadowedBy(List<T> members) {
-        for (T each : members) {
-            if (isShadowedBy(each)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract int getModifiers();
@@ -27,14 +22,14 @@ public abstract class FrameworkMember<T extends FrameworkMember<T>> implements
      * Returns true if this member is static, false if not.
      */
     public boolean isStatic() {
-        return Modifier.isStatic(getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns true if this member is public, false if not.
      */
     public boolean isPublic() {
-        return Modifier.isPublic(getModifiers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract String getName();

@@ -52,7 +52,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.BasicStroke;
@@ -68,7 +67,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -93,30 +91,42 @@ import org.jfree.chart.util.SerialUtils;
  * outer circle defined by the base radius.  Now, draw the arrow starting at
  * some point on the outer circle (the point is determined by the angle), with
  * the arrow tip being drawn at a corresponding point on the inner circle.
- *
  */
-public class XYPointerAnnotation extends XYTextAnnotation
-        implements Cloneable, PublicCloneable, Serializable {
+public class XYPointerAnnotation extends XYTextAnnotation implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4031161445009858551L;
 
-    /** The default tip radius (in Java2D units). */
+    /**
+     * The default tip radius (in Java2D units).
+     */
     public static final double DEFAULT_TIP_RADIUS = 10.0;
 
-    /** The default base radius (in Java2D units). */
+    /**
+     * The default base radius (in Java2D units).
+     */
     public static final double DEFAULT_BASE_RADIUS = 30.0;
 
-    /** The default label offset (in Java2D units). */
+    /**
+     * The default label offset (in Java2D units).
+     */
     public static final double DEFAULT_LABEL_OFFSET = 3.0;
 
-    /** The default arrow length (in Java2D units). */
+    /**
+     * The default arrow length (in Java2D units).
+     */
     public static final double DEFAULT_ARROW_LENGTH = 5.0;
 
-    /** The default arrow width (in Java2D units). */
+    /**
+     * The default arrow width (in Java2D units).
+     */
     public static final double DEFAULT_ARROW_WIDTH = 3.0;
 
-    /** The angle of the arrow's line (in radians). */
+    /**
+     * The angle of the arrow's line (in radians).
+     */
     private double angle;
 
     /**
@@ -131,19 +141,29 @@ public class XYPointerAnnotation extends XYTextAnnotation
      */
     private double baseRadius;
 
-    /** The length of the arrow head (in Java2D units). */
+    /**
+     * The length of the arrow head (in Java2D units).
+     */
     private double arrowLength;
 
-    /** The arrow width (in Java2D units, per side). */
+    /**
+     * The arrow width (in Java2D units, per side).
+     */
     private double arrowWidth;
 
-    /** The arrow stroke. */
+    /**
+     * The arrow stroke.
+     */
     private transient Stroke arrowStroke;
 
-    /** The arrow paint. */
+    /**
+     * The arrow paint.
+     */
     private transient Paint arrowPaint;
 
-    /** The radius from the base point to the anchor point for the label. */
+    /**
+     * The radius from the base point to the anchor point for the label.
+     */
     private double labelOffset;
 
     /**
@@ -155,7 +175,6 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @param angle  the angle of the arrow's line (in radians).
      */
     public XYPointerAnnotation(String label, double x, double y, double angle) {
-
         super(label, x, y);
         this.angle = angle;
         this.tipRadius = DEFAULT_TIP_RADIUS;
@@ -165,7 +184,6 @@ public class XYPointerAnnotation extends XYTextAnnotation
         this.labelOffset = DEFAULT_LABEL_OFFSET;
         this.arrowStroke = new BasicStroke(1.0f);
         this.arrowPaint = Color.BLACK;
-
     }
 
     /**
@@ -176,7 +194,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setAngle(double)
      */
     public double getAngle() {
-        return this.angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,8 +206,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getAngle()
      */
     public void setAngle(double angle) {
-        this.angle = angle;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,7 +217,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setTipRadius(double)
      */
     public double getTipRadius() {
-        return this.tipRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,8 +229,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getTipRadius()
      */
     public void setTipRadius(double radius) {
-        this.tipRadius = radius;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +240,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setBaseRadius(double)
      */
     public double getBaseRadius() {
-        return this.baseRadius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,8 +252,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getBaseRadius()
      */
     public void setBaseRadius(double radius) {
-        this.baseRadius = radius;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,7 +263,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setLabelOffset(double)
      */
     public double getLabelOffset() {
-        return this.labelOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,8 +276,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getLabelOffset()
      */
     public void setLabelOffset(double offset) {
-        this.labelOffset = offset;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,7 +287,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setArrowLength(double)
      */
     public double getArrowLength() {
-        return this.arrowLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,8 +299,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getArrowLength()
      */
     public void setArrowLength(double length) {
-        this.arrowLength = length;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,7 +310,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setArrowWidth(double)
      */
     public double getArrowWidth() {
-        return this.arrowWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,8 +322,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getArrowWidth()
      */
     public void setArrowWidth(double width) {
-        this.arrowWidth = width;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,7 +333,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setArrowStroke(Stroke)
      */
     public Stroke getArrowStroke() {
-        return this.arrowStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,11 +345,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getArrowStroke()
      */
     public void setArrowStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' not permitted.");
-        }
-        this.arrowStroke = stroke;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,7 +356,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #setArrowPaint(Paint)
      */
     public Paint getArrowPaint() {
-        return this.arrowPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -360,11 +368,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @see #getArrowPaint()
      */
     public void setArrowPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.arrowPaint = paint;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -379,83 +383,8 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @param info  the plot rendering info.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex,
-                     PlotRenderingInfo info) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                plot.getDomainAxisLocation(), orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-                plot.getRangeAxisLocation(), orientation);
-        double j2DX = domainAxis.valueToJava2D(getX(), dataArea, domainEdge);
-        double j2DY = rangeAxis.valueToJava2D(getY(), dataArea, rangeEdge);
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            double temp = j2DX;
-            j2DX = j2DY;
-            j2DY = temp;
-        }
-        double startX = j2DX + Math.cos(this.angle) * this.baseRadius;
-        double startY = j2DY + Math.sin(this.angle) * this.baseRadius;
-
-        double endX = j2DX + Math.cos(this.angle) * this.tipRadius;
-        double endY = j2DY + Math.sin(this.angle) * this.tipRadius;
-
-        double arrowBaseX = endX + Math.cos(this.angle) * this.arrowLength;
-        double arrowBaseY = endY + Math.sin(this.angle) * this.arrowLength;
-
-        double arrowLeftX = arrowBaseX
-                + Math.cos(this.angle + Math.PI / 2.0) * this.arrowWidth;
-        double arrowLeftY = arrowBaseY
-                + Math.sin(this.angle + Math.PI / 2.0) * this.arrowWidth;
-
-        double arrowRightX = arrowBaseX
-                - Math.cos(this.angle + Math.PI / 2.0) * this.arrowWidth;
-        double arrowRightY = arrowBaseY
-                - Math.sin(this.angle + Math.PI / 2.0) * this.arrowWidth;
-
-        GeneralPath arrow = new GeneralPath();
-        arrow.moveTo((float) endX, (float) endY);
-        arrow.lineTo((float) arrowLeftX, (float) arrowLeftY);
-        arrow.lineTo((float) arrowRightX, (float) arrowRightY);
-        arrow.closePath();
-
-        g2.setStroke(this.arrowStroke);
-        g2.setPaint(this.arrowPaint);
-        Line2D line = new Line2D.Double(startX, startY, arrowBaseX, arrowBaseY);
-        g2.draw(line);
-        g2.fill(arrow);
-
-        // draw the label
-        double labelX = j2DX + Math.cos(this.angle) * (this.baseRadius
-                + this.labelOffset);
-        double labelY = j2DY + Math.sin(this.angle) * (this.baseRadius
-                + this.labelOffset);
-        g2.setFont(getFont());
-        Shape hotspot = TextUtilities.calculateRotatedStringBounds(
-                getText(), g2, (float) labelX, (float) labelY, getTextAnchor(),
-                getRotationAngle(), getRotationAnchor());
-        if (getBackgroundPaint() != null) {
-            g2.setPaint(getBackgroundPaint());
-            g2.fill(hotspot);
-        }
-        g2.setPaint(getPaint());
-        TextUtilities.drawRotatedString(getText(), g2, (float) labelX,
-                (float) labelY, getTextAnchor(), getRotationAngle(),
-                getRotationAnchor());
-        if (isOutlineVisible()) {
-            g2.setStroke(getOutlineStroke());
-            g2.setPaint(getOutlinePaint());
-            g2.draw(hotspot);
-        }
-
-        String toolTip = getToolTipText();
-        String url = getURL();
-        if (toolTip != null || url != null) {
-            addEntity(info, hotspot, rendererIndex, toolTip, url);
-        }
-
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -467,38 +396,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYPointerAnnotation)) {
-            return false;
-        }
-        XYPointerAnnotation that = (XYPointerAnnotation) obj;
-        if (this.angle != that.angle) {
-            return false;
-        }
-        if (this.tipRadius != that.tipRadius) {
-            return false;
-        }
-        if (this.baseRadius != that.baseRadius) {
-            return false;
-        }
-        if (this.arrowLength != that.arrowLength) {
-            return false;
-        }
-        if (this.arrowWidth != that.arrowWidth) {
-            return false;
-        }
-        if (!this.arrowPaint.equals(that.arrowPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.arrowStroke, that.arrowStroke)) {
-            return false;
-        }
-        if (this.labelOffset != that.labelOffset) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,22 +406,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        long temp = Double.doubleToLongBits(this.angle);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.tipRadius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.baseRadius);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.arrowLength);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.arrowWidth);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = result * 37 + HashUtils.hashCodeForPaint(this.arrowPaint);
-        result = result * 37 + this.arrowStroke.hashCode();
-        temp = Double.doubleToLongBits(this.labelOffset);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -535,7 +418,7 @@ public class XYPointerAnnotation extends XYTextAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -559,11 +442,9 @@ public class XYPointerAnnotation extends XYTextAnnotation
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.arrowPaint = SerialUtils.readPaint(stream);
         this.arrowStroke = SerialUtils.readStroke(stream);
     }
-
 }

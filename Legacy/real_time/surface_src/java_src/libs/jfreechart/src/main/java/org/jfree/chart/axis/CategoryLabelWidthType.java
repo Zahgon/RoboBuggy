@@ -37,7 +37,6 @@
  * 24-Mar-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import org.jfree.chart.util.ParamChecks;
@@ -47,13 +46,18 @@ import org.jfree.chart.util.ParamChecks;
  */
 public enum CategoryLabelWidthType {
 
-    /** Percentage of category. */
+    /**
+     * Percentage of category.
+     */
     CATEGORY("CategoryLabelWidthType.CATEGORY"),
-
-    /** Percentage of range. */
+    /**
+     * Percentage of range.
+     */
     RANGE("CategoryLabelWidthType.RANGE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -73,7 +77,6 @@ public enum CategoryLabelWidthType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

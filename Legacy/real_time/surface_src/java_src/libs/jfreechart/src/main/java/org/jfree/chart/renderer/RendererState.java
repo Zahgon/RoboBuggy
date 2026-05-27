@@ -39,7 +39,6 @@
  *               collection (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 import org.jfree.chart.ChartRenderingInfo;
@@ -51,7 +50,9 @@ import org.jfree.chart.plot.PlotRenderingInfo;
  */
 public class RendererState {
 
-    /** The plot rendering info. */
+    /**
+     * The plot rendering info.
+     */
     private PlotRenderingInfo info;
 
     /**
@@ -69,7 +70,7 @@ public class RendererState {
      * @return The info.
      */
     public PlotRenderingInfo getInfo() {
-        return this.info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,14 +81,6 @@ public class RendererState {
      * @return The entity collection (possibly <code>null</code>).
      */
     public EntityCollection getEntityCollection() {
-        EntityCollection result = null;
-        if (this.info != null) {
-            ChartRenderingInfo owner = this.info.getOwner();
-            if (owner != null) {
-                result = owner.getEntityCollection();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

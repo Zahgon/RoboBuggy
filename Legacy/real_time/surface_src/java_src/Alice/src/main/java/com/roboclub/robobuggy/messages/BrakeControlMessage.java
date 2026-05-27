@@ -28,7 +28,6 @@ public class BrakeControlMessage extends BaseMessage {
      * @return true iff the brake is commanded to be engaged
      */
     public boolean isBrakeEngaged() {
-        return brakeEngaged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

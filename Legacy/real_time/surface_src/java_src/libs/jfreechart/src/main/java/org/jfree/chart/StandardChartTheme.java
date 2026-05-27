@@ -41,7 +41,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.BasicStroke;
@@ -54,7 +53,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.annotations.XYAnnotation;
 import org.jfree.chart.annotations.XYTextAnnotation;
 import org.jfree.chart.axis.CategoryAxis;
@@ -119,40 +117,38 @@ import org.jfree.chart.util.ShadowGenerator;
  *
  * @since 1.0.11
  */
-public class StandardChartTheme implements ChartTheme, Cloneable,
-        PublicCloneable, Serializable {
+public class StandardChartTheme implements ChartTheme, Cloneable, PublicCloneable, Serializable {
 
     private static final long serialVersionUID = 6387476296773755770L;
 
-    /** The first font family to try (usually found on Windows). */
+    /**
+     * The first font family to try (usually found on Windows).
+     */
     private static final String FONT_FAMILY_1 = "Palatino Linotype";
 
-    /** The second font family to try (usually found on MacOSX). */
-    private static final String FONT_FAMILY_2 = "Palatino";
-    
     /**
-     * Creates a default font with the specified <code>style</code> and 
-     * <code>size</code>.  The method attempts to use 'Palatino Linotype' 
+     * The second font family to try (usually found on MacOSX).
+     */
+    private static final String FONT_FAMILY_2 = "Palatino";
+
+    /**
+     * Creates a default font with the specified <code>style</code> and
+     * <code>size</code>.  The method attempts to use 'Palatino Linotype'
      * ('Palatino' on MacOSX) but if it is not found it falls back to the
      * <code>Font.SERIF</code> font family.
-     * 
+     *
      * @param style  the style (see java.awt.Font).
      * @param size  the size.
-     * 
+     *
      * @return The font.
      */
     public static Font createDefaultFont(int style, int size) {
-        Font f = new Font(FONT_FAMILY_1, style, size);
-        if ("Dialog".equals(f.getFamily())) {
-            f = new Font(FONT_FAMILY_2, style, size);
-            if ("Dialog".equals(f.getFamily())) {
-                f = new Font(Font.SERIF, style, size);
-            }
-        }
-        return f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /** The name of this theme. */
+
+    /**
+     * The name of this theme.
+     */
     private String name;
 
     /**
@@ -175,40 +171,64 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      */
     private Font smallFont;
 
-    /** The paint used to display the main chart title. */
+    /**
+     * The paint used to display the main chart title.
+     */
     private transient Paint titlePaint;
 
-    /** The paint used to display subtitles. */
+    /**
+     * The paint used to display subtitles.
+     */
     private transient Paint subtitlePaint;
 
-    /** The background color for the chart. */
+    /**
+     * The background color for the chart.
+     */
     private transient Drawable chartBackgroundPainter;
 
-    /** The legend background paint. */
+    /**
+     * The legend background paint.
+     */
     private transient Paint legendBackgroundPaint;
 
-    /** The legend item paint. */
+    /**
+     * The legend item paint.
+     */
     private transient Paint legendItemPaint;
 
-    /** The drawing supplier. */
+    /**
+     * The drawing supplier.
+     */
     private DrawingSupplier drawingSupplier;
 
-    /** The background painter for the plot. */
+    /**
+     * The background painter for the plot.
+     */
     private Drawable plotBackgroundPainter;
 
-    /** The plot outline paint. */
+    /**
+     * The plot outline paint.
+     */
     private Drawable plotBorderPainter;
 
-    /** The label link style for pie charts. */
+    /**
+     * The label link style for pie charts.
+     */
     private PieLabelLinkStyle labelLinkStyle;
 
-    /** The label link paint for pie charts. */
+    /**
+     * The label link paint for pie charts.
+     */
     private transient Paint labelLinkPaint;
 
-    /** The domain grid line paint. */
+    /**
+     * The domain grid line paint.
+     */
     private transient Paint domainGridlinePaint;
 
-    /** The range grid line paint. */
+    /**
+     * The range grid line paint.
+     */
     private transient Paint rangeGridlinePaint;
 
     /**
@@ -218,19 +238,29 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      */
     private transient Paint baselinePaint;
 
-    /** The crosshair paint. */
+    /**
+     * The crosshair paint.
+     */
     private transient Paint crosshairPaint;
 
-    /** The axis offsets. */
+    /**
+     * The axis offsets.
+     */
     private RectangleInsets axisOffset;
 
-    /** The axis label paint. */
+    /**
+     * The axis label paint.
+     */
     private transient Paint axisLabelPaint;
 
-    /** The tick label paint. */
+    /**
+     * The tick label paint.
+     */
     private transient Paint tickLabelPaint;
 
-    /** The item label paint. */
+    /**
+     * The item label paint.
+     */
     private transient Paint itemLabelPaint;
 
     /**
@@ -239,27 +269,40 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      */
     private boolean shadowVisible;
 
-    /** The shadow paint. */
+    /**
+     * The shadow paint.
+     */
     private transient Paint shadowPaint;
 
-    /** The bar painter. */
+    /**
+     * The bar painter.
+     */
     private BarPainter barPainter;
 
-    /** The XY bar painter. */
+    /**
+     * The XY bar painter.
+     */
     private XYBarPainter xyBarPainter;
 
-    /** The thermometer paint. */
+    /**
+     * The thermometer paint.
+     */
     private transient Paint thermometerPaint;
 
-    /** The error indicator paint for the {@link StatisticalBarRenderer}. */
+    /**
+     * The error indicator paint for the {@link StatisticalBarRenderer}.
+     */
     private transient Paint errorIndicatorPaint;
 
-    /** The grid band paint for a {@link SymbolAxis}. */
+    /**
+     * The grid band paint for a {@link SymbolAxis}.
+     */
     private transient Paint gridBandPaint = SymbolAxis.DEFAULT_GRID_BAND_PAINT;
 
-    /** The grid band alternate paint for a {@link SymbolAxis}. */
-    private transient Paint gridBandAlternatePaint
-            = SymbolAxis.DEFAULT_GRID_BAND_ALTERNATE_PAINT;
+    /**
+     * The grid band alternate paint for a {@link SymbolAxis}.
+     */
+    private transient Paint gridBandAlternatePaint = SymbolAxis.DEFAULT_GRID_BAND_ALTERNATE_PAINT;
 
     /**
      * The shadow generator (can be null).
@@ -274,7 +317,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @return A chart theme.
      */
     public static ChartTheme createJFreeTheme() {
-        return new StandardChartTheme("JFree");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,34 +327,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @return The "Darkness" theme.
      */
     public static ChartTheme createDarknessTheme() {
-        StandardChartTheme theme = new StandardChartTheme("Darkness");
-        theme.titlePaint = Color.WHITE;
-        theme.subtitlePaint = Color.WHITE;
-        theme.legendBackgroundPaint = Color.BLACK;
-        theme.legendItemPaint = Color.WHITE;
-        theme.chartBackgroundPainter = new ColorPainter(Color.BLACK);
-        theme.plotBackgroundPainter = new ColorPainter(Color.BLACK);
-        theme.plotBorderPainter = new BorderPainter(Color.YELLOW, new BasicStroke(1.0f));
-        theme.axisLabelPaint = Color.WHITE;
-        theme.shadowPaint = Color.DARK_GRAY;
-        theme.itemLabelPaint = Color.WHITE;
-        theme.drawingSupplier = new DefaultDrawingSupplier(
-                new Paint[] {Color.decode("0xFFFF00"),
-                        Color.decode("0x0036CC"), Color.decode("0xFF0000"),
-                        Color.decode("0xFFFF7F"), Color.decode("0x6681CC"),
-                        Color.decode("0xFF7F7F"), Color.decode("0xFFFFBF"),
-                        Color.decode("0x99A6CC"), Color.decode("0xFFBFBF"),
-                        Color.decode("0xA9A938"), Color.decode("0x2D4587")},
-                new Paint[] {Color.decode("0xFFFF00"),
-                        Color.decode("0x0036CC")},
-                new Stroke[] {new BasicStroke(2.0f)},
-                new Stroke[] {new BasicStroke(0.5f)},
-                DefaultDrawingSupplier.DEFAULT_SHAPE_SEQUENCE);
-        theme.errorIndicatorPaint = Color.LIGHT_GRAY;
-        theme.gridBandPaint = new Color(255, 255, 255, 20);
-        theme.gridBandAlternatePaint = new Color(255, 255, 255, 40);
-        theme.shadowGenerator = null;
-        return theme;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,13 +338,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @return A legacy theme.
      */
     public static ChartTheme createLegacyTheme() {
-        StandardChartTheme theme = new StandardChartTheme("Legacy") {
-            @Override
-            public void apply(JFreeChart chart) {
-                // do nothing at all
-            }
-        };
-        return theme;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -391,7 +401,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setExtraLargeFont(Font)
      */
     public Font getExtraLargeFont() {
-        return this.extraLargeFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,8 +412,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getExtraLargeFont()
      */
     public void setExtraLargeFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.extraLargeFont = font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,7 +423,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setLargeFont(Font)
      */
     public Font getLargeFont() {
-        return this.largeFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,8 +434,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getLargeFont()
      */
     public void setLargeFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.largeFont = font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,7 +445,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setRegularFont(Font)
      */
     public Font getRegularFont() {
-        return this.regularFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -448,8 +456,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getRegularFont()
      */
     public void setRegularFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.regularFont = font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -462,7 +469,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @since 1.0.13
      */
     public Font getSmallFont() {
-        return this.smallFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -475,10 +482,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @since 1.0.13
      */
     public void setSmallFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.smallFont = font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -489,7 +493,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setTitlePaint(Paint)
      */
     public Paint getTitlePaint() {
-        return this.titlePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -500,8 +504,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getTitlePaint()
      */
     public void setTitlePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.titlePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,7 +515,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setSubtitlePaint(Paint)
      */
     public Paint getSubtitlePaint() {
-        return this.subtitlePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -523,8 +526,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getSubtitlePaint()
      */
     public void setSubtitlePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.subtitlePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -535,7 +537,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setChartBackgroundPainter(Drawable)
      */
     public Drawable getChartBackgroundPainter() {
-        return this.chartBackgroundPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -549,7 +551,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getChartBackgroundPainter()
      */
     public void setChartBackgroundPainter(Drawable painter) {
-        this.chartBackgroundPainter = painter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -560,7 +562,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setLegendBackgroundPaint(Paint)
      */
     public Paint getLegendBackgroundPaint() {
-        return this.legendBackgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -571,10 +573,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getLegendBackgroundPaint()
      */
     public void setLegendBackgroundPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.legendBackgroundPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -585,7 +584,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setLegendItemPaint(Paint)
      */
     public Paint getLegendItemPaint() {
-        return this.legendItemPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -596,8 +595,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getLegendItemPaint()
      */
     public void setLegendItemPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.legendItemPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -608,7 +606,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setPlotBackgroundPainter(Drawable)
      */
     public Drawable getPlotBackgroundPainter() {
-        return this.plotBackgroundPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -619,7 +617,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getPlotBackgroundPainter()
      */
     public void setPlotBackgroundPainter(Drawable painter) {
-        this.plotBackgroundPainter = painter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -630,7 +628,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setPlotBorderPainter(Drawable)
      */
     public Drawable getPlotBorderPainter() {
-        return this.plotBorderPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -641,8 +639,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getPlotBorderPainter()
      */
     public void setPlotBorderPainter(Drawable painter) {
-        ParamChecks.nullNotPermitted(painter, "painter");
-        this.plotBorderPainter = painter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -653,7 +650,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setLabelLinkStyle(PieLabelLinkStyle)
      */
     public PieLabelLinkStyle getLabelLinkStyle() {
-        return this.labelLinkStyle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -664,10 +661,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getLabelLinkStyle()
      */
     public void setLabelLinkStyle(PieLabelLinkStyle style) {
-        if (style == null) {
-            throw new IllegalArgumentException("Null 'style' argument.");
-        }
-        this.labelLinkStyle = style;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -678,7 +672,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setLabelLinkPaint(Paint)
      */
     public Paint getLabelLinkPaint() {
-        return this.labelLinkPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -689,8 +683,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getLabelLinkPaint()
      */
     public void setLabelLinkPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.labelLinkPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -701,7 +694,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setDomainGridlinePaint(Paint)
      */
     public Paint getDomainGridlinePaint() {
-        return this.domainGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -712,8 +705,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getDomainGridlinePaint()
      */
     public void setDomainGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.domainGridlinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -724,7 +716,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setRangeGridlinePaint(Paint)
      */
     public Paint getRangeGridlinePaint() {
-        return this.rangeGridlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -735,8 +727,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getRangeGridlinePaint()
      */
     public void setRangeGridlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.rangeGridlinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -747,7 +738,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @since 1.0.13
      */
     public Paint getBaselinePaint() {
-        return this.baselinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -758,10 +749,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @since 1.0.13
      */
     public void setBaselinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.baselinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -770,7 +758,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @return The crosshair paint.
      */
     public Paint getCrosshairPaint() {
-        return this.crosshairPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -779,8 +767,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param paint  the paint (<code>null</code> not permitted).
      */
     public void setCrosshairPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.crosshairPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -791,7 +778,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setAxisOffset(RectangleInsets)
      */
     public RectangleInsets getAxisOffset() {
-        return this.axisOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -802,8 +789,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getAxisOffset()
      */
     public void setAxisOffset(RectangleInsets offset) {
-        ParamChecks.nullNotPermitted(offset, "offset");
-        this.axisOffset = offset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -814,7 +800,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setAxisLabelPaint(Paint)
      */
     public Paint getAxisLabelPaint() {
-        return this.axisLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -825,8 +811,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getAxisLabelPaint()
      */
     public void setAxisLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.axisLabelPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -837,7 +822,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setTickLabelPaint(Paint)
      */
     public Paint getTickLabelPaint() {
-        return this.tickLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -848,10 +833,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getTickLabelPaint()
      */
     public void setTickLabelPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.tickLabelPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -862,7 +844,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setItemLabelPaint(Paint)
      */
     public Paint getItemLabelPaint() {
-        return this.itemLabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -873,8 +855,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getItemLabelPaint()
      */
     public void setItemLabelPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.itemLabelPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -885,7 +866,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setShadowVisible(boolean)
      */
     public boolean isShadowVisible() {
-        return this.shadowVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -896,7 +877,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #isShadowVisible()
      */
     public void setShadowVisible(boolean visible) {
-        this.shadowVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -907,7 +888,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setShadowPaint(Paint)
      */
     public Paint getShadowPaint() {
-        return this.shadowPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -918,8 +899,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getShadowPaint()
      */
     public void setShadowPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.shadowPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -930,7 +910,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setBarPainter(BarPainter)
      */
     public BarPainter getBarPainter() {
-        return this.barPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -941,8 +921,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getBarPainter()
      */
     public void setBarPainter(BarPainter painter) {
-        ParamChecks.nullNotPermitted(painter, "painter");
-        this.barPainter = painter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -953,7 +932,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setXYBarPainter(XYBarPainter)
      */
     public XYBarPainter getXYBarPainter() {
-        return this.xyBarPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -964,10 +943,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getXYBarPainter()
      */
     public void setXYBarPainter(XYBarPainter painter) {
-        if (painter == null) {
-            throw new IllegalArgumentException("Null 'painter' argument.");
-        }
-        this.xyBarPainter = painter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -978,7 +954,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setThermometerPaint(Paint)
      */
     public Paint getThermometerPaint() {
-        return this.thermometerPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -989,8 +965,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getThermometerPaint()
      */
     public void setThermometerPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.thermometerPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1001,7 +976,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setErrorIndicatorPaint(Paint)
      */
     public Paint getErrorIndicatorPaint() {
-        return this.errorIndicatorPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1012,8 +987,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getErrorIndicatorPaint()
      */
     public void setErrorIndicatorPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.errorIndicatorPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1024,7 +998,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setGridBandPaint(Paint)
      */
     public Paint getGridBandPaint() {
-        return this.gridBandPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1035,10 +1009,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getGridBandPaint()
      */
     public void setGridBandPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.gridBandPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1049,7 +1020,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #setGridBandAlternatePaint(Paint)
      */
     public Paint getGridBandAlternatePaint() {
-        return this.gridBandAlternatePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1060,8 +1031,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getGridBandAlternatePaint()
      */
     public void setGridBandAlternatePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.gridBandAlternatePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1070,7 +1040,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @return The name of this theme.
      */
     public String getName() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1079,17 +1049,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @return A clone of the drawing supplier.
      */
     public DrawingSupplier getDrawingSupplier() {
-        DrawingSupplier result = null;
-        if (this.drawingSupplier instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.drawingSupplier;
-            try {
-                result = (DrawingSupplier) pc.clone();
-            }
-            catch (CloneNotSupportedException e) {
-                throw new RuntimeException("Could not clone drawing supplier", e);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1100,8 +1060,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @see #getDrawingSupplier()
      */
     public void setDrawingSupplier(DrawingSupplier supplier) {
-        ParamChecks.nullNotPermitted(supplier, "supplier");
-        this.drawingSupplier = supplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1111,25 +1070,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      */
     @Override
     public void apply(JFreeChart chart) {
-        ParamChecks.nullNotPermitted(chart, "chart");
-        TextTitle title = chart.getTitle();
-        if (title != null) {
-            title.setFont(this.extraLargeFont);
-            title.setPaint(this.titlePaint);
-        }
-
-        int subtitleCount = chart.getSubtitleCount();
-        for (int i = 0; i < subtitleCount; i++) {
-            applyToTitle(chart.getSubtitle(i));
-        }
-
-        chart.setBackgroundPainter(this.chartBackgroundPainter);
-
-        // now process the plot if there is one
-        Plot plot = chart.getPlot();
-        if (plot != null) {
-            applyToPlot(plot);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1138,40 +1079,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param title  the title.
      */
     protected void applyToTitle(Title title) {
-        if (title instanceof TextTitle) {
-            TextTitle tt = (TextTitle) title;
-            tt.setFont(this.largeFont);
-            tt.setPaint(this.subtitlePaint);
-        }
-        else if (title instanceof LegendTitle) {
-            LegendTitle lt = (LegendTitle) title;
-            if (lt.getBackgroundPaint() != null) {
-                lt.setBackgroundPaint(this.legendBackgroundPaint);
-            }
-            lt.setItemFont(this.regularFont);
-            lt.setItemPaint(this.legendItemPaint);
-            if (lt.getWrapper() != null) {
-                applyToBlockContainer(lt.getWrapper());
-            }
-        }
-        else if (title instanceof PaintScaleLegend) {
-            PaintScaleLegend psl = (PaintScaleLegend) title;
-            psl.setBackgroundPaint(this.legendBackgroundPaint);
-            ValueAxis axis = psl.getAxis();
-            if (axis != null) {
-                applyToValueAxis(axis);
-            }
-        }
-        else if (title instanceof CompositeTitle) {
-            CompositeTitle ct = (CompositeTitle) title;
-            BlockContainer bc = ct.getContainer();
-            List<Block> blocks = bc.getBlocks();
-            for (Block b : blocks) {
-                if (b instanceof Title) {
-                    applyToTitle((Title) b);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1180,9 +1088,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param bc  a block container (<code>null</code> not permitted).
      */
     protected void applyToBlockContainer(BlockContainer bc) {
-        for (Block b : bc.getBlocks()) {
-            applyToBlock(b);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1191,14 +1097,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param b  the block.
      */
     protected void applyToBlock(Block b) {
-        if (b instanceof Title) {
-            applyToTitle((Title) b);
-        }
-        else if (b instanceof LabelBlock) {
-            LabelBlock lb = (LabelBlock) b;
-            lb.setFont(this.regularFont);
-            lb.setPaint(this.legendItemPaint);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1207,44 +1106,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code>).
      */
     protected void applyToPlot(Plot plot) {
-        ParamChecks.nullNotPermitted(plot, "plot");
-        if (plot.getDrawingSupplier() != null) {
-            plot.setDrawingSupplier(getDrawingSupplier());
-        }
-        plot.setBackgroundPainter(this.plotBackgroundPainter);
-        plot.setBorderPainter(this.plotBorderPainter);
-
-        // now handle specific plot types (and yes, I know this is some
-        // really ugly code that has to be manually updated any time a new
-        // plot type is added - I should have written something much cooler,
-        // but I didn't and neither did anyone else).
-        if (plot instanceof PiePlot) {
-            applyToPiePlot((PiePlot) plot);
-        }
-        else if (plot instanceof MultiplePiePlot) {
-            applyToMultiplePiePlot((MultiplePiePlot) plot);
-        }
-        else if (plot instanceof CategoryPlot) {
-            applyToCategoryPlot((CategoryPlot) plot);
-        }
-        else if (plot instanceof XYPlot) {
-            applyToXYPlot((XYPlot) plot);
-        }
-        else if (plot instanceof FastScatterPlot) {
-            applyToFastScatterPlot((FastScatterPlot) plot);
-        }
-        else if (plot instanceof MeterPlot) {
-            applyToMeterPlot((MeterPlot) plot);
-        }
-        else if (plot instanceof ThermometerPlot) {
-            applyToThermometerPlot((ThermometerPlot) plot);
-        }
-        else if (plot instanceof SpiderWebPlot) {
-            applyToSpiderWebPlot((SpiderWebPlot) plot);
-        }
-        else if (plot instanceof PolarPlot) {
-            applyToPolarPlot((PolarPlot) plot);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1255,22 +1117,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code> not permitted).
      */
     protected void applyToPiePlot(PiePlot plot) {
-        plot.setLabelLinkPaint(this.labelLinkPaint);
-        plot.setLabelLinkStyle(this.labelLinkStyle);
-        plot.setLabelFont(this.regularFont);
-        plot.setShadowGenerator(this.shadowGenerator);
-
-        // clear the section attributes so that the theme's DrawingSupplier
-        // will be used
-        if (plot.getAutoPopulateSectionPaint()) {
-            plot.clearSectionPaints(false);
-        }
-        if (plot.getAutoPopulateSectionOutlinePaint()) {
-            plot.clearSectionOutlinePaints(false);
-        }
-        if (plot.getAutoPopulateSectionOutlineStroke()) {
-            plot.clearSectionOutlineStrokes(false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1279,7 +1126,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code> not permitted).
      */
     protected void applyToMultiplePiePlot(MultiplePiePlot plot) {
-        apply(plot.getPieChart());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1288,55 +1135,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code> not permitted).
      */
     protected void applyToCategoryPlot(CategoryPlot plot) {
-        plot.setAxisOffset(this.axisOffset);
-        plot.setDomainGridlinePaint(this.domainGridlinePaint);
-        plot.setRangeGridlinePaint(this.rangeGridlinePaint);
-        plot.setRangeZeroBaselinePaint(this.baselinePaint);
-        plot.setShadowGenerator(this.shadowGenerator);
-
-        // process all domain axes
-        int domainAxisCount = plot.getDomainAxisCount();
-        for (int i = 0; i < domainAxisCount; i++) {
-            CategoryAxis axis = plot.getDomainAxis(i);
-            if (axis != null) {
-                applyToCategoryAxis(axis);
-            }
-        }
-
-        // process all range axes
-        int rangeAxisCount = plot.getRangeAxisCount();
-        for (int i = 0; i < rangeAxisCount; i++) {
-            ValueAxis axis = plot.getRangeAxis(i);
-            if (axis != null) {
-                applyToValueAxis(axis);
-            }
-        }
-
-        // process all renderers
-        int rendererCount = plot.getRendererCount();
-        for (int i = 0; i < rendererCount; i++) {
-            CategoryItemRenderer r = plot.getRenderer(i);
-            if (r != null) {
-                applyToCategoryItemRenderer(r);
-            }
-        }
-
-        if (plot instanceof CombinedDomainCategoryPlot) {
-            CombinedDomainCategoryPlot cp = (CombinedDomainCategoryPlot) plot;
-            for (CategoryPlot subplot : cp.getSubplots()) {
-                if (subplot != null) {
-                    applyToPlot(subplot);
-                }
-            }
-        }
-        if (plot instanceof CombinedRangeCategoryPlot) {
-            CombinedRangeCategoryPlot cp = (CombinedRangeCategoryPlot) plot;
-            for (CategoryPlot subplot : cp.getSubplots()) {
-                if (subplot != null) {
-                    applyToPlot(subplot);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1345,63 +1144,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code> not permitted).
      */
     protected void applyToXYPlot(XYPlot plot) {
-        plot.setAxisOffset(this.axisOffset);
-        plot.setDomainZeroBaselinePaint(this.baselinePaint);
-        plot.setRangeZeroBaselinePaint(this.baselinePaint);
-        plot.setDomainGridlinePaint(this.domainGridlinePaint);
-        plot.setRangeGridlinePaint(this.rangeGridlinePaint);
-        plot.setDomainCrosshairPaint(this.crosshairPaint);
-        plot.setRangeCrosshairPaint(this.crosshairPaint);
-        plot.setShadowGenerator(this.shadowGenerator);
-
-        // process all domain axes
-        int domainAxisCount = plot.getDomainAxisCount();
-        for (int i = 0; i < domainAxisCount; i++) {
-            ValueAxis axis = plot.getDomainAxis(i);
-            if (axis != null) {
-                applyToValueAxis(axis);
-            }
-        }
-
-        // process all range axes
-        int rangeAxisCount = plot.getRangeAxisCount();
-        for (int i = 0; i < rangeAxisCount; i++) {
-            ValueAxis axis = plot.getRangeAxis(i);
-            if (axis != null) {
-                applyToValueAxis(axis);
-            }
-        }
-
-        // process all renderers
-        int rendererCount = plot.getRendererCount();
-        for (int i = 0; i < rendererCount; i++) {
-            XYItemRenderer r = plot.getRenderer(i);
-            if (r != null) {
-                applyToXYItemRenderer(r);
-            }
-        }
-
-        // process all annotations
-        for (XYAnnotation a : plot.getAnnotations()) {
-            applyToXYAnnotation(a);
-        }
-
-        if (plot instanceof CombinedDomainXYPlot) {
-            CombinedDomainXYPlot cp = (CombinedDomainXYPlot) plot;
-            for (XYPlot subplot : cp.getSubplots()) {
-                if (subplot != null) {
-                    applyToPlot(subplot);
-                }
-            }
-        }
-        if (plot instanceof CombinedRangeXYPlot) {
-            CombinedRangeXYPlot cp = (CombinedRangeXYPlot) plot;
-            for (XYPlot subplot : cp.getSubplots()) {
-                if (subplot != null) {
-                    applyToPlot(subplot);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1409,17 +1152,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot.
      */
     protected void applyToFastScatterPlot(FastScatterPlot plot) {
-        plot.setDomainGridlinePaint(this.domainGridlinePaint);
-        plot.setRangeGridlinePaint(this.rangeGridlinePaint);
-        ValueAxis xAxis = plot.getDomainAxis();
-        if (xAxis != null) {
-            applyToValueAxis(xAxis);
-        }
-        ValueAxis yAxis = plot.getRangeAxis();
-        if (yAxis != null) {
-            applyToValueAxis(yAxis);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1429,14 +1162,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code> not permitted).
      */
     protected void applyToPolarPlot(PolarPlot plot) {
-        plot.setAngleLabelFont(this.regularFont);
-        plot.setAngleLabelPaint(this.tickLabelPaint);
-        plot.setAngleGridlinePaint(this.domainGridlinePaint);
-        plot.setRadiusGridlinePaint(this.rangeGridlinePaint);
-        ValueAxis axis = plot.getAxis();
-        if (axis != null) {
-            applyToValueAxis(axis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1445,9 +1171,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code> not permitted).
      */
     protected void applyToSpiderWebPlot(SpiderWebPlot plot) {
-        plot.setLabelFont(this.regularFont);
-        plot.setLabelPaint(this.axisLabelPaint);
-        plot.setAxisLinePaint(this.axisLabelPaint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1456,13 +1180,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot (<code>null</code> not permitted).
      */
     protected void applyToMeterPlot(MeterPlot plot) {
-        //plot.setDialBackgroundPaint(this.plotBackgroundPaint); FIXME
-        plot.setValueFont(this.largeFont);
-        plot.setValuePaint(this.axisLabelPaint);
-        plot.setDialOutlinePaint(Color.LIGHT_GRAY); // FIXME
-        plot.setNeedlePaint(this.thermometerPaint);
-        plot.setTickLabelFont(this.regularFont);
-        plot.setTickLabelPaint(this.tickLabelPaint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1472,12 +1190,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param plot  the plot.
      */
     protected void applyToThermometerPlot(ThermometerPlot plot) {
-        plot.setValueFont(this.largeFont);
-        plot.setThermometerPaint(this.thermometerPaint);
-        ValueAxis axis = plot.getRangeAxis();
-        if (axis != null) {
-            applyToValueAxis(axis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1486,15 +1199,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param axis  the axis (<code>null</code> not permitted).
      */
     protected void applyToCategoryAxis(CategoryAxis axis) {
-        axis.setLabelFont(this.largeFont);
-        axis.setLabelPaint(this.axisLabelPaint);
-        axis.setTickLabelFont(this.regularFont);
-        axis.setTickLabelPaint(this.tickLabelPaint);
-        if (axis instanceof SubCategoryAxis) {
-            SubCategoryAxis sca = (SubCategoryAxis) axis;
-            sca.setSubLabelFont(this.regularFont);
-            sca.setSubLabelPaint(this.tickLabelPaint);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1503,16 +1208,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param axis  the axis (<code>null</code> not permitted).
      */
     protected void applyToValueAxis(ValueAxis axis) {
-        axis.setLabelFont(this.largeFont);
-        axis.setLabelPaint(this.axisLabelPaint);
-        axis.setTickLabelFont(this.regularFont);
-        axis.setTickLabelPaint(this.tickLabelPaint);
-        if (axis instanceof SymbolAxis) {
-            applyToSymbolAxis((SymbolAxis) axis);
-        }
-        if (axis instanceof PeriodAxis) {
-            applyToPeriodAxis((PeriodAxis) axis);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1521,8 +1217,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param axis  the axis (<code>null</code> not permitted).
      */
     protected void applyToSymbolAxis(SymbolAxis axis) {
-        axis.setGridBandPaint(this.gridBandPaint);
-        axis.setGridBandAlternatePaint(this.gridBandAlternatePaint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1531,16 +1226,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param axis  the axis (<code>null</code> not permitted).
      */
     protected void applyToPeriodAxis(PeriodAxis axis) {
-        PeriodAxisLabelInfo[] info = axis.getLabelInfo();
-        for (int i = 0; i < info.length; i++) {
-            PeriodAxisLabelInfo e = info[i];
-            PeriodAxisLabelInfo n = new PeriodAxisLabelInfo(e.getPeriodClass(),
-                    e.getDateFormat(), e.getPadding(), this.regularFont,
-                    this.tickLabelPaint, e.getDrawDividers(),
-                    e.getDividerStroke(), e.getDividerPaint());
-            info[i] = n;
-        }
-        axis.setLabelInfo(info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1549,12 +1235,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param renderer  the renderer (<code>null</code> not permitted).
      */
     protected void applyToAbstractRenderer(AbstractRenderer renderer) {
-        if (renderer.getAutoPopulateSeriesPaint()) {
-            renderer.clearSeriesPaints(false);
-        }
-        if (renderer.getAutoPopulateSeriesStroke()) {
-            renderer.clearSeriesStrokes(false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1563,36 +1244,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param renderer  the renderer (<code>null</code> not permitted).
      */
     protected void applyToCategoryItemRenderer(CategoryItemRenderer renderer) {
-        ParamChecks.nullNotPermitted(renderer, "renderer");
-
-        if (renderer instanceof AbstractRenderer) {
-            applyToAbstractRenderer((AbstractRenderer) renderer);
-        }
-
-        renderer.setDefaultItemLabelFont(this.regularFont);
-        renderer.setDefaultItemLabelPaint(this.itemLabelPaint);
-
-        // now we handle some special cases - yes, UGLY code alert!
-
-        // BarRenderer
-        if (renderer instanceof BarRenderer) {
-            BarRenderer br = (BarRenderer) renderer;
-            br.setBarPainter(this.barPainter);
-            br.setShadowVisible(this.shadowVisible);
-            br.setShadowPaint(this.shadowPaint);
-        }
-
-        //  StatisticalBarRenderer
-        if (renderer instanceof StatisticalBarRenderer) {
-            StatisticalBarRenderer sbr = (StatisticalBarRenderer) renderer;
-            sbr.setErrorIndicatorPaint(this.errorIndicatorPaint);
-        }
-
-        // MinMaxCategoryRenderer
-        if (renderer instanceof MinMaxCategoryRenderer) {
-            MinMaxCategoryRenderer mmcr = (MinMaxCategoryRenderer) renderer;
-            mmcr.setGroupPaint(this.errorIndicatorPaint);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1601,17 +1253,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param renderer  the renderer (<code>null</code> not permitted).
      */
     protected void applyToXYItemRenderer(XYItemRenderer renderer) {
-        ParamChecks.nullNotPermitted(renderer, "renderer");
-        if (renderer instanceof AbstractRenderer) {
-            applyToAbstractRenderer((AbstractRenderer) renderer);
-        }
-        renderer.setDefaultItemLabelFont(this.regularFont);
-        renderer.setDefaultItemLabelPaint(this.itemLabelPaint);
-        if (renderer instanceof XYBarRenderer) {
-            XYBarRenderer br = (XYBarRenderer) renderer;
-            br.setBarPainter(this.xyBarPainter);
-            br.setShadowVisible(this.shadowVisible);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1620,12 +1262,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @param annotation  the annotation.
      */
     protected void applyToXYAnnotation(XYAnnotation annotation) {
-        ParamChecks.nullNotPermitted(annotation, "annotation");
-        if (annotation instanceof XYTextAnnotation) {
-            XYTextAnnotation xyta = (XYTextAnnotation) annotation;
-            xyta.setFont(this.smallFont);
-            xyta.setPaint(this.itemLabelPaint);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1637,113 +1274,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardChartTheme)) {
-            return false;
-        }
-        StandardChartTheme that = (StandardChartTheme) obj;
-        if (!this.name.equals(that.name)) {
-            return false;
-        }
-        if (!this.extraLargeFont.equals(that.extraLargeFont)) {
-            return false;
-        }
-        if (!this.largeFont.equals(that.largeFont)) {
-            return false;
-        }
-        if (!this.regularFont.equals(that.regularFont)) {
-            return false;
-        }
-        if (!this.smallFont.equals(that.smallFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.titlePaint, that.titlePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.subtitlePaint, that.subtitlePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.chartBackgroundPainter,
-                that.chartBackgroundPainter)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.legendBackgroundPaint,
-                that.legendBackgroundPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.legendItemPaint, that.legendItemPaint)) {
-            return false;
-        }
-        if (!this.drawingSupplier.equals(that.drawingSupplier)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.plotBackgroundPainter,
-                that.plotBackgroundPainter)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.plotBorderPainter, 
-                that.plotBorderPainter)) {
-            return false;
-        }
-        if (!this.labelLinkStyle.equals(that.labelLinkStyle)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelLinkPaint, that.labelLinkPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.domainGridlinePaint,
-                that.domainGridlinePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.rangeGridlinePaint,
-                that.rangeGridlinePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.crosshairPaint, that.crosshairPaint)) {
-            return false;
-        }
-        if (!this.axisOffset.equals(that.axisOffset)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.axisLabelPaint, that.axisLabelPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.tickLabelPaint, that.tickLabelPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.itemLabelPaint, that.itemLabelPaint)) {
-            return false;
-        }
-        if (this.shadowVisible != that.shadowVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.shadowPaint, that.shadowPaint)) {
-            return false;
-        }
-        if (!this.barPainter.equals(that.barPainter)) {
-            return false;
-        }
-        if (!this.xyBarPainter.equals(that.xyBarPainter)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.thermometerPaint,
-                that.thermometerPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.errorIndicatorPaint,
-                that.errorIndicatorPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.gridBandPaint, that.gridBandPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.gridBandAlternatePaint,
-                that.gridBandAlternatePaint)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1755,7 +1286,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1794,8 +1325,7 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.titlePaint = SerialUtils.readPaint(stream);
         this.subtitlePaint = SerialUtils.readPaint(stream);
@@ -1815,5 +1345,4 @@ public class StandardChartTheme implements ChartTheme, Cloneable,
         this.gridBandPaint = SerialUtils.readPaint(stream);
         this.gridBandAlternatePaint = SerialUtils.readPaint(stream);
     }
-
 }

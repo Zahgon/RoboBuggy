@@ -10,7 +10,6 @@ import java.io.Serializable;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
-
 import org.junit.runner.Description;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
@@ -24,6 +23,7 @@ import org.junit.runner.notification.RunListener;
  * </ul>
  */
 public class MaxHistory implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     /**
@@ -31,19 +31,10 @@ public class MaxHistory implements Serializable {
      * will be saved to {@code file}.
      */
     public static MaxHistory forFolder(File file) {
-        if (file.exists()) {
-            try {
-                return readHistory(file);
-            } catch (CouldNotReadCoreException e) {
-                e.printStackTrace();
-                file.delete();
-            }
-        }
-        return new MaxHistory(file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static MaxHistory readHistory(File storedResults)
-            throws CouldNotReadCoreException {
+    private static MaxHistory readHistory(File storedResults) throws CouldNotReadCoreException {
         try {
             FileInputStream file = new FileInputStream(storedResults);
             try {
@@ -67,7 +58,9 @@ public class MaxHistory implements Serializable {
      * See https://github.com/junit-team/junit/issues/976
      */
     private final Map<String, Long> fDurations = new HashMap<String, Long>();
+
     private final Map<String, Long> fFailureTimestamps = new HashMap<String, Long>();
+
     private final File fHistoryStore;
 
     private MaxHistory(File storedResults) {
@@ -75,81 +68,69 @@ public class MaxHistory implements Serializable {
     }
 
     private void save() throws IOException {
-        ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(
-                fHistoryStore));
+        ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(fHistoryStore));
         stream.writeObject(this);
         stream.close();
     }
 
     Long getFailureTimestamp(Description key) {
-        return fFailureTimestamps.get(key.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void putTestFailureTimestamp(Description key, long end) {
-        fFailureTimestamps.put(key.toString(), end);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isNewTest(Description key) {
-        return !fDurations.containsKey(key.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Long getTestDuration(Description key) {
-        return fDurations.get(key.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void putTestDuration(Description description, long duration) {
-        fDurations.put(description.toString(), duration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final class RememberingListener extends RunListener {
+
         private long overallStart = System.currentTimeMillis();
 
         private Map<Description, Long> starts = new HashMap<Description, Long>();
 
         @Override
         public void testStarted(Description description) throws Exception {
-            starts.put(description, System.nanoTime()); // Get most accurate
-            // possible time
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testFinished(Description description) throws Exception {
-            long end = System.nanoTime();
-            long start = starts.get(description);
-            putTestDuration(description, end - start);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testFailure(Failure failure) throws Exception {
-            putTestFailureTimestamp(failure.getDescription(), overallStart);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void testRunFinished(Result result) throws Exception {
-            save();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private class TestComparator implements Comparator<Description> {
+
         public int compare(Description o1, Description o2) {
-            // Always prefer new tests
-            if (isNewTest(o1)) {
-                return -1;
-            }
-            if (isNewTest(o2)) {
-                return 1;
-            }
-            // Then most recently failed first
-            int result = getFailure(o2).compareTo(getFailure(o1));
-            return result != 0 ? result
-                    // Then shorter tests first
-                    : getTestDuration(o1).compareTo(getTestDuration(o2));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Long getFailure(Description key) {
             Long result = getFailureTimestamp(key);
             if (result == null) {
-                return 0L; // 0 = "never failed (that I know about)"
+                // 0 = "never failed (that I know about)"
+                return 0L;
             }
             return result;
         }
@@ -160,7 +141,7 @@ public class MaxHistory implements Serializable {
      *         results reported.
      */
     public RunListener listener() {
-        return new RememberingListener();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,6 +149,6 @@ public class MaxHistory implements Serializable {
      *         rules, as described in the {@link MaxCore} class comment.
      */
     public Comparator<Description> testComparator() {
-        return new TestComparator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

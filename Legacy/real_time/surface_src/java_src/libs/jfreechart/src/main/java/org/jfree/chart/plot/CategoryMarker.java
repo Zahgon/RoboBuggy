@@ -41,7 +41,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.BasicStroke;
@@ -49,7 +48,6 @@ import java.awt.Color;
 import java.awt.Paint;
 import java.awt.Stroke;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.LengthAdjustmentType;
 import org.jfree.chart.event.MarkerChangeEvent;
 
@@ -63,7 +61,9 @@ import org.jfree.chart.event.MarkerChangeEvent;
  */
 public class CategoryMarker extends Marker implements Cloneable, Serializable {
 
-    /** The category key. */
+    /**
+     * The category key.
+     */
     private Comparable key;
 
     /**
@@ -101,9 +101,7 @@ public class CategoryMarker extends Marker implements Cloneable, Serializable {
      * @param outlineStroke  the outline stroke (<code>null</code> permitted).
      * @param alpha  the alpha transparency.
      */
-    public CategoryMarker(Comparable key, Paint paint, Stroke stroke,
-                          Paint outlinePaint, Stroke outlineStroke,
-                          float alpha) {
+    public CategoryMarker(Comparable key, Paint paint, Stroke stroke, Paint outlinePaint, Stroke outlineStroke, float alpha) {
         super(paint, stroke, outlinePaint, outlineStroke, alpha);
         this.key = key;
         setLabelOffsetType(LengthAdjustmentType.EXPAND);
@@ -115,7 +113,7 @@ public class CategoryMarker extends Marker implements Cloneable, Serializable {
      * @return The key.
      */
     public Comparable getKey() {
-        return this.key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,11 +125,7 @@ public class CategoryMarker extends Marker implements Cloneable, Serializable {
      * @since 1.0.3
      */
     public void setKey(Comparable key) {
-        if (key == null) {
-            throw new IllegalArgumentException("Null 'key' argument.");
-        }
-        this.key = key;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +135,7 @@ public class CategoryMarker extends Marker implements Cloneable, Serializable {
      * @return A line.
      */
     public boolean getDrawAsLine() {
-        return this.drawAsLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,8 +146,7 @@ public class CategoryMarker extends Marker implements Cloneable, Serializable {
      * @param drawAsLine  the flag.
      */
     public void setDrawAsLine(boolean drawAsLine) {
-        this.drawAsLine = drawAsLine;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,23 +158,6 @@ public class CategoryMarker extends Marker implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (!(obj instanceof CategoryMarker)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        CategoryMarker that = (CategoryMarker) obj;
-        if (!this.key.equals(that.key)) {
-            return false;
-        }
-        if (this.drawAsLine != that.drawAsLine) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -41,14 +41,12 @@
  * 15-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.drawable.Drawable;
 import org.jfree.chart.ui.RectangleEdge;
@@ -62,28 +60,41 @@ import org.jfree.chart.plot.XYPlot;
 /**
  * A general annotation that can be placed on an {@link XYPlot}.
  */
-public class XYDrawableAnnotation extends AbstractXYAnnotation
-        implements Cloneable, PublicCloneable, Serializable {
+public class XYDrawableAnnotation extends AbstractXYAnnotation implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6540812859722691020L;
 
-    /** The scaling factor. */
+    /**
+     * The scaling factor.
+     */
     private double drawScaleFactor;
 
-    /** The x-coordinate. */
+    /**
+     * The x-coordinate.
+     */
     private double x;
 
-    /** The y-coordinate. */
+    /**
+     * The y-coordinate.
+     */
     private double y;
 
-    /** The width. */
+    /**
+     * The width.
+     */
     private double displayWidth;
 
-    /** The height. */
+    /**
+     * The height.
+     */
     private double displayHeight;
 
-    /** The drawable object. */
+    /**
+     * The drawable object.
+     */
     private Drawable drawable;
 
     /**
@@ -95,8 +106,7 @@ public class XYDrawableAnnotation extends AbstractXYAnnotation
      * @param height  the height of the area.
      * @param drawable  the drawable object (<code>null</code> not permitted).
      */
-    public XYDrawableAnnotation(double x, double y, double width, double height,
-                                Drawable drawable) {
+    public XYDrawableAnnotation(double x, double y, double width, double height, Drawable drawable) {
         this(x, y, width, height, 1.0, drawable);
     }
 
@@ -115,9 +125,7 @@ public class XYDrawableAnnotation extends AbstractXYAnnotation
      *
      * @since 1.0.11
      */
-    public XYDrawableAnnotation(double x, double y, double displayWidth,
-            double displayHeight, double drawScaleFactor, Drawable drawable) {
-
+    public XYDrawableAnnotation(double x, double y, double displayWidth, double displayHeight, double drawScaleFactor, Drawable drawable) {
         super();
         if (drawable == null) {
             throw new IllegalArgumentException("Null 'drawable' argument.");
@@ -128,7 +136,6 @@ public class XYDrawableAnnotation extends AbstractXYAnnotation
         this.displayHeight = displayHeight;
         this.drawScaleFactor = drawScaleFactor;
         this.drawable = drawable;
-
     }
 
     /**
@@ -144,44 +151,8 @@ public class XYDrawableAnnotation extends AbstractXYAnnotation
      *              entity information.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex,
-                     PlotRenderingInfo info) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                plot.getDomainAxisLocation(), orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-                plot.getRangeAxisLocation(), orientation);
-        float j2DX = (float) domainAxis.valueToJava2D(this.x, dataArea,
-                domainEdge);
-        float j2DY = (float) rangeAxis.valueToJava2D(this.y, dataArea,
-                rangeEdge);
-        Rectangle2D displayArea = new Rectangle2D.Double(
-                j2DX - this.displayWidth / 2.0,
-                j2DY - this.displayHeight / 2.0, this.displayWidth,
-                this.displayHeight);
-
-        // here we change the AffineTransform so we can draw the annotation
-        // to a larger area and scale it down into the display area
-        // afterwards, the original transform is restored
-        AffineTransform savedTransform = g2.getTransform();
-        Rectangle2D drawArea = new Rectangle2D.Double(0.0, 0.0,
-                this.displayWidth * this.drawScaleFactor,
-                this.displayHeight * this.drawScaleFactor);
-
-        g2.scale(1 / this.drawScaleFactor, 1 / this.drawScaleFactor);
-        g2.translate((j2DX - this.displayWidth / 2.0) * this.drawScaleFactor,
-                (j2DY - this.displayHeight / 2.0) * this.drawScaleFactor);
-        this.drawable.draw(g2, drawArea);
-        g2.setTransform(savedTransform);
-        String toolTip = getToolTipText();
-        String url = getURL();
-        if (toolTip != null || url != null) {
-            addEntity(info, displayArea, rendererIndex, toolTip, url);
-        }
-
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,39 +164,7 @@ public class XYDrawableAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-
-        if (obj == this) { // simple case
-            return true;
-        }
-        // now try to reject equality...
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof XYDrawableAnnotation)) {
-            return false;
-        }
-        XYDrawableAnnotation that = (XYDrawableAnnotation) obj;
-        if (this.x != that.x) {
-            return false;
-        }
-        if (this.y != that.y) {
-            return false;
-        }
-        if (this.displayWidth != that.displayWidth) {
-            return false;
-        }
-        if (this.displayHeight != that.displayHeight) {
-            return false;
-        }
-        if (this.drawScaleFactor != that.drawScaleFactor) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.drawable, that.drawable)) {
-            return false;
-        }
-        // seem to be the same...
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,17 +174,7 @@ public class XYDrawableAnnotation extends AbstractXYAnnotation
      */
     @Override
     public int hashCode() {
-        int result;
-        long temp;
-        temp = Double.doubleToLongBits(this.x);
-        result = (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.y);
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.displayWidth);
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        temp = Double.doubleToLongBits(this.displayHeight);
-        result = 29 * result + (int) (temp ^ (temp >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,7 +186,6 @@ public class XYDrawableAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

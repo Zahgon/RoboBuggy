@@ -6,6 +6,7 @@ package com.roboclub.robobuggy.ui;
 public class MainGuiWindow extends RobobuggyGUIContainer {
 
     private ControlPanel ctrlPanel;
+
     private AnalyticsPanel analyPane;
 
     /**
@@ -23,14 +24,13 @@ public class MainGuiWindow extends RobobuggyGUIContainer {
      * @return the control panel
      */
     public ControlPanel getCtrlPanel() {
-        return ctrlPanel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the analytics panel
      */
     public AnalyticsPanel getAnalyPane() {
-        return analyPane;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

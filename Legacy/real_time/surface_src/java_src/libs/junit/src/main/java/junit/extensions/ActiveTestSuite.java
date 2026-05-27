@@ -12,6 +12,7 @@ import junit.framework.TestSuite;
  * -- Aarhus Radisson Scandinavian Center 11th floor
  */
 public class ActiveTestSuite extends TestSuite {
+
     private volatile int fActiveTestDeathCount;
 
     public ActiveTestSuite() {
@@ -31,40 +32,19 @@ public class ActiveTestSuite extends TestSuite {
 
     @Override
     public void run(TestResult result) {
-        fActiveTestDeathCount = 0;
-        super.run(result);
-        waitUntilFinished();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void runTest(final Test test, final TestResult result) {
-        Thread t = new Thread() {
-            @Override
-            public void run() {
-                try {
-                    // inlined due to limitation in VA/Java
-                    //ActiveTestSuite.super.runTest(test, result);
-                    test.run(result);
-                } finally {
-                    ActiveTestSuite.this.runFinished();
-                }
-            }
-        };
-        t.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     synchronized void waitUntilFinished() {
-        while (fActiveTestDeathCount < testCount()) {
-            try {
-                wait();
-            } catch (InterruptedException e) {
-                return; // ignore
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     synchronized public void runFinished() {
-        fActiveTestDeathCount++;
-        notifyAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

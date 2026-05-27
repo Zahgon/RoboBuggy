@@ -61,7 +61,6 @@
  * 15-Jun-2012 : Removed JCommon dependency (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.BasicStroke;
@@ -78,7 +77,6 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.text.AttributedString;
 import java.text.CharacterIterator;
-
 import org.jfree.chart.ui.GradientPaintTransformer;
 import org.jfree.chart.ui.StandardGradientPaintTransformer;
 import org.jfree.chart.util.AttributedStringUtils;
@@ -96,7 +94,9 @@ import org.jfree.data.general.Dataset;
  */
 public class LegendItem implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -797214582948827144L;
 
     /**
@@ -113,13 +113,19 @@ public class LegendItem implements Cloneable, Serializable {
      */
     private Comparable seriesKey;
 
-    /** The dataset index. */
+    /**
+     * The dataset index.
+     */
     private int datasetIndex;
 
-    /** The series index. */
+    /**
+     * The series index.
+     */
     private int series;
 
-    /** The label. */
+    /**
+     * The label.
+     */
     private String label;
 
     /**
@@ -136,7 +142,9 @@ public class LegendItem implements Cloneable, Serializable {
      */
     private transient Paint labelPaint;
 
-    /** The attributed label (if null, fall back to the regular label). */
+    /**
+     * The attributed label (if null, fall back to the regular label).
+     */
     private transient AttributedString attributedLabel;
 
     /**
@@ -144,22 +152,34 @@ public class LegendItem implements Cloneable, Serializable {
      */
     private String description;
 
-    /** The tool tip text. */
+    /**
+     * The tool tip text.
+     */
     private String toolTipText;
 
-    /** The url text. */
+    /**
+     * The url text.
+     */
     private String urlText;
 
-    /** A flag that controls whether or not the shape is visible. */
+    /**
+     * A flag that controls whether or not the shape is visible.
+     */
     private boolean shapeVisible;
 
-    /** The shape. */
+    /**
+     * The shape.
+     */
     private transient Shape shape;
 
-    /** A flag that controls whether or not the shape is filled. */
+    /**
+     * A flag that controls whether or not the shape is filled.
+     */
     private boolean shapeFilled;
 
-    /** The paint. */
+    /**
+     * The paint.
+     */
     private transient Paint fillPaint;
 
     /**
@@ -169,25 +189,39 @@ public class LegendItem implements Cloneable, Serializable {
      */
     private GradientPaintTransformer fillPaintTransformer;
 
-    /** A flag that controls whether or not the shape outline is visible. */
+    /**
+     * A flag that controls whether or not the shape outline is visible.
+     */
     private boolean shapeOutlineVisible;
 
-    /** The outline paint. */
+    /**
+     * The outline paint.
+     */
     private transient Paint outlinePaint;
 
-    /** The outline stroke. */
+    /**
+     * The outline stroke.
+     */
     private transient Stroke outlineStroke;
 
-    /** A flag that controls whether or not the line is visible. */
+    /**
+     * A flag that controls whether or not the line is visible.
+     */
     private boolean lineVisible;
 
-    /** The line. */
+    /**
+     * The line.
+     */
     private transient Shape line;
 
-    /** The stroke. */
+    /**
+     * The stroke.
+     */
     private transient Stroke lineStroke;
 
-    /** The line paint. */
+    /**
+     * The line paint.
+     */
     private transient Paint linePaint;
 
     /**
@@ -224,8 +258,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.12
      */
     public LegendItem(String label, Paint paint) {
-        this(label, null, null, null, new Rectangle2D.Double(-4.0, -4.0, 8.0,
-                8.0), paint);
+        this(label, null, null, null, new Rectangle2D.Double(-4.0, -4.0, 8.0, 8.0), paint);
     }
 
     /**
@@ -240,17 +273,12 @@ public class LegendItem implements Cloneable, Serializable {
      * @param fillPaint  the paint used to fill the shape ({@code null}
      *                   not permitted).
      */
-    public LegendItem(String label, String description,
-                      String toolTipText, String urlText,
-                      Shape shape, Paint fillPaint) {
-
-        this(label, description, toolTipText, urlText,
-                /* shape visible = */ true, shape,
-                /* shape filled = */ true, fillPaint,
-                /* shape outlined */ false, Color.BLACK, UNUSED_STROKE,
-                /* line visible */ false, UNUSED_SHAPE, UNUSED_STROKE,
-                Color.BLACK);
-
+    public LegendItem(String label, String description, String toolTipText, String urlText, Shape shape, Paint fillPaint) {
+        this(label, description, toolTipText, urlText, /* shape visible = */
+        true, shape, /* shape filled = */
+        true, fillPaint, /* shape outlined */
+        false, Color.BLACK, UNUSED_STROKE, /* line visible */
+        false, UNUSED_SHAPE, UNUSED_STROKE, Color.BLACK);
     }
 
     /**
@@ -268,17 +296,12 @@ public class LegendItem implements Cloneable, Serializable {
      * @param outlinePaint  the outline paint ({@code null} not
      *                      permitted).
      */
-    public LegendItem(String label, String description, String toolTipText, 
-            String urlText, Shape shape, Paint fillPaint,
-            Stroke outlineStroke, Paint outlinePaint) {
-
-        this(label, description, toolTipText, urlText,
-                /* shape visible = */ true, shape,
-                /* shape filled = */ true, fillPaint,
-                /* shape outlined = */ true, outlinePaint, outlineStroke,
-                /* line visible */ false, UNUSED_SHAPE, UNUSED_STROKE,
-                Color.BLACK);
-
+    public LegendItem(String label, String description, String toolTipText, String urlText, Shape shape, Paint fillPaint, Stroke outlineStroke, Paint outlinePaint) {
+        this(label, description, toolTipText, urlText, /* shape visible = */
+        true, shape, /* shape filled = */
+        true, fillPaint, /* shape outlined = */
+        true, outlinePaint, outlineStroke, /* line visible */
+        false, UNUSED_SHAPE, UNUSED_STROKE, Color.BLACK);
     }
 
     /**
@@ -292,14 +315,12 @@ public class LegendItem implements Cloneable, Serializable {
      * @param lineStroke  the line stroke ({@code null} not permitted).
      * @param linePaint  the line paint ({@code null} not permitted).
      */
-    public LegendItem(String label, String description, String toolTipText, 
-            String urlText, Shape line, Stroke lineStroke, Paint linePaint) {
-
-        this(label, description, toolTipText, urlText,
-                /* shape visible = */ false, UNUSED_SHAPE,
-                /* shape filled = */ false, Color.BLACK,
-                /* shape outlined = */ false, Color.BLACK, UNUSED_STROKE,
-                /* line visible = */ true, line, lineStroke, linePaint);
+    public LegendItem(String label, String description, String toolTipText, String urlText, Shape line, Stroke lineStroke, Paint linePaint) {
+        this(label, description, toolTipText, urlText, /* shape visible = */
+        false, UNUSED_SHAPE, /* shape filled = */
+        false, Color.BLACK, /* shape outlined = */
+        false, Color.BLACK, UNUSED_STROKE, /* line visible = */
+        true, line, lineStroke, linePaint);
     }
 
     /**
@@ -327,15 +348,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @param lineStroke  the stroke (<code>null</code> not permitted).
      * @param linePaint  the line paint (<code>null</code> not permitted).
      */
-    public LegendItem(String label, String description,
-                      String toolTipText, String urlText,
-                      boolean shapeVisible, Shape shape,
-                      boolean shapeFilled, Paint fillPaint,
-                      boolean shapeOutlineVisible, Paint outlinePaint,
-                      Stroke outlineStroke,
-                      boolean lineVisible, Shape line,
-                      Stroke lineStroke, Paint linePaint) {
-
+    public LegendItem(String label, String description, String toolTipText, String urlText, boolean shapeVisible, Shape shape, boolean shapeFilled, Paint fillPaint, boolean shapeOutlineVisible, Paint outlinePaint, Stroke outlineStroke, boolean lineVisible, Shape line, Stroke lineStroke, Paint linePaint) {
         ParamChecks.nullNotPermitted(label, "label");
         ParamChecks.nullNotPermitted(fillPaint, "fillPaint");
         ParamChecks.nullNotPermitted(lineStroke, "lineStroke");
@@ -343,7 +356,6 @@ public class LegendItem implements Cloneable, Serializable {
         ParamChecks.nullNotPermitted(linePaint, "linePaint");
         ParamChecks.nullNotPermitted(outlinePaint, "outlinePaint");
         ParamChecks.nullNotPermitted(outlineStroke, "outlineStroke");
-
         this.label = label;
         this.labelPaint = null;
         this.attributedLabel = null;
@@ -376,16 +388,12 @@ public class LegendItem implements Cloneable, Serializable {
      * @param fillPaint  the paint used to fill the shape (<code>null</code>
      *                   not permitted).
      */
-    public LegendItem(AttributedString label, String description, 
-            String toolTipText, String urlText, Shape shape, Paint fillPaint) {
-
-        this(label, description, toolTipText, urlText,
-                /* shape visible = */ true, shape,
-                /* shape filled = */ true, fillPaint,
-                /* shape outlined = */ false, Color.BLACK, UNUSED_STROKE,
-                /* line visible = */ false, UNUSED_SHAPE, UNUSED_STROKE,
-                Color.BLACK);
-
+    public LegendItem(AttributedString label, String description, String toolTipText, String urlText, Shape shape, Paint fillPaint) {
+        this(label, description, toolTipText, urlText, /* shape visible = */
+        true, shape, /* shape filled = */
+        true, fillPaint, /* shape outlined = */
+        false, Color.BLACK, UNUSED_STROKE, /* line visible = */
+        false, UNUSED_SHAPE, UNUSED_STROKE, Color.BLACK);
     }
 
     /**
@@ -403,16 +411,12 @@ public class LegendItem implements Cloneable, Serializable {
      * @param outlinePaint  the outline paint (<code>null</code> not
      *                      permitted).
      */
-    public LegendItem(AttributedString label, String description,
-            String toolTipText, String urlText, Shape shape, Paint fillPaint,
-            Stroke outlineStroke, Paint outlinePaint) {
-
-        this(label, description, toolTipText, urlText,
-                /* shape visible = */ true, shape,
-                /* shape filled = */ true, fillPaint,
-                /* shape outlined = */ true, outlinePaint, outlineStroke,
-                /* line visible = */ false, UNUSED_SHAPE, UNUSED_STROKE,
-                Color.BLACK);
+    public LegendItem(AttributedString label, String description, String toolTipText, String urlText, Shape shape, Paint fillPaint, Stroke outlineStroke, Paint outlinePaint) {
+        this(label, description, toolTipText, urlText, /* shape visible = */
+        true, shape, /* shape filled = */
+        true, fillPaint, /* shape outlined = */
+        true, outlinePaint, outlineStroke, /* line visible = */
+        false, UNUSED_SHAPE, UNUSED_STROKE, Color.BLACK);
     }
 
     /**
@@ -426,15 +430,12 @@ public class LegendItem implements Cloneable, Serializable {
      * @param lineStroke  the line stroke (<code>null</code> not permitted).
      * @param linePaint  the line paint (<code>null</code> not permitted).
      */
-    public LegendItem(AttributedString label, String description,
-            String toolTipText, String urlText, Shape line, Stroke lineStroke, 
-            Paint linePaint) {
-
-        this(label, description, toolTipText, urlText,
-                /* shape visible = */ false, UNUSED_SHAPE,
-                /* shape filled = */ false, Color.BLACK,
-                /* shape outlined = */ false, Color.BLACK, UNUSED_STROKE,
-                /* line visible = */ true, line, lineStroke, linePaint);
+    public LegendItem(AttributedString label, String description, String toolTipText, String urlText, Shape line, Stroke lineStroke, Paint linePaint) {
+        this(label, description, toolTipText, urlText, /* shape visible = */
+        false, UNUSED_SHAPE, /* shape filled = */
+        false, Color.BLACK, /* shape outlined = */
+        false, Color.BLACK, UNUSED_STROKE, /* line visible = */
+        true, line, lineStroke, linePaint);
     }
 
     /**
@@ -462,13 +463,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @param lineStroke  the stroke (<code>null</code> not permitted).
      * @param linePaint  the line paint (<code>null</code> not permitted).
      */
-    public LegendItem(AttributedString label, String description, 
-            String toolTipText, String urlText, boolean shapeVisible, 
-            Shape shape, boolean shapeFilled, Paint fillPaint,
-            boolean shapeOutlineVisible, Paint outlinePaint, 
-            Stroke outlineStroke, boolean lineVisible, Shape line, 
-            Stroke lineStroke, Paint linePaint) {
-
+    public LegendItem(AttributedString label, String description, String toolTipText, String urlText, boolean shapeVisible, Shape shape, boolean shapeFilled, Paint fillPaint, boolean shapeOutlineVisible, Paint outlinePaint, Stroke outlineStroke, boolean lineVisible, Shape line, Stroke lineStroke, Paint linePaint) {
         ParamChecks.nullNotPermitted(label, "label");
         ParamChecks.nullNotPermitted(fillPaint, "fillPaint");
         ParamChecks.nullNotPermitted(lineStroke, "lineStroke");
@@ -476,7 +471,6 @@ public class LegendItem implements Cloneable, Serializable {
         ParamChecks.nullNotPermitted(linePaint, "linePaint");
         ParamChecks.nullNotPermitted(outlinePaint, "outlinePaint");
         ParamChecks.nullNotPermitted(outlineStroke, "outlineStroke");
-
         this.label = characterIteratorToString(label.getIterator());
         this.attributedLabel = label;
         this.description = description;
@@ -531,7 +525,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setDatasetIndex(int)
      */
     public Dataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -542,7 +536,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public void setDataset(Dataset dataset) {
-        this.dataset = dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -556,7 +550,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #getDataset()
      */
     public int getDatasetIndex() {
-        return this.datasetIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -569,7 +563,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #getDatasetIndex()
      */
     public void setDatasetIndex(int index) {
-        this.datasetIndex = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -582,7 +576,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setSeriesKey(Comparable)
      */
     public Comparable getSeriesKey() {
-        return this.seriesKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -593,7 +587,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.6
      */
     public void setSeriesKey(Comparable key) {
-        this.seriesKey = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -604,7 +598,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public int getSeriesIndex() {
-        return this.series;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -615,7 +609,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public void setSeriesIndex(int index) {
-        this.series = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -624,7 +618,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @return The label (never <code>null</code>).
      */
     public String getLabel() {
-        return this.label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -635,7 +629,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Font getLabelFont() {
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -646,7 +640,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setLabelFont(Font font) {
-        this.labelFont = font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -657,7 +651,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Paint getLabelPaint() {
-        return this.labelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -668,7 +662,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setLabelPaint(Paint paint) {
-        this.labelPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -677,7 +671,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @return The attributed label (possibly <code>null</code>).
      */
     public AttributedString getAttributedLabel() {
-        return this.attributedLabel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -688,7 +682,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setDescription(java.lang.String)
      */
     public String getDescription() {
-        return this.description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -700,7 +694,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setDescription(String text) {
-        this.description = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -711,7 +705,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setToolTipText(java.lang.String)
      */
     public String getToolTipText() {
-        return this.toolTipText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,7 +717,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setToolTipText(String text) {
-        this.toolTipText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -734,7 +728,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setURLText(java.lang.String)
      */
     public String getURLText() {
-        return this.urlText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -747,7 +741,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setURLText(String text) {
-        this.urlText = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -758,7 +752,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setShapeVisible(boolean)
      */
     public boolean isShapeVisible() {
-        return this.shapeVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -772,7 +766,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setShapeVisible(boolean visible) {
-        this.shapeVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,7 +778,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setShape(java.awt.Shape)
      */
     public Shape getShape() {
-        return this.shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -796,8 +790,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setShape(Shape shape) {
-        ParamChecks.nullNotPermitted(shape, "shape");
-        this.shape = shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -806,7 +799,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean isShapeFilled() {
-        return this.shapeFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -815,7 +808,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @return The fill paint (never <code>null</code>).
      */
     public Paint getFillPaint() {
-        return this.fillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -826,8 +819,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setFillPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.fillPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -837,7 +829,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @return A boolean.
      */
     public boolean isShapeOutlineVisible() {
-        return this.shapeOutlineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -846,19 +838,18 @@ public class LegendItem implements Cloneable, Serializable {
      * @return The stroke (never <code>null</code>).
      */
     public Stroke getLineStroke() {
-        return this.lineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the line stroke.
-     * 
+     *
      * @param stroke  the stroke (<code>null</code> not permitted).
-     * 
+     *
      * @since 1.0.18
      */
     public void setLineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.lineStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -867,7 +858,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getLinePaint() {
-        return this.linePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -878,8 +869,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setLinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.linePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -888,7 +878,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @return The outline paint (never <code>null</code>).
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -899,8 +889,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setOutlinePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.outlinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -911,7 +900,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setOutlineStroke(java.awt.Stroke)
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -924,8 +913,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setOutlineStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.outlineStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -936,7 +924,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setLineVisible(boolean)
      */
     public boolean isLineVisible() {
-        return this.lineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -949,7 +937,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setLineVisible(boolean visible) {
-        this.lineVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -961,7 +949,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #isLineVisible()
      */
     public Shape getLine() {
-        return this.line;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -973,8 +961,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @since 1.0.14
      */
     public void setLine(Shape line) {
-        ParamChecks.nullNotPermitted(line, "line");
-        this.line = line;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -988,7 +975,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #setFillPaintTransformer(GradientPaintTransformer)
      */
     public GradientPaintTransformer getFillPaintTransformer() {
-        return this.fillPaintTransformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1002,8 +989,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @see #getFillPaintTransformer()
      */
     public void setFillPaintTransformer(GradientPaintTransformer transformer) {
-        ParamChecks.nullNotPermitted(transformer, "transformer");
-        this.fillPaintTransformer = transformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1015,81 +1001,12 @@ public class LegendItem implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof LegendItem)) {
-            return false;
-        }
-        LegendItem that = (LegendItem) obj;
-        if (this.datasetIndex != that.datasetIndex) {
-            return false;
-        }
-        if (this.series != that.series) {
-            return false;
-        }
-        if (!this.label.equals(that.label)) {
-            return false;
-        }
-        if (!AttributedStringUtils.equal(this.attributedLabel,
-                that.attributedLabel)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.description, that.description)) {
-            return false;
-        }
-        if (this.shapeVisible != that.shapeVisible) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.shape, that.shape)) {
-            return false;
-        }
-        if (this.shapeFilled != that.shapeFilled) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.fillPaint, that.fillPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fillPaintTransformer,
-                that.fillPaintTransformer)) {
-            return false;
-        }
-        if (this.shapeOutlineVisible != that.shapeOutlineVisible) {
-            return false;
-        }
-        if (!this.outlineStroke.equals(that.outlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!this.lineVisible == that.lineVisible) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.line, that.line)) {
-            return false;
-        }
-        if (!this.lineStroke.equals(that.lineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.linePaint, that.linePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.labelFont, that.labelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelPaint, that.labelPaint)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 47 * hash + (this.seriesKey != null ? this.seriesKey.hashCode() : 0);
-        hash = 47 * hash + this.datasetIndex;
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1105,20 +1022,7 @@ public class LegendItem implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        LegendItem clone = (LegendItem) super.clone();
-        if (this.seriesKey instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.seriesKey;
-            clone.seriesKey = (Comparable) pc.clone();
-        }
-        // FIXME: Clone the attributed string if it is not null
-        clone.shape = ShapeUtils.clone(this.shape);
-        if (this.fillPaintTransformer instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.fillPaintTransformer;
-            clone.fillPaintTransformer = (GradientPaintTransformer) pc.clone();
-
-        }
-        clone.line = ShapeUtils.clone(this.line);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1149,8 +1053,7 @@ public class LegendItem implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.attributedLabel = SerialUtils.readAttributedString(stream);
         this.shape = SerialUtils.readShape(stream);
@@ -1162,5 +1065,4 @@ public class LegendItem implements Cloneable, Serializable {
         this.linePaint = SerialUtils.readPaint(stream);
         this.labelPaint = SerialUtils.readPaint(stream);
     }
-
 }

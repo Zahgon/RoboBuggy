@@ -53,13 +53,11 @@
  * 01-Jul-2014 : URLUtilities removed, it was only to support JDK 1.3 (DG);
  *
  */
-
 package org.jfree.chart.urls;
 
 import java.io.Serializable;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.data.category.CategoryDataset;
@@ -69,19 +67,26 @@ import org.jfree.data.category.CategoryDataset;
  * {@link org.jfree.chart.renderer.category.CategoryItemRenderer}.
  * Instances of this class are immutable.
  */
-public class StandardCategoryURLGenerator implements CategoryURLGenerator,
-        Serializable {
+public class StandardCategoryURLGenerator implements CategoryURLGenerator, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2276668053074881909L;
 
-    /** Prefix to the URL */
+    /**
+     * Prefix to the URL
+     */
     private String prefix = "index.html";
 
-    /** Series parameter name to go in each URL */
+    /**
+     * Series parameter name to go in each URL
+     */
     private String seriesParamName = "series";
 
-    /** Category parameter name to go in each URL */
+    /**
+     * Category parameter name to go in each URL
+     */
     private String categoryParamName = "category";
 
     /**
@@ -110,8 +115,7 @@ public class StandardCategoryURLGenerator implements CategoryURLGenerator,
      * @param categoryParamName  the name of the category parameter to go in
      *                           each URL ({@code null} not permitted).
      */
-    public StandardCategoryURLGenerator(String prefix, 
-            String seriesParamName, String categoryParamName) {
+    public StandardCategoryURLGenerator(String prefix, String seriesParamName, String categoryParamName) {
         ParamChecks.nullNotPermitted(prefix, "prefix");
         ParamChecks.nullNotPermitted(seriesParamName, "seriesParamName");
         ParamChecks.nullNotPermitted(categoryParamName, "categoryParamName");
@@ -130,22 +134,8 @@ public class StandardCategoryURLGenerator implements CategoryURLGenerator,
      * @return The generated URL.
      */
     @Override
-    public String generateURL(CategoryDataset dataset, int series,
-            int category) {
-        String url = this.prefix;
-        Comparable seriesKey = dataset.getRowKey(series);
-        Comparable categoryKey = dataset.getColumnKey(category);
-        boolean firstParameter = !url.contains("?");
-        url += firstParameter ? "?" : "&amp;";
-        try {
-            url += this.seriesParamName + "=" + URLEncoder.encode(
-                    seriesKey.toString(), "UTF-8");
-            url += "&amp;" + this.categoryParamName + "="
-                    + URLEncoder.encode(categoryKey.toString(), "UTF-8");
-        } catch (UnsupportedEncodingException ex) { // will not happen :)
-            throw new RuntimeException(ex);
-        }
-        return url;
+    public String generateURL(CategoryDataset dataset, int series, int category) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,25 +147,7 @@ public class StandardCategoryURLGenerator implements CategoryURLGenerator,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardCategoryURLGenerator)) {
-            return false;
-        }
-        StandardCategoryURLGenerator that = (StandardCategoryURLGenerator) obj;
-        if (!ObjectUtils.equal(this.prefix, that.prefix)) {
-            return false;
-        }
-
-        if (!ObjectUtils.equal(this.seriesParamName, that.seriesParamName)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.categoryParamName, 
-                that.categoryParamName)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,15 +157,6 @@ public class StandardCategoryURLGenerator implements CategoryURLGenerator,
      */
     @Override
     public int hashCode() {
-        int result;
-        result = (this.prefix != null ? this.prefix.hashCode() : 0);
-        result = 29 * result
-            + (this.seriesParamName != null
-                    ? this.seriesParamName.hashCode() : 0);
-        result = 29 * result
-            + (this.categoryParamName != null
-                    ? this.categoryParamName.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -64,7 +64,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.Graphics2D;
@@ -74,7 +73,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import org.jfree.chart.LegendItem;
-
 import org.jfree.chart.axis.AxisSpace;
 import org.jfree.chart.axis.AxisState;
 import org.jfree.chart.axis.CategoryAxis;
@@ -91,22 +89,29 @@ import org.jfree.data.Range;
 /**
  * A combined category plot where the domain axis is shared.
  */
-public class CombinedDomainCategoryPlot extends CategoryPlot
-        implements PlotChangeListener {
+public class CombinedDomainCategoryPlot extends CategoryPlot implements PlotChangeListener {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8207194522653701572L;
 
-    /** Storage for the subplot references. */
+    /**
+     * Storage for the subplot references.
+     */
     private List<CategoryPlot> subplots;
 
-    /** The gap between subplots. */
+    /**
+     * The gap between subplots.
+     */
     private double gap;
 
-    /** Temporary storage for the subplot areas. */
+    /**
+     * Temporary storage for the subplot areas.
+     */
     private transient Rectangle2D[] subplotAreas;
-    // TODO:  move the above to the plot state
 
+    // TODO:  move the above to the plot state
     /**
      * Default constructor.
      */
@@ -134,7 +139,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @see #setGap(double)
      */
     public double getGap() {
-        return this.gap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,8 +151,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @see #getGap()
      */
     public void setGap(double gap) {
-        this.gap = gap;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +164,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @param subplot  the subplot (<code>null</code> not permitted).
      */
     public void add(CategoryPlot subplot) {
-        add(subplot, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,22 +178,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @param weight  the weight (must be &gt;= 1).
      */
     public void add(CategoryPlot subplot, int weight) {
-        ParamChecks.nullNotPermitted(subplot, "subplot");
-        if (weight < 1) {
-            throw new IllegalArgumentException("Require weight >= 1.");
-        }
-        subplot.setParent(this);
-        subplot.setWeight(weight);
-        subplot.setInsets(new RectangleInsets(0.0, 0.0, 0.0, 0.0));
-        subplot.setDomainAxis(null);
-        subplot.setOrientation(getOrientation());
-        subplot.addChangeListener(this);
-        this.subplots.add(subplot);
-        CategoryAxis axis = getDomainAxis();
-        if (axis != null) {
-            axis.configure();
-        }
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,26 +190,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @param subplot  the subplot (<code>null</code> not permitted).
      */
     public void remove(CategoryPlot subplot) {
-        ParamChecks.nullNotPermitted(subplot, "subplot");
-        int position = -1;
-        int size = this.subplots.size();
-        int i = 0;
-        while (position == -1 && i < size) {
-            if (this.subplots.get(i) == subplot) {
-                position = i;
-            }
-            i++;
-        }
-        if (position != -1) {
-            this.subplots.remove(position);
-            subplot.setParent(null);
-            subplot.removeChangeListener(this);
-            CategoryAxis domain = getDomainAxis();
-            if (domain != null) {
-                domain.configure();
-            }
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,12 +200,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @return An unmodifiable list of subplots.
      */
     public List<CategoryPlot> getSubplots() {
-        if (this.subplots != null) {
-            return Collections.unmodifiableList(this.subplots);
-        }
-        else {
-            return Collections.EMPTY_LIST;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,14 +213,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @return A subplot (possibly <code>null</code>).
      */
     public CategoryPlot findSubplot(PlotRenderingInfo info, Point2D source) {
-        ParamChecks.nullNotPermitted(info, "info");
-        ParamChecks.nullNotPermitted(source, "source");
-        CategoryPlot result = null;
-        int subplotIndex = info.getSubplotIndex(source);
-        if (subplotIndex >= 0) {
-            result = this.subplots.get(subplotIndex);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,9 +224,8 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @param source  the source point (<code>null</code> not permitted).
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-                              Point2D source) {
-        zoomRangeAxes(factor, info, source, false);
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -280,21 +237,8 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @param useAnchor  zoom about the anchor point?
      */
     @Override
-    public void zoomRangeAxes(double factor, PlotRenderingInfo info,
-                              Point2D source, boolean useAnchor) {
-        // delegate 'info' and 'source' argument checks...
-        CategoryPlot subplot = findSubplot(info, source);
-        if (subplot != null) {
-            subplot.zoomRangeAxes(factor, info, source, useAnchor);
-        }
-        else {
-            // if the source point doesn't fall within a subplot, we do the
-            // zoom on all subplots...
-            for (CategoryPlot categoryPlot : getSubplots()) {
-                subplot = categoryPlot;
-                subplot.zoomRangeAxes(factor, info, source, useAnchor);
-            }
-        }
+    public void zoomRangeAxes(double factor, PlotRenderingInfo info, Point2D source, boolean useAnchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,21 +250,8 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @param source  the source point (<code>null</code> not permitted).
      */
     @Override
-    public void zoomRangeAxes(double lowerPercent, double upperPercent,
-                              PlotRenderingInfo info, Point2D source) {
-        // delegate 'info' and 'source' argument checks...
-        CategoryPlot subplot = findSubplot(info, source);
-        if (subplot != null) {
-            subplot.zoomRangeAxes(lowerPercent, upperPercent, info, source);
-        }
-        else {
-            // if the source point doesn't fall within a subplot, we do the
-            // zoom on all subplots...
-            for (CategoryPlot categoryPlot : getSubplots()) {
-                subplot = categoryPlot;
-                subplot.zoomRangeAxes(lowerPercent, upperPercent, info, source);
-            }
-        }
+    public void zoomRangeAxes(double lowerPercent, double upperPercent, PlotRenderingInfo info, Point2D source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,83 +263,8 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @return The space required for the axes.
      */
     @Override
-    protected AxisSpace calculateAxisSpace(Graphics2D g2,
-                                           Rectangle2D plotArea) {
-
-        AxisSpace space = new AxisSpace();
-        PlotOrientation orientation = getOrientation();
-
-        // work out the space required by the domain axis...
-        AxisSpace fixed = getFixedDomainAxisSpace();
-        if (fixed != null) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                space.setLeft(fixed.getLeft());
-                space.setRight(fixed.getRight());
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                space.setTop(fixed.getTop());
-                space.setBottom(fixed.getBottom());
-            }
-        }
-        else {
-            CategoryAxis categoryAxis = getDomainAxis();
-            RectangleEdge categoryEdge = Plot.resolveDomainAxisLocation(
-                    getDomainAxisLocation(), orientation);
-            if (categoryAxis != null) {
-                space = categoryAxis.reserveSpace(g2, this, plotArea,
-                        categoryEdge, space);
-            }
-            else {
-                if (getDrawSharedDomainAxis()) {
-                    space = getDomainAxis().reserveSpace(g2, this, plotArea,
-                            categoryEdge, space);
-                }
-            }
-        }
-
-        Rectangle2D adjustedPlotArea = space.shrink(plotArea, null);
-
-        // work out the maximum height or width of the non-shared axes...
-        int n = this.subplots.size();
-        int totalWeight = 0;
-        for (CategoryPlot sub : this.subplots) {
-            totalWeight += sub.getWeight();
-        }
-        this.subplotAreas = new Rectangle2D[n];
-        double x = adjustedPlotArea.getX();
-        double y = adjustedPlotArea.getY();
-        double usableSize = 0.0;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            usableSize = adjustedPlotArea.getWidth() - this.gap * (n - 1);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            usableSize = adjustedPlotArea.getHeight() - this.gap * (n - 1);
-        }
-
-        for (int i = 0; i < n; i++) {
-            CategoryPlot plot = this.subplots.get(i);
-
-            // calculate sub-plot area
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                double w = usableSize * plot.getWeight() / totalWeight;
-                this.subplotAreas[i] = new Rectangle2D.Double(x, y, w,
-                        adjustedPlotArea.getHeight());
-                x = x + w + this.gap;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                double h = usableSize * plot.getWeight() / totalWeight;
-                this.subplotAreas[i] = new Rectangle2D.Double(x, y,
-                        adjustedPlotArea.getWidth(), h);
-                y = y + h + this.gap;
-            }
-
-            AxisSpace subSpace = plot.calculateRangeAxisSpace(g2,
-                    this.subplotAreas[i], null);
-            space.ensureAtLeast(subSpace);
-
-        }
-
-        return space;
+    protected AxisSpace calculateAxisSpace(Graphics2D g2, Rectangle2D plotArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,61 +281,8 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      *              permitted).
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        // set up info collection...
-        if (info != null) {
-            info.setPlotArea(area);
-        }
-
-        // adjust the drawing area for plot insets (if any)...
-        RectangleInsets insets = getInsets();
-        area.setRect(area.getX() + insets.getLeft(),
-                area.getY() + insets.getTop(),
-                area.getWidth() - insets.getLeft() - insets.getRight(),
-                area.getHeight() - insets.getTop() - insets.getBottom());
-
-
-        // calculate the data area...
-        setFixedRangeAxisSpaceForSubplots(null);
-        AxisSpace space = calculateAxisSpace(g2, area);
-        Rectangle2D dataArea = space.shrink(area, null);
-
-        // set the width and height of non-shared axis of all sub-plots
-        setFixedRangeAxisSpaceForSubplots(space);
-
-        // draw the shared axis
-        CategoryAxis axis = getDomainAxis();
-        RectangleEdge domainEdge = getDomainAxisEdge();
-        double cursor = RectangleEdge.coordinate(dataArea, domainEdge);
-        AxisState axisState = axis.draw(g2, cursor, area, dataArea,
-                domainEdge, info);
-        if (parentState == null) {
-            parentState = new PlotState();
-        }
-        parentState.getSharedAxisStates().put(axis, axisState);
-
-        // draw all the subplots
-        for (int i = 0; i < this.subplots.size(); i++) {
-            CategoryPlot plot = this.subplots.get(i);
-            PlotRenderingInfo subplotInfo = null;
-            if (info != null) {
-                subplotInfo = new PlotRenderingInfo(info.getOwner());
-                info.addSubplotInfo(subplotInfo);
-            }
-            Point2D subAnchor = null;
-            if (anchor != null && this.subplotAreas[i].contains(anchor)) {
-                subAnchor = anchor;
-            }
-            plot.draw(g2, this.subplotAreas[i], subAnchor, parentState,
-                    subplotInfo);
-        }
-
-        if (info != null) {
-            info.setDataArea(dataArea);
-        }
-
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -489,9 +292,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      * @param space  the space (<code>null</code> permitted).
      */
     protected void setFixedRangeAxisSpaceForSubplots(AxisSpace space) {
-        for (CategoryPlot plot : this.subplots) {
-            plot.setFixedRangeAxisSpace(space, false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,26 +302,18 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public void setOrientation(PlotOrientation orientation) {
-        super.setOrientation(orientation);
-        for (CategoryPlot plot : this.subplots) {
-            plot.setOrientation(orientation);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the shadow generator for the plot (and all subplots) and sends
      * a {@link PlotChangeEvent} to all registered listeners.
-     * 
+     *
      * @param generator  the new generator (<code>null</code> permitted).
      */
     @Override
     public void setShadowGenerator(ShadowGenerator generator) {
-        setNotify(false);
-        super.setShadowGenerator(generator);
-        for (CategoryPlot plot : this.subplots) {
-            plot.setShadowGenerator(generator);
-        }
-        setNotify(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -539,8 +332,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public Range getDataRange(ValueAxis axis) {
-        // override is only for documentation purposes
-        return super.getDataRange(axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -550,17 +342,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        List<LegendItem> result = getFixedLegendItems();
-        if (result == null) {
-            result = new ArrayList<LegendItem>();
-            if (this.subplots != null) {
-                for (CategoryPlot plot : this.subplots) {
-                    List<LegendItem> more = plot.getLegendItems();
-                    result.addAll(more);
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -571,18 +353,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public List<Comparable> getCategories() {
-        List<Comparable> result = new java.util.ArrayList<Comparable>();
-        if (this.subplots != null) {
-            for (CategoryPlot plot : this.subplots) {
-                List<Comparable> more = plot.getCategories();
-                for (Comparable category : more) {
-                    if (!result.contains(category)) {
-                        result.add(category);
-                    }
-                }
-            }
-        }
-        return Collections.unmodifiableList(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -596,9 +367,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public List<Comparable> getCategoriesForAxis(CategoryAxis axis) {
-        // FIXME:  this code means that it is not possible to use more than
-        // one domain axis for the combined plots...
-        return getCategories();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -610,16 +379,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public void handleClick(int x, int y, PlotRenderingInfo info) {
-
-        Rectangle2D dataArea = info.getDataArea();
-        if (dataArea.contains(x, y)) {
-            for (int i = 0; i < this.subplots.size(); i++) {
-                CategoryPlot subplot = this.subplots.get(i);
-                PlotRenderingInfo subplotInfo = info.getSubplotInfo(i);
-                subplot.handleClick(x, y, subplotInfo);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -630,7 +390,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public void plotChanged(PlotChangeEvent event) {
-        notifyListeners(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -642,20 +402,7 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CombinedDomainCategoryPlot)) {
-            return false;
-        }
-        CombinedDomainCategoryPlot that = (CombinedDomainCategoryPlot) obj;
-        if (this.gap != that.gap) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.subplots, that.subplots)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -668,13 +415,6 @@ public class CombinedDomainCategoryPlot extends CategoryPlot
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        CombinedDomainCategoryPlot result
-            = (CombinedDomainCategoryPlot) super.clone();
-        result.subplots = ObjectUtils.deepClone(this.subplots);
-        for (CategoryPlot child : this.subplots) {
-            child.setParent(result);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

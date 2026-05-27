@@ -1,7 +1,6 @@
 package org.junit.internal.matchers;
 
 import java.lang.reflect.Method;
-
 import org.hamcrest.BaseMatcher;
 import org.junit.internal.MethodSorter;
 
@@ -35,14 +34,11 @@ public abstract class TypeSafeMatcher<T> extends BaseMatcher<T> {
                 }
             }
         }
-
         throw new Error("Cannot determine correct type for matchesSafely() method.");
     }
 
     private static boolean isMatchesSafelyMethod(Method method) {
-        return method.getName().equals("matchesSafely")
-                && method.getParameterTypes().length == 1
-                && !method.isSynthetic();
+        return method.getName().equals("matchesSafely") && method.getParameterTypes().length == 1 && !method.isSynthetic();
     }
 
     protected TypeSafeMatcher(Class<T> expectedType) {
@@ -54,10 +50,8 @@ public abstract class TypeSafeMatcher<T> extends BaseMatcher<T> {
      * If you need to override this, there's no point on extending TypeSafeMatcher.
      * Instead, extend the {@link BaseMatcher}.
      */
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     public final boolean matches(Object item) {
-        return item != null
-                && expectedType.isInstance(item)
-                && matchesSafely((T) item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

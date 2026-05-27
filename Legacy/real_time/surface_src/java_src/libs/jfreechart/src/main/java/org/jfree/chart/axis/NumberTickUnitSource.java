@@ -37,7 +37,6 @@
  * 18-Mar-2014 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.io.Serializable;
@@ -45,15 +44,15 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 
 /**
- * A tick unit source implementation that returns NumberTickUnit instances 
+ * A tick unit source implementation that returns NumberTickUnit instances
  * that are multiples of 1 or 5 times some power of 10.
- * 
+ *
  * @since 1.0.18
  */
 public class NumberTickUnitSource implements TickUnitSource, Serializable {
 
     private int power = 0;
-    
+
     private int factor = 1;
 
     /**
@@ -63,41 +62,32 @@ public class NumberTickUnitSource implements TickUnitSource, Serializable {
         this.power = 0;
         this.factor = 1;
     }
-    
+
     @Override
     public TickUnit getLargerTickUnit(TickUnit unit) {
-        TickUnit t = getCeilingTickUnit(unit);
-        if (t.equals(unit)) {
-            next();
-            t = new NumberTickUnit(getTickSize(), getTickLabelFormat(), 
-                    getMinorTickCount());
-        }
-        return t; 
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TickUnit getCeilingTickUnit(TickUnit unit) {
-        return getCeilingTickUnit(unit.getSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public TickUnit getCeilingTickUnit(double size) {
-        this.power = (int) Math.ceil(Math.log10(size));
-        this.factor = 1;
-        return new NumberTickUnit(getTickSize(), getTickLabelFormat(), 
-                getMinorTickCount());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private boolean next() {
         if (factor == 1) {
             factor = 5;
             return true;
-        } 
+        }
         if (factor == 5) {
             power++;
             factor = 1;
             return true;
-        } 
+        }
         throw new IllegalStateException("We should never get here.");
     }
 
@@ -106,22 +96,26 @@ public class NumberTickUnitSource implements TickUnitSource, Serializable {
             factor = 5;
             power--;
             return true;
-        } 
+        }
         if (factor == 5) {
             factor = 1;
             return true;
-        } 
+        }
         throw new IllegalStateException("We should never get here.");
     }
 
     private double getTickSize() {
         return this.factor * Math.pow(10.0, this.power);
     }
-    
+
     private DecimalFormat dfNeg4 = new DecimalFormat("0.0000");
+
     private DecimalFormat dfNeg3 = new DecimalFormat("0.000");
+
     private DecimalFormat dfNeg2 = new DecimalFormat("0.00");
+
     private DecimalFormat dfNeg1 = new DecimalFormat("0.0");
+
     private DecimalFormat df0 = new DecimalFormat("#,##0");
 
     private NumberFormat getTickLabelFormat() {
@@ -142,7 +136,7 @@ public class NumberTickUnitSource implements TickUnitSource, Serializable {
         }
         return new DecimalFormat("#.##########");
     }
-    
+
     private int getMinorTickCount() {
         if (factor == 1) {
             return 10;
@@ -151,9 +145,9 @@ public class NumberTickUnitSource implements TickUnitSource, Serializable {
         }
         return 0;
     }
-    
+
     @Override
     public boolean equals(Object obj) {
-        return (obj instanceof NumberTickUnitSource);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

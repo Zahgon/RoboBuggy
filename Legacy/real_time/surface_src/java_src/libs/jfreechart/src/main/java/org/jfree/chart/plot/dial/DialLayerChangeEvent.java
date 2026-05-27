@@ -37,7 +37,6 @@
  * 06-Nov-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import org.jfree.chart.event.ChartChangeEvent;
@@ -50,7 +49,9 @@ import org.jfree.chart.event.ChartChangeEvent;
  */
 public class DialLayerChangeEvent extends ChartChangeEvent {
 
-    /** The dial layer that generated the event. */
+    /**
+     * The dial layer that generated the event.
+     */
     private DialLayer layer;
 
     /**
@@ -69,7 +70,6 @@ public class DialLayerChangeEvent extends ChartChangeEvent {
      * @return The layer that generated the event.
      */
     public DialLayer getDialLayer() {
-        return this.layer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

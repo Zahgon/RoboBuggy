@@ -69,7 +69,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -98,7 +97,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.util.ObjectUtils;
@@ -126,44 +124,65 @@ import org.jfree.data.general.DatasetUtilities;
  */
 public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -5376340422031599463L;
 
-    /** The default head radius percent (currently 1%). */
+    /**
+     * The default head radius percent (currently 1%).
+     */
     public static final double DEFAULT_HEAD = 0.01;
 
-    /** The default axis label gap (currently 10%). */
+    /**
+     * The default axis label gap (currently 10%).
+     */
     public static final double DEFAULT_AXIS_LABEL_GAP = 0.10;
 
-    /** The default interior gap. */
+    /**
+     * The default interior gap.
+     */
     public static final double DEFAULT_INTERIOR_GAP = 0.25;
 
-    /** The maximum interior gap (currently 40%). */
+    /**
+     * The maximum interior gap (currently 40%).
+     */
     public static final double MAX_INTERIOR_GAP = 0.40;
 
-    /** The default starting angle for the radar chart axes. */
+    /**
+     * The default starting angle for the radar chart axes.
+     */
     public static final double DEFAULT_START_ANGLE = 90.0;
 
-    /** The default series label font. */
-    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif",
-            Font.PLAIN, 10);
+    /**
+     * The default series label font.
+     */
+    public static final Font DEFAULT_LABEL_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
-    /** The default series label paint. */
-    public static final Paint  DEFAULT_LABEL_PAINT = Color.BLACK;
+    /**
+     * The default series label paint.
+     */
+    public static final Paint DEFAULT_LABEL_PAINT = Color.BLACK;
 
-    /** The default series label background paint. */
-    public static final Paint  DEFAULT_LABEL_BACKGROUND_PAINT
-            = new Color(255, 255, 192);
+    /**
+     * The default series label background paint.
+     */
+    public static final Paint DEFAULT_LABEL_BACKGROUND_PAINT = new Color(255, 255, 192);
 
-    /** The default series label outline paint. */
-    public static final Paint  DEFAULT_LABEL_OUTLINE_PAINT = Color.BLACK;
+    /**
+     * The default series label outline paint.
+     */
+    public static final Paint DEFAULT_LABEL_OUTLINE_PAINT = Color.BLACK;
 
-    /** The default series label outline stroke. */
-    public static final Stroke DEFAULT_LABEL_OUTLINE_STROKE
-            = new BasicStroke(0.5f);
+    /**
+     * The default series label outline stroke.
+     */
+    public static final Stroke DEFAULT_LABEL_OUTLINE_STROKE = new BasicStroke(0.5f);
 
-    /** The default series label shadow paint. */
-    public static final Paint  DEFAULT_LABEL_SHADOW_PAINT = Color.LIGHT_GRAY;
+    /**
+     * The default series label shadow paint.
+     */
+    public static final Paint DEFAULT_LABEL_SHADOW_PAINT = Color.LIGHT_GRAY;
 
     /**
      * The default maximum value plotted - forces the plot to evaluate
@@ -171,13 +190,19 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      */
     public static final double DEFAULT_MAX_VALUE = -1.0;
 
-    /** The head radius as a percentage of the available drawing area. */
+    /**
+     * The head radius as a percentage of the available drawing area.
+     */
     protected double headPercent;
 
-    /** The space left around the outside of the plot as a percentage. */
+    /**
+     * The space left around the outside of the plot as a percentage.
+     */
     private double interiorGap;
 
-    /** The gap between the labels and the axes as a %age of the radius. */
+    /**
+     * The gap between the labels and the axes as a %age of the radius.
+     */
     private double axisLabelGap;
 
     /**
@@ -194,10 +219,14 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      */
     private transient Stroke axisLineStroke;
 
-    /** The dataset. */
+    /**
+     * The dataset.
+     */
     private CategoryDataset dataset;
 
-    /** The maximum value we are plotting against on each category axis */
+    /**
+     * The maximum value we are plotting against on each category axis
+     */
     private double maxValue;
 
     /**
@@ -208,49 +237,79 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      */
     private TableOrder dataExtractOrder;
 
-    /** The starting angle. */
+    /**
+     * The starting angle.
+     */
     private double startAngle;
 
-    /** The direction for drawing the radar axis and plots. */
+    /**
+     * The direction for drawing the radar axis and plots.
+     */
     private Rotation direction;
 
-    /** The legend item shape. */
+    /**
+     * The legend item shape.
+     */
     private transient Shape legendItemShape;
 
-    /** A map containing the paint for each series. */
+    /**
+     * A map containing the paint for each series.
+     */
     private transient Map<Integer, Paint> seriesPaintMap;
 
-    /** The base series paint (fallback). */
+    /**
+     * The base series paint (fallback).
+     */
     private transient Paint baseSeriesPaint;
 
-    /** A map containing the outline paint for each series. */
+    /**
+     * A map containing the outline paint for each series.
+     */
     private transient Map<Integer, Paint> seriesOutlinePaintMap;
 
-    /** The base series outline paint (fallback). */
+    /**
+     * The base series outline paint (fallback).
+     */
     private transient Paint baseSeriesOutlinePaint;
 
-    /** The series outline stroke list. */
+    /**
+     * The series outline stroke list.
+     */
     private StrokeList seriesOutlineStrokeList;
 
-    /** The base series outline stroke (fallback). */
+    /**
+     * The base series outline stroke (fallback).
+     */
     private transient Stroke baseSeriesOutlineStroke;
 
-    /** The font used to display the category labels. */
+    /**
+     * The font used to display the category labels.
+     */
     private Font labelFont;
 
-    /** The color used to draw the category labels. */
+    /**
+     * The color used to draw the category labels.
+     */
     private transient Paint labelPaint;
 
-    /** The label generator. */
+    /**
+     * The label generator.
+     */
     private CategoryItemLabelGenerator labelGenerator;
 
-    /** controls if the web polygons are filled or not */
+    /**
+     * controls if the web polygons are filled or not
+     */
     private boolean webFilled = true;
 
-    /** A tooltip generator for the plot (<code>null</code> permitted). */
+    /**
+     * A tooltip generator for the plot (<code>null</code> permitted).
+     */
     private CategoryToolTipGenerator toolTipGenerator;
 
-    /** A URL generator for the plot (<code>null</code> permitted). */
+    /**
+     * A URL generator for the plot (<code>null</code> permitted).
+     */
     private CategoryURLGenerator urlGenerator;
 
     /**
@@ -286,31 +345,24 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
         if (dataset != null) {
             dataset.addChangeListener(this);
         }
-
         this.dataExtractOrder = extract;
         this.headPercent = DEFAULT_HEAD;
         this.axisLabelGap = DEFAULT_AXIS_LABEL_GAP;
         this.axisLinePaint = Color.BLACK;
         this.axisLineStroke = new BasicStroke(1.0f);
-
         this.interiorGap = DEFAULT_INTERIOR_GAP;
         this.startAngle = DEFAULT_START_ANGLE;
         this.direction = Rotation.CLOCKWISE;
         this.maxValue = DEFAULT_MAX_VALUE;
-
         this.seriesPaintMap = new HashMap<Integer, Paint>();
         this.baseSeriesPaint = null;
-
         this.seriesOutlinePaintMap = new HashMap<Integer, Paint>();
         this.baseSeriesOutlinePaint = Color.GRAY;
-
         this.seriesOutlineStrokeList = new StrokeList();
         this.baseSeriesOutlineStroke = DEFAULT_OUTLINE_STROKE;
-
         this.labelFont = DEFAULT_LABEL_FONT;
         this.labelPaint = DEFAULT_LABEL_PAINT;
         this.labelGenerator = new StandardCategoryItemLabelGenerator();
-
         this.legendItemShape = DEFAULT_LEGEND_ITEM_CIRCLE;
     }
 
@@ -321,8 +373,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public String getPlotType() {
-        // return localizationResources.getString("Radar_Plot");
-        return ("Spider Web Plot");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -333,7 +384,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setDataset(CategoryDataset)
      */
     public CategoryDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,20 +396,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getDataset()
      */
     public void setDataset(CategoryDataset dataset) {
-        // if there is an existing dataset, remove the plot from the list of
-        // change listeners...
-        if (this.dataset != null) {
-            this.dataset.removeChangeListener(this);
-        }
-
-        // set the new dataset, and register the chart as a change listener...
-        this.dataset = dataset;
-        if (dataset != null) {
-            dataset.addChangeListener(this);
-        }
-
-        // send a dataset change event to self to trigger plot change event
-        datasetChanged(new DatasetChangeEvent(this, dataset));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,7 +407,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setWebFilled(boolean)
      */
     public boolean isWebFilled() {
-        return this.webFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -381,8 +419,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #isWebFilled()
      */
     public void setWebFilled(boolean flag) {
-        this.webFilled = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -393,7 +430,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setDataExtractOrder(TableOrder)
      */
     public TableOrder getDataExtractOrder() {
-        return this.dataExtractOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -408,11 +445,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getDataExtractOrder()
      */
     public void setDataExtractOrder(TableOrder order) {
-        if (order == null) {
-            throw new IllegalArgumentException("Null 'order' argument");
-        }
-        this.dataExtractOrder = order;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +456,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setHeadPercent(double)
      */
     public double getHeadPercent() {
-        return this.headPercent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,8 +468,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getHeadPercent()
      */
     public void setHeadPercent(double percent) {
-        this.headPercent = percent;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -450,7 +482,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setStartAngle(double)
      */
     public double getStartAngle() {
-        return this.startAngle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -466,8 +498,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getStartAngle()
      */
     public void setStartAngle(double angle) {
-        this.startAngle = angle;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,7 +509,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setMaxValue(double)
      */
     public double getMaxValue() {
-        return this.maxValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,8 +521,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getMaxValue()
      */
     public void setMaxValue(double value) {
-        this.maxValue = value;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -503,7 +533,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setDirection(Rotation)
      */
     public Rotation getDirection() {
-        return this.direction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -515,11 +545,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getDirection()
      */
     public void setDirection(Rotation direction) {
-        if (direction == null) {
-            throw new IllegalArgumentException("Null 'direction' argument.");
-        }
-        this.direction = direction;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -531,7 +557,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setInteriorGap(double)
      */
     public double getInteriorGap() {
-        return this.interiorGap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -544,14 +570,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getInteriorGap()
      */
     public void setInteriorGap(double percent) {
-        if ((percent < 0.0) || (percent > MAX_INTERIOR_GAP)) {
-            throw new IllegalArgumentException(
-                    "Percentage outside valid range.");
-        }
-        if (this.interiorGap != percent) {
-            this.interiorGap = percent;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -562,7 +581,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setAxisLabelGap(double)
      */
     public double getAxisLabelGap() {
-        return this.axisLabelGap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,8 +593,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getAxisLabelGap()
      */
     public void setAxisLabelGap(double gap) {
-        this.axisLabelGap = gap;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -588,7 +606,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.4
      */
     public Paint getAxisLinePaint() {
-        return this.axisLinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -601,11 +619,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.4
      */
     public void setAxisLinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.axisLinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -618,7 +632,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.4
      */
     public Stroke getAxisLineStroke() {
-        return this.axisLineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -631,15 +645,10 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.4
      */
     public void setAxisLineStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.axisLineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// SERIES PAINT /////////////////////////
-
     /**
      * Returns the paint for the specified series.
      *
@@ -650,19 +659,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setSeriesPaint(int, Paint)
      */
     public Paint getSeriesPaint(int series) {
-        Paint result = this.seriesPaintMap.get(series);
-        if (result == null) {
-            DrawingSupplier supplier = getDrawingSupplier();
-            if (supplier != null) {
-                Paint p = supplier.getNextPaint();
-                this.seriesPaintMap.put(series, p);
-                result = p;
-            }
-            else {
-                result = this.baseSeriesPaint;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -675,8 +672,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getSeriesPaint(int)
      */
     public void setSeriesPaint(int series, Paint paint) {
-        this.seriesPaintMap.put(series, paint);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -688,7 +684,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setBaseSeriesPaint(Paint)
      */
     public Paint getBaseSeriesPaint() {
-      return this.baseSeriesPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -699,15 +695,10 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getBaseSeriesPaint()
      */
     public void setBaseSeriesPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.baseSeriesPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// SERIES OUTLINE PAINT ////////////////////////////
-
     /**
      * Returns the paint for the specified series.
      *
@@ -716,11 +707,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getSeriesOutlinePaint(int series) {
-        Paint result = this.seriesOutlinePaintMap.get(series);
-        if (result == null) {
-            result = this.baseSeriesOutlinePaint;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -731,8 +718,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @param paint  the paint (<code>null</code> permitted).
      */
     public void setSeriesOutlinePaint(int series, Paint paint) {
-        this.seriesOutlinePaintMap.put(series, paint);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -742,7 +728,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getBaseSeriesOutlinePaint() {
-        return this.baseSeriesOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -751,15 +737,10 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @param paint  the paint (<code>null</code> not permitted).
      */
     public void setBaseSeriesOutlinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.baseSeriesOutlinePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //// SERIES OUTLINE STROKE /////////////////////
-
     /**
      * Returns the stroke for the specified series.
      *
@@ -768,11 +749,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @return The stroke (never <code>null</code>).
      */
     public Stroke getSeriesOutlineStroke(int series) {
-        Stroke result = this.seriesOutlineStrokeList.getStroke(series);
-        if (result == null) {
-            result = this.baseSeriesOutlineStroke;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -783,8 +760,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @param stroke  the stroke (<code>null</code> permitted).
      */
     public void setSeriesOutlineStroke(int series, Stroke stroke) {
-        this.seriesOutlineStrokeList.setStroke(series, stroke);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -794,7 +770,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @return The stroke (never <code>null</code>).
      */
     public Stroke getBaseSeriesOutlineStroke() {
-        return this.baseSeriesOutlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -803,11 +779,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @param stroke  the stroke (<code>null</code> not permitted).
      */
     public void setBaseSeriesOutlineStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.baseSeriesOutlineStroke = stroke;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -818,7 +790,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setLegendItemShape(Shape)
      */
     public Shape getLegendItemShape() {
-        return this.legendItemShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -830,11 +802,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getLegendItemShape()
      */
     public void setLegendItemShape(Shape shape) {
-        if (shape == null) {
-            throw new IllegalArgumentException("Null 'shape' argument.");
-        }
-        this.legendItemShape = shape;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -845,7 +813,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelFont(Font)
      */
     public Font getLabelFont() {
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -857,11 +825,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelFont()
      */
     public void setLabelFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.labelFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -872,7 +836,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelPaint(Paint)
      */
     public Paint getLabelPaint() {
-        return this.labelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -884,11 +848,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelPaint()
      */
     public void setLabelPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.labelPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -899,7 +859,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #setLabelGenerator(CategoryItemLabelGenerator)
      */
     public CategoryItemLabelGenerator getLabelGenerator() {
-        return this.labelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -911,10 +871,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getLabelGenerator()
      */
     public void setLabelGenerator(CategoryItemLabelGenerator generator) {
-        if (generator == null) {
-            throw new IllegalArgumentException("Null 'generator' argument.");
-        }
-        this.labelGenerator = generator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -927,7 +884,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public CategoryToolTipGenerator getToolTipGenerator() {
-        return this.toolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -941,8 +898,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public void setToolTipGenerator(CategoryToolTipGenerator generator) {
-        this.toolTipGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -955,7 +911,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public CategoryURLGenerator getURLGenerator() {
-        return this.urlGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -969,8 +925,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @since 1.0.2
      */
     public void setURLGenerator(CategoryURLGenerator generator) {
-        this.urlGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -980,39 +935,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        if (getDataset() == null) {
-            return result;
-        }
-        // TODO : support for fixed legend items
-        List<Comparable> keys = null;
-        if (this.dataExtractOrder == TableOrder.BY_ROW) {
-            keys = this.dataset.getRowKeys();
-        }
-        else if (this.dataExtractOrder == TableOrder.BY_COLUMN) {
-            keys = this.dataset.getColumnKeys();
-        }
-        if (keys == null) {
-            return result;
-        }
-
-        int series = 0;
-        Shape shape = getLegendItemShape();
-        for (Comparable key : keys) {
-            String label = key.toString();
-            String description = label;
-            Paint paint = getSeriesPaint(series);
-            Paint outlinePaint = getSeriesOutlinePaint(series);
-            Stroke stroke = getSeriesOutlineStroke(series);
-            LegendItem item = new LegendItem(label, description,
-                    null, null, shape, paint, stroke, outlinePaint);
-            item.setDataset(getDataset());
-            item.setSeriesKey(key);
-            item.setSeriesIndex(series);
-            result.add(item);
-            series++;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1024,15 +947,8 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      *
      * @return The cartesian point.
      */
-    protected Point2D getWebPoint(Rectangle2D bounds,
-                                  double angle, double length) {
-
-        double angrad = Math.toRadians(angle);
-        double x = Math.cos(angrad) * length * bounds.getWidth() / 2;
-        double y = -Math.sin(angrad) * length * bounds.getHeight() / 2;
-
-        return new Point2D.Double(bounds.getX() + x + bounds.getWidth() / 2,
-                bounds.getY() + y + bounds.getHeight() / 2);
+    protected Point2D getWebPoint(Rectangle2D bounds, double angle, double length) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1046,96 +962,8 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @param info  collects info about the drawing.
      */
     @Override
-    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor,
-            PlotState parentState, PlotRenderingInfo info) {
-
-        // adjust for insets...
-        RectangleInsets insets = getInsets();
-        insets.trim(area);
-
-        if (info != null) {
-            info.setPlotArea(area);
-            info.setDataArea(area);
-        }
-
-        drawBackground(g2, area);
-        drawOutline(g2, area);
-
-        Shape savedClip = g2.getClip();
-
-        g2.clip(area);
-        Composite originalComposite = g2.getComposite();
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                getForegroundAlpha()));
-
-        if (!DatasetUtilities.isEmptyOrNull(this.dataset)) {
-            int seriesCount, catCount;
-
-            if (this.dataExtractOrder == TableOrder.BY_ROW) {
-                seriesCount = this.dataset.getRowCount();
-                catCount = this.dataset.getColumnCount();
-            }
-            else {
-                seriesCount = this.dataset.getColumnCount();
-                catCount = this.dataset.getRowCount();
-            }
-
-            // ensure we have a maximum value to use on the axes
-            if (this.maxValue == DEFAULT_MAX_VALUE) {
-                calculateMaxValue(seriesCount, catCount);
-            }
-
-            // Next, setup the plot area
-
-            // adjust the plot area by the interior spacing value
-
-            double gapHorizontal = area.getWidth() * getInteriorGap();
-            double gapVertical = area.getHeight() * getInteriorGap();
-
-            double X = area.getX() + gapHorizontal / 2;
-            double Y = area.getY() + gapVertical / 2;
-            double W = area.getWidth() - gapHorizontal;
-            double H = area.getHeight() - gapVertical;
-
-            double headW = area.getWidth() * this.headPercent;
-            double headH = area.getHeight() * this.headPercent;
-
-            // make the chart area a square
-            double min = Math.min(W, H) / 2;
-            X = (X + X + W) / 2 - min;
-            Y = (Y + Y + H) / 2 - min;
-            W = 2 * min;
-            H = 2 * min;
-
-            Point2D  centre = new Point2D.Double(X + W / 2, Y + H / 2);
-            Rectangle2D radarArea = new Rectangle2D.Double(X, Y, W, H);
-
-            // draw the axis and category label
-            for (int cat = 0; cat < catCount; cat++) {
-                double angle = getStartAngle()
-                        + (getDirection().getFactor() * cat * 360 / catCount);
-
-                Point2D endPoint = getWebPoint(radarArea, angle, 1);
-                                                     // 1 = end of axis
-                Line2D  line = new Line2D.Double(centre, endPoint);
-                g2.setPaint(this.axisLinePaint);
-                g2.setStroke(this.axisLineStroke);
-                g2.draw(line);
-                drawLabel(g2, radarArea, 0.0, cat, angle, 360.0 / catCount);
-            }
-
-            // Now actually plot each of the series polygons..
-            for (int series = 0; series < seriesCount; series++) {
-                drawRadarPoly(g2, radarArea, centre, info, series, catCount,
-                        headH, headW);
-            }
-        }
-        else {
-            drawNoDataMessage(g2, area);
-        }
-        g2.setClip(savedClip);
-        g2.setComposite(originalComposite);
-        drawOutline(g2, area);
+    public void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1148,7 +976,6 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
     private void calculateMaxValue(int seriesCount, int catCount) {
         double v;
         Number nV;
-
         for (int seriesIndex = 0; seriesIndex < seriesCount; seriesIndex++) {
             for (int catIndex = 0; catIndex < catCount; catIndex++) {
                 nV = getPlotValue(seriesIndex, catIndex);
@@ -1174,117 +1001,8 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @param headH the data point height
      * @param headW the data point width
      */
-    protected void drawRadarPoly(Graphics2D g2,
-                                 Rectangle2D plotArea,
-                                 Point2D centre,
-                                 PlotRenderingInfo info,
-                                 int series, int catCount,
-                                 double headH, double headW) {
-
-        Polygon polygon = new Polygon();
-
-        EntityCollection entities = null;
-        if (info != null) {
-            entities = info.getOwner().getEntityCollection();
-        }
-
-        // plot the data...
-        for (int cat = 0; cat < catCount; cat++) {
-
-            Number dataValue = getPlotValue(series, cat);
-
-            if (dataValue != null) {
-                double value = dataValue.doubleValue();
-
-                if (value >= 0) { // draw the polygon series...
-
-                    // Finds our starting angle from the centre for this axis
-
-                    double angle = getStartAngle()
-                        + (getDirection().getFactor() * cat * 360 / catCount);
-
-                    // The following angle calc will ensure there isn't a top
-                    // vertical axis - this may be useful if you don't want any
-                    // given criteria to 'appear' move important than the
-                    // others..
-                    //  + (getDirection().getFactor()
-                    //        * (cat + 0.5) * 360 / catCount);
-
-                    // find the point at the appropriate distance end point
-                    // along the axis/angle identified above and add it to the
-                    // polygon
-
-                    Point2D point = getWebPoint(plotArea, angle,
-                            value / this.maxValue);
-                    polygon.addPoint((int) point.getX(), (int) point.getY());
-
-                    // put an elipse at the point being plotted..
-
-                    Paint paint = getSeriesPaint(series);
-                    Paint outlinePaint = getSeriesOutlinePaint(series);
-                    Stroke outlineStroke = getSeriesOutlineStroke(series);
-
-                    Ellipse2D head = new Ellipse2D.Double(point.getX()
-                            - headW / 2, point.getY() - headH / 2, headW,
-                            headH);
-                    g2.setPaint(paint);
-                    g2.fill(head);
-                    g2.setStroke(outlineStroke);
-                    g2.setPaint(outlinePaint);
-                    g2.draw(head);
-
-                    if (entities != null) {
-                        int row; int col;
-                        if (this.dataExtractOrder == TableOrder.BY_ROW) {
-                            row = series;
-                            col = cat;
-                        }
-                        else {
-                            row = cat;
-                            col = series;
-                        }
-                        String tip = null;
-                        if (this.toolTipGenerator != null) {
-                            tip = this.toolTipGenerator.generateToolTip(
-                                    this.dataset, row, col);
-                        }
-
-                        String url = null;
-                        if (this.urlGenerator != null) {
-                            url = this.urlGenerator.generateURL(this.dataset,
-                                   row, col);
-                        }
-
-                        Shape area = new Rectangle(
-                                (int) (point.getX() - headW),
-                                (int) (point.getY() - headH),
-                                (int) (headW * 2), (int) (headH * 2));
-                        CategoryItemEntity entity = new CategoryItemEntity(
-                                area, tip, url, this.dataset,
-                                this.dataset.getRowKey(row),
-                                this.dataset.getColumnKey(col));
-                        entities.add(entity);
-                    }
-
-                }
-            }
-        }
-        // Plot the polygon
-
-        Paint paint = getSeriesPaint(series);
-        g2.setPaint(paint);
-        g2.setStroke(getSeriesOutlineStroke(series));
-        g2.draw(polygon);
-
-        // Lastly, fill the web polygon if this is required
-
-        if (this.webFilled) {
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                    0.1f));
-            g2.fill(polygon);
-            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                    getForegroundAlpha()));
-        }
+    protected void drawRadarPoly(Graphics2D g2, Rectangle2D plotArea, Point2D centre, PlotRenderingInfo info, int series, int catCount, double headH, double headW) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1302,14 +1020,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @see #getDataExtractOrder()
      */
     protected Number getPlotValue(int series, int cat) {
-        Number value = null;
-        if (this.dataExtractOrder == TableOrder.BY_ROW) {
-            value = this.dataset.getValue(series, cat);
-        }
-        else if (this.dataExtractOrder == TableOrder.BY_COLUMN) {
-            value = this.dataset.getValue(cat, series);
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1322,36 +1033,8 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @param startAngle  the starting angle.
      * @param extent  the extent of the arc.
      */
-    protected void drawLabel(Graphics2D g2, Rectangle2D plotArea, double value,
-                             int cat, double startAngle, double extent) {
-        FontRenderContext frc = g2.getFontRenderContext();
-
-        String label;
-        if (this.dataExtractOrder == TableOrder.BY_ROW) {
-            // if series are in rows, then the categories are the column keys
-            label = this.labelGenerator.generateColumnLabel(this.dataset, cat);
-        }
-        else {
-            // if series are in columns, then the categories are the row keys
-            label = this.labelGenerator.generateRowLabel(this.dataset, cat);
-        }
-
-        Rectangle2D labelBounds = getLabelFont().getStringBounds(label, frc);
-        LineMetrics lm = getLabelFont().getLineMetrics(label, frc);
-        double ascent = lm.getAscent();
-
-        Point2D labelLocation = calculateLabelLocation(labelBounds, ascent,
-                plotArea, startAngle);
-
-        Composite saveComposite = g2.getComposite();
-
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                1.0f));
-        g2.setPaint(getLabelPaint());
-        g2.setFont(getLabelFont());
-        g2.drawString(label, (float) labelLocation.getX(),
-                (float) labelLocation.getY());
-        g2.setComposite(saveComposite);
+    protected void drawLabel(Graphics2D g2, Rectangle2D plotArea, double value, int cat, double startAngle, double extent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1364,35 +1047,8 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      *
      * @return The location for a label.
      */
-    protected Point2D calculateLabelLocation(Rectangle2D labelBounds,
-                                             double ascent,
-                                             Rectangle2D plotArea,
-                                             double startAngle)
-    {
-        Arc2D arc1 = new Arc2D.Double(plotArea, startAngle, 0, Arc2D.OPEN);
-        Point2D point1 = arc1.getEndPoint();
-
-        double deltaX = -(point1.getX() - plotArea.getCenterX())
-                        * this.axisLabelGap;
-        double deltaY = -(point1.getY() - plotArea.getCenterY())
-                        * this.axisLabelGap;
-
-        double labelX = point1.getX() - deltaX;
-        double labelY = point1.getY() - deltaY;
-
-        if (labelX < plotArea.getCenterX()) {
-            labelX -= labelBounds.getWidth();
-        }
-
-        if (labelX == plotArea.getCenterX()) {
-            labelX -= labelBounds.getWidth() / 2;
-        }
-
-        if (labelY > plotArea.getCenterY()) {
-            labelY += ascent;
-        }
-
-        return new Point2D.Double(labelX, labelY);
+    protected Point2D calculateLabelLocation(Rectangle2D labelBounds, double ascent, Rectangle2D plotArea, double startAngle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1404,90 +1060,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof SpiderWebPlot)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        SpiderWebPlot that = (SpiderWebPlot) obj;
-        if (!this.dataExtractOrder.equals(that.dataExtractOrder)) {
-            return false;
-        }
-        if (this.headPercent != that.headPercent) {
-            return false;
-        }
-        if (this.interiorGap != that.interiorGap) {
-            return false;
-        }
-        if (this.startAngle != that.startAngle) {
-            return false;
-        }
-        if (!this.direction.equals(that.direction)) {
-            return false;
-        }
-        if (this.maxValue != that.maxValue) {
-            return false;
-        }
-        if (this.webFilled != that.webFilled) {
-            return false;
-        }
-        if (this.axisLabelGap != that.axisLabelGap) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.axisLinePaint, that.axisLinePaint)) {
-            return false;
-        }
-        if (!this.axisLineStroke.equals(that.axisLineStroke)) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.legendItemShape, that.legendItemShape)) {
-            return false;
-        }
-        if (!PaintUtils.equalMaps(this.seriesPaintMap, 
-                that.seriesPaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.baseSeriesPaint, that.baseSeriesPaint)) {
-            return false;
-        }
-        if (!PaintUtils.equalMaps(this.seriesOutlinePaintMap, 
-                that.seriesOutlinePaintMap)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.baseSeriesOutlinePaint,
-                that.baseSeriesOutlinePaint)) {
-            return false;
-        }
-        if (!this.seriesOutlineStrokeList.equals(
-                that.seriesOutlineStrokeList)) {
-            return false;
-        }
-        if (!this.baseSeriesOutlineStroke.equals(
-                that.baseSeriesOutlineStroke)) {
-            return false;
-        }
-        if (!this.labelFont.equals(that.labelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.labelPaint, that.labelPaint)) {
-            return false;
-        }
-        if (!this.labelGenerator.equals(that.labelGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.toolTipGenerator,
-                that.toolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlGenerator,
-                that.urlGenerator)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1500,14 +1073,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        SpiderWebPlot clone = (SpiderWebPlot) super.clone();
-        clone.legendItemShape = ShapeUtils.clone(this.legendItemShape);
-        clone.seriesPaintMap = new HashMap<Integer, Paint>(this.seriesPaintMap);
-        clone.seriesOutlinePaintMap 
-                = new HashMap<Integer, Paint>(this.seriesOutlinePaintMap);
-        clone.seriesOutlineStrokeList
-                = (StrokeList) this.seriesOutlineStrokeList.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1538,8 +1104,7 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream) throws IOException,
-            ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.legendItemShape = SerialUtils.readShape(stream);
         this.baseSeriesPaint = SerialUtils.readPaint(stream);
@@ -1554,5 +1119,4 @@ public class SpiderWebPlot extends Plot implements Cloneable, Serializable {
             this.dataset.addChangeListener(this);
         }
     }
-
 }

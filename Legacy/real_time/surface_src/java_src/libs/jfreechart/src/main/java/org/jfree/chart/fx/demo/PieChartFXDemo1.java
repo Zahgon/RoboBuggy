@@ -30,11 +30,9 @@
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  * 
  */
-
 package org.jfree.chart.fx.demo;
 
 import static javafx.application.Application.launch;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
@@ -62,7 +60,7 @@ public class PieChartFXDemo1 extends Application {
 
     /**
      * Creates a sample dataset.
-     * 
+     *
      * Source: http://www.bbc.co.uk/news/business-15489523
      *
      * @return A sample dataset.
@@ -75,7 +73,7 @@ public class PieChartFXDemo1 extends Application {
         dataset.setValue("Apple", new Double(17.1));
         return dataset;
     }
-    
+
     /**
      * Creates a chart.
      *
@@ -84,27 +82,21 @@ public class PieChartFXDemo1 extends Application {
      * @return A chart.
      */
     private static JFreeChart createChart(PieDataset dataset) {
-
-        JFreeChart chart = ChartFactory.createPieChart(
-            "Smart Phones Manufactured / Q3 2011",  // chart title
-            dataset);
-
+        JFreeChart chart = ChartFactory.createPieChart(// chart title
+        "Smart Phones Manufactured / Q3 2011", dataset);
         // set a custom background for the chart
         // FIXME: convert to painter
-        //chart.setBackgroundPaint(new GradientPaint(new Point(0, 0), 
+        //chart.setBackgroundPaint(new GradientPaint(new Point(0, 0),
         //        new Color(20, 20, 20), new Point(400, 200), Color.DARK_GRAY));
-
         // customise the title position and font
         TextTitle t = chart.getTitle();
         t.setHorizontalAlignment(HorizontalAlignment.LEFT);
         t.setPaint(new Color(240, 240, 240));
         t.setFont(new Font("Arial", Font.BOLD, 26));
-
         PiePlot plot = (PiePlot) chart.getPlot();
         // plot.setBackgroundPaint(null);  // FIXME : use painter
         plot.setInteriorGap(0.04);
         // plot.setOutlineVisible(false);  // FIXME : use painter
-
         // use gradients and white borders for the section colours
         plot.setSectionPaint("Others", createGradientPaint(new Color(200, 200, 255), Color.BLUE));
         plot.setSectionPaint("Samsung", createGradientPaint(new Color(255, 200, 200), Color.RED));
@@ -113,7 +105,6 @@ public class PieChartFXDemo1 extends Application {
         plot.setBaseSectionOutlinePaint(Color.WHITE);
         plot.setSectionOutlinesVisible(true);
         plot.setBaseSectionOutlineStroke(new BasicStroke(2.0f));
-
         // customise the section label appearance
         plot.setLabelFont(new Font("Courier New", Font.BOLD, 20));
         plot.setLabelLinkPaint(Color.WHITE);
@@ -121,51 +112,39 @@ public class PieChartFXDemo1 extends Application {
         plot.setLabelOutlineStroke(null);
         plot.setLabelPaint(Color.WHITE);
         plot.setLabelBackgroundPaint(null);
-        
         // add a subtitle giving the data source
-        TextTitle source = new TextTitle("Source: http://www.bbc.co.uk/news/business-15489523", 
-                new Font("Courier New", Font.PLAIN, 12));
+        TextTitle source = new TextTitle("Source: http://www.bbc.co.uk/news/business-15489523", new Font("Courier New", Font.PLAIN, 12));
         source.setPaint(Color.WHITE);
         source.setPosition(RectangleEdge.BOTTOM);
         source.setHorizontalAlignment(HorizontalAlignment.RIGHT);
         chart.addSubtitle(source);
         return chart;
-
     }
 
     /**
      * A utility method for creating gradient paints.
-     * 
+     *
      * @param c1  color 1.
      * @param c2  color 2.
-     * 
+     *
      * @return A radial gradient paint.
      */
     private static RadialGradientPaint createGradientPaint(Color c1, Color c2) {
         Point2D center = new Point2D.Float(0, 0);
         float radius = 200;
-        float[] dist = {0.0f, 1.0f};
-        return new RadialGradientPaint(center, radius, dist,
-                new Color[] {c1, c2});
+        float[] dist = { 0.0f, 1.0f };
+        return new RadialGradientPaint(center, radius, dist, new Color[] { c1, c2 });
     }
 
-    @Override 
+    @Override
     public void start(Stage stage) throws Exception {
-        PieDataset dataset = createDataset();
-        JFreeChart chart = createChart(dataset); 
-        ChartViewer viewer = new ChartViewer(chart);  
-        stage.setScene(new Scene(viewer)); 
-        stage.setTitle("JFreeChart: PieChartFXDemo1.java"); 
-        stage.setWidth(700);
-        stage.setHeight(390);
-        stage.show(); 
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        launch(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
 }

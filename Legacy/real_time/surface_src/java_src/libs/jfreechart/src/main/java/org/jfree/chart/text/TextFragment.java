@@ -49,7 +49,6 @@
  * 17-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.text;
 
 import java.awt.Color;
@@ -63,7 +62,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.Size2D;
 import org.jfree.chart.ui.TextAnchor;
 import org.jfree.chart.util.ParamChecks;
@@ -75,22 +73,34 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class TextFragment implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 4465945952903143262L;
 
-    /** The default font. */
+    /**
+     * The default font.
+     */
     public static final Font DEFAULT_FONT = new Font("Serif", Font.PLAIN, 12);
 
-    /** The default text color. */
+    /**
+     * The default text color.
+     */
     public static final Paint DEFAULT_PAINT = Color.BLACK;
 
-    /** The text. */
+    /**
+     * The text.
+     */
     private String text;
 
-    /** The font. */
+    /**
+     * The font.
+     */
     private Font font;
 
-    /** The text color. */
+    /**
+     * The text color.
+     */
     private transient Paint paint;
 
     /**
@@ -153,7 +163,7 @@ public class TextFragment implements Serializable {
      * @return The text (possibly <code>null</code>).
      */
     public String getText() {
-        return this.text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +172,7 @@ public class TextFragment implements Serializable {
      * @return The font (never <code>null</code>).
      */
     public Font getFont() {
-        return this.font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,7 +181,7 @@ public class TextFragment implements Serializable {
      * @return The text paint (never <code>null</code>).
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +190,7 @@ public class TextFragment implements Serializable {
      * @return The baseline offset.
      */
     public float getBaselineOffset() {
-        return this.baselineOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -195,12 +205,8 @@ public class TextFragment implements Serializable {
      * @param rotateY  the y-coordinate of the rotation point.
      * @param angle  the angle.
      */
-    public void draw(Graphics2D g2, float anchorX, float anchorY, 
-            TextAnchor anchor, float rotateX, float rotateY, double angle) {
-        g2.setFont(this.font);
-        g2.setPaint(this.paint);
-        TextUtilities.drawRotatedString(this.text, g2, anchorX, anchorY
-                + this.baselineOffset, anchor, angle, rotateX, rotateY);
+    public void draw(Graphics2D g2, float anchorX, float anchorY, TextAnchor anchor, float rotateX, float rotateY, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,10 +217,7 @@ public class TextFragment implements Serializable {
      * @return The width and height of the text.
      */
     public Size2D calculateDimensions(Graphics2D g2) {
-        FontMetrics fm = g2.getFontMetrics(this.font);
-        Rectangle2D bounds = TextUtilities.getTextBounds(this.text, g2, fm);
-        Size2D result = new Size2D(bounds.getWidth(), bounds.getHeight());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,22 +230,7 @@ public class TextFragment implements Serializable {
      * @return the offset.
      */
     public float calculateBaselineOffset(Graphics2D g2, TextAnchor anchor) {
-        float result = 0.0f;
-        FontMetrics fm = g2.getFontMetrics(this.font);
-        LineMetrics lm = fm.getLineMetrics("ABCxyz", g2);
-        if (anchor.isTop()) {
-            result = lm.getAscent();
-        }
-        else if (anchor.isHalfAscent()) {
-            result = lm.getAscent() / 2.0f;
-        }
-        else if (anchor.isHalfHeight()) {
-            result = lm.getAscent() / 2.0f - lm.getDescent() / 2.0f;
-        }
-        else if (anchor.isBottom()) {
-            result = -lm.getDescent() - lm.getLeading();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,26 +242,7 @@ public class TextFragment implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof TextFragment) {
-            TextFragment tf = (TextFragment) obj;
-            if (!this.text.equals(tf.text)) {
-                return false;
-            }
-            if (!this.font.equals(tf.font)) {
-                return false;
-            }
-            if (!this.paint.equals(tf.paint)) {
-                return false;
-            }
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,11 +252,7 @@ public class TextFragment implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result;
-        result = (this.text != null ? this.text.hashCode() : 0);
-        result = 29 * result + (this.font != null ? this.font.hashCode() : 0);
-        result = 29 * result + (this.paint != null ? this.paint.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,10 +275,8 @@ public class TextFragment implements Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(final ObjectInputStream stream) throws IOException, 
-            ClassNotFoundException {
+    private void readObject(final ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
     }
-
 }

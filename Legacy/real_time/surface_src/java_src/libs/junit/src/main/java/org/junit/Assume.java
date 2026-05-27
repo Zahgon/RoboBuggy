@@ -5,7 +5,6 @@ import static org.hamcrest.CoreMatchers.everyItem;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
-
 import org.hamcrest.Matcher;
 
 /**
@@ -34,18 +33,19 @@ import org.hamcrest.Matcher;
  * @since 4.4
  */
 public class Assume {
+
     /**
      * If called with an expression evaluating to {@code false}, the test will halt and be ignored.
      */
     public static void assumeTrue(boolean b) {
-        assumeThat(b, is(true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The inverse of {@link #assumeTrue(boolean)}.
      */
     public static void assumeFalse(boolean b) {
-        assumeTrue(!b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,21 +56,21 @@ public class Assume {
      * @param message A message to pass to {@link AssumptionViolatedException}.
      */
     public static void assumeTrue(String message, boolean b) {
-        if (!b) throw new AssumptionViolatedException(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The inverse of {@link #assumeTrue(String, boolean)}.
      */
     public static void assumeFalse(String message, boolean b) {
-        assumeTrue(message, !b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * If called with one or more null elements in <code>objects</code>, the test will halt and be ignored.
      */
     public static void assumeNotNull(Object... objects) {
-        assumeThat(asList(objects), everyItem(notNullValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,9 +91,7 @@ public class Assume {
      * @see org.junit.matchers.JUnitMatchers
      */
     public static <T> void assumeThat(T actual, Matcher<T> matcher) {
-        if (!matcher.matches(actual)) {
-            throw new AssumptionViolatedException(actual, matcher);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,9 +112,7 @@ public class Assume {
      * @see org.junit.matchers.JUnitMatchers
      */
     public static <T> void assumeThat(String message, T actual, Matcher<T> matcher) {
-        if (!matcher.matches(actual)) {
-            throw new AssumptionViolatedException(message, actual, matcher);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +135,7 @@ public class Assume {
      * @param e if non-null, the offending exception
      */
     public static void assumeNoException(Throwable e) {
-        assumeThat(e, nullValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,6 +149,6 @@ public class Assume {
      * @see #assumeNoException(Throwable)
      */
     public static void assumeNoException(String message, Throwable e) {
-        assumeThat(message, e, nullValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

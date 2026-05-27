@@ -45,7 +45,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import java.awt.Graphics2D;
@@ -54,7 +53,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.ui.Size2D;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.chart.entity.EntityCollection;
@@ -64,16 +62,21 @@ import org.jfree.chart.entity.StandardEntityCollection;
  * A container for a collection of {@link Block} objects.  The container uses
  * an {@link Arrangement} object to handle the position of each block.
  */
-public class BlockContainer extends AbstractBlock
-        implements Block, Cloneable, PublicCloneable, Serializable {
+public class BlockContainer extends AbstractBlock implements Block, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8199508075695195293L;
 
-    /** The blocks within the container. */
+    /**
+     * The blocks within the container.
+     */
     private List<Block> blocks;
 
-    /** The object responsible for laying out the blocks. */
+    /**
+     * The object responsible for laying out the blocks.
+     */
     private Arrangement arrangement;
 
     /**
@@ -103,7 +106,7 @@ public class BlockContainer extends AbstractBlock
      * @return The arrangement manager (never <code>null</code>).
      */
     public Arrangement getArrangement() {
-        return this.arrangement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,10 +115,7 @@ public class BlockContainer extends AbstractBlock
      * @param arrangement  the arrangement (<code>null</code> not permitted).
      */
     public void setArrangement(Arrangement arrangement) {
-        if (arrangement == null) {
-            throw new IllegalArgumentException("Null 'arrangement' argument.");
-        }
-        this.arrangement = arrangement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +125,7 @@ public class BlockContainer extends AbstractBlock
      * @return A boolean.
      */
     public boolean isEmpty() {
-        return this.blocks.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +135,7 @@ public class BlockContainer extends AbstractBlock
      * @return A list of blocks.
      */
     public List<Block> getBlocks() {
-        return Collections.unmodifiableList(this.blocks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +144,7 @@ public class BlockContainer extends AbstractBlock
      * @param block  the block (<code>null</code> permitted).
      */
     public void add(Block block) {
-        add(block, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,16 +154,14 @@ public class BlockContainer extends AbstractBlock
      * @param key  the key (<code>null</code> permitted).
      */
     public void add(Block block, Object key) {
-        this.blocks.add(block);
-        this.arrangement.add(block, key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears all the blocks from the container.
      */
     public void clear() {
-        this.blocks.clear();
-        this.arrangement.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +175,7 @@ public class BlockContainer extends AbstractBlock
      */
     @Override
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        return this.arrangement.arrange(this, g2, constraint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +186,7 @@ public class BlockContainer extends AbstractBlock
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        draw(g2, area, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,40 +201,7 @@ public class BlockContainer extends AbstractBlock
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        // check if we need to collect chart entities from the container
-        EntityBlockParams ebp;
-        StandardEntityCollection sec = null;
-        if (params instanceof EntityBlockParams) {
-            ebp = (EntityBlockParams) params;
-            if (ebp.getGenerateEntities()) {
-                sec = new StandardEntityCollection();
-            }
-        }
-        Rectangle2D contentArea = (Rectangle2D) area.clone();
-        contentArea = trimMargin(contentArea);
-        drawBorder(g2, contentArea);
-        contentArea = trimBorder(contentArea);
-        contentArea = trimPadding(contentArea);
-        for (Block block : this.blocks) {
-            Rectangle2D bounds = block.getBounds();
-            Rectangle2D drawArea = new Rectangle2D.Double(bounds.getX()
-                    + area.getX(), bounds.getY() + area.getY(),
-                    bounds.getWidth(), bounds.getHeight());
-            Object r = block.draw(g2, drawArea, params);
-            if (sec != null) {
-                if (r instanceof EntityBlockResult) {
-                    EntityBlockResult ebr = (EntityBlockResult) r;
-                    EntityCollection ec = ebr.getEntityCollection();
-                    sec.addAll(ec);
-                }
-            }
-        }
-        BlockResult result = null;
-        if (sec != null) {
-            result = new BlockResult();
-            result.setEntityCollection(sec);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,23 +213,7 @@ public class BlockContainer extends AbstractBlock
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof BlockContainer)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        BlockContainer that = (BlockContainer) obj;
-        if (!this.arrangement.equals(that.arrangement)) {
-            return false;
-        }
-        if (!this.blocks.equals(that.blocks)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,9 +225,6 @@ public class BlockContainer extends AbstractBlock
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        BlockContainer clone = (BlockContainer) super.clone();
-        // TODO : complete this
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

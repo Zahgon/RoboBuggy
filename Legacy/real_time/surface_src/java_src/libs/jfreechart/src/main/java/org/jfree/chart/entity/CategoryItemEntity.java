@@ -50,12 +50,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
 import java.io.Serializable;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.category.CategoryDataset;
 import org.jfree.data.extension.DatasetCursor;
@@ -65,13 +63,16 @@ import org.jfree.data.general.Dataset;
 /**
  * A chart entity that represents one item within a category plot.
  */
-public class CategoryItemEntity extends DataItemEntity
-        implements Cloneable, Serializable {
+public class CategoryItemEntity extends DataItemEntity implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -8657249457902337349L;
 
-    /** The dataset. */
+    /**
+     * The dataset.
+     */
     private CategoryDataset dataset;
 
     /**
@@ -100,8 +101,7 @@ public class CategoryItemEntity extends DataItemEntity
      *
      * @since 1.0.6
      */
-    public CategoryItemEntity(Shape area, String toolTipText, String urlText,
-            CategoryDataset dataset, Comparable rowKey, Comparable columnKey) {
+    public CategoryItemEntity(Shape area, String toolTipText, String urlText, CategoryDataset dataset, Comparable rowKey, Comparable columnKey) {
         super(area, toolTipText, urlText);
         if (dataset == null) {
             throw new IllegalArgumentException("Null 'dataset' argument.");
@@ -121,16 +121,16 @@ public class CategoryItemEntity extends DataItemEntity
      * @see #setDataset(CategoryDataset)
      */
     public CategoryDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * @see DataItemEntity#getGeneralDataset() 
+     * @see DataItemEntity#getGeneralDataset()
      */
     public Dataset getGeneralDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the dataset this entity refers to.
      *
@@ -139,10 +139,7 @@ public class CategoryItemEntity extends DataItemEntity
      * @see #getDataset()
      */
     public void setDataset(CategoryDataset dataset) {
-        if (dataset == null) {
-            throw new IllegalArgumentException("Null 'dataset' argument.");
-        }
-        this.dataset = dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +152,7 @@ public class CategoryItemEntity extends DataItemEntity
      * @see #setRowKey(Comparable)
      */
     public Comparable getRowKey() {
-        return this.rowKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +165,7 @@ public class CategoryItemEntity extends DataItemEntity
      * @see #getRowKey()
      */
     public void setRowKey(Comparable rowKey) {
-        this.rowKey = rowKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +178,7 @@ public class CategoryItemEntity extends DataItemEntity
      * @see #setColumnKey(Comparable)
      */
     public Comparable getColumnKey() {
-        return this.columnKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +191,7 @@ public class CategoryItemEntity extends DataItemEntity
      * @see #getColumnKey()
      */
     public void setColumnKey(Comparable columnKey) {
-        this.columnKey = columnKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,8 +202,7 @@ public class CategoryItemEntity extends DataItemEntity
      */
     @Override
     public String toString() {
-        return "CategoryItemEntity: rowKey=" + this.rowKey
-               + ", columnKey=" + this.columnKey + ", dataset=" + this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,30 +214,11 @@ public class CategoryItemEntity extends DataItemEntity
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CategoryItemEntity)) {
-            return false;
-        }
-        CategoryItemEntity that = (CategoryItemEntity) obj;
-        if (!this.rowKey.equals(that.rowKey)) {
-            return false;
-        }
-        if (!this.columnKey.equals(that.columnKey)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.dataset, that.dataset)) {
-            return false;
-        }
-
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DatasetCursor getItemCursor() {
-        //category item entities are not yet typed
-        return new CategoryCursor(rowKey, columnKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

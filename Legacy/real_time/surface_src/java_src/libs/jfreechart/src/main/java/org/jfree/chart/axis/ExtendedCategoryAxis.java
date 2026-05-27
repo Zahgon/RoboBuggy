@@ -42,7 +42,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.Color;
@@ -54,7 +53,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.HashMap;
 import java.util.Map;
-
 import org.jfree.chart.ui.RectangleEdge;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.event.AxisChangeEvent;
@@ -69,16 +67,24 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class ExtendedCategoryAxis extends CategoryAxis {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -3004429093959826567L;
 
-    /** Storage for the sublabels. */
+    /**
+     * Storage for the sublabels.
+     */
     private Map<Comparable, String> sublabels;
 
-    /** The sublabel font. */
+    /**
+     * The sublabel font.
+     */
     private Font sublabelFont;
 
-    /** The sublabel paint. */
+    /**
+     * The sublabel paint.
+     */
     private transient Paint sublabelPaint;
 
     /**
@@ -101,7 +107,7 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      * @see #setSubLabelFont(Font)
      */
     public Font getSubLabelFont() {
-        return this.sublabelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,11 +119,7 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      * @see #getSubLabelFont()
      */
     public void setSubLabelFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.sublabelFont = font;
-        notifyListeners(new AxisChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +130,7 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      * @see #setSubLabelPaint(Paint)
      */
     public Paint getSubLabelPaint() {
-        return this.sublabelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,11 +142,7 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      * @see #getSubLabelPaint()
      */
     public void setSubLabelPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.sublabelPaint = paint;
-        notifyListeners(new AxisChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +152,7 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      * @param label  the label.
      */
     public void addSubLabel(Comparable category, String label) {
-        this.sublabels.put(category, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,26 +167,8 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      * @return A label.
      */
     @Override
-    protected TextBlock createLabel(Comparable category, float width,
-                                    RectangleEdge edge, Graphics2D g2) {
-        TextBlock label = super.createLabel(category, width, edge, g2);
-        String s = this.sublabels.get(category);
-        if (s != null) {
-            if (edge == RectangleEdge.TOP || edge == RectangleEdge.BOTTOM) {
-                TextLine line = new TextLine(s, this.sublabelFont,
-                        this.sublabelPaint);
-                label.addLine(line);
-            }
-            else if (edge == RectangleEdge.LEFT
-                    || edge == RectangleEdge.RIGHT) {
-                TextLine line = label.getLastLine();
-                if (line != null) {
-                    line.addFragment(new TextFragment("  " + s,
-                            this.sublabelFont, this.sublabelPaint));
-                }
-            }
-        }
-        return label;
+    protected TextBlock createLabel(Comparable category, float width, RectangleEdge edge, Graphics2D g2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,23 +180,7 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ExtendedCategoryAxis)) {
-            return false;
-        }
-        ExtendedCategoryAxis that = (ExtendedCategoryAxis) obj;
-        if (!this.sublabelFont.equals(that.sublabelFont)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.sublabelPaint, that.sublabelPaint)) {
-            return false;
-        }
-        if (!this.sublabels.equals(that.sublabels)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,9 +192,7 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        ExtendedCategoryAxis clone = (ExtendedCategoryAxis) super.clone();
-        clone.sublabels = new HashMap<Comparable, String>(this.sublabels);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,10 +215,8 @@ public class ExtendedCategoryAxis extends CategoryAxis {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.sublabelPaint = SerialUtils.readPaint(stream);
     }
-
 }

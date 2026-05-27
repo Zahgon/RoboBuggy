@@ -41,7 +41,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -51,13 +50,18 @@ package org.jfree.chart.util;
  */
 public enum SortOrder {
 
-    /** Ascending order. */
+    /**
+     * Ascending order.
+     */
     ASCENDING("SortOrder.ASCENDING"),
-
-    /** Descending order. */
+    /**
+     * Descending order.
+     */
     DESCENDING("SortOrder.DESCENDING");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -76,7 +80,6 @@ public enum SortOrder {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

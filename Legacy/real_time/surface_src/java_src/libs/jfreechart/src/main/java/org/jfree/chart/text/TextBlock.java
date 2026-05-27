@@ -46,7 +46,6 @@
  * 15-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.text;
 
 import java.awt.Font;
@@ -57,7 +56,6 @@ import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.ui.HorizontalAlignment;
 import org.jfree.chart.ui.Size2D;
 import org.jfree.chart.ui.TextAnchor;
@@ -71,13 +69,19 @@ import org.jfree.chart.util.ShapeUtils;
  */
 public class TextBlock implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -4333175719424385526L;
 
-    /** Storage for the lines of text. */
+    /**
+     * Storage for the lines of text.
+     */
     private List<TextLine> lines;
 
-    /** The alignment of the lines. */
+    /**
+     * The alignment of the lines.
+     */
     private HorizontalAlignment lineAlignment;
 
     /**
@@ -94,7 +98,7 @@ public class TextBlock implements Serializable {
      * @return The alignment (never <code>null</code>).
      */
     public HorizontalAlignment getLineAlignment() {
-        return this.lineAlignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,8 +107,7 @@ public class TextBlock implements Serializable {
      * @param alignment  the alignment (<code>null</code> not permitted).
      */
     public void setLineAlignment(HorizontalAlignment alignment) {
-        ParamChecks.nullNotPermitted(alignment, "alignment");
-        this.lineAlignment = alignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +118,7 @@ public class TextBlock implements Serializable {
      * @param paint  the paint.
      */
     public void addLine(String text, Font font, Paint paint) {
-        addLine(new TextLine(text, font, paint));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +127,7 @@ public class TextBlock implements Serializable {
      * @param line  the line.
      */
     public void addLine(TextLine line) {
-        this.lines.add(line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,12 +136,7 @@ public class TextBlock implements Serializable {
      * @return The last line in the block.
      */
     public TextLine getLastLine() {
-        TextLine last = null;
-        int index = this.lines.size() - 1;
-        if (index >= 0) {
-            last = this.lines.get(index);
-        }
-        return last;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +145,7 @@ public class TextBlock implements Serializable {
      * @return A list of {@link TextLine} objects.
      */
     public List<TextLine> getLines() {
-        return Collections.unmodifiableList(this.lines);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,14 +156,7 @@ public class TextBlock implements Serializable {
      * @return The width and height.
      */
     public Size2D calculateDimensions(Graphics2D g2) {
-        double width = 0.0;
-        double height = 0.0;
-        for (TextLine line : this.lines) {
-            Size2D dimension = line.calculateDimensions(g2);
-            width = Math.max(width, dimension.getWidth());
-            height = height + dimension.getHeight();
-        }
-        return new Size2D(width, height);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,16 +172,8 @@ public class TextBlock implements Serializable {
      *
      * @return The bounds.
      */
-    public Shape calculateBounds(Graphics2D g2, float anchorX, float anchorY,
-            TextBlockAnchor anchor, float rotateX, float rotateY, 
-            double angle) {
-        Size2D d = calculateDimensions(g2);
-        float[] offsets = calculateOffsets(anchor, d.getWidth(), d.getHeight());
-        Rectangle2D bounds = new Rectangle2D.Double(anchorX + offsets[0], 
-                anchorY + offsets[1], d.getWidth(), d.getHeight());
-        Shape rotatedBounds = ShapeUtils.rotateShape(bounds, angle, 
-                rotateX, rotateY);
-        return rotatedBounds;
+    public Shape calculateBounds(Graphics2D g2, float anchorX, float anchorY, TextBlockAnchor anchor, float rotateX, float rotateY, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +185,7 @@ public class TextBlock implements Serializable {
      * @param anchor  the anchor point.
      */
     public void draw(Graphics2D g2, float x, float y, TextBlockAnchor anchor) {
-        draw(g2, x, y, anchor, 0.0f, 0.0f, 0.0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,28 +201,8 @@ public class TextBlock implements Serializable {
      * @param rotateY  the x-coordinate for the rotation point.
      * @param angle  the rotation (in radians).
      */
-    public void draw(Graphics2D g2, float anchorX, float anchorY,
-            TextBlockAnchor anchor, float rotateX, float rotateY, 
-            double angle) {
-
-        Size2D d = calculateDimensions(g2);
-        float[] offsets = calculateOffsets(anchor, d.getWidth(), d.getHeight());
-        float yCursor = 0.0f;
-        for (TextLine line : this.lines) {
-            Size2D dimension = line.calculateDimensions(g2);
-            float lineOffset = 0.0f;
-            if (this.lineAlignment == HorizontalAlignment.CENTER) {
-                lineOffset = (float) (d.getWidth() - dimension.getWidth())
-                        / 2.0f;
-            } else if (this.lineAlignment == HorizontalAlignment.RIGHT) {
-                lineOffset = (float) (d.getWidth() - dimension.getWidth());
-            }
-            line.draw(g2, anchorX + offsets[0] + lineOffset, 
-                    anchorY + offsets[1] + yCursor, TextAnchor.TOP_LEFT, 
-                    rotateX, rotateY, angle);
-            yCursor = yCursor + (float) dimension.getHeight();
-        }
-
+    public void draw(Graphics2D g2, float anchorX, float anchorY, TextBlockAnchor anchor, float rotateX, float rotateY, double angle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,36 +216,20 @@ public class TextBlock implements Serializable {
      *
      * @return The offsets (float[0] = x offset, float[1] = y offset).
      */
-    private float[] calculateOffsets(TextBlockAnchor anchor, double width, 
-            double height) {
+    private float[] calculateOffsets(TextBlockAnchor anchor, double width, double height) {
         float[] result = new float[2];
         float xAdj = 0.0f;
         float yAdj = 0.0f;
-
-        if (anchor == TextBlockAnchor.TOP_CENTER
-                || anchor == TextBlockAnchor.CENTER
-                || anchor == TextBlockAnchor.BOTTOM_CENTER) {
+        if (anchor == TextBlockAnchor.TOP_CENTER || anchor == TextBlockAnchor.CENTER || anchor == TextBlockAnchor.BOTTOM_CENTER) {
             xAdj = (float) -width / 2.0f;
-        }
-        else if (anchor == TextBlockAnchor.TOP_RIGHT
-                || anchor == TextBlockAnchor.CENTER_RIGHT
-                || anchor == TextBlockAnchor.BOTTOM_RIGHT) {
+        } else if (anchor == TextBlockAnchor.TOP_RIGHT || anchor == TextBlockAnchor.CENTER_RIGHT || anchor == TextBlockAnchor.BOTTOM_RIGHT) {
             xAdj = (float) -width;
         }
-
-        if (anchor == TextBlockAnchor.TOP_LEFT
-                || anchor == TextBlockAnchor.TOP_CENTER
-                || anchor == TextBlockAnchor.TOP_RIGHT) {
+        if (anchor == TextBlockAnchor.TOP_LEFT || anchor == TextBlockAnchor.TOP_CENTER || anchor == TextBlockAnchor.TOP_RIGHT) {
             yAdj = 0.0f;
-        }
-        else if (anchor == TextBlockAnchor.CENTER_LEFT
-                || anchor == TextBlockAnchor.CENTER
-                || anchor == TextBlockAnchor.CENTER_RIGHT) {
+        } else if (anchor == TextBlockAnchor.CENTER_LEFT || anchor == TextBlockAnchor.CENTER || anchor == TextBlockAnchor.CENTER_RIGHT) {
             yAdj = (float) -height / 2.0f;
-        }
-        else if (anchor == TextBlockAnchor.BOTTOM_LEFT
-                || anchor == TextBlockAnchor.BOTTOM_CENTER
-                || anchor == TextBlockAnchor.BOTTOM_RIGHT) {
+        } else if (anchor == TextBlockAnchor.BOTTOM_LEFT || anchor == TextBlockAnchor.BOTTOM_CENTER || anchor == TextBlockAnchor.BOTTOM_RIGHT) {
             yAdj = (float) -height;
         }
         result[0] = xAdj;
@@ -299,14 +246,7 @@ public class TextBlock implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof TextBlock) {
-            TextBlock block = (TextBlock) obj;
-            return this.lines.equals(block.lines);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,6 +256,6 @@ public class TextBlock implements Serializable {
      */
     @Override
     public int hashCode() {
-        return (this.lines != null ? this.lines.hashCode() : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

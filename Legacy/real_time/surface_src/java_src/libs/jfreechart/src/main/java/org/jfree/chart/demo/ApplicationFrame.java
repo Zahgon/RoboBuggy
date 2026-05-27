@@ -40,7 +40,6 @@
  * 19-Mar-2014 : Move to demo package (DG);
  * 
  */
-
 package org.jfree.chart.demo;
 
 import java.awt.event.WindowEvent;
@@ -72,10 +71,7 @@ public class ApplicationFrame extends JFrame implements WindowListener {
      */
     @Override
     public void windowClosing(WindowEvent event) {
-        if (event.getWindow() == this) {
-            dispose();
-            System.exit(0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +81,7 @@ public class ApplicationFrame extends JFrame implements WindowListener {
      */
     @Override
     public void windowClosed(WindowEvent event) {
-        // ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +91,7 @@ public class ApplicationFrame extends JFrame implements WindowListener {
      */
     @Override
     public void windowActivated(WindowEvent event) {
-        // ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +101,7 @@ public class ApplicationFrame extends JFrame implements WindowListener {
      */
     @Override
     public void windowDeactivated(WindowEvent event) {
-        // ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +111,7 @@ public class ApplicationFrame extends JFrame implements WindowListener {
      */
     @Override
     public void windowDeiconified(WindowEvent event) {
-        // ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +121,7 @@ public class ApplicationFrame extends JFrame implements WindowListener {
      */
     @Override
     public void windowIconified(WindowEvent event) {
-        // ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +131,6 @@ public class ApplicationFrame extends JFrame implements WindowListener {
      */
     @Override
     public void windowOpened(WindowEvent event) {
-        // ignore
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

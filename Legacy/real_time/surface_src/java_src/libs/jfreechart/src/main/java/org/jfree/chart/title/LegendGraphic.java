@@ -48,7 +48,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.title;
 
 import java.awt.GradientPaint;
@@ -79,10 +78,11 @@ import org.jfree.chart.util.ShapeUtils;
 /**
  * The graphical item within a legend item.
  */
-public class LegendGraphic extends AbstractBlock implements Block, 
-        PublicCloneable {
+public class LegendGraphic extends AbstractBlock implements Block, PublicCloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -1338791523854985009L;
 
     /**
@@ -108,10 +108,14 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     private RectangleAnchor shapeAnchor;
 
-    /** A flag that controls whether or not the shape is filled. */
+    /**
+     * A flag that controls whether or not the shape is filled.
+     */
     private boolean shapeFilled;
 
-    /** The fill paint for the shape. */
+    /**
+     * The fill paint for the shape.
+     */
     private transient Paint fillPaint;
 
     /**
@@ -122,13 +126,19 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     private GradientPaintTransformer fillPaintTransformer;
 
-    /** A flag that controls whether or not the shape outline is visible. */
+    /**
+     * A flag that controls whether or not the shape outline is visible.
+     */
     private boolean shapeOutlineVisible;
 
-    /** The outline paint for the shape. */
+    /**
+     * The outline paint for the shape.
+     */
     private transient Paint outlinePaint;
 
-    /** The outline stroke for the shape. */
+    /**
+     * The outline stroke for the shape.
+     */
     private transient Stroke outlineStroke;
 
     /**
@@ -137,13 +147,19 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     private boolean lineVisible;
 
-    /** The line. */
+    /**
+     * The line.
+     */
     private transient Shape line;
 
-    /** The line stroke. */
+    /**
+     * The line stroke.
+     */
     private transient Stroke lineStroke;
 
-    /** The line paint. */
+    /**
+     * The line paint.
+     */
     private transient Paint linePaint;
 
     /**
@@ -174,7 +190,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setShapeVisible(boolean)
      */
     public boolean isShapeVisible() {
-        return this.shapeVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +202,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #isShapeVisible()
      */
     public void setShapeVisible(boolean visible) {
-        this.shapeVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,7 +213,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setShape(Shape)
      */
     public Shape getShape() {
-        return this.shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +224,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getShape()
      */
     public void setShape(Shape shape) {
-        this.shape = shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,7 +236,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setShapeFilled(boolean)
      */
     public boolean isShapeFilled() {
-        return this.shapeFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,7 +248,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #isShapeFilled()
      */
     public void setShapeFilled(boolean filled) {
-        this.shapeFilled = filled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,7 +259,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setFillPaint(Paint)
      */
     public Paint getFillPaint() {
-        return this.fillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,7 +270,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getFillPaint()
      */
     public void setFillPaint(Paint paint) {
-        this.fillPaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,7 +284,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setFillPaintTransformer(GradientPaintTransformer)
      */
     public GradientPaintTransformer getFillPaintTransformer() {
-        return this.fillPaintTransformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,8 +298,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getFillPaintTransformer()
      */
     public void setFillPaintTransformer(GradientPaintTransformer transformer) {
-        ParamChecks.nullNotPermitted(transformer, "transformer");
-        this.fillPaintTransformer = transformer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,7 +309,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setShapeOutlineVisible(boolean)
      */
     public boolean isShapeOutlineVisible() {
-        return this.shapeOutlineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +321,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #isShapeOutlineVisible()
      */
     public void setShapeOutlineVisible(boolean visible) {
-        this.shapeOutlineVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,7 +332,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setOutlinePaint(Paint)
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +343,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getOutlinePaint()
      */
     public void setOutlinePaint(Paint paint) {
-        this.outlinePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +354,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setOutlineStroke(Stroke)
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,7 +365,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getOutlineStroke()
      */
     public void setOutlineStroke(Stroke stroke) {
-        this.outlineStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,7 +376,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getShapeAnchor()
      */
     public RectangleAnchor getShapeAnchor() {
-        return this.shapeAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,8 +388,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setShapeAnchor(RectangleAnchor)
      */
     public void setShapeAnchor(RectangleAnchor anchor) {
-        ParamChecks.nullNotPermitted(anchor, "anchor");
-        this.shapeAnchor = anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,7 +399,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setShapeLocation(RectangleAnchor)
      */
     public RectangleAnchor getShapeLocation() {
-        return this.shapeLocation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,8 +411,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getShapeLocation()
      */
     public void setShapeLocation(RectangleAnchor location) {
-        ParamChecks.nullNotPermitted(location, "location");
-        this.shapeLocation = location;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -409,7 +422,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setLineVisible(boolean)
      */
     public boolean isLineVisible() {
-        return this.lineVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -420,7 +433,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #isLineVisible()
      */
     public void setLineVisible(boolean visible) {
-        this.lineVisible = visible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,7 +444,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setLine(Shape)
      */
     public Shape getLine() {
-        return this.line;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -443,7 +456,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getLine()
      */
     public void setLine(Shape line) {
-        this.line = line;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -454,7 +467,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setLinePaint(Paint)
      */
     public Paint getLinePaint() {
-        return this.linePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -465,7 +478,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getLinePaint()
      */
     public void setLinePaint(Paint paint) {
-        this.linePaint = paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -476,7 +489,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #setLineStroke(Stroke)
      */
     public Stroke getLineStroke() {
-        return this.lineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -487,7 +500,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @see #getLineStroke()
      */
     public void setLineStroke(Stroke stroke) {
-        this.lineStroke = stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,42 +514,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     @Override
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        RectangleConstraint contentConstraint = toContentConstraint(constraint);
-        LengthConstraintType w = contentConstraint.getWidthConstraintType();
-        LengthConstraintType h = contentConstraint.getHeightConstraintType();
-        Size2D contentSize = null;
-        if (w == LengthConstraintType.NONE) {
-            if (h == LengthConstraintType.NONE) {
-                contentSize = arrangeNN(g2);
-            } else if (h == LengthConstraintType.RANGE) {
-                throw new RuntimeException("Not yet implemented.");
-            } else if (h == LengthConstraintType.FIXED) {
-                throw new RuntimeException("Not yet implemented.");
-            }
-        }
-        else if (w == LengthConstraintType.RANGE) {
-            if (h == LengthConstraintType.NONE) {
-                throw new RuntimeException("Not yet implemented.");
-            } else if (h == LengthConstraintType.RANGE) {
-                throw new RuntimeException("Not yet implemented.");
-            } else if (h == LengthConstraintType.FIXED) {
-                throw new RuntimeException("Not yet implemented.");
-            }
-        }
-        else if (w == LengthConstraintType.FIXED) {
-            if (h == LengthConstraintType.NONE) {
-                throw new RuntimeException("Not yet implemented.");
-            } else if (h == LengthConstraintType.RANGE) {
-                throw new RuntimeException("Not yet implemented.");
-            } else if (h == LengthConstraintType.FIXED) {
-                contentSize = new Size2D(
-                    contentConstraint.getWidth(),
-                    contentConstraint.getHeight()
-                );
-            }
-        }
-        return new Size2D(calculateTotalWidth(contentSize.getWidth()),
-                calculateTotalHeight(contentSize.getHeight()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -549,14 +527,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @return  The content size.
      */
     protected Size2D arrangeNN(Graphics2D g2) {
-        Rectangle2D contentSize = new Rectangle2D.Double();
-        if (this.line != null) {
-            contentSize.setRect(this.line.getBounds2D());
-        }
-        if (this.shape != null) {
-            contentSize = contentSize.createUnion(this.shape.getBounds2D());
-        }
-        return new Size2D(contentSize.getWidth(), contentSize.getHeight());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -567,44 +538,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-
-        area = trimMargin(area);
-        drawBorder(g2, area);
-        area = trimBorder(area);
-        area = trimPadding(area);
-
-        if (this.lineVisible) {
-            Point2D location = RectangleAnchor.coordinates(area,
-                    this.shapeLocation);
-            Shape aLine = ShapeUtils.createTranslatedShape(getLine(),
-                    this.shapeAnchor, location.getX(), location.getY());
-            g2.setPaint(this.linePaint);
-            g2.setStroke(this.lineStroke);
-            g2.draw(aLine);
-        }
-
-        if (this.shapeVisible) {
-            Point2D location = RectangleAnchor.coordinates(area,
-                    this.shapeLocation);
-
-            Shape s = ShapeUtils.createTranslatedShape(this.shape,
-                    this.shapeAnchor, location.getX(), location.getY());
-            if (this.shapeFilled) {
-                Paint p = this.fillPaint;
-                if (p instanceof GradientPaint) {
-                    GradientPaint gp = (GradientPaint) this.fillPaint;
-                    p = this.fillPaintTransformer.transform(gp, s);
-                }
-                g2.setPaint(p);
-                g2.fill(s);
-            }
-            if (this.shapeOutlineVisible) {
-                g2.setPaint(this.outlinePaint);
-                g2.setStroke(this.outlineStroke);
-                g2.draw(s);
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -618,8 +552,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        draw(g2, area);
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -632,54 +565,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof LegendGraphic)) {
-            return false;
-        }
-        LegendGraphic that = (LegendGraphic) obj;
-        if (this.shapeVisible != that.shapeVisible) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.shape, that.shape)) {
-            return false;
-        }
-        if (this.shapeFilled != that.shapeFilled) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.fillPaint, that.fillPaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.fillPaintTransformer,
-                that.fillPaintTransformer)) {
-            return false;
-        }
-        if (this.shapeOutlineVisible != that.shapeOutlineVisible) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.outlineStroke, that.outlineStroke)) {
-            return false;
-        }
-        if (this.shapeAnchor != that.shapeAnchor) {
-            return false;
-        }
-        if (this.shapeLocation != that.shapeLocation) {
-            return false;
-        }
-        if (this.lineVisible != that.lineVisible) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.line, that.line)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.linePaint, that.linePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.lineStroke, that.lineStroke)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -689,10 +575,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + ObjectUtils.hashCode(this.fillPaint);
-        // FIXME: use other fields too
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -704,10 +587,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        LegendGraphic clone = (LegendGraphic) super.clone();
-        clone.shape = ShapeUtils.clone(this.shape);
-        clone.line = ShapeUtils.clone(this.line);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -736,8 +616,7 @@ public class LegendGraphic extends AbstractBlock implements Block,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.shape = SerialUtils.readShape(stream);
         this.fillPaint = SerialUtils.readPaint(stream);
@@ -747,5 +626,4 @@ public class LegendGraphic extends AbstractBlock implements Block,
         this.linePaint = SerialUtils.readPaint(stream);
         this.lineStroke = SerialUtils.readStroke(stream);
     }
-
 }

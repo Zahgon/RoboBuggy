@@ -107,7 +107,6 @@
  * 10-Mar-2014 : Removed LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import java.awt.AlphaComposite;
@@ -128,7 +127,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.axis.ValueAxis;
@@ -172,56 +170,74 @@ import org.jfree.data.general.DatasetUtilities;
  * {@link CategoryItemRenderer} you are not required to extend this class,
  * but it makes the job easier.
  */
-public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
-        implements CategoryItemRenderer, Cloneable, PublicCloneable,
-        Serializable {
+public abstract class AbstractCategoryItemRenderer extends AbstractRenderer implements CategoryItemRenderer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 1247553218442497391L;
 
-    /** The plot that the renderer is assigned to. */
+    /**
+     * The plot that the renderer is assigned to.
+     */
     private CategoryPlot plot;
 
-    /** 
+    /**
      * Storage for item label generators by series (if there is no generator
-     * for a series, the defaultItemLabelGenerator will be used). 
+     * for a series, the defaultItemLabelGenerator will be used).
      */
     private Map<Integer, CategoryItemLabelGenerator> itemLabelGeneratorMap;
 
-    /** The default item label generator. */
+    /**
+     * The default item label generator.
+     */
     private CategoryItemLabelGenerator defaultItemLabelGenerator;
 
-    /** 
+    /**
      * Storage for tool tip generators by series (if there is no generator
-     * for a series, the defaultToolTipGenerator will be used). 
+     * for a series, the defaultToolTipGenerator will be used).
      */
     private Map<Integer, CategoryToolTipGenerator> toolTipGeneratorMap;
 
-    /** The default tool tip generator. */
+    /**
+     * The default tool tip generator.
+     */
     private CategoryToolTipGenerator defaultToolTipGenerator;
 
-    /** 
+    /**
      * Storage for URL generators by series (if there is no generator
-     * for a series, the defaultURLGenerator will be used). 
+     * for a series, the defaultURLGenerator will be used).
      */
     private Map<Integer, CategoryURLGenerator> urlGeneratorMap;
 
-    /** The default URL generator. */
+    /**
+     * The default URL generator.
+     */
     private CategoryURLGenerator defaultURLGenerator;
 
-    /** The legend item label generator. */
+    /**
+     * The legend item label generator.
+     */
     private CategorySeriesLabelGenerator legendItemLabelGenerator;
 
-    /** The legend item tool tip generator. */
+    /**
+     * The legend item tool tip generator.
+     */
     private CategorySeriesLabelGenerator legendItemToolTipGenerator;
 
-    /** The legend item URL generator. */
+    /**
+     * The legend item URL generator.
+     */
     private CategorySeriesLabelGenerator legendItemURLGenerator;
 
-    /** The number of rows in the dataset (temporary record). */
+    /**
+     * The number of rows in the dataset (temporary record).
+     */
     private transient int rowCount;
 
-    /** The number of columns in the dataset (temporary record). */
+    /**
+     * The number of columns in the dataset (temporary record).
+     */
     private transient int columnCount;
 
     /**
@@ -232,13 +248,10 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * generators.
      */
     protected AbstractCategoryItemRenderer() {
-        this.itemLabelGeneratorMap 
-                = new HashMap<Integer, CategoryItemLabelGenerator>();
-        this.toolTipGeneratorMap 
-                = new HashMap<Integer, CategoryToolTipGenerator>();
+        this.itemLabelGeneratorMap = new HashMap<Integer, CategoryItemLabelGenerator>();
+        this.toolTipGeneratorMap = new HashMap<Integer, CategoryToolTipGenerator>();
         this.urlGeneratorMap = new HashMap<Integer, CategoryURLGenerator>();
-        this.legendItemLabelGenerator
-                = new StandardCategorySeriesLabelGenerator();
+        this.legendItemLabelGenerator = new StandardCategorySeriesLabelGenerator();
     }
 
     /**
@@ -250,7 +263,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public int getPassCount() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +277,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryPlot getPlot() {
-        return this.plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,12 +291,10 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public void setPlot(CategoryPlot plot) {
-        ParamChecks.nullNotPermitted(plot, "plot");
-        this.plot = plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ITEM LABEL GENERATOR
-
     /**
      * Returns the item label generator for a data item.  This implementation
      * simply passes control to the {@link #getSeriesItemLabelGenerator(int)}
@@ -296,9 +307,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @return The generator (possibly <code>null</code>).
      */
     @Override
-    public CategoryItemLabelGenerator getItemLabelGenerator(int row,
-            int column) {
-        return getSeriesItemLabelGenerator(row);
+    public CategoryItemLabelGenerator getItemLabelGenerator(int row, int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,11 +322,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryItemLabelGenerator getSeriesItemLabelGenerator(int series) {
-        CategoryItemLabelGenerator g = this.itemLabelGeneratorMap.get(series);
-        if (g == null) {
-            g = this.defaultItemLabelGenerator;
-        }
-        return g;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,9 +335,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getSeriesItemLabelGenerator(int)
      */
     @Override
-    public void setSeriesItemLabelGenerator(int series,
-            CategoryItemLabelGenerator generator) {
-        setSeriesItemLabelGenerator(series, generator, true);
+    public void setSeriesItemLabelGenerator(int series, CategoryItemLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,12 +350,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getSeriesItemLabelGenerator(int)
      */
     @Override
-    public void setSeriesItemLabelGenerator(int series,
-                CategoryItemLabelGenerator generator, boolean notify) {
-        this.itemLabelGeneratorMap.put(series, generator);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesItemLabelGenerator(int series, CategoryItemLabelGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -362,7 +363,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryItemLabelGenerator getDefaultItemLabelGenerator() {
-        return this.defaultItemLabelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -374,9 +375,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getDefaultItemLabelGenerator()
      */
     @Override
-    public void setDefaultItemLabelGenerator(
-            CategoryItemLabelGenerator generator) {
-        setDefaultItemLabelGenerator(generator, true);
+    public void setDefaultItemLabelGenerator(CategoryItemLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,16 +389,11 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getDefaultItemLabelGenerator()
      */
     @Override
-    public void setDefaultItemLabelGenerator(
-            CategoryItemLabelGenerator generator, boolean notify) {
-        this.defaultItemLabelGenerator = generator;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultItemLabelGenerator(CategoryItemLabelGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // TOOL TIP GENERATOR
-
     /**
      * Returns the tool tip generator that should be used for the specified
      * item.  This method looks up the generator using the "three-layer"
@@ -413,12 +408,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryToolTipGenerator getToolTipGenerator(int row, int column) {
-
-        CategoryToolTipGenerator result = getSeriesToolTipGenerator(row);
-        if (result == null) {
-            result = this.defaultToolTipGenerator;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -433,7 +423,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryToolTipGenerator getSeriesToolTipGenerator(int series) {
-        return this.toolTipGeneratorMap.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -446,9 +436,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getSeriesToolTipGenerator(int)
      */
     @Override
-    public void setSeriesToolTipGenerator(int series,
-                                          CategoryToolTipGenerator generator) {
-        setSeriesToolTipGenerator(series, generator, true);
+    public void setSeriesToolTipGenerator(int series, CategoryToolTipGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -462,12 +451,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getSeriesToolTipGenerator(int)
      */
     @Override
-    public void setSeriesToolTipGenerator(int series,
-                CategoryToolTipGenerator generator, boolean notify) {
-        this.toolTipGeneratorMap.put(series, generator);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesToolTipGenerator(int series, CategoryToolTipGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,7 +464,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryToolTipGenerator getDefaultToolTipGenerator() {
-        return this.defaultToolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -492,11 +477,11 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public void setDefaultToolTipGenerator(CategoryToolTipGenerator generator) {
-        setDefaultToolTipGenerator(generator, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default tool tip generator and sends a change event to all 
+     * Sets the default tool tip generator and sends a change event to all
      * registered listeners.
      *
      * @param generator  the generator (<code>null</code> permitted).
@@ -505,16 +490,11 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getDefaultToolTipGenerator()
      */
     @Override
-    public void setDefaultToolTipGenerator(CategoryToolTipGenerator generator,
-            boolean notify) {
-        this.defaultToolTipGenerator = generator;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultToolTipGenerator(CategoryToolTipGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // URL GENERATOR
-
     /**
      * Returns the URL generator for a data item.  This method just calls the
      * getSeriesItemURLGenerator method, but you can override this behaviour if
@@ -527,7 +507,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryURLGenerator getItemURLGenerator(int row, int column) {
-        return getSeriesItemURLGenerator(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -541,11 +521,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryURLGenerator getSeriesItemURLGenerator(int series) {
-        CategoryURLGenerator g = this.urlGeneratorMap.get(series);
-        if (g == null) {
-            g = this.defaultURLGenerator;
-        }
-        return g;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -558,9 +534,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getSeriesItemURLGenerator(int)
      */
     @Override
-    public void setSeriesItemURLGenerator(int series,
-                                          CategoryURLGenerator generator) {
-        setSeriesItemURLGenerator(series, generator, true);
+    public void setSeriesItemURLGenerator(int series, CategoryURLGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,12 +549,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getSeriesItemURLGenerator(int)
      */
     @Override
-    public void setSeriesItemURLGenerator(int series,
-                CategoryURLGenerator generator, boolean notify) {
-        this.urlGeneratorMap.put(series, generator);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesItemURLGenerator(int series, CategoryURLGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -591,11 +562,11 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public CategoryURLGenerator getDefaultURLGenerator() {
-        return this.defaultURLGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default URL generator and sends a change event to all 
+     * Sets the default URL generator and sends a change event to all
      * registered listeners.
      *
      * @param generator  the URL generator (<code>null</code> permitted).
@@ -604,11 +575,11 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public void setDefaultURLGenerator(CategoryURLGenerator generator) {
-        setDefaultURLGenerator(generator, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Sets the default URL generator and sends a change event to all 
+     * Sets the default URL generator and sends a change event to all
      * registered listeners.
      *
      * @param generator  the item URL generator (<code>null</code> permitted).
@@ -617,12 +588,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #getDefaultURLGenerator()
      */
     @Override
-    public void setDefaultURLGenerator(CategoryURLGenerator generator,
-            boolean notify) {
-        this.defaultURLGenerator = generator;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultURLGenerator(CategoryURLGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -632,7 +599,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @return The row count.
      */
     public int getRowCount() {
-        return this.rowCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -642,7 +609,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @return The column count.
      */
     public int getColumnCount() {
-        return this.columnCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -658,7 +625,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @since 1.0.5
      */
     protected CategoryItemRendererState createState(PlotRenderingInfo info) {
-        return new CategoryItemRendererState(info);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -677,34 +644,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @return The renderer state.
      */
     @Override
-    public CategoryItemRendererState initialise(Graphics2D g2,
-            Rectangle2D dataArea, CategoryPlot plot, int rendererIndex,
-            PlotRenderingInfo info) {
-
-        setPlot(plot);
-        CategoryDataset data = plot.getDataset(rendererIndex);
-        if (data != null) {
-            this.rowCount = data.getRowCount();
-            this.columnCount = data.getColumnCount();
-        }
-        else {
-            this.rowCount = 0;
-            this.columnCount = 0;
-        }
-        CategoryItemRendererState state = createState(info);
-        int[] visibleSeriesTemp = new int[this.rowCount];
-        int visibleSeriesCount = 0;
-        for (int row = 0; row < this.rowCount; row++) {
-            if (isSeriesVisible(row)) {
-                visibleSeriesTemp[visibleSeriesCount] = row;
-                visibleSeriesCount++;
-            }
-        }
-        int[] visibleSeries = new int[visibleSeriesCount];
-        System.arraycopy(visibleSeriesTemp, 0, visibleSeries, 0,
-                visibleSeriesCount);
-        state.setVisibleSeriesArray(visibleSeries);
-        return state;
+    public CategoryItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, CategoryPlot plot, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -718,7 +659,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public Range findRangeBounds(CategoryDataset dataset) {
-        return findRangeBounds(dataset, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -733,25 +674,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @since 1.0.13
      */
-    protected Range findRangeBounds(CategoryDataset dataset,
-            boolean includeInterval) {
-        if (dataset == null) {
-            return null;
-        }
-        if (getDataBoundsIncludesVisibleSeriesOnly()) {
-            List<Comparable> visibleSeriesKeys = new ArrayList<Comparable>();
-            int seriesCount = dataset.getRowCount();
-            for (int s = 0; s < seriesCount; s++) {
-                if (isSeriesVisible(s)) {
-                    visibleSeriesKeys.add(dataset.getRowKey(s));
-                }
-            }
-            return DatasetUtilities.findRangeBounds(dataset,
-                    visibleSeriesKeys, includeInterval);
-        }
-        else {
-            return DatasetUtilities.findRangeBounds(dataset, includeInterval);
-        }
+    protected Range findRangeBounds(CategoryDataset dataset, boolean includeInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -769,11 +693,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @since 1.0.11
      */
     @Override
-    public double getItemMiddle(Comparable rowKey, Comparable columnKey,
-            CategoryDataset dataset, CategoryAxis axis, Rectangle2D area,
-            RectangleEdge edge) {
-        return axis.getCategoryMiddle(columnKey, dataset.getColumnKeys(), area,
-                edge);
+    public double getItemMiddle(Comparable rowKey, Comparable columnKey, CategoryDataset dataset, CategoryAxis axis, Rectangle2D area, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -786,11 +707,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @param dataArea  the data area.
      */
     @Override
-    public void drawBackground(Graphics2D g2, CategoryPlot plot,
-                               Rectangle2D dataArea) {
-
-        plot.drawBackground(g2, dataArea);
-
+    public void drawBackground(Graphics2D g2, CategoryPlot plot, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -810,34 +728,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *     Rectangle2D, double)
      */
     @Override
-    public void drawDomainGridline(Graphics2D g2, CategoryPlot plot,
-            Rectangle2D dataArea, double value) {
-
-        Line2D line = null;
-        PlotOrientation orientation = plot.getOrientation();
-
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            line = new Line2D.Double(dataArea.getMinX(), value,
-                    dataArea.getMaxX(), value);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            line = new Line2D.Double(value, dataArea.getMinY(), value,
-                    dataArea.getMaxY());
-        }
-
-        Paint paint = plot.getDomainGridlinePaint();
-        if (paint == null) {
-            paint = CategoryPlot.DEFAULT_GRIDLINE_PAINT;
-        }
-        g2.setPaint(paint);
-
-        Stroke stroke = plot.getDomainGridlineStroke();
-        if (stroke == null) {
-            stroke = CategoryPlot.DEFAULT_GRIDLINE_STROKE;
-        }
-        g2.setStroke(stroke);
-
-        g2.draw(line);
+    public void drawDomainGridline(Graphics2D g2, CategoryPlot plot, Rectangle2D dataArea, double value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -853,40 +745,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #drawDomainGridline(Graphics2D, CategoryPlot, Rectangle2D, double)
      */
     @Override
-    public void drawRangeGridline(Graphics2D g2, CategoryPlot plot,
-            ValueAxis axis, Rectangle2D dataArea, double value) {
-
-        Range range = axis.getRange();
-        if (!range.contains(value)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        double v = axis.valueToJava2D(value, dataArea, plot.getRangeAxisEdge());
-        Line2D line = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            line = new Line2D.Double(v, dataArea.getMinY(), v,
-                    dataArea.getMaxY());
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            line = new Line2D.Double(dataArea.getMinX(), v,
-                    dataArea.getMaxX(), v);
-        }
-
-        Paint paint = plot.getRangeGridlinePaint();
-        if (paint == null) {
-            paint = CategoryPlot.DEFAULT_GRIDLINE_PAINT;
-        }
-        g2.setPaint(paint);
-
-        Stroke stroke = plot.getRangeGridlineStroke();
-        if (stroke == null) {
-            stroke = CategoryPlot.DEFAULT_GRIDLINE_STROKE;
-        }
-        g2.setStroke(stroke);
-
-        g2.draw(line);
-
+    public void drawRangeGridline(Graphics2D g2, CategoryPlot plot, ValueAxis axis, Rectangle2D dataArea, double value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -905,34 +765,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @since 1.0.13
      */
-    public void drawRangeGridline(Graphics2D g2, CategoryPlot plot, ValueAxis axis,
-            Rectangle2D dataArea, double value, Paint paint, Stroke stroke) {
-
-        // TODO: In JFreeChart 1.2.0, put this method in the
-        // CategoryItemRenderer interface
-        Range range = axis.getRange();
-        if (!range.contains(value)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        Line2D line = null;
-        double v = axis.valueToJava2D(value, dataArea, plot.getRangeAxisEdge());
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            line = new Line2D.Double(v, dataArea.getMinY(), v,
-                    dataArea.getMaxY());
-        } else if (orientation == PlotOrientation.VERTICAL) {
-            line = new Line2D.Double(dataArea.getMinX(), v,
-                    dataArea.getMaxX(), v);
-        }
-
-        g2.setPaint(paint);
-        g2.setStroke(stroke);
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        g2.draw(line);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    public void drawRangeGridline(Graphics2D g2, CategoryPlot plot, ValueAxis axis, Rectangle2D dataArea, double value, Paint paint, Stroke stroke) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -948,78 +782,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *     Rectangle2D)
      */
     @Override
-    public void drawDomainMarker(Graphics2D g2, CategoryPlot plot,
-            CategoryAxis axis, CategoryMarker marker, Rectangle2D dataArea) {
-
-        Comparable category = marker.getKey();
-        CategoryDataset dataset = plot.getDataset(plot.findRendererIndex(this));
-        int columnIndex = dataset.getColumnIndex(category);
-        if (columnIndex < 0) {
-            return;
-        }
-
-        final Composite savedComposite = g2.getComposite();
-        g2.setComposite(AlphaComposite.getInstance(
-                AlphaComposite.SRC_OVER, marker.getAlpha()));
-
-        PlotOrientation orientation = plot.getOrientation();
-        Rectangle2D bounds;
-        if (marker.getDrawAsLine()) {
-            double v = axis.getCategoryMiddle(columnIndex,
-                    dataset.getColumnCount(), dataArea,
-                    plot.getDomainAxisEdge());
-            Line2D line;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                line = new Line2D.Double(dataArea.getMinX(), v,
-                        dataArea.getMaxX(), v);
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                line = new Line2D.Double(v, dataArea.getMinY(), v,
-                        dataArea.getMaxY());
-            } else {
-                throw new IllegalStateException("Unrecognised orientation: " 
-                        + orientation);
-            }
-            g2.setPaint(marker.getPaint());
-            g2.setStroke(marker.getStroke());
-            g2.draw(line);
-            bounds = line.getBounds2D();
-        }
-        else {
-            double v0 = axis.getCategoryStart(columnIndex,
-                    dataset.getColumnCount(), dataArea,
-                    plot.getDomainAxisEdge());
-            double v1 = axis.getCategoryEnd(columnIndex,
-                    dataset.getColumnCount(), dataArea,
-                    plot.getDomainAxisEdge());
-            Rectangle2D area = null;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                area = new Rectangle2D.Double(dataArea.getMinX(), v0,
-                        dataArea.getWidth(), (v1 - v0));
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                area = new Rectangle2D.Double(v0, dataArea.getMinY(),
-                        (v1 - v0), dataArea.getHeight());
-            }
-            g2.setPaint(marker.getPaint());
-            g2.fill(area);
-            bounds = area;
-        }
-
-        String label = marker.getLabel();
-        RectangleAnchor anchor = marker.getLabelAnchor();
-        if (label != null) {
-            Font labelFont = marker.getLabelFont();
-            g2.setFont(labelFont);
-            g2.setPaint(marker.getLabelPaint());
-            Point2D coordinates = calculateDomainMarkerTextAnchorPoint(
-                    g2, orientation, dataArea, bounds, marker.getLabelOffset(),
-                    marker.getLabelOffsetType(), anchor);
-            TextUtilities.drawAlignedString(label, g2,
-                    (float) coordinates.getX(), (float) coordinates.getY(),
-                    marker.getLabelTextAnchor());
-        }
-        g2.setComposite(savedComposite);
+    public void drawDomainMarker(Graphics2D g2, CategoryPlot plot, CategoryAxis axis, CategoryMarker marker, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1035,166 +799,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *     CategoryMarker, Rectangle2D)
      */
     @Override
-    public void drawRangeMarker(Graphics2D g2, CategoryPlot plot,
-            ValueAxis axis, Marker marker, Rectangle2D dataArea) {
-
-        if (marker instanceof ValueMarker) {
-            ValueMarker vm = (ValueMarker) marker;
-            double value = vm.getValue();
-            Range range = axis.getRange();
-
-            if (!range.contains(value)) {
-                return;
-            }
-
-            final Composite savedComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, marker.getAlpha()));
-
-            PlotOrientation orientation = plot.getOrientation();
-            double v = axis.valueToJava2D(value, dataArea,
-                    plot.getRangeAxisEdge());
-            Line2D line = null;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                line = new Line2D.Double(v, dataArea.getMinY(), v,
-                        dataArea.getMaxY());
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                line = new Line2D.Double(dataArea.getMinX(), v,
-                        dataArea.getMaxX(), v);
-            } else {
-                throw new IllegalStateException("Unrecognised orientation: " 
-                        + orientation);
-            }
-
-            g2.setPaint(marker.getPaint());
-            g2.setStroke(marker.getStroke());
-            g2.draw(line);
-
-            String label = marker.getLabel();
-            RectangleAnchor anchor = marker.getLabelAnchor();
-            if (label != null) {
-                Font labelFont = marker.getLabelFont();
-                g2.setFont(labelFont);
-                g2.setPaint(marker.getLabelPaint());
-                Point2D coordinates = calculateRangeMarkerTextAnchorPoint(
-                        g2, orientation, dataArea, line.getBounds2D(),
-                        marker.getLabelOffset(), LengthAdjustmentType.EXPAND,
-                        anchor);
-                Rectangle2D rect = TextUtilities.calcAlignedStringBounds(label, g2, 
-                        (float) coordinates.getX(), (float) coordinates.getY(),
-                        marker.getLabelTextAnchor());
-                g2.setPaint(marker.getLabelBackgroundColor());
-                g2.fill(rect);
-                g2.setPaint(marker.getLabelPaint());
-                TextUtilities.drawAlignedString(label, g2, 
-                        (float) coordinates.getX(), (float) coordinates.getY(),
-                        marker.getLabelTextAnchor());
-            }
-            g2.setComposite(savedComposite);
-        }
-        else if (marker instanceof IntervalMarker) {
-            IntervalMarker im = (IntervalMarker) marker;
-            double start = im.getStartValue();
-            double end = im.getEndValue();
-            Range range = axis.getRange();
-            if (!(range.intersects(start, end))) {
-                return;
-            }
-
-            final Composite savedComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, marker.getAlpha()));
-
-            double start2d = axis.valueToJava2D(start, dataArea,
-                    plot.getRangeAxisEdge());
-            double end2d = axis.valueToJava2D(end, dataArea,
-                    plot.getRangeAxisEdge());
-            double low = Math.min(start2d, end2d);
-            double high = Math.max(start2d, end2d);
-
-            PlotOrientation orientation = plot.getOrientation();
-            Rectangle2D rect = null;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                // clip left and right bounds to data area
-                low = Math.max(low, dataArea.getMinX());
-                high = Math.min(high, dataArea.getMaxX());
-                rect = new Rectangle2D.Double(low,
-                        dataArea.getMinY(), high - low,
-                        dataArea.getHeight());
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                // clip top and bottom bounds to data area
-                low = Math.max(low, dataArea.getMinY());
-                high = Math.min(high, dataArea.getMaxY());
-                rect = new Rectangle2D.Double(dataArea.getMinX(),
-                        low, dataArea.getWidth(),
-                        high - low);
-            }
-            Paint p = marker.getPaint();
-            if (p instanceof GradientPaint) {
-                GradientPaint gp = (GradientPaint) p;
-                GradientPaintTransformer t = im.getGradientPaintTransformer();
-                if (t != null) {
-                    gp = t.transform(gp, rect);
-                }
-                g2.setPaint(gp);
-            }
-            else {
-                g2.setPaint(p);
-            }
-            g2.fill(rect);
-
-            // now draw the outlines, if visible...
-            if (im.getOutlinePaint() != null && im.getOutlineStroke() != null) {
-                if (orientation == PlotOrientation.VERTICAL) {
-                    Line2D line = new Line2D.Double();
-                    double x0 = dataArea.getMinX();
-                    double x1 = dataArea.getMaxX();
-                    g2.setPaint(im.getOutlinePaint());
-                    g2.setStroke(im.getOutlineStroke());
-                    if (range.contains(start)) {
-                        line.setLine(x0, start2d, x1, start2d);
-                        g2.draw(line);
-                    }
-                    if (range.contains(end)) {
-                        line.setLine(x0, end2d, x1, end2d);
-                        g2.draw(line);
-                    }
-                }
-                else { // PlotOrientation.HORIZONTAL
-                    Line2D line = new Line2D.Double();
-                    double y0 = dataArea.getMinY();
-                    double y1 = dataArea.getMaxY();
-                    g2.setPaint(im.getOutlinePaint());
-                    g2.setStroke(im.getOutlineStroke());
-                    if (range.contains(start)) {
-                        line.setLine(start2d, y0, start2d, y1);
-                        g2.draw(line);
-                    }
-                    if (range.contains(end)) {
-                        line.setLine(end2d, y0, end2d, y1);
-                        g2.draw(line);
-                    }
-                }
-            }
-
-            String label = marker.getLabel();
-            RectangleAnchor anchor = marker.getLabelAnchor();
-            if (label != null) {
-                Font labelFont = marker.getLabelFont();
-                g2.setFont(labelFont);
-                g2.setPaint(marker.getLabelPaint());
-                Point2D coordinates = calculateRangeMarkerTextAnchorPoint(
-                        g2, orientation, dataArea, rect,
-                        marker.getLabelOffset(), marker.getLabelOffsetType(),
-                        anchor);
-                TextUtilities.drawAlignedString(label, g2,
-                        (float) coordinates.getX(), (float) coordinates.getY(),
-                        marker.getLabelTextAnchor());
-            }
-            g2.setComposite(savedComposite);
-        }
+    public void drawRangeMarker(Graphics2D g2, CategoryPlot plot, ValueAxis axis, Marker marker, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1211,22 +817,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @return The coordinates for drawing the marker label.
      */
-    protected Point2D calculateDomainMarkerTextAnchorPoint(Graphics2D g2,
-            PlotOrientation orientation, Rectangle2D dataArea,
-            Rectangle2D markerArea, RectangleInsets markerOffset,
-            LengthAdjustmentType labelOffsetType, RectangleAnchor anchor) {
-
-        Rectangle2D anchorRect = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    LengthAdjustmentType.CONTRACT, labelOffsetType);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    labelOffsetType, LengthAdjustmentType.CONTRACT);
-        }
-        return RectangleAnchor.coordinates(anchorRect, anchor);
-
+    protected Point2D calculateDomainMarkerTextAnchorPoint(Graphics2D g2, PlotOrientation orientation, Rectangle2D dataArea, Rectangle2D markerArea, RectangleInsets markerOffset, LengthAdjustmentType labelOffsetType, RectangleAnchor anchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1242,22 +834,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @return The coordinates for drawing the marker label.
      */
-    protected Point2D calculateRangeMarkerTextAnchorPoint(Graphics2D g2,
-            PlotOrientation orientation, Rectangle2D dataArea,
-            Rectangle2D markerArea, RectangleInsets markerOffset,
-            LengthAdjustmentType labelOffsetType, RectangleAnchor anchor) {
-
-        Rectangle2D anchorRect = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    labelOffsetType, LengthAdjustmentType.CONTRACT);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    LengthAdjustmentType.CONTRACT, labelOffsetType);
-        }
-        return RectangleAnchor.coordinates(anchorRect, anchor);
-
+    protected Point2D calculateRangeMarkerTextAnchorPoint(Graphics2D g2, PlotOrientation orientation, Rectangle2D dataArea, Rectangle2D markerArea, RectangleInsets markerOffset, LengthAdjustmentType labelOffsetType, RectangleAnchor anchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1274,48 +852,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-
-        CategoryPlot p = getPlot();
-        if (p == null) {
-            return null;
-        }
-
-        // check that a legend item needs to be displayed...
-        if (!isSeriesVisible(series) || !isSeriesVisibleInLegend(series)) {
-            return null;
-        }
-
-        CategoryDataset dataset = p.getDataset(datasetIndex);
-        String label = this.legendItemLabelGenerator.generateLabel(dataset,
-                series);
-        String description = label;
-        String toolTipText = null;
-        if (this.legendItemToolTipGenerator != null) {
-            toolTipText = this.legendItemToolTipGenerator.generateLabel(
-                    dataset, series);
-        }
-        String urlText = null;
-        if (this.legendItemURLGenerator != null) {
-            urlText = this.legendItemURLGenerator.generateLabel(dataset,
-                    series);
-        }
-        Shape shape = lookupLegendShape(series);
-        Paint paint = lookupSeriesPaint(series);
-        Paint outlinePaint = lookupSeriesOutlinePaint(series);
-        Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-
-        LegendItem item = new LegendItem(label, description, toolTipText,
-                urlText, shape, paint, outlineStroke, outlinePaint);
-        item.setLabelFont(lookupLegendTextFont(series));
-        Paint labelPaint = lookupLegendTextPaint(series);
-        if (labelPaint != null) {
-            item.setLabelPaint(labelPaint);
-        }
-        item.setSeriesKey(dataset.getRowKey(series));
-        item.setSeriesIndex(series);
-        item.setDataset(dataset);
-        item.setDatasetIndex(datasetIndex);
-        return item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1327,51 +864,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractCategoryItemRenderer)) {
-            return false;
-        }
-        AbstractCategoryItemRenderer that = (AbstractCategoryItemRenderer) obj;
-
-        if (!ObjectUtils.equal(this.itemLabelGeneratorMap,
-                that.itemLabelGeneratorMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultItemLabelGenerator,
-                that.defaultItemLabelGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.toolTipGeneratorMap,
-                that.toolTipGeneratorMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultToolTipGenerator,
-                that.defaultToolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlGeneratorMap, 
-                that.urlGeneratorMap)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.defaultURLGenerator,
-                that.defaultURLGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemLabelGenerator,
-                that.legendItemLabelGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemToolTipGenerator,
-                that.legendItemToolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemURLGenerator,
-                that.legendItemURLGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1381,8 +874,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1392,12 +884,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public DrawingSupplier getDrawingSupplier() {
-        DrawingSupplier result = null;
-        CategoryPlot cp = getPlot();
-        if (cp != null) {
-            result = cp.getDrawingSupplier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1418,24 +905,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @since 1.0.11
      */
-    protected void updateCrosshairValues(CategoryCrosshairState crosshairState,
-            Comparable rowKey, Comparable columnKey, double value,
-            int datasetIndex,
-            double transX, double transY, PlotOrientation orientation) {
-
-        ParamChecks.nullNotPermitted(orientation, "orientation");
-
-        if (crosshairState != null) {
-            if (this.plot.isRangeCrosshairLockedOnData()) {
-                // both axes
-                crosshairState.updateCrosshairPoint(rowKey, columnKey, value,
-                        datasetIndex, transX, transY, orientation);
-            }
-            else {
-                crosshairState.updateCrosshairX(rowKey, columnKey,
-                        datasetIndex, transX, orientation);
-            }
-        }
+    protected void updateCrosshairValues(CategoryCrosshairState crosshairState, Comparable rowKey, Comparable columnKey, double value, int datasetIndex, double transX, double transY, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1451,33 +922,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @param negative  indicates a negative value (which affects the item
      *                  label position).
      */
-    protected void drawItemLabel(Graphics2D g2, PlotOrientation orientation,
-            CategoryDataset dataset, int row, int column,
-            double x, double y, boolean negative) {
-
-        CategoryItemLabelGenerator generator = getItemLabelGenerator(row,
-                column);
-        if (generator != null) {
-            Font labelFont = getItemLabelFont(row, column);
-            Paint paint = getItemLabelPaint(row, column);
-            g2.setFont(labelFont);
-            g2.setPaint(paint);
-            String label = generator.generateLabel(dataset, row, column);
-            ItemLabelPosition position;
-            if (!negative) {
-                position = getPositiveItemLabelPosition(row, column);
-            }
-            else {
-                position = getNegativeItemLabelPosition(row, column);
-            }
-            Point2D anchorPoint = calculateLabelAnchorPoint(
-                    position.getItemLabelAnchor(), x, y, orientation);
-            TextUtilities.drawRotatedString(label, g2,
-                    (float) anchorPoint.getX(), (float) anchorPoint.getY(),
-                    position.getTextAnchor(),
-                    position.getAngle(), position.getRotationAnchor());
-        }
-
+    protected void drawItemLabel(Graphics2D g2, PlotOrientation orientation, CategoryDataset dataset, int row, int column, double x, double y, boolean negative) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1492,70 +938,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractCategoryItemRenderer clone
-                = (AbstractCategoryItemRenderer) super.clone();
-        if (this.itemLabelGeneratorMap != null) {
-            clone.itemLabelGeneratorMap = CloneUtils.cloneMapValues(
-                    this.itemLabelGeneratorMap);
-        }
-        if (this.defaultItemLabelGenerator != null) {
-            if (this.defaultItemLabelGenerator instanceof PublicCloneable) {
-                PublicCloneable pc
-                        = (PublicCloneable) this.defaultItemLabelGenerator;
-                clone.defaultItemLabelGenerator
-                        = (CategoryItemLabelGenerator) pc.clone();
-            }
-            else {
-                throw new CloneNotSupportedException(
-                        "ItemLabelGenerator not cloneable.");
-            }
-        }
-
-        if (this.toolTipGeneratorMap != null) {
-            clone.toolTipGeneratorMap = CloneUtils.cloneMapValues(
-                    this.toolTipGeneratorMap);
-        }
-
-        if (this.defaultToolTipGenerator != null) {
-            if (this.defaultToolTipGenerator instanceof PublicCloneable) {
-                PublicCloneable pc
-                        = (PublicCloneable) this.defaultToolTipGenerator;
-                clone.defaultToolTipGenerator
-                        = (CategoryToolTipGenerator) pc.clone();
-            }
-            else {
-                throw new CloneNotSupportedException(
-                        "Base tool tip generator not cloneable.");
-            }
-        }
-
-        if (this.urlGeneratorMap != null) {
-            clone.urlGeneratorMap = CloneUtils.cloneMapValues(
-                    this.urlGeneratorMap);
-        }
-
-        if (this.defaultURLGenerator != null) {
-            if (this.defaultURLGenerator instanceof PublicCloneable) {
-                PublicCloneable pc
-                        = (PublicCloneable) this.defaultURLGenerator;
-                clone.defaultURLGenerator = (CategoryURLGenerator) pc.clone();
-            }
-            else {
-                throw new CloneNotSupportedException(
-                        "Base item URL generator not cloneable.");
-            }
-        }
-
-        if (this.legendItemLabelGenerator instanceof PublicCloneable) {
-            clone.legendItemLabelGenerator = ObjectUtils.clone(this.legendItemLabelGenerator);
-        }
-        if (this.legendItemToolTipGenerator instanceof PublicCloneable) {
-            clone.legendItemToolTipGenerator = ObjectUtils.clone(this.legendItemToolTipGenerator);
-        }
-        if (this.legendItemURLGenerator instanceof PublicCloneable) {
-            clone.legendItemURLGenerator = ObjectUtils.clone(this.legendItemURLGenerator);
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1567,11 +950,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @return A domain axis.
      */
     protected CategoryAxis getDomainAxis(CategoryPlot plot, int index) {
-        CategoryAxis result = plot.getDomainAxis(index);
-        if (result == null) {
-            result = plot.getDomainAxis();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1583,11 +962,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @return A range axis.
      */
     protected ValueAxis getRangeAxis(CategoryPlot plot, int index) {
-        ValueAxis result = plot.getRangeAxis(index);
-        if (result == null) {
-            result = plot.getRangeAxis();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1600,37 +975,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        if (this.plot == null) {
-            return result;
-        }
-        int index = this.plot.findRendererIndex(this);
-        CategoryDataset dataset = this.plot.getDataset(index);
-        if (dataset == null) {
-            return result;
-        }
-        int seriesCount = dataset.getRowCount();
-        if (plot.getRowRenderingOrder().equals(SortOrder.ASCENDING)) {
-            for (int i = 0; i < seriesCount; i++) {
-                if (isSeriesVisibleInLegend(i)) {
-                    LegendItem item = getLegendItem(index, i);
-                    if (item != null) {
-                        result.add(item);
-                    }
-                }
-            }
-        }
-        else {
-            for (int i = seriesCount - 1; i >= 0; i--) {
-                if (isSeriesVisibleInLegend(i)) {
-                    LegendItem item = getLegendItem(index, i);
-                    if (item != null) {
-                        result.add(item);
-                    }
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1641,7 +986,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #setLegendItemLabelGenerator(CategorySeriesLabelGenerator)
      */
     public CategorySeriesLabelGenerator getLegendItemLabelGenerator() {
-        return this.legendItemLabelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1652,11 +997,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @see #getLegendItemLabelGenerator()
      */
-    public void setLegendItemLabelGenerator(
-            CategorySeriesLabelGenerator generator) {
-        ParamChecks.nullNotPermitted(generator, "generator");
-        this.legendItemLabelGenerator = generator;
-        fireChangeEvent();
+    public void setLegendItemLabelGenerator(CategorySeriesLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1667,7 +1009,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #setLegendItemToolTipGenerator(CategorySeriesLabelGenerator)
      */
     public CategorySeriesLabelGenerator getLegendItemToolTipGenerator() {
-        return this.legendItemToolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1678,10 +1020,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @see #setLegendItemToolTipGenerator(CategorySeriesLabelGenerator)
      */
-    public void setLegendItemToolTipGenerator(
-            CategorySeriesLabelGenerator generator) {
-        this.legendItemToolTipGenerator = generator;
-        fireChangeEvent();
+    public void setLegendItemToolTipGenerator(CategorySeriesLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1692,7 +1032,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @see #setLegendItemURLGenerator(CategorySeriesLabelGenerator)
      */
     public CategorySeriesLabelGenerator getLegendItemURLGenerator() {
-        return this.legendItemURLGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1703,10 +1043,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @see #getLegendItemURLGenerator()
      */
-    public void setLegendItemURLGenerator(
-            CategorySeriesLabelGenerator generator) {
-        this.legendItemURLGenerator = generator;
-        fireChangeEvent();
+    public void setLegendItemURLGenerator(CategorySeriesLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1718,25 +1056,8 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      * @param column  the column index.
      * @param hotspot  the hotspot (<code>null</code> not permitted).
      */
-    protected void addItemEntity(EntityCollection entities,
-            CategoryDataset dataset, int row, int column, Shape hotspot) {
-        ParamChecks.nullNotPermitted(hotspot, "hotspot");
-        if (!getItemCreateEntity(row, column)) {
-            return;
-        }
-        String tip = null;
-        CategoryToolTipGenerator tipster = getToolTipGenerator(row, column);
-        if (tipster != null) {
-            tip = tipster.generateToolTip(dataset, row, column);
-        }
-        String url = null;
-        CategoryURLGenerator urlster = getItemURLGenerator(row, column);
-        if (urlster != null) {
-            url = urlster.generateURL(dataset, row, column);
-        }
-        CategoryItemEntity entity = new CategoryItemEntity(hotspot, tip, url,
-                dataset, dataset.getRowKey(row), dataset.getColumnKey(column));
-        entities.add(entity);
+    protected void addItemEntity(EntityCollection entities, CategoryDataset dataset, int row, int column, Shape hotspot) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1755,36 +1076,7 @@ public abstract class AbstractCategoryItemRenderer extends AbstractRenderer
      *
      * @since 1.0.13
      */
-    protected void addEntity(EntityCollection entities, Shape hotspot,
-                             CategoryDataset dataset, int row, int column,
-                             double entityX, double entityY) {
-        if (!getItemCreateEntity(row, column)) {
-            return;
-        }
-        Shape s = hotspot;
-        if (hotspot == null) {
-            double r = getDefaultEntityRadius();
-            double w = r * 2;
-            if (getPlot().getOrientation() == PlotOrientation.VERTICAL) {
-                s = new Ellipse2D.Double(entityX - r, entityY - r, w, w);
-            }
-            else {
-                s = new Ellipse2D.Double(entityY - r, entityX - r, w, w);
-            }
-        }
-        String tip = null;
-        CategoryToolTipGenerator generator = getToolTipGenerator(row, column);
-        if (generator != null) {
-            tip = generator.generateToolTip(dataset, row, column);
-        }
-        String url = null;
-        CategoryURLGenerator urlster = getItemURLGenerator(row, column);
-        if (urlster != null) {
-            url = urlster.generateURL(dataset, row, column);
-        }
-        CategoryItemEntity entity = new CategoryItemEntity(s, tip, url,
-                dataset, dataset.getRowKey(row), dataset.getColumnKey(column));
-        entities.add(entity);
+    protected void addEntity(EntityCollection entities, Shape hotspot, CategoryDataset dataset, int row, int column, double entityX, double entityY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

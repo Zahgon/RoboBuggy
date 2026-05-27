@@ -57,12 +57,10 @@
  * 02-Feb-2007 : Removed author tags all over JFreeChart sources (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.util.Calendar;
 import java.util.TimeZone;
-
 import org.jfree.data.DomainInfo;
 import org.jfree.data.Range;
 import org.jfree.data.RangeInfo;
@@ -82,8 +80,7 @@ import org.jfree.data.xy.IntervalXYDataset;
  * NOTE:As presented here, all data is assumed &gt;= 0, an assumption which is
  * embodied only in methods associated with interface RangeInfo.
  */
-public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
-        implements IntervalXYDataset, DomainInfo, RangeInfo {
+public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset implements IntervalXYDataset, DomainInfo, RangeInfo {
 
     /**
      * Useful constant for controlling the x-value returned for a time
@@ -101,22 +98,36 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     public static final int END = 2;
 
-    /** The maximum number of items for each series (can be overridden). */
-    private int maximumItemCount = 2000;  // an arbitrary safe default value
+    /**
+     * The maximum number of items for each series (can be overridden).
+     */
+    // an arbitrary safe default value
+    private int maximumItemCount = 2000;
 
-    /** The history count. */
+    /**
+     * The history count.
+     */
     protected int historyCount;
 
-    /** Storage for the series keys. */
+    /**
+     * Storage for the series keys.
+     */
     private Comparable[] seriesKeys;
 
-    /** The time period class - barely used, and could be removed (DG). */
-    private Class timePeriodClass = Minute.class;   // default value;
+    /**
+     * The time period class - barely used, and could be removed (DG).
+     */
+    // default value;
+    private Class timePeriodClass = Minute.class;
 
-    /** Storage for the x-values. */
+    /**
+     * Storage for the x-values.
+     */
     protected RegularTimePeriod[] pointsInTime;
 
-    /** The number of series. */
+    /**
+     * The number of series.
+     */
     private int seriesCount;
 
     /**
@@ -124,7 +135,9 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     protected class ValueSequence {
 
-        /** Storage for the float values. */
+        /**
+         * Storage for the float values.
+         */
         float[] dataPoints;
 
         /**
@@ -153,7 +166,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
          * @param value  the value.
          */
         public void enterData(int index, float value) {
-            this.dataPoints[index] = value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -164,14 +177,18 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
          * @return The value.
          */
         public float getData(int index) {
-            return this.dataPoints[index];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** An array for storing the objects that represent each series. */
+    /**
+     * An array for storing the objects that represent each series.
+     */
     protected ValueSequence[] valueHistory;
 
-    /** A working calendar (to recycle) */
+    /**
+     * A working calendar (to recycle)
+     */
     protected Calendar workingCalendar;
 
     /**
@@ -187,37 +204,55 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     private boolean domainIsPointsInTime;
 
-    /** index for mapping: points to the oldest valid time and data. */
-    private int oldestAt;  // as a class variable, initializes == 0
+    /**
+     * index for mapping: points to the oldest valid time and data.
+     */
+    // as a class variable, initializes == 0
+    private int oldestAt;
 
-    /** Index of the newest data item. */
+    /**
+     * Index of the newest data item.
+     */
     private int newestAt;
 
     // cached values used for interface DomainInfo:
-
-    /** the # of msec by which time advances. */
+    /**
+     * the # of msec by which time advances.
+     */
     private long deltaTime;
 
-    /** Cached domain start (for use by DomainInfo). */
+    /**
+     * Cached domain start (for use by DomainInfo).
+     */
     private Long domainStart;
 
-    /** Cached domain end (for use by DomainInfo). */
+    /**
+     * Cached domain end (for use by DomainInfo).
+     */
     private Long domainEnd;
 
-    /** Cached domain range (for use by DomainInfo). */
+    /**
+     * Cached domain range (for use by DomainInfo).
+     */
     private Range domainRange;
 
     // Cached values used for interface RangeInfo: (note minValue pinned at 0)
     //   A single set of extrema covers the entire SeriesCollection
-
-    /** The minimum value. */
+    /**
+     * The minimum value.
+     */
     private Float minValue = 0.0f;
 
-    /** The maximum value. */
+    /**
+     * The maximum value.
+     */
     private Float maxValue = null;
 
-    /** The value range. */
-    private Range valueRange;  // autoinit's to null.
+    /**
+     * The value range.
+     */
+    // autoinit's to null.
+    private Range valueRange;
 
     /**
      * Constructs a dataset with capacity for N series, tied to default
@@ -238,8 +273,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param nMoments the number of TimePeriods to be spanned
      * @param zone the timezone.
      */
-    public DynamicTimeSeriesCollection(int nSeries, int nMoments,
-            TimeZone zone) {
+    public DynamicTimeSeriesCollection(int nSeries, int nMoments, TimeZone zone) {
         this(nSeries, nMoments, new Millisecond(), zone);
         this.newestAt = nMoments - 1;
     }
@@ -251,8 +285,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param nMoments  the number of items per series.
      * @param timeSample  a time period sample.
      */
-    public DynamicTimeSeriesCollection(int nSeries, int nMoments,
-                                       RegularTimePeriod timeSample) {
+    public DynamicTimeSeriesCollection(int nSeries, int nMoments, RegularTimePeriod timeSample) {
         this(nSeries, nMoments, timeSample, TimeZone.getDefault());
     }
 
@@ -264,11 +297,10 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param timeSample  a time period sample.
      * @param zone  the time zone.
      */
-    public DynamicTimeSeriesCollection(int nSeries, int nMoments,
-            RegularTimePeriod timeSample, TimeZone zone) {
-
+    public DynamicTimeSeriesCollection(int nSeries, int nMoments, RegularTimePeriod timeSample, TimeZone zone) {
         // the first initialization must precede creation of the ValueSet array:
-        this.maximumItemCount = nMoments;  // establishes length of each array
+        // establishes length of each array
+        this.maximumItemCount = nMoments;
         this.historyCount = nMoments;
         this.seriesKeys = new Comparable[nSeries];
         // initialize the members of "seriesNames" array so they won't be null:
@@ -278,7 +310,6 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
         this.newestAt = nMoments - 1;
         this.valueHistory = new ValueSequence[nSeries];
         this.timePeriodClass = timeSample.getClass();
-
         /// Expand the following for all defined TimePeriods:
         if (this.timePeriodClass == Millisecond.class) {
             this.pointsInTime = new Millisecond[nMoments];
@@ -307,21 +338,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return ??.
      */
     public synchronized long setTimeBase(RegularTimePeriod start) {
-        if (this.pointsInTime[0] == null) {
-            this.pointsInTime[0] = start;
-            for (int i = 1; i < this.historyCount; i++) {
-                this.pointsInTime[i] = this.pointsInTime[i - 1].next();
-            }
-        }
-        long oldestL = this.pointsInTime[0].getFirstMillisecond(
-                this.workingCalendar);
-        long nextL = this.pointsInTime[1].getFirstMillisecond(
-                this.workingCalendar);
-        this.deltaTime = nextL - oldestL;
-        this.oldestAt = 0;
-        this.newestAt = this.historyCount - 1;
-        findDomainLimits();
-        return this.deltaTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,17 +346,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * because it's called from within another method that already is.
      */
     protected void findDomainLimits() {
-        long startL = getOldestTime().getFirstMillisecond(this.workingCalendar);
-        long endL;
-        if (this.domainIsPointsInTime) {
-            endL = getNewestTime().getFirstMillisecond(this.workingCalendar);
-        }
-        else {
-            endL = getNewestTime().getLastMillisecond(this.workingCalendar);
-        }
-        this.domainStart = startL;
-        this.domainEnd = endL;
-        this.domainRange = new Range(startL, endL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,7 +355,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The x position type.
      */
     public int getPosition() {
-        return this.position;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -357,7 +364,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param position The x position type.
      */
     public void setPosition(int position) {
-        this.position = position;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,49 +378,8 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * Use this as-is during setup only, or add the synchronized keyword around
      * the copy loop.
      */
-    public void addSeries(float[] values, int seriesNumber, 
-            Comparable seriesKey) {
-
-        invalidateRangeInfo();
-        int i;
-        if (values == null) {
-            throw new IllegalArgumentException("TimeSeriesDataset.addSeries(): "
-                + "cannot add null array of values.");
-        }
-        if (seriesNumber >= this.valueHistory.length) {
-            throw new IllegalArgumentException("TimeSeriesDataset.addSeries(): "
-                + "cannot add more series than specified in c'tor");
-        }
-        if (this.valueHistory[seriesNumber] == null) {
-            this.valueHistory[seriesNumber]
-                = new ValueSequence(this.historyCount);
-            this.seriesCount++;
-        }
-        // But if that series array already exists, just overwrite its contents
-
-        // Avoid IndexOutOfBoundsException:
-        int srcLength = values.length;
-        int copyLength = this.historyCount;
-        boolean fillNeeded = false;
-        if (srcLength < this.historyCount) {
-            fillNeeded = true;
-            copyLength = srcLength;
-        }
-        //{
-        for (i = 0; i < copyLength; i++) { // deep copy from values[], caller
-                                           // can safely discard that array
-            this.valueHistory[seriesNumber].enterData(i, values[i]);
-        }
-        if (fillNeeded) {
-            for (i = copyLength; i < this.historyCount; i++) {
-                this.valueHistory[seriesNumber].enterData(i, 0.0f);
-            }
-        }
-      //}
-        if (seriesKey != null) {
-            this.seriesKeys[seriesNumber] = seriesKey;
-        }
-        fireSeriesChanged();
+    public void addSeries(float[] values, int seriesNumber, Comparable seriesKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -423,7 +389,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param key  the new key.
      */
     public void setSeriesKey(int seriesNumber, Comparable key) {
-        this.seriesKeys[seriesNumber] = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -434,24 +400,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param value  the value.
      */
     public void addValue(int seriesNumber, int index, float value) {
-        invalidateRangeInfo();
-        if (seriesNumber >= this.valueHistory.length) {
-            throw new IllegalArgumentException(
-                "TimeSeriesDataset.addValue(): series #"
-                + seriesNumber + "unspecified in c'tor"
-            );
-        }
-        if (this.valueHistory[seriesNumber] == null) {
-            this.valueHistory[seriesNumber]
-                = new ValueSequence(this.historyCount);
-            this.seriesCount++;
-        }
-        // But if that series array already exists, just overwrite its contents
-        //synchronized(this)
-        //{
-            this.valueHistory[seriesNumber].enterData(index, value);
-        //}
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -461,7 +410,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.seriesCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -474,13 +423,11 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The item count.
      */
     @Override
-    public int getItemCount(int series) {  // all arrays equal length,
-                                           // so ignore argument:
-        return this.historyCount;
+    public int getItemCount(int series) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Methods for managing the FIFO's:
-
     /**
      * Re-map an index, for use in retrieving data.
      *
@@ -489,15 +436,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The translated index.
      */
     protected int translateGet(int toFetch) {
-        if (this.oldestAt == 0) {
-            return toFetch;  // no translation needed
-        }
-        // else  [implicit here]
-        int newIndex = toFetch + this.oldestAt;
-        if (newIndex >= this.historyCount) {
-            newIndex -= this.historyCount;
-        }
-        return newIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -508,7 +447,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The offset.
      */
     public int offsetFromNewest(int delta) {
-        return wrapOffset(this.newestAt + delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,7 +458,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The offset.
      */
     public int offsetFromOldest(int delta) {
-        return wrapOffset(this.oldestAt + delta);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -530,14 +469,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The offset.
      */
     protected int wrapOffset(int protoIndex) {
-        int tmp = protoIndex;
-        if (tmp >= this.historyCount) {
-            tmp -= this.historyCount;
-        }
-        else if (tmp < 0) {
-            tmp += this.historyCount;
-        }
-        return tmp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -548,60 +480,15 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The new time period.
      */
     public synchronized RegularTimePeriod advanceTime() {
-        RegularTimePeriod nextInstant = this.pointsInTime[this.newestAt].next();
-        this.newestAt = this.oldestAt;  // newestAt takes value previously held
-                                        // by oldestAT
-        /***
-         * The next 10 lines or so should be expanded if data can be negative
-         ***/
-        // if the oldest data contained a maximum Y-value, invalidate the stored
-        //   Y-max and Y-range data:
-        boolean extremaChanged = false;
-        float oldMax = 0.0f;
-        if (this.maxValue != null) {
-            oldMax = this.maxValue;
-        }
-        for (int s = 0; s < getSeriesCount(); s++) {
-            if (this.valueHistory[s].getData(this.oldestAt) == oldMax) {
-                extremaChanged = true;
-            }
-            if (extremaChanged) {
-                break;
-            }
-        }  /*** If data can be < 0, add code here to check the minimum    **/
-        if (extremaChanged) {
-            invalidateRangeInfo();
-        }
-        //  wipe the next (about to be used) set of data slots
-        float wiper = (float) 0.0;
-        for (int s = 0; s < getSeriesCount(); s++) {
-            this.valueHistory[s].enterData(this.newestAt, wiper);
-        }
-        // Update the array of TimePeriods:
-        this.pointsInTime[this.newestAt] = nextInstant;
-        // Now advance "oldestAt", wrapping at end of the array
-        this.oldestAt++;
-        if (this.oldestAt >= this.historyCount) {
-            this.oldestAt = 0;
-        }
-        // Update the domain limits:
-        long startL = this.domainStart;  //(time is kept in msec)
-        this.domainStart = startL + this.deltaTime;
-        long endL = this.domainEnd;
-        this.domainEnd = endL + this.deltaTime;
-        this.domainRange = new Range(startL, endL);
-        fireSeriesChanged();
-        return nextInstant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //  If data can be < 0, the next 2 methods should be modified
-
     /**
      * Invalidates the range info.
      */
     public void invalidateRangeInfo() {
-        this.maxValue = null;
-        this.valueRange = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -610,27 +497,19 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The maximum value.
      */
     protected double findMaxValue() {
-        double max = 0.0f;
-        for (int s = 0; s < getSeriesCount(); s++) {
-            for (int i = 0; i < this.historyCount; i++) {
-                double tmp = getYValue(s, i);
-                if (tmp > max) {
-                    max = tmp;
-                }
-            }
-        }
-        return max;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** End, positive-data-only code  **/
-
+    /**
+     * End, positive-data-only code  *
+     */
     /**
      * Returns the index of the oldest data item.
      *
      * @return The index.
      */
     public int getOldestIndex() {
-        return this.oldestAt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -639,7 +518,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The index.
      */
     public int getNewestIndex() {
-        return this.newestAt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // appendData() writes new data at the index position given by newestAt/
@@ -650,21 +529,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param newData  the data.
      */
     public void appendData(float[] newData) {
-        int nDataPoints = newData.length;
-        if (nDataPoints > this.valueHistory.length) {
-            throw new IllegalArgumentException(
-                    "More data than series to put them in");
-        }
-        int s;   // index to select the "series"
-        for (s = 0; s < nDataPoints; s++) {
-            // check whether the "valueHistory" array member exists; if not,
-            // create them:
-            if (this.valueHistory[s] == null) {
-                this.valueHistory[s] = new ValueSequence(this.historyCount);
-            }
-            this.valueHistory[s].enterData(this.newestAt, newData[s]);
-        }
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -675,24 +540,8 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @param  refresh  value of n in "refresh the display on every nth call"
      *                 (ignored if &lt;= 0)
      */
-     public void appendData(float[] newData, int insertionIndex, int refresh) {
-         int nDataPoints = newData.length;
-         if (nDataPoints > this.valueHistory.length) {
-             throw new IllegalArgumentException(
-                    "More data than series to put them in");
-         }
-         for (int s = 0; s < nDataPoints; s++) {
-             if (this.valueHistory[s] == null) {
-                this.valueHistory[s] = new ValueSequence(this.historyCount);
-             }
-             this.valueHistory[s].enterData(insertionIndex, newData[s]);
-         }
-         if (refresh > 0) {
-             insertionIndex++;
-             if (insertionIndex % refresh == 0) {
-                 fireSeriesChanged();
-             }
-         }
+    public void appendData(float[] newData, int insertionIndex, int refresh) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -701,7 +550,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The newest time.
      */
     public RegularTimePeriod getNewestTime() {
-        return this.pointsInTime[this.newestAt];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -710,7 +559,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The oldest time.
      */
     public RegularTimePeriod getOldestTime() {
-        return this.pointsInTime[this.oldestAt];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -725,8 +574,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
     // Don't synchronize this!! Instead, synchronize the loop that calls it.
     @Override
     public Number getX(int series, int item) {
-        RegularTimePeriod tp = this.pointsInTime[translateGet(item)];
-        return getX(tp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -739,10 +587,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getYValue(int series, int item) {
-        // Don't synchronize this!!
-        // Instead, synchronize the loop that calls it.
-        ValueSequence values = this.valueHistory[series];
-        return values.getData(translateGet(item));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -755,7 +600,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return new Float(getYValue(series, item));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -768,8 +613,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartX(int series, int item) {
-        RegularTimePeriod tp = this.pointsInTime[translateGet(item)];
-        return tp.getFirstMillisecond(this.workingCalendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -782,8 +626,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndX(int series, int item) {
-        RegularTimePeriod tp = this.pointsInTime[translateGet(item)];
-        return tp.getLastMillisecond(this.workingCalendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -796,7 +639,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -809,7 +652,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndY(int series, int item) {
-        return getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* // "Extras" found useful when analyzing/verifying class behavior:
@@ -822,7 +665,6 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
     {
       return super.getY(series, item);
     }  */
-
     /**
      * Returns the key for a series.
      *
@@ -832,21 +674,20 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        return this.seriesKeys[series];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sends a {@link SeriesChangeEvent} to all registered listeners.
      */
     protected void fireSeriesChanged() {
-        seriesChanged(new SeriesChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // The next 3 functions override the base-class implementation of
     // the DomainInfo interface.  Using saved limits (updated by
     // each updateTime() call), improves performance.
     //
-
     /**
      * Returns the minimum x-value in the dataset.
      *
@@ -857,8 +698,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getDomainLowerBound(boolean includeInterval) {
-        return this.domainStart.doubleValue();
-        // a Long kept updated by advanceTime()
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -871,8 +711,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getDomainUpperBound(boolean includeInterval) {
-        return this.domainEnd.doubleValue();
-        // a Long kept updated by advanceTime()
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -885,10 +724,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Range getDomainBounds(boolean includeInterval) {
-        if (this.domainRange == null) {
-            findDomainLimits();
-        }
-        return this.domainRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -899,24 +735,23 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      * @return The x-value.
      */
     private long getX(RegularTimePeriod period) {
-        switch (this.position) {
-            case (START) :
+        switch(this.position) {
+            case (START):
                 return period.getFirstMillisecond(this.workingCalendar);
-            case (MIDDLE) :
+            case (MIDDLE):
                 return period.getMiddleMillisecond(this.workingCalendar);
-            case (END) :
+            case (END):
                 return period.getLastMillisecond(this.workingCalendar);
             default:
                 return period.getMiddleMillisecond(this.workingCalendar);
         }
-     }
+    }
 
     // The next 3 functions implement the RangeInfo interface.
     // Using saved limits (updated by each updateTime() call) significantly
     // improves performance.  WARNING: this code makes the simplifying
     // assumption that data is never negative.  Expand as needed for the
     // general case.
-
     /**
      * Returns the minimum range value.
      *
@@ -927,11 +762,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getRangeLowerBound(boolean includeInterval) {
-        double result = Double.NaN;
-        if (this.minValue != null) {
-            result = this.minValue.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -944,11 +775,7 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public double getRangeUpperBound(boolean includeInterval) {
-        double result = Double.NaN;
-        if (this.maxValue != null) {
-            result = this.maxValue.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -961,11 +788,6 @@ public class DynamicTimeSeriesCollection extends AbstractIntervalXYDataset
      */
     @Override
     public Range getRangeBounds(boolean includeInterval) {
-        if (this.valueRange == null) {
-            double max = getRangeUpperBound(includeInterval);
-            this.valueRange = new Range(0.0, max);
-        }
-        return this.valueRange;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

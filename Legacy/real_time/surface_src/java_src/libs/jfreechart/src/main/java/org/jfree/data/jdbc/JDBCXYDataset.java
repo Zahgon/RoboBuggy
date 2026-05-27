@@ -69,7 +69,6 @@
  * 19-May-2009 : Fixed FindBugs warnings, patch by Michal Wozniak (DG);
  *
  */
-
 package org.jfree.data.jdbc;
 
 import java.sql.Connection;
@@ -82,7 +81,6 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
 import org.jfree.data.Range;
 import org.jfree.data.RangeInfo;
 import org.jfree.data.general.Dataset;
@@ -99,25 +97,36 @@ import org.jfree.data.xy.XYDataset;
  *
  * The database connection is read-only and no write back facility exists.
  */
-public class JDBCXYDataset extends AbstractXYDataset
-        implements XYDataset, TableXYDataset, RangeInfo {
+public class JDBCXYDataset extends AbstractXYDataset implements XYDataset, TableXYDataset, RangeInfo {
 
-    /** The database connection. */
+    /**
+     * The database connection.
+     */
     private transient Connection connection;
 
-    /** Column names. */
+    /**
+     * Column names.
+     */
     private String[] columnNames = {};
 
-    /** Rows. */
+    /**
+     * Rows.
+     */
     private List<List<Number>> rows;
 
-    /** The maximum y value of the returned result set */
+    /**
+     * The maximum y value of the returned result set
+     */
     private double maxValue = 0.0;
 
-    /** The minimum y value of the returned result set */
+    /**
+     * The minimum y value of the returned result set
+     */
     private double minValue = 0.0;
 
-    /** Is this dataset a timeseries ? */
+    /**
+     * Is this dataset a timeseries ?
+     */
     private boolean isTimeSeries = false;
 
     /**
@@ -140,12 +149,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      * @throws ClassNotFoundException if the driver cannot be found.
      * @throws SQLException if there is a problem connecting to the database.
      */
-    public JDBCXYDataset(String url,
-                         String driverName,
-                         String user,
-                         String password)
-        throws SQLException, ClassNotFoundException {
-
+    public JDBCXYDataset(String url, String driverName, String user, String password) throws SQLException, ClassNotFoundException {
         this();
         Class.forName(driverName);
         this.connection = DriverManager.getConnection(url, user, password);
@@ -185,7 +189,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      * @return A boolean.
      */
     public boolean isTimeSeries() {
-        return this.isTimeSeries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -195,7 +199,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      * @param timeSeries  the new value of the flag.
      */
     public void setTimeSeries(boolean timeSeries) {
-        this.isTimeSeries = timeSeries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,7 +215,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      * @throws SQLException if there is a problem executing the query.
      */
     public void executeQuery(String query) throws SQLException {
-        executeQuery(this.connection, query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,185 +231,8 @@ public class JDBCXYDataset extends AbstractXYDataset
      *
      * @throws SQLException if there is a problem executing the query.
      */
-    public void executeQuery(Connection con, String query)
-        throws SQLException {
-
-        if (con == null) {
-            throw new SQLException(
-                "There is no database to execute the query."
-            );
-        }
-
-        ResultSet resultSet = null;
-        Statement statement = null;
-        try {
-            statement = con.createStatement();
-            resultSet = statement.executeQuery(query);
-            ResultSetMetaData metaData = resultSet.getMetaData();
-
-            int numberOfColumns = metaData.getColumnCount();
-            int numberOfValidColumns = 0;
-            int [] columnTypes = new int[numberOfColumns];
-            for (int column = 0; column < numberOfColumns; column++) {
-                try {
-                    int type = metaData.getColumnType(column + 1);
-                    switch (type) {
-
-                        case Types.NUMERIC:
-                        case Types.REAL:
-                        case Types.INTEGER:
-                        case Types.DOUBLE:
-                        case Types.FLOAT:
-                        case Types.DECIMAL:
-                        case Types.BIT:
-                        case Types.DATE:
-                        case Types.TIME:
-                        case Types.TIMESTAMP:
-                        case Types.BIGINT:
-                        case Types.SMALLINT:
-                            ++numberOfValidColumns;
-                            columnTypes[column] = type;
-                            break;
-                        default:
-                            columnTypes[column] = Types.NULL;
-                            break;
-                    }
-                }
-                catch (SQLException e) {
-                    columnTypes[column] = Types.NULL;
-                    throw e;
-                }
-            }
-
-
-            if (numberOfValidColumns <= 1) {
-                throw new SQLException(
-                    "Not enough valid columns where generated by query."
-                );
-            }
-
-            /// First column is X data
-            this.columnNames = new String[numberOfValidColumns - 1];
-            /// Get the column names and cache them.
-            int currentColumn = 0;
-            for (int column = 1; column < numberOfColumns; column++) {
-                if (columnTypes[column] != Types.NULL) {
-                    this.columnNames[currentColumn]
-                        = metaData.getColumnLabel(column + 1);
-                    ++currentColumn;
-                }
-            }
-
-            // Might need to add, to free memory from any previous result sets
-            if (this.rows != null) {
-                for (List<Number> row : this.rows) {
-                    row.clear();
-                }
-                this.rows.clear();
-            }
-
-            // Are we working with a time series.
-            switch (columnTypes[0]) {
-                case Types.DATE:
-                case Types.TIME:
-                case Types.TIMESTAMP:
-                    this.isTimeSeries = true;
-                    break;
-                default :
-                    this.isTimeSeries = false;
-                    break;
-            }
-
-            // Get all rows.
-            // rows = new ArrayList();
-            while (resultSet.next()) {
-                List<Number> newRow = new ArrayList<Number>();
-                for (int column = 0; column < numberOfColumns; column++) {
-                    Object xObject = resultSet.getObject(column + 1);
-                    switch (columnTypes[column]) {
-                        case Types.NUMERIC:
-                        case Types.REAL:
-                        case Types.INTEGER:
-                        case Types.DOUBLE:
-                        case Types.FLOAT:
-                        case Types.DECIMAL:
-                        case Types.BIGINT:
-                        case Types.SMALLINT:
-                            newRow.add((Number)xObject);
-                            break;
-
-                        case Types.DATE:
-                        case Types.TIME:
-                        case Types.TIMESTAMP:
-                            newRow.add(((Date) xObject).getTime());
-                            break;
-                        case Types.NULL:
-                            break;
-                        default:
-                            columnTypes[column] = Types.NULL;
-                            break;
-                    }
-                }
-                this.rows.add(newRow);
-            }
-
-            /// a kludge to make everything work when no rows returned
-            if (this.rows.size() == 0) {
-                List<Number> newRow = new ArrayList<Number>();
-                for (int column = 0; column < numberOfColumns; column++) {
-                    if (columnTypes[column] != Types.NULL) {
-                        newRow.add(0);
-                    }
-                }
-                this.rows.add(newRow);
-            }
-
-            /// Determine max and min values.
-            if (this.rows.size() < 1) {
-                this.maxValue = 0.0;
-                this.minValue = 0.0;
-            }
-            else {
-                this.maxValue = Double.NEGATIVE_INFINITY;
-                this.minValue = Double.POSITIVE_INFINITY;
-                for (List<Number> row : this.rows) {
-                    for (int column = 1; column < numberOfColumns; column++) {
-                        Object testValue = row.get(column);
-                        if (testValue != null) {
-                            double test = ((Number) testValue).doubleValue();
-
-                            if (test < this.minValue) {
-                                this.minValue = test;
-                            }
-                            if (test > this.maxValue) {
-                                this.maxValue = test;
-                            }
-                        }
-                    }
-                }
-            }
-
-            fireDatasetChanged(); // Tell the listeners a new table has arrived.
-        }
-        finally {
-            if (resultSet != null) {
-                try {
-                    resultSet.close();
-                }
-                catch (Exception e) {
-                    // TODO: is this a good idea?
-                }
-            }
-            if (statement != null) {
-                try {
-                    statement.close();
-                }
-                catch (Exception e) {
-                    // TODO: is this a good idea?
-                }
-            }
-        }
-
+    public void executeQuery(Connection con, String query) throws SQLException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,8 +249,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getX(int seriesIndex, int itemIndex) {
-        ArrayList row = (ArrayList) this.rows.get(itemIndex);
-        return (Number) row.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,8 +264,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public Number getY(int seriesIndex, int itemIndex) {
-        ArrayList row = (ArrayList) this.rows.get(itemIndex);
-        return (Number) row.get(seriesIndex + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -453,7 +278,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public int getItemCount(int seriesIndex) {
-        return this.rows.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,7 +289,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public int getItemCount() {
-        return getItemCount(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -477,7 +302,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.columnNames.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -492,29 +317,14 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public Comparable getSeriesKey(int seriesIndex) {
-
-        if ((seriesIndex < this.columnNames.length)
-                && (this.columnNames[seriesIndex] != null)) {
-            return this.columnNames[seriesIndex];
-        }
-        else {
-            return "";
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Close the database connection
      */
     public void close() {
-
-        try {
-            this.connection.close();
-        }
-        catch (Exception e) {
-            // silently ignore
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -527,7 +337,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public double getRangeLowerBound(boolean includeInterval) {
-        return this.minValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -540,7 +350,7 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public double getRangeUpperBound(boolean includeInterval) {
-        return this.maxValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -553,7 +363,6 @@ public class JDBCXYDataset extends AbstractXYDataset
      */
     @Override
     public Range getRangeBounds(boolean includeInterval) {
-        return new Range(this.minValue, this.maxValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

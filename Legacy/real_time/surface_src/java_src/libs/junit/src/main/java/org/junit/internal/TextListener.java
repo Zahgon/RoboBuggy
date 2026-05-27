@@ -3,7 +3,6 @@ package org.junit.internal;
 import java.io.PrintStream;
 import java.text.NumberFormat;
 import java.util.List;
-
 import org.junit.runner.Description;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
@@ -23,72 +22,45 @@ public class TextListener extends RunListener {
 
     @Override
     public void testRunFinished(Result result) {
-        printHeader(result.getRunTime());
-        printFailures(result);
-        printFooter(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testStarted(Description description) {
-        writer.append('.');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testFailure(Failure failure) {
-        writer.append('E');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void testIgnored(Description description) {
-        writer.append('I');
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
       * Internal methods
       */
-
     private PrintStream getWriter() {
         return writer;
     }
 
     protected void printHeader(long runTime) {
-        getWriter().println();
-        getWriter().println("Time: " + elapsedTimeAsString(runTime));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printFailures(Result result) {
-        List<Failure> failures = result.getFailures();
-        if (failures.size() == 0) {
-            return;
-        }
-        if (failures.size() == 1) {
-            getWriter().println("There was " + failures.size() + " failure:");
-        } else {
-            getWriter().println("There were " + failures.size() + " failures:");
-        }
-        int i = 1;
-        for (Failure each : failures) {
-            printFailure(each, "" + i++);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printFailure(Failure each, String prefix) {
-        getWriter().println(prefix + ") " + each.getTestHeader());
-        getWriter().print(each.getTrace());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void printFooter(Result result) {
-        if (result.wasSuccessful()) {
-            getWriter().println();
-            getWriter().print("OK");
-            getWriter().println(" (" + result.getRunCount() + " test" + (result.getRunCount() == 1 ? "" : "s") + ")");
-
-        } else {
-            getWriter().println();
-            getWriter().println("FAILURES!!!");
-            getWriter().println("Tests run: " + result.getRunCount() + ",  Failures: " + result.getFailureCount());
-        }
-        getWriter().println();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,6 +68,6 @@ public class TextListener extends RunListener {
      * BaseTestRunner. Fix it.
      */
     protected String elapsedTimeAsString(long runTime) {
-        return NumberFormat.getInstance().format((double) runTime / 1000);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -45,13 +45,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.general.Series;
 import org.jfree.data.general.SeriesChangeEvent;
@@ -67,40 +65,64 @@ import org.jfree.data.general.SeriesException;
  */
 public class TimePeriodValues extends Series implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -2210593619794989709L;
 
-    /** Default value for the domain description. */
+    /**
+     * Default value for the domain description.
+     */
     protected static final String DEFAULT_DOMAIN_DESCRIPTION = "Time";
 
-    /** Default value for the range description. */
+    /**
+     * Default value for the range description.
+     */
     protected static final String DEFAULT_RANGE_DESCRIPTION = "Value";
 
-    /** A description of the domain. */
+    /**
+     * A description of the domain.
+     */
     private String domain;
 
-    /** A description of the range. */
+    /**
+     * A description of the range.
+     */
     private String range;
 
-    /** The list of data pairs in the series. */
+    /**
+     * The list of data pairs in the series.
+     */
     private List<TimePeriodValue> data;
 
-    /** Index of the time period with the minimum start milliseconds. */
+    /**
+     * Index of the time period with the minimum start milliseconds.
+     */
     private int minStartIndex = -1;
 
-    /** Index of the time period with the maximum start milliseconds. */
+    /**
+     * Index of the time period with the maximum start milliseconds.
+     */
     private int maxStartIndex = -1;
 
-    /** Index of the time period with the minimum middle milliseconds. */
+    /**
+     * Index of the time period with the minimum middle milliseconds.
+     */
     private int minMiddleIndex = -1;
 
-    /** Index of the time period with the maximum middle milliseconds. */
+    /**
+     * Index of the time period with the maximum middle milliseconds.
+     */
     private int maxMiddleIndex = -1;
 
-    /** Index of the time period with the minimum end milliseconds. */
+    /**
+     * Index of the time period with the minimum end milliseconds.
+     */
     private int minEndIndex = -1;
 
-    /** Index of the time period with the maximum end milliseconds. */
+    /**
+     * Index of the time period with the maximum end milliseconds.
+     */
     private int maxEndIndex = -1;
 
     /**
@@ -139,7 +161,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @see #setDomainDescription(String)
      */
     public String getDomainDescription() {
-        return this.domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,9 +173,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @see #getDomainDescription()
      */
     public void setDomainDescription(String description) {
-        String old = this.domain;
-        this.domain = description;
-        firePropertyChange("Domain", old, description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,7 +185,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @see #setRangeDescription(String)
      */
     public String getRangeDescription() {
-        return this.range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,9 +197,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @see #getRangeDescription()
      */
     public void setRangeDescription(String description) {
-        String old = this.range;
-        this.range = description;
-        firePropertyChange("Range", old, description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +207,7 @@ public class TimePeriodValues extends Series implements Serializable {
      */
     @Override
     public int getItemCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +219,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @return One data item for the series.
      */
     public TimePeriodValue getDataItem(int index) {
-        return this.data.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +233,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @see #getDataItem(int)
      */
     public TimePeriod getTimePeriod(int index) {
-        return getDataItem(index).getPeriod();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,7 +247,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @see #getDataItem(int)
      */
     public Number getValue(int index) {
-        return getDataItem(index).getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,12 +257,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @param item  the item (<code>null</code> not permitted).
      */
     public void add(TimePeriodValue item) {
-        if (item == null) {
-            throw new IllegalArgumentException("Null item not allowed.");
-        }
-        this.data.add(item);
-        updateBounds(item.getPeriod(), this.data.size() - 1);
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,83 +267,61 @@ public class TimePeriodValues extends Series implements Serializable {
      * @param index  the index of the time period.
      */
     private void updateBounds(TimePeriod period, int index) {
-
         long start = period.getStart().getTime();
         long end = period.getEnd().getTime();
         long middle = start + ((end - start) / 2);
-
         if (this.minStartIndex >= 0) {
-            long minStart = getDataItem(this.minStartIndex).getPeriod()
-                .getStart().getTime();
+            long minStart = getDataItem(this.minStartIndex).getPeriod().getStart().getTime();
             if (start < minStart) {
                 this.minStartIndex = index;
             }
-        }
-        else {
+        } else {
             this.minStartIndex = index;
         }
-
         if (this.maxStartIndex >= 0) {
-            long maxStart = getDataItem(this.maxStartIndex).getPeriod()
-                .getStart().getTime();
+            long maxStart = getDataItem(this.maxStartIndex).getPeriod().getStart().getTime();
             if (start > maxStart) {
                 this.maxStartIndex = index;
             }
-        }
-        else {
+        } else {
             this.maxStartIndex = index;
         }
-
         if (this.minMiddleIndex >= 0) {
-            long s = getDataItem(this.minMiddleIndex).getPeriod().getStart()
-                .getTime();
-            long e = getDataItem(this.minMiddleIndex).getPeriod().getEnd()
-                .getTime();
+            long s = getDataItem(this.minMiddleIndex).getPeriod().getStart().getTime();
+            long e = getDataItem(this.minMiddleIndex).getPeriod().getEnd().getTime();
             long minMiddle = s + (e - s) / 2;
             if (middle < minMiddle) {
                 this.minMiddleIndex = index;
             }
-        }
-        else {
+        } else {
             this.minMiddleIndex = index;
         }
-
         if (this.maxMiddleIndex >= 0) {
-            long s = getDataItem(this.maxMiddleIndex).getPeriod().getStart()
-                .getTime();
-            long e = getDataItem(this.maxMiddleIndex).getPeriod().getEnd()
-                .getTime();
+            long s = getDataItem(this.maxMiddleIndex).getPeriod().getStart().getTime();
+            long e = getDataItem(this.maxMiddleIndex).getPeriod().getEnd().getTime();
             long maxMiddle = s + (e - s) / 2;
             if (middle > maxMiddle) {
                 this.maxMiddleIndex = index;
             }
-        }
-        else {
+        } else {
             this.maxMiddleIndex = index;
         }
-
         if (this.minEndIndex >= 0) {
-            long minEnd = getDataItem(this.minEndIndex).getPeriod().getEnd()
-                .getTime();
+            long minEnd = getDataItem(this.minEndIndex).getPeriod().getEnd().getTime();
             if (end < minEnd) {
                 this.minEndIndex = index;
             }
-        }
-        else {
+        } else {
             this.minEndIndex = index;
         }
-
         if (this.maxEndIndex >= 0) {
-            long maxEnd = getDataItem(this.maxEndIndex).getPeriod().getEnd()
-                .getTime();
+            long maxEnd = getDataItem(this.maxEndIndex).getPeriod().getEnd().getTime();
             if (end > maxEnd) {
                 this.maxEndIndex = index;
             }
-        }
-        else {
+        } else {
             this.maxEndIndex = index;
         }
-
     }
 
     /**
@@ -359,8 +350,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @see #add(TimePeriod, Number)
      */
     public void add(TimePeriod period, double value) {
-        TimePeriodValue item = new TimePeriodValue(period, value);
-        add(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -371,8 +361,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @param value  the value (<code>null</code> permitted).
      */
     public void add(TimePeriod period, Number value) {
-        TimePeriodValue item = new TimePeriodValue(period, value);
-        add(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,9 +372,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @param value  the new value (<code>null</code> not permitted).
      */
     public void update(int index, Number value) {
-        TimePeriodValue item = getDataItem(index);
-        item.setValue(value);
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,11 +383,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @param end  the index of the last period to delete.
      */
     public void delete(int start, int end) {
-        for (int i = 0; i <= (end - start); i++) {
-            this.data.remove(start);
-        }
-        recalculateBounds();
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -412,34 +395,7 @@ public class TimePeriodValues extends Series implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TimePeriodValues)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        TimePeriodValues that = (TimePeriodValues) obj;
-        if (!ObjectUtils.equal(this.getDomainDescription(),
-                that.getDomainDescription())) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.getRangeDescription(),
-                that.getRangeDescription())) {
-            return false;
-        }
-        int count = getItemCount();
-        if (count != that.getItemCount()) {
-            return false;
-        }
-        for (int i = 0; i < count; i++) {
-            if (!getDataItem(i).equals(that.getDataItem(i))) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,17 +405,7 @@ public class TimePeriodValues extends Series implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result;
-        result = (this.domain != null ? this.domain.hashCode() : 0);
-        result = 29 * result + (this.range != null ? this.range.hashCode() : 0);
-        result = 29 * result + this.data.hashCode();
-        result = 29 * result + this.minStartIndex;
-        result = 29 * result + this.maxStartIndex;
-        result = 29 * result + this.minMiddleIndex;
-        result = 29 * result + this.maxMiddleIndex;
-        result = 29 * result + this.minEndIndex;
-        result = 29 * result + this.maxEndIndex;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,8 +425,7 @@ public class TimePeriodValues extends Series implements Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        Object clone = createCopy(0, getItemCount() - 1);
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -494,26 +439,8 @@ public class TimePeriodValues extends Series implements Serializable {
      *
      * @throws CloneNotSupportedException if there is a cloning problem.
      */
-    public TimePeriodValues createCopy(int start, int end)
-        throws CloneNotSupportedException {
-
-        TimePeriodValues copy = (TimePeriodValues) super.clone();
-
-        copy.data = new ArrayList<TimePeriodValue>();
-        if (this.data.size() > 0) {
-            for (int index = start; index <= end; index++) {
-                TimePeriodValue item = this.data.get(index);
-                TimePeriodValue clone = (TimePeriodValue) item.clone();
-                try {
-                    copy.add(clone);
-                }
-                catch (SeriesException e) {
-                    throw new RuntimeException("Could not add cloned item", e);
-                }
-            }
-        }
-        return copy;
-
+    public TimePeriodValues createCopy(int start, int end) throws CloneNotSupportedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -522,7 +449,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @return The index.
      */
     public int getMinStartIndex() {
-        return this.minStartIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -531,7 +458,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @return The index.
      */
     public int getMaxStartIndex() {
-        return this.maxStartIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -541,7 +468,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @return The index.
      */
     public int getMinMiddleIndex() {
-        return this.minMiddleIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -551,7 +478,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @return The index.
      */
     public int getMaxMiddleIndex() {
-        return this.maxMiddleIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -560,7 +487,7 @@ public class TimePeriodValues extends Series implements Serializable {
      * @return The index.
      */
     public int getMinEndIndex() {
-        return this.minEndIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -569,7 +496,6 @@ public class TimePeriodValues extends Series implements Serializable {
      * @return The index.
      */
     public int getMaxEndIndex() {
-        return this.maxEndIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

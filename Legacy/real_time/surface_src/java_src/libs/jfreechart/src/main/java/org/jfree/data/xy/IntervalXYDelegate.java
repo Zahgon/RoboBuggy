@@ -50,11 +50,9 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PublicCloneable;
 import org.jfree.data.DomainInfo;
@@ -81,10 +79,11 @@ import org.jfree.data.general.DatasetUtilities;
  * calculation fails and falls back on the manually set interval width (which
  * is itself defaulted to 1.0).
  */
-public class IntervalXYDelegate implements DatasetChangeListener,
-        DomainInfo, Serializable, Cloneable, PublicCloneable {
+public class IntervalXYDelegate implements DatasetChangeListener, DomainInfo, Serializable, Cloneable, PublicCloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -685166711639592857L;
 
     /**
@@ -147,7 +146,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @return A boolean.
      */
     public boolean isAutoWidth() {
-        return this.autoWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,10 +161,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @param b  a boolean.
      */
     public void setAutoWidth(boolean b) {
-        this.autoWidth = b;
-        if (b) {
-            this.autoIntervalWidth = recalculateInterval();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +170,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @return The interval position factor.
      */
     public double getIntervalPositionFactor() {
-        return this.intervalPositionFactor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,11 +190,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      *           <code>0.0</code> to <code>1.0</code> inclusive).
      */
     public void setIntervalPositionFactor(double d) {
-        if (d < 0.0 || 1.0 < d) {
-            throw new IllegalArgumentException(
-                    "Argument 'd' outside valid range.");
-        }
-        this.intervalPositionFactor = d;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,7 +199,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @return The fixed interval width.
      */
     public double getFixedIntervalWidth() {
-        return this.fixedIntervalWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,11 +214,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @param w  the width (negative values not permitted).
      */
     public void setFixedIntervalWidth(double w) {
-        if (w < 0.0) {
-            throw new IllegalArgumentException("Negative 'w' argument.");
-        }
-        this.fixedIntervalWidth = w;
-        this.autoWidth = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,15 +225,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @return The interval width to use.
      */
     public double getIntervalWidth() {
-        if (isAutoWidth() && !Double.isInfinite(this.autoIntervalWidth)) {
-            // everything is fine: autoWidth is on, and an autoIntervalWidth
-            // was set.
-            return this.autoIntervalWidth;
-        }
-        else {
-            // either autoWidth is off or autoIntervalWidth was not set.
-            return this.fixedIntervalWidth;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,13 +239,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @see #getStartXValue(int, int)
      */
     public Number getStartX(int series, int item) {
-        Number startX = null;
-        Number x = this.dataset.getX(series, item);
-        if (x != null) {
-            startX = x.doubleValue()
-                    - (getIntervalPositionFactor() * getIntervalWidth());
-        }
-        return startX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,8 +253,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @see #getStartX(int, int)
      */
     public double getStartXValue(int series, int item) {
-        return this.dataset.getXValue(series, item)
-                - getIntervalPositionFactor() * getIntervalWidth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,13 +267,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @see #getEndXValue(int, int)
      */
     public Number getEndX(int series, int item) {
-        Number endX = null;
-        Number x = this.dataset.getX(series, item);
-        if (x != null) {
-            endX = x.doubleValue()
-                    + ((1.0 - getIntervalPositionFactor()) * getIntervalWidth());
-        }
-        return endX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,8 +281,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      * @see #getEndX(int, int)
      */
     public double getEndXValue(int series, int item) {
-        return this.dataset.getXValue(series, item)
-                + (1.0 - getIntervalPositionFactor()) * getIntervalWidth();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,12 +294,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      */
     @Override
     public double getDomainLowerBound(boolean includeInterval) {
-        double result = Double.NaN;
-        Range r = getDomainBounds(includeInterval);
-        if (r != null) {
-            result = r.getLowerBound();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -346,12 +307,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      */
     @Override
     public double getDomainUpperBound(boolean includeInterval) {
-        double result = Double.NaN;
-        Range r = getDomainBounds(includeInterval);
-        if (r != null) {
-            result = r.getUpperBound();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -365,16 +321,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      */
     @Override
     public Range getDomainBounds(boolean includeInterval) {
-        // first get the range without the interval, then expand it for the
-        // interval width
-        Range range = DatasetUtilities.findDomainBounds(this.dataset, false);
-        if (includeInterval && range != null) {
-            double lowerAdj = getIntervalWidth() * getIntervalPositionFactor();
-            double upperAdj = getIntervalWidth() - lowerAdj;
-            range = new Range(range.getLowerBound() - lowerAdj,
-                range.getUpperBound() + upperAdj);
-        }
-        return range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,14 +332,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      */
     @Override
     public void datasetChanged(DatasetChangeEvent e) {
-        // TODO: by coding the event with some information about what changed
-        // in the dataset, we could make the recalculation of the interval
-        // more efficient in some cases (for instance, if the change is
-        // just an update to a y-value, then the x-interval doesn't need
-        // updating)...
-        if (this.autoWidth) {
-            this.autoIntervalWidth = recalculateInterval();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -443,23 +383,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof IntervalXYDelegate)) {
-            return false;
-        }
-        IntervalXYDelegate that = (IntervalXYDelegate) obj;
-        if (this.autoWidth != that.autoWidth) {
-            return false;
-        }
-        if (this.intervalPositionFactor != that.intervalPositionFactor) {
-            return false;
-        }
-        if (this.fixedIntervalWidth != that.fixedIntervalWidth) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,7 +393,7 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,11 +403,6 @@ public class IntervalXYDelegate implements DatasetChangeListener,
      */
     @Override
     public int hashCode() {
-        int hash = 5;
-        hash = HashUtils.hashCode(hash, this.autoWidth);
-        hash = HashUtils.hashCode(hash, this.intervalPositionFactor);
-        hash = HashUtils.hashCode(hash, this.fixedIntervalWidth);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

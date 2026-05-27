@@ -66,7 +66,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import java.awt.Graphics2D;
@@ -75,7 +74,6 @@ import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
-
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -97,13 +95,16 @@ import org.jfree.data.general.DatasetUtilities;
  * <img src="../../../../../images/StackedAreaRendererSample.png"
  * alt="StackedAreaRendererSample.png">
  */
-public class StackedAreaRenderer extends AreaRenderer
-        implements Cloneable, PublicCloneable, Serializable {
+public class StackedAreaRenderer extends AreaRenderer implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -3595635038460823663L;
 
-    /** A flag that controls whether the areas display values or percentages. */
+    /**
+     * A flag that controls whether the areas display values or percentages.
+     */
     private boolean renderAsPercentages;
 
     /**
@@ -134,7 +135,7 @@ public class StackedAreaRenderer extends AreaRenderer
      * @since 1.0.3
      */
     public boolean getRenderAsPercentages() {
-        return this.renderAsPercentages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,8 +148,7 @@ public class StackedAreaRenderer extends AreaRenderer
      * @since 1.0.3
      */
     public void setRenderAsPercentages(boolean asPercentages) {
-        this.renderAsPercentages = asPercentages;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +160,7 @@ public class StackedAreaRenderer extends AreaRenderer
      */
     @Override
     public int getPassCount() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,15 +173,7 @@ public class StackedAreaRenderer extends AreaRenderer
      */
     @Override
     public Range findRangeBounds(CategoryDataset dataset) {
-        if (dataset == null) {
-            return null;
-        }
-        if (this.renderAsPercentages) {
-            return new Range(0.0, 1.0);
-        }
-        else {
-            return DatasetUtilities.findStackedRangeBounds(dataset);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,210 +191,8 @@ public class StackedAreaRenderer extends AreaRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2,
-                         CategoryItemRendererState state,
-                         Rectangle2D dataArea,
-                         CategoryPlot plot,
-                         CategoryAxis domainAxis,
-                         ValueAxis rangeAxis,
-                         CategoryDataset dataset,
-                         int row,
-                         int column,
-                         int pass) {
-
-        if (!isSeriesVisible(row)) {
-            return;
-        }
-
-        // setup for collecting optional entity info...
-        Shape entityArea = null;
-        EntityCollection entities = state.getEntityCollection();
-
-        double y1 = 0.0;
-        Number n = dataset.getValue(row, column);
-        if (n != null) {
-            y1 = n.doubleValue();
-            if (this.renderAsPercentages) {
-                double total = DataUtilities.calculateColumnTotal(dataset,
-                        column, state.getVisibleSeriesArray());
-                y1 = y1 / total;
-            }
-        }
-        double[] stack1 = getStackValues(dataset, row, column,
-                state.getVisibleSeriesArray());
-
-
-        // leave the y values (y1, y0) untranslated as it is going to be be
-        // stacked up later by previous series values, after this it will be
-        // translated.
-        double xx1 = domainAxis.getCategoryMiddle(column, getColumnCount(),
-                dataArea, plot.getDomainAxisEdge());
-
-
-        // get the previous point and the next point so we can calculate a
-        // "hot spot" for the area (used by the chart entity)...
-        double y0 = 0.0;
-        n = dataset.getValue(row, Math.max(column - 1, 0));
-        if (n != null) {
-            y0 = n.doubleValue();
-            if (this.renderAsPercentages) {
-                double total = DataUtilities.calculateColumnTotal(dataset,
-                        Math.max(column - 1, 0), state.getVisibleSeriesArray());
-                y0 = y0 / total;
-            }
-        }
-        double[] stack0 = getStackValues(dataset, row, Math.max(column - 1, 0),
-                state.getVisibleSeriesArray());
-
-        // FIXME: calculate xx0
-        double xx0 = domainAxis.getCategoryStart(column, getColumnCount(),
-                dataArea, plot.getDomainAxisEdge());
-
-        int itemCount = dataset.getColumnCount();
-        double y2 = 0.0;
-        n = dataset.getValue(row, Math.min(column + 1, itemCount - 1));
-        if (n != null) {
-            y2 = n.doubleValue();
-            if (this.renderAsPercentages) {
-                double total = DataUtilities.calculateColumnTotal(dataset,
-                        Math.min(column + 1, itemCount - 1),
-                        state.getVisibleSeriesArray());
-                y2 = y2 / total;
-            }
-        }
-        double[] stack2 = getStackValues(dataset, row, Math.min(column + 1,
-                itemCount - 1), state.getVisibleSeriesArray());
-
-        double xx2 = domainAxis.getCategoryEnd(column, getColumnCount(),
-                dataArea, plot.getDomainAxisEdge());
-
-        // FIXME: calculate xxLeft and xxRight
-        double xxLeft = xx0;
-        double xxRight = xx2;
-
-        double[] stackLeft = averageStackValues(stack0, stack1);
-        double[] stackRight = averageStackValues(stack1, stack2);
-        double[] adjStackLeft = adjustedStackValues(stack0, stack1);
-        double[] adjStackRight = adjustedStackValues(stack1, stack2);
-
-        float transY1;
-
-        RectangleEdge edge1 = plot.getRangeAxisEdge();
-
-        GeneralPath left = new GeneralPath();
-        GeneralPath right = new GeneralPath();
-        if (y1 >= 0.0) {  // handle positive value
-            transY1 = (float) rangeAxis.valueToJava2D(y1 + stack1[1], dataArea,
-                    edge1);
-            float transStack1 = (float) rangeAxis.valueToJava2D(stack1[1],
-                    dataArea, edge1);
-            float transStackLeft = (float) rangeAxis.valueToJava2D(
-                    adjStackLeft[1], dataArea, edge1);
-
-            // LEFT POLYGON
-            if (y0 >= 0.0) {
-                double yleft = (y0 + y1) / 2.0 + stackLeft[1];
-                float transYLeft
-                    = (float) rangeAxis.valueToJava2D(yleft, dataArea, edge1);
-                left.moveTo((float) xx1, transY1);
-                left.lineTo((float) xx1, transStack1);
-                left.lineTo((float) xxLeft, transStackLeft);
-                left.lineTo((float) xxLeft, transYLeft);
-                left.closePath();
-            }
-            else {
-                left.moveTo((float) xx1, transStack1);
-                left.lineTo((float) xx1, transY1);
-                left.lineTo((float) xxLeft, transStackLeft);
-                left.closePath();
-            }
-
-            float transStackRight = (float) rangeAxis.valueToJava2D(
-                    adjStackRight[1], dataArea, edge1);
-            // RIGHT POLYGON
-            if (y2 >= 0.0) {
-                double yright = (y1 + y2) / 2.0 + stackRight[1];
-                float transYRight
-                    = (float) rangeAxis.valueToJava2D(yright, dataArea, edge1);
-                right.moveTo((float) xx1, transStack1);
-                right.lineTo((float) xx1, transY1);
-                right.lineTo((float) xxRight, transYRight);
-                right.lineTo((float) xxRight, transStackRight);
-                right.closePath();
-            }
-            else {
-                right.moveTo((float) xx1, transStack1);
-                right.lineTo((float) xx1, transY1);
-                right.lineTo((float) xxRight, transStackRight);
-                right.closePath();
-            }
-        }
-        else {  // handle negative value
-            transY1 = (float) rangeAxis.valueToJava2D(y1 + stack1[0], dataArea,
-                    edge1);
-            float transStack1 = (float) rangeAxis.valueToJava2D(stack1[0],
-                    dataArea, edge1);
-            float transStackLeft = (float) rangeAxis.valueToJava2D(
-                    adjStackLeft[0], dataArea, edge1);
-
-            // LEFT POLYGON
-            if (y0 >= 0.0) {
-                left.moveTo((float) xx1, transStack1);
-                left.lineTo((float) xx1, transY1);
-                left.lineTo((float) xxLeft, transStackLeft);
-                left.clone();
-            }
-            else {
-                double yleft = (y0 + y1) / 2.0 + stackLeft[0];
-                float transYLeft = (float) rangeAxis.valueToJava2D(yleft,
-                        dataArea, edge1);
-                left.moveTo((float) xx1, transY1);
-                left.lineTo((float) xx1, transStack1);
-                left.lineTo((float) xxLeft, transStackLeft);
-                left.lineTo((float) xxLeft, transYLeft);
-                left.closePath();
-            }
-            float transStackRight = (float) rangeAxis.valueToJava2D(
-                    adjStackRight[0], dataArea, edge1);
-
-            // RIGHT POLYGON
-            if (y2 >= 0.0) {
-                right.moveTo((float) xx1, transStack1);
-                right.lineTo((float) xx1, transY1);
-                right.lineTo((float) xxRight, transStackRight);
-                right.closePath();
-            }
-            else {
-                double yright = (y1 + y2) / 2.0 + stackRight[0];
-                float transYRight = (float) rangeAxis.valueToJava2D(yright,
-                        dataArea, edge1);
-                right.moveTo((float) xx1, transStack1);
-                right.lineTo((float) xx1, transY1);
-                right.lineTo((float) xxRight, transYRight);
-                right.lineTo((float) xxRight, transStackRight);
-                right.closePath();
-            }
-        }
-
-        if (pass == 0) {
-            Paint itemPaint = getItemPaint(row, column);
-            g2.setPaint(itemPaint);
-            g2.fill(left);
-            g2.fill(right);
-
-            // add an entity for the item...
-            if (entities != null) {
-                GeneralPath gp = new GeneralPath(left);
-                gp.append(right, false);
-                entityArea = gp;
-                addItemEntity(entities, dataset, row, column, entityArea);
-            }
-        }
-        else if (pass == 1) {
-            drawItemLabel(g2, plot.getOrientation(), dataset, row, column,
-                    xx1, transY1, y1 < 0.0);
-        }
-
+    public void drawItem(Graphics2D g2, CategoryItemRendererState state, Rectangle2D dataArea, CategoryPlot plot, CategoryAxis domainAxis, ValueAxis rangeAxis, CategoryDataset dataset, int row, int column, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,35 +209,8 @@ public class StackedAreaRenderer extends AreaRenderer
      *     for all series values up to but excluding <code>series</code>
      *     for <code>index</code>.
      */
-    protected double[] getStackValues(CategoryDataset dataset,
-            int series, int index, int[] validRows) {
-        double[] result = new double[2];
-        double total = 0.0;
-        if (this.renderAsPercentages) {
-            total = DataUtilities.calculateColumnTotal(dataset, index,
-                    validRows);
-        }
-        for (int i = 0; i < series; i++) {
-            if (isSeriesVisible(i)) {
-                double v = 0.0;
-                Number n = dataset.getValue(i, index);
-                if (n != null) {
-                    v = n.doubleValue();
-                    if (this.renderAsPercentages) {
-                        v = v / total;
-                    }
-                }
-                if (!Double.isNaN(v)) {
-                    if (v >= 0.0) {
-                        result[1] += v;
-                    }
-                    else {
-                        result[0] += v;
-                    }
-                }
-            }
-        }
-        return result;
+    protected double[] getStackValues(CategoryDataset dataset, int series, int index, int[] validRows) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,14 +243,12 @@ public class StackedAreaRenderer extends AreaRenderer
         double[] result = new double[2];
         if (stack1[0] == 0.0 || stack2[0] == 0.0) {
             result[0] = 0.0;
-        }
-        else {
+        } else {
             result[0] = (stack1[0] + stack2[0]) / 2.0;
         }
         if (stack1[1] == 0.0 || stack2[1] == 0.0) {
             result[1] = 0.0;
-        }
-        else {
+        } else {
             result[1] = (stack1[1] + stack2[1]) / 2.0;
         }
         return result;
@@ -502,17 +263,6 @@ public class StackedAreaRenderer extends AreaRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StackedAreaRenderer)) {
-            return false;
-        }
-        StackedAreaRenderer that = (StackedAreaRenderer) obj;
-        if (this.renderAsPercentages != that.renderAsPercentages) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

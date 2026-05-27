@@ -62,12 +62,10 @@
  * 04-Feb-2009 : Fix for new constructor with Locale - bug 2564636 (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import org.jfree.chart.date.MonthConstants;
 import org.jfree.chart.date.SerialDate;
-
 import java.io.Serializable;
 import java.util.Calendar;
 import java.util.Date;
@@ -80,19 +78,29 @@ import java.util.TimeZone;
  */
 public class Month extends RegularTimePeriod implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -5090216912548722570L;
 
-    /** The month (1-12). */
+    /**
+     * The month (1-12).
+     */
     private int month;
 
-    /** The year in which the month falls. */
+    /**
+     * The year in which the month falls.
+     */
     private int year;
 
-    /** The first millisecond. */
+    /**
+     * The first millisecond.
+     */
     private long firstMillisecond;
 
-    /** The last millisecond. */
+    /**
+     * The last millisecond.
+     */
     private long lastMillisecond;
 
     /**
@@ -168,7 +176,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      * @return The year in which the month falls (as a Year object).
      */
     public Year getYear() {
-        return new Year(this.year);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,7 +185,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      * @return The year in which the month falls (as an int).
      */
     public int getYearValue() {
-        return this.year;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +194,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      * @return The month.
      */
     public int getMonth() {
-        return this.month;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +209,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond() {
-        return this.firstMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,7 +224,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond() {
-        return this.lastMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,8 +237,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public void peg(Calendar calendar) {
-        this.firstMillisecond = getFirstMillisecond(calendar);
-        this.lastMillisecond = getLastMillisecond(calendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,19 +250,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod previous() {
-        Month result;
-        if (this.month != MonthConstants.JANUARY) {
-            result = new Month(this.month - 1, this.year);
-        }
-        else {
-            if (this.year > 1900) {
-                result = new Month(MonthConstants.DECEMBER, this.year - 1);
-            }
-            else {
-                result = null;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,19 +263,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod next() {
-        Month result;
-        if (this.month != MonthConstants.DECEMBER) {
-            result = new Month(this.month + 1, this.year);
-        }
-        else {
-            if (this.year < 9999) {
-                result = new Month(MonthConstants.JANUARY, this.year + 1);
-            }
-            else {
-                result = null;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +273,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getSerialIndex() {
-        return this.year * 12L + this.month;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,7 +285,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public String toString() {
-        return SerialDate.monthCodeToString(this.month) + " " + this.year;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,20 +300,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Month)) {
-            return false;
-        }
-        Month that = (Month) obj;
-        if (this.month != that.month) {
-            return false;
-        }
-        if (this.year != that.year) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,10 +314,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 17;
-        result = 37 * result + this.month;
-        result = 37 * result + this.year;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,28 +328,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int compareTo(TimePeriod o1) {
-
-        int result;
-
-        // CASE 1 : Comparing to another Month object
-        // --------------------------------------------
-        if (o1 instanceof Month) {
-            Month m = (Month) o1;
-            result = this.year - m.getYearValue();
-            if (result == 0) {
-                result = this.month - m.getMonth();
-            }
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,9 +343,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        calendar.set(this.year, this.month - 1, 1, 0, 0, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,10 +358,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        int eom = SerialDate.lastDayOfMonth(this.month, this.year);
-        calendar.set(this.year, this.month - 1, eom, 23, 59, 59);
-        calendar.set(Calendar.MILLISECOND, 999);
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,58 +372,7 @@ public class Month extends RegularTimePeriod implements Serializable {
      *         otherwise.
      */
     public static Month parseMonth(String s) {
-        Month result = null;
-        if (s == null) {
-            return result;
-        }
-        // trim whitespace from either end of the string
-        s = s.trim();
-        int i = Month.findSeparator(s);
-        String s1, s2;
-        boolean yearIsFirst;
-        // if there is no separator, we assume the first four characters
-        // are YYYY
-        if (i == -1) {
-            yearIsFirst = true;
-            s1 = s.substring(0, 5);
-            s2 = s.substring(5);
-        }
-        else {
-            s1 = s.substring(0, i).trim();
-            s2 = s.substring(i + 1, s.length()).trim();
-            // now it is trickier to determine if the month or year is first
-            Year y1 = Month.evaluateAsYear(s1);
-            if (y1 == null) {
-                yearIsFirst = false;
-            }
-            else {
-                Year y2 = Month.evaluateAsYear(s2);
-                if (y2 == null) {
-                    yearIsFirst = true;
-                }
-                else {
-                    yearIsFirst = (s1.length() > s2.length());
-                }
-            }
-        }
-        Year year;
-        int month;
-        if (yearIsFirst) {
-            year = Month.evaluateAsYear(s1);
-            month = SerialDate.stringToMonthCode(s2);
-        }
-        else {
-            year = Month.evaluateAsYear(s2);
-            month = SerialDate.stringToMonthCode(s1);
-        }
-        if (month == -1) {
-            throw new TimePeriodFormatException("Can't evaluate the month.");
-        }
-        if (year == null) {
-            throw new TimePeriodFormatException("Can't evaluate the year.");
-        }
-        result = new Month(month, year);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -521,11 +411,9 @@ public class Month extends RegularTimePeriod implements Serializable {
         Year result = null;
         try {
             result = Year.parseYear(s);
-        }
-        catch (TimePeriodFormatException e) {
+        } catch (TimePeriodFormatException e) {
             // suppress
         }
         return result;
     }
-
 }

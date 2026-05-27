@@ -37,7 +37,6 @@
  * 08-Feb-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 /**
@@ -45,16 +44,22 @@ package org.jfree.chart.block;
  */
 public enum LengthConstraintType {
 
-    /** NONE. */
+    /**
+     * NONE.
+     */
     NONE("LengthConstraintType.NONE"),
-
-    /** Range. */
+    /**
+     * Range.
+     */
     RANGE("RectangleConstraintType.RANGE"),
-
-    /** FIXED. */
+    /**
+     * FIXED.
+     */
     FIXED("LengthConstraintType.FIXED");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -73,7 +78,6 @@ public enum LengthConstraintType {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

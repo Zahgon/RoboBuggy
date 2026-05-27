@@ -39,7 +39,6 @@
  * 07-Jan-2004 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.text;
 
 import java.awt.FontMetrics;
@@ -51,7 +50,9 @@ import java.awt.geom.Rectangle2D;
  */
 public class G2TextMeasurer implements TextMeasurer {
 
-    /** The graphics device. */
+    /**
+     * The graphics device.
+     */
     private Graphics2D g2;
 
     /**
@@ -74,12 +75,6 @@ public class G2TextMeasurer implements TextMeasurer {
      */
     @Override
     public float getStringWidth(String text, int start, int end) {
-        FontMetrics fm = this.g2.getFontMetrics();
-        Rectangle2D bounds = TextUtilities.getTextBounds(
-                text.substring(start, end), this.g2, fm);
-        float result = (float) bounds.getWidth();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
-

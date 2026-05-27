@@ -43,7 +43,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.axis;
 
 import java.awt.BasicStroke;
@@ -61,7 +60,6 @@ import java.text.DateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
-
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.chart.util.SerialUtils;
@@ -73,48 +71,74 @@ import org.jfree.data.time.RegularTimePeriod;
  */
 public class PeriodAxisLabelInfo implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 5710451740920277357L;
 
-    /** The default insets. */
-    public static final RectangleInsets DEFAULT_INSETS
-            = new RectangleInsets(2, 2, 2, 2);
+    /**
+     * The default insets.
+     */
+    public static final RectangleInsets DEFAULT_INSETS = new RectangleInsets(2, 2, 2, 2);
 
-    /** The default font. */
-    public static final Font DEFAULT_FONT
-            = new Font("SansSerif", Font.PLAIN, 10);
+    /**
+     * The default font.
+     */
+    public static final Font DEFAULT_FONT = new Font("SansSerif", Font.PLAIN, 10);
 
-    /** The default label paint. */
+    /**
+     * The default label paint.
+     */
     public static final Paint DEFAULT_LABEL_PAINT = Color.BLACK;
 
-    /** The default divider stroke. */
+    /**
+     * The default divider stroke.
+     */
     public static final Stroke DEFAULT_DIVIDER_STROKE = new BasicStroke(0.5f);
 
-    /** The default divider paint. */
+    /**
+     * The default divider paint.
+     */
     public static final Paint DEFAULT_DIVIDER_PAINT = Color.GRAY;
 
-    /** The subclass of {@link RegularTimePeriod} to use for this band. */
+    /**
+     * The subclass of {@link RegularTimePeriod} to use for this band.
+     */
     private Class<? extends RegularTimePeriod> periodClass;
 
-    /** Controls the gaps around the band. */
+    /**
+     * Controls the gaps around the band.
+     */
     private RectangleInsets padding;
 
-    /** The date formatter. */
+    /**
+     * The date formatter.
+     */
     private DateFormat dateFormat;
 
-    /** The label font. */
+    /**
+     * The label font.
+     */
     private Font labelFont;
 
-    /** The label paint. */
+    /**
+     * The label paint.
+     */
     private transient Paint labelPaint;
 
-    /** A flag that controls whether or not dividers are visible. */
+    /**
+     * A flag that controls whether or not dividers are visible.
+     */
     private boolean drawDividers;
 
-    /** The stroke used to draw the dividers. */
+    /**
+     * The stroke used to draw the dividers.
+     */
     private transient Stroke dividerStroke;
 
-    /** The paint used to draw the dividers. */
+    /**
+     * The paint used to draw the dividers.
+     */
     private transient Paint dividerPaint;
 
     /**
@@ -124,11 +148,8 @@ public class PeriodAxisLabelInfo implements Serializable {
      *                     (<code>null</code> not permitted).
      * @param dateFormat  the date format (<code>null</code> not permitted).
      */
-    public PeriodAxisLabelInfo(Class<? extends RegularTimePeriod> periodClass, 
-            DateFormat dateFormat) {
-        this(periodClass, dateFormat, DEFAULT_INSETS, DEFAULT_FONT,
-            DEFAULT_LABEL_PAINT, true, DEFAULT_DIVIDER_STROKE,
-            DEFAULT_DIVIDER_PAINT);
+    public PeriodAxisLabelInfo(Class<? extends RegularTimePeriod> periodClass, DateFormat dateFormat) {
+        this(periodClass, dateFormat, DEFAULT_INSETS, DEFAULT_FONT, DEFAULT_LABEL_PAINT, true, DEFAULT_DIVIDER_STROKE, DEFAULT_DIVIDER_PAINT);
     }
 
     /**
@@ -147,11 +168,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @param dividerPaint  the paint used to draw the dividers
      *                      (<code>null</code> not permitted).
      */
-    public PeriodAxisLabelInfo(Class<? extends RegularTimePeriod> periodClass, 
-            DateFormat dateFormat, RectangleInsets padding, Font labelFont, 
-            Paint labelPaint, boolean drawDividers, Stroke dividerStroke,
-            Paint dividerPaint) {
- 
+    public PeriodAxisLabelInfo(Class<? extends RegularTimePeriod> periodClass, DateFormat dateFormat, RectangleInsets padding, Font labelFont, Paint labelPaint, boolean drawDividers, Stroke dividerStroke, Paint dividerPaint) {
         ParamChecks.nullNotPermitted(periodClass, "periodClass");
         ParamChecks.nullNotPermitted(dateFormat, "dateFormat");
         ParamChecks.nullNotPermitted(padding, "padding");
@@ -176,7 +193,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return The class.
      */
     public Class getPeriodClass() {
-        return this.periodClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,7 +202,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return A copy of the date formatter (never <code>null</code>).
      */
     public DateFormat getDateFormat() {
-        return (DateFormat) this.dateFormat.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +211,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return The padding.
      */
     public RectangleInsets getPadding() {
-        return this.padding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +220,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return The label font (never <code>null</code>).
      */
     public Font getLabelFont() {
-        return this.labelFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,7 +229,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return The label paint.
      */
     public Paint getLabelPaint() {
-        return this.labelPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,7 +238,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return A flag.
      */
     public boolean getDrawDividers() {
-        return this.drawDividers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +247,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return The stroke.
      */
     public Stroke getDividerStroke() {
-        return this.dividerStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,7 +256,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @return The paint.
      */
     public Paint getDividerPaint() {
-        return this.dividerPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,28 +271,8 @@ public class PeriodAxisLabelInfo implements Serializable {
      *
      * @since 1.0.13.
      */
-    public RegularTimePeriod createInstance(Date millisecond, TimeZone zone,
-            Locale locale) {
-        RegularTimePeriod result = null;
-        try {
-            Constructor<? extends RegularTimePeriod> c = this.periodClass.getDeclaredConstructor(
-                    new Class[] {Date.class, TimeZone.class, Locale.class});
-            result = c.newInstance(millisecond, zone, locale);
-        }
-        catch (InvocationTargetException e) {
-            //ignore
-        }
-        catch (IllegalAccessException e) {
-            //ignore
-        }
-        catch (NoSuchMethodException e) {
-            //ignore
-        }
-        catch (InstantiationException e) {
-            //ignore
-        }
-
-        return result;
+    public RegularTimePeriod createInstance(Date millisecond, TimeZone zone, Locale locale) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,38 +284,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof PeriodAxisLabelInfo) {
-            PeriodAxisLabelInfo info = (PeriodAxisLabelInfo) obj;
-            if (!info.periodClass.equals(this.periodClass)) {
-                return false;
-            }
-            if (!info.dateFormat.equals(this.dateFormat)) {
-                return false;
-            }
-            if (!info.padding.equals(this.padding)) {
-                return false;
-            }
-            if (!info.labelFont.equals(this.labelFont)) {
-                return false;
-            }
-            if (!info.labelPaint.equals(this.labelPaint)) {
-                return false;
-            }
-            if (info.drawDividers != this.drawDividers) {
-                return false;
-            }
-            if (!info.dividerStroke.equals(this.dividerStroke)) {
-                return false;
-            }
-            if (!info.dividerPaint.equals(this.dividerPaint)) {
-                return false;
-            }
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,10 +294,7 @@ public class PeriodAxisLabelInfo implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 41;
-        result += 37 * this.periodClass.hashCode();
-        result += 37 * this.dateFormat.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,12 +319,10 @@ public class PeriodAxisLabelInfo implements Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.labelPaint = SerialUtils.readPaint(stream);
         this.dividerStroke = SerialUtils.readStroke(stream);
         this.dividerPaint = SerialUtils.readPaint(stream);
     }
-
 }

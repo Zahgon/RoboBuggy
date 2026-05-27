@@ -1,15 +1,18 @@
 package com.roboclub.robobuggy.nodes.localizers;
 
-
 /**
  * Private class used for representing a geospatial point in UTM coordinates
  *
  * @author Ian Hartwig
  */
 public class UTMTuple {
+
     private int zone;
+
     private char letter;
+
     private double easting;
+
     private double northing;
 
     /**
@@ -31,55 +34,55 @@ public class UTMTuple {
      * @return the zone
      */
     public int getZone() {
-        return zone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param zone the zone to set
      */
     public void setZone(int zone) {
-        this.zone = zone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the letter
      */
     public char getLetter() {
-        return letter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param letter the letter to set
      */
     public void setLetter(char letter) {
-        this.letter = letter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the easting
      */
     public double getEasting() {
-        return easting;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param easting the easting to set
      */
     public void setEasting(double easting) {
-        this.easting = easting;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the northing
      */
     public double getNorthing() {
-        return northing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param northing the northing to set
      */
     public void setNorthing(double northing) {
-        this.northing = northing;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

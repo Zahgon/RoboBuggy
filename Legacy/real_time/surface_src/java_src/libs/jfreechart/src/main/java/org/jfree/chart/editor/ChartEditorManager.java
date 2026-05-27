@@ -37,7 +37,6 @@
  * 24-Nov-2005 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.editor;
 
 import org.jfree.chart.JFreeChart;
@@ -50,7 +49,9 @@ import org.jfree.chart.JFreeChart;
  */
 public class ChartEditorManager {
 
-    /** This factory creates new {@link ChartEditor} instances as required. */
+    /**
+     * This factory creates new {@link ChartEditor} instances as required.
+     */
     static ChartEditorFactory factory = new DefaultChartEditorFactory();
 
     /**
@@ -66,7 +67,7 @@ public class ChartEditorManager {
      * @return The current factory (never <code>null</code>).
      */
     public static ChartEditorFactory getChartEditorFactory() {
-        return factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,10 +76,7 @@ public class ChartEditorManager {
      * @param f  the new factory (<code>null</code> not permitted).
      */
     public static void setChartEditorFactory(ChartEditorFactory f) {
-        if (f == null) {
-            throw new IllegalArgumentException("Null 'f' argument.");
-        }
-        factory = f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,6 +87,6 @@ public class ChartEditorManager {
      * @return The chart editor.
      */
     public static ChartEditor getChartEditor(JFreeChart chart) {
-        return factory.createEditor(chart);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

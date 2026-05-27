@@ -38,14 +38,12 @@
  * 17-Oct-2002 : Fixed errors reported by Checkstyle (DG);
  *
  */
-
 package org.jfree.data.resources;
 
 import java.util.ListResourceBundle;
 
 /**
  * A resource bundle that stores all the items that might need localisation.
- *
  */
 public class DataPackageResources extends ListResourceBundle {
 
@@ -55,15 +53,11 @@ public class DataPackageResources extends ListResourceBundle {
      * @return The localised resources.
      */
     public Object[][] getContents() {
-        return CONTENTS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The resources to be localised. */
-    private static final Object[][] CONTENTS = {
-
-        {"series.default-prefix",     "Series"},
-        {"categories.default-prefix", "Category"},
-
-    };
-
+    /**
+     * The resources to be localised.
+     */
+    private static final Object[][] CONTENTS = { { "series.default-prefix", "Series" }, { "categories.default-prefix", "Category" } };
 }

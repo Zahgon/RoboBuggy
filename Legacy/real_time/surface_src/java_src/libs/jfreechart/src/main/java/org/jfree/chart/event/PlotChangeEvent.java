@@ -40,7 +40,6 @@
  * 17-Jan-2003 : Moved plot classes to a separate package (DG);
  *
  */
-
 package org.jfree.chart.event;
 
 import org.jfree.chart.plot.Plot;
@@ -52,7 +51,9 @@ import org.jfree.chart.plot.Plot;
  */
 public class PlotChangeEvent extends ChartChangeEvent {
 
-    /** The plot that generated the event. */
+    /**
+     * The plot that generated the event.
+     */
     private Plot plot;
 
     /**
@@ -71,7 +72,6 @@ public class PlotChangeEvent extends ChartChangeEvent {
      * @return The plot that generated the event.
      */
     public Plot getPlot() {
-        return this.plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

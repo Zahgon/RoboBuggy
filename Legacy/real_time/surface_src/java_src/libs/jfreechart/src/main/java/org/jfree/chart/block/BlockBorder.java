@@ -43,7 +43,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.block;
 
 import java.awt.Color;
@@ -54,7 +53,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.ui.RectangleInsets;
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.SerialUtils;
@@ -64,17 +62,24 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class BlockBorder implements BlockFrame, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 4961579220410228283L;
 
-    /** An empty border. */
-    public static final BlockBorder NONE = new BlockBorder(
-            RectangleInsets.ZERO_INSETS, Color.WHITE);
+    /**
+     * An empty border.
+     */
+    public static final BlockBorder NONE = new BlockBorder(RectangleInsets.ZERO_INSETS, Color.WHITE);
 
-    /** The space reserved for the border. */
+    /**
+     * The space reserved for the border.
+     */
     private RectangleInsets insets;
 
-    /** The border color. */
+    /**
+     * The border color.
+     */
     private transient Paint paint;
 
     /**
@@ -114,8 +119,7 @@ public class BlockBorder implements BlockFrame, Serializable {
      * @param right  the width of the right border.
      * @param paint  the border paint (<code>null</code> not permitted).
      */
-    public BlockBorder(double top, double left, double bottom, double right,
-                       Paint paint) {
+    public BlockBorder(double top, double left, double bottom, double right, Paint paint) {
         this(new RectangleInsets(top, left, bottom, right), paint);
     }
 
@@ -143,7 +147,7 @@ public class BlockBorder implements BlockFrame, Serializable {
      */
     @Override
     public RectangleInsets getInsets() {
-        return this.insets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +156,7 @@ public class BlockBorder implements BlockFrame, Serializable {
      * @return The paint (never <code>null</code>).
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,34 +167,7 @@ public class BlockBorder implements BlockFrame, Serializable {
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        // this default implementation will just fill the available
-        // border space with a single color
-        double t = this.insets.calculateTopInset(area.getHeight());
-        double b = this.insets.calculateBottomInset(area.getHeight());
-        double l = this.insets.calculateLeftInset(area.getWidth());
-        double r = this.insets.calculateRightInset(area.getWidth());
-        double x = area.getX();
-        double y = area.getY();
-        double w = area.getWidth();
-        double h = area.getHeight();
-        g2.setPaint(this.paint);
-        Rectangle2D rect = new Rectangle2D.Double();
-        if (t > 0.0) {
-            rect.setRect(x, y, w, t);
-            g2.fill(rect);
-        }
-        if (b > 0.0) {
-            rect.setRect(x, y + h - b, w, b);
-            g2.fill(rect);
-        }
-        if (l > 0.0) {
-            rect.setRect(x, y, l, h);
-            g2.fill(rect);
-        }
-        if (r > 0.0) {
-            rect.setRect(x + w - r, y, r, h);
-            g2.fill(rect);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,20 +179,7 @@ public class BlockBorder implements BlockFrame, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof BlockBorder)) {
-            return false;
-        }
-        BlockBorder that = (BlockBorder) obj;
-        if (!this.insets.equals(that.insets)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,10 +202,8 @@ public class BlockBorder implements BlockFrame, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
     }
-
 }

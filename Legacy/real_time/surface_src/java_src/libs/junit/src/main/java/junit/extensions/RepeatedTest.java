@@ -7,6 +7,7 @@ import junit.framework.TestResult;
  * A Decorator that runs a test repeatedly.
  */
 public class RepeatedTest extends TestDecorator {
+
     private int fTimesRepeat;
 
     public RepeatedTest(Test test, int repeat) {
@@ -19,21 +20,16 @@ public class RepeatedTest extends TestDecorator {
 
     @Override
     public int countTestCases() {
-        return super.countTestCases() * fTimesRepeat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void run(TestResult result) {
-        for (int i = 0; i < fTimesRepeat; i++) {
-            if (result.shouldStop()) {
-                break;
-            }
-            super.run(result);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return super.toString() + "(repeated)";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

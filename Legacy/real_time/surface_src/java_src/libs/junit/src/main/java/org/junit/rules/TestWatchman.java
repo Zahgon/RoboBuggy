@@ -43,49 +43,36 @@ import org.junit.runners.model.Statement;
  */
 @Deprecated
 public class TestWatchman implements MethodRule {
-    public Statement apply(final Statement base, final FrameworkMethod method,
-            Object target) {
-        return new Statement() {
-            @Override
-            public void evaluate() throws Throwable {
-                starting(method);
-                try {
-                    base.evaluate();
-                    succeeded(method);
-                } catch (AssumptionViolatedException e) {
-                    throw e;
-                } catch (Throwable e) {
-                    failed(e, method);
-                    throw e;
-                } finally {
-                    finished(method);
-                }
-            }
-        };
+
+    public Statement apply(final Statement base, final FrameworkMethod method, Object target) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Invoked when a test method succeeds
      */
     public void succeeded(FrameworkMethod method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Invoked when a test method fails
      */
     public void failed(Throwable e, FrameworkMethod method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Invoked when a test method is about to start
      */
     public void starting(FrameworkMethod method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Invoked when a test method finishes (whether passing or failing)
      */
     public void finished(FrameworkMethod method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -39,11 +39,9 @@
  *               equals() and hashCode(), and added Serialization support (DG);
  *
  */
-
 package org.jfree.data.function;
 
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 
 /**
@@ -51,10 +49,14 @@ import org.jfree.chart.util.HashUtils;
  */
 public class LineFunction2D implements Function2D, Serializable {
 
-    /** The intercept. */
+    /**
+     * The intercept.
+     */
     private double a;
 
-    /** The slope of the line. */
+    /**
+     * The slope of the line.
+     */
     private double b;
 
     /**
@@ -76,7 +78,7 @@ public class LineFunction2D implements Function2D, Serializable {
      * @since 1.0.14
      */
     public double getIntercept() {
-        return this.a;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +89,7 @@ public class LineFunction2D implements Function2D, Serializable {
      * @since 1.0.14
      */
     public double getSlope() {
-        return this.b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +101,7 @@ public class LineFunction2D implements Function2D, Serializable {
      */
     @Override
     public double getValue(double x) {
-        return this.a + this.b * x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,17 +113,7 @@ public class LineFunction2D implements Function2D, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof LineFunction2D)) {
-            return false;
-        }
-        LineFunction2D that = (LineFunction2D) obj;
-        if (this.a != that.a) {
-            return false;
-        }
-        if (this.b != that.b) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,9 +123,6 @@ public class LineFunction2D implements Function2D, Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 29;
-        result = HashUtils.hashCode(result, this.a);
-        result = HashUtils.hashCode(result, this.b);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

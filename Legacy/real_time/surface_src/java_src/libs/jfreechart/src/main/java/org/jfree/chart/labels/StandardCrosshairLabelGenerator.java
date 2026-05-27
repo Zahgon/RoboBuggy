@@ -37,7 +37,6 @@
  * 13-Feb-2009 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
@@ -50,13 +49,16 @@ import org.jfree.chart.plot.Crosshair;
  *
  * @since 1.0.13
  */
-public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator,
-        Serializable {
+public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator, Serializable {
 
-    /** The label format string. */
+    /**
+     * The label format string.
+     */
     private String labelTemplate;
 
-    /** A number formatter for the value. */
+    /**
+     * A number formatter for the value.
+     */
     private NumberFormat numberFormat;
 
     /**
@@ -74,16 +76,13 @@ public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator,
      * @param numberFormat  the number formatter (<code>null</code> not
      *     permitted).
      */
-    public StandardCrosshairLabelGenerator(String labelTemplate,
-            NumberFormat numberFormat) {
+    public StandardCrosshairLabelGenerator(String labelTemplate, NumberFormat numberFormat) {
         super();
         if (labelTemplate == null) {
-            throw new IllegalArgumentException(
-                    "Null 'labelTemplate' argument.");
+            throw new IllegalArgumentException("Null 'labelTemplate' argument.");
         }
         if (numberFormat == null) {
-            throw new IllegalArgumentException(
-                    "Null 'numberFormat' argument.");
+            throw new IllegalArgumentException("Null 'numberFormat' argument.");
         }
         this.labelTemplate = labelTemplate;
         this.numberFormat = numberFormat;
@@ -95,7 +94,7 @@ public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator,
      * @return The label template string (never <code>null</code>).
      */
     public String getLabelTemplate() {
-        return this.labelTemplate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +103,7 @@ public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator,
      * @return The formatter (never <code>null</code>).
      */
     public NumberFormat getNumberFormat() {
-        return this.numberFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,10 +115,7 @@ public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator,
      */
     @Override
     public String generateLabel(Crosshair crosshair) {
-        Object[] v = new Object[] {this.numberFormat.format(
-                crosshair.getValue())};
-        String result = MessageFormat.format(this.labelTemplate, v);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,21 +127,7 @@ public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof StandardCrosshairLabelGenerator)) {
-            return false;
-        }
-        StandardCrosshairLabelGenerator that
-                = (StandardCrosshairLabelGenerator) obj;
-        if (!this.labelTemplate.equals(that.labelTemplate)) {
-            return false;
-        }
-        if (!this.numberFormat.equals(that.numberFormat)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +137,6 @@ public class StandardCrosshairLabelGenerator implements CrosshairLabelGenerator,
      */
     @Override
     public int hashCode() {
-        return this.labelTemplate.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -15,6 +15,7 @@ import java.util.Date;
 public class DeviceIDMessage extends BaseMessage {
 
     public static final String VERSION_ID = "IDV0.1";
+
     private int id;
 
     /**
@@ -44,7 +45,6 @@ public class DeviceIDMessage extends BaseMessage {
      * @return the device id
      */
     public int getID() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

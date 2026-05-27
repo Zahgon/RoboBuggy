@@ -55,7 +55,6 @@
  * 05-Jan-2005 : Fixed bug in addYears() method (1096282) (DG);
  *
  */
-
 package org.jfree.chart.date;
 
 import java.io.Serializable;
@@ -83,29 +82,41 @@ import java.util.GregorianCalendar;
  *
  * @author David Gilbert
  */
-public abstract class SerialDate implements Comparable,
-                                            Serializable {
+public abstract class SerialDate implements Comparable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -293716040467423637L;
 
-    /** Date format symbols. */
-    public static final DateFormatSymbols
-        DATE_FORMAT_SYMBOLS = new SimpleDateFormat().getDateFormatSymbols();
+    /**
+     * Date format symbols.
+     */
+    public static final DateFormatSymbols DATE_FORMAT_SYMBOLS = new SimpleDateFormat().getDateFormatSymbols();
 
-    /** The serial number for 1 January 1900. */
+    /**
+     * The serial number for 1 January 1900.
+     */
     public static final int SERIAL_LOWER_BOUND = 2;
 
-    /** The serial number for 31 December 9999. */
+    /**
+     * The serial number for 31 December 9999.
+     */
     public static final int SERIAL_UPPER_BOUND = 2958465;
 
-    /** The lowest year value supported by this date format. */
+    /**
+     * The lowest year value supported by this date format.
+     */
     public static final int MINIMUM_YEAR_SUPPORTED = 1900;
 
-    /** The highest year value supported by this date format. */
+    /**
+     * The highest year value supported by this date format.
+     */
     public static final int MAXIMUM_YEAR_SUPPORTED = 9999;
 
-    /** Useful constant for Monday. Equivalent to java.util.Calendar.MONDAY. */
+    /**
+     * Useful constant for Monday. Equivalent to java.util.Calendar.MONDAY.
+     */
     public static final int MONDAY = Calendar.MONDAY;
 
     /**
@@ -124,7 +135,9 @@ public abstract class SerialDate implements Comparable,
      */
     public static final int THURSDAY = Calendar.THURSDAY;
 
-    /** Useful constant for Friday. Equivalent to java.util.Calendar.FRIDAY. */
+    /**
+     * Useful constant for Friday. Equivalent to java.util.Calendar.FRIDAY.
+     */
     public static final int FRIDAY = Calendar.FRIDAY;
 
     /**
@@ -132,57 +145,79 @@ public abstract class SerialDate implements Comparable,
      */
     public static final int SATURDAY = Calendar.SATURDAY;
 
-    /** Useful constant for Sunday. Equivalent to java.util.Calendar.SUNDAY. */
+    /**
+     * Useful constant for Sunday. Equivalent to java.util.Calendar.SUNDAY.
+     */
     public static final int SUNDAY = Calendar.SUNDAY;
 
-    /** The number of days in each month in non leap years. */
-    static final int[] LAST_DAY_OF_MONTH =
-        {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    /**
+     * The number of days in each month in non leap years.
+     */
+    static final int[] LAST_DAY_OF_MONTH = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
 
-    /** The number of days in a (non-leap) year up to the end of each month. */
-    static final int[] AGGREGATE_DAYS_TO_END_OF_MONTH =
-        {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365};
+    /**
+     * The number of days in a (non-leap) year up to the end of each month.
+     */
+    static final int[] AGGREGATE_DAYS_TO_END_OF_MONTH = { 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365 };
 
-    /** The number of days in a year up to the end of the preceding month. */
-    static final int[] AGGREGATE_DAYS_TO_END_OF_PRECEDING_MONTH =
-        {0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365};
+    /**
+     * The number of days in a year up to the end of the preceding month.
+     */
+    static final int[] AGGREGATE_DAYS_TO_END_OF_PRECEDING_MONTH = { 0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365 };
 
-    /** The number of days in a leap year up to the end of each month. */
-    static final int[] LEAP_YEAR_AGGREGATE_DAYS_TO_END_OF_MONTH =
-        {0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366};
+    /**
+     * The number of days in a leap year up to the end of each month.
+     */
+    static final int[] LEAP_YEAR_AGGREGATE_DAYS_TO_END_OF_MONTH = { 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366 };
 
     /**
      * The number of days in a leap year up to the end of the preceding month.
      */
-    static final int[]
-        LEAP_YEAR_AGGREGATE_DAYS_TO_END_OF_PRECEDING_MONTH =
-            {0, 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366};
+    static final int[] LEAP_YEAR_AGGREGATE_DAYS_TO_END_OF_PRECEDING_MONTH = { 0, 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366 };
 
-    /** A useful constant for referring to the first week in a month. */
+    /**
+     * A useful constant for referring to the first week in a month.
+     */
     public static final int FIRST_WEEK_IN_MONTH = 1;
 
-    /** A useful constant for referring to the second week in a month. */
+    /**
+     * A useful constant for referring to the second week in a month.
+     */
     public static final int SECOND_WEEK_IN_MONTH = 2;
 
-    /** A useful constant for referring to the third week in a month. */
+    /**
+     * A useful constant for referring to the third week in a month.
+     */
     public static final int THIRD_WEEK_IN_MONTH = 3;
 
-    /** A useful constant for referring to the fourth week in a month. */
+    /**
+     * A useful constant for referring to the fourth week in a month.
+     */
     public static final int FOURTH_WEEK_IN_MONTH = 4;
 
-    /** A useful constant for referring to the last week in a month. */
+    /**
+     * A useful constant for referring to the last week in a month.
+     */
     public static final int LAST_WEEK_IN_MONTH = 0;
 
-    /** Useful range constant. */
+    /**
+     * Useful range constant.
+     */
     public static final int INCLUDE_NONE = 0;
 
-    /** Useful range constant. */
+    /**
+     * Useful range constant.
+     */
     public static final int INCLUDE_FIRST = 1;
 
-    /** Useful range constant. */
+    /**
+     * Useful range constant.
+     */
     public static final int INCLUDE_SECOND = 2;
 
-    /** Useful range constant. */
+    /**
+     * Useful range constant.
+     */
     public static final int INCLUDE_BOTH = 3;
 
     /**
@@ -203,7 +238,9 @@ public abstract class SerialDate implements Comparable,
      */
     public static final int FOLLOWING = 1;
 
-    /** A description for the date. */
+    /**
+     * A description for the date.
+     */
     private String description;
 
     /**
@@ -222,20 +259,7 @@ public abstract class SerialDate implements Comparable,
      *         valid day-of-the-week, and <code>false</code> otherwise.
      */
     public static boolean isValidWeekdayCode(final int code) {
-
-        switch(code) {
-            case SUNDAY:
-            case MONDAY:
-            case TUESDAY:
-            case WEDNESDAY:
-            case THURSDAY:
-            case FRIDAY:
-            case SATURDAY:
-                return true;
-            default:
-                return false;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,25 +271,7 @@ public abstract class SerialDate implements Comparable,
      *         the week otherwise.
      */
     public static int stringToWeekdayCode(String s) {
-
-        final String[] shortWeekdayNames
-            = DATE_FORMAT_SYMBOLS.getShortWeekdays();
-        final String[] weekDayNames = DATE_FORMAT_SYMBOLS.getWeekdays();
-
-        int result = -1;
-        s = s.trim();
-        for (int i = 0; i < weekDayNames.length; i++) {
-            if (s.equals(shortWeekdayNames[i])) {
-                result = i;
-                break;
-            }
-            if (s.equals(weekDayNames[i])) {
-                result = i;
-                break;
-            }
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,10 +284,7 @@ public abstract class SerialDate implements Comparable,
      * @return a string representing the supplied day-of-the-week.
      */
     public static String weekdayCodeToString(final int weekday) {
-
-        final String[] weekdays = DATE_FORMAT_SYMBOLS.getWeekdays();
-        return weekdays[weekday];
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,9 +293,7 @@ public abstract class SerialDate implements Comparable,
      * @return an array of month names.
      */
     public static String[] getMonths() {
-
-        return getMonths(false);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,14 +305,7 @@ public abstract class SerialDate implements Comparable,
      * @return an array of month names.
      */
     public static String[] getMonths(final boolean shortened) {
-
-        if (shortened) {
-            return DATE_FORMAT_SYMBOLS.getShortMonths();
-        }
-        else {
-            return DATE_FORMAT_SYMBOLS.getMonths();
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -323,25 +317,7 @@ public abstract class SerialDate implements Comparable,
      *         valid month.
      */
     public static boolean isValidMonthCode(final int code) {
-
-        switch(code) {
-            case MonthConstants.JANUARY:
-            case MonthConstants.FEBRUARY:
-            case MonthConstants.MARCH:
-            case MonthConstants.APRIL:
-            case MonthConstants.MAY:
-            case MonthConstants.JUNE:
-            case MonthConstants.JULY:
-            case MonthConstants.AUGUST:
-            case MonthConstants.SEPTEMBER:
-            case MonthConstants.OCTOBER:
-            case MonthConstants.NOVEMBER:
-            case MonthConstants.DECEMBER:
-                return true;
-            default:
-                return false;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,24 +328,7 @@ public abstract class SerialDate implements Comparable,
      * @return the quarter that the month belongs to.
      */
     public static int monthCodeToQuarter(final int code) {
-
-        switch(code) {
-            case MonthConstants.JANUARY:
-            case MonthConstants.FEBRUARY:
-            case MonthConstants.MARCH: return 1;
-            case MonthConstants.APRIL:
-            case MonthConstants.MAY:
-            case MonthConstants.JUNE: return 2;
-            case MonthConstants.JULY:
-            case MonthConstants.AUGUST:
-            case MonthConstants.SEPTEMBER: return 3;
-            case MonthConstants.OCTOBER:
-            case MonthConstants.NOVEMBER:
-            case MonthConstants.DECEMBER: return 4;
-            default: throw new IllegalArgumentException(
-                "SerialDate.monthCodeToQuarter: invalid month code.");
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -383,9 +342,7 @@ public abstract class SerialDate implements Comparable,
      * @return a string representing the supplied month.
      */
     public static String monthCodeToString(final int month) {
-
-        return monthCodeToString(month, false);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -400,26 +357,8 @@ public abstract class SerialDate implements Comparable,
      *
      * @return a string representing the supplied month.
      */
-    public static String monthCodeToString(final int month,
-                                           final boolean shortened) {
-
-        // check arguments...
-        if (!isValidMonthCode(month)) {
-            throw new IllegalArgumentException(
-                "SerialDate.monthCodeToString: month outside valid range.");
-        }
-
-        final String[] months;
-
-        if (shortened) {
-            months = DATE_FORMAT_SYMBOLS.getShortMonths();
-        }
-        else {
-            months = DATE_FORMAT_SYMBOLS.getMonths();
-        }
-
-        return months[month - 1];
-
+    public static String monthCodeToString(final int month, final boolean shortened) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,37 +374,7 @@ public abstract class SerialDate implements Comparable,
      *         year otherwise.
      */
     public static int stringToMonthCode(String s) {
-
-        final String[] shortMonthNames = DATE_FORMAT_SYMBOLS.getShortMonths();
-        final String[] monthNames = DATE_FORMAT_SYMBOLS.getMonths();
-
-        int result = -1;
-        s = s.trim();
-
-        // first try parsing the string as an integer (1-12)...
-        try {
-            result = Integer.parseInt(s);
-        }
-        catch (NumberFormatException e) {
-            // suppress
-        }
-
-        // now search through the month names...
-        if ((result < 1) || (result > 12)) {
-            for (int i = 0; i < monthNames.length; i++) {
-                if (s.equals(shortMonthNames[i])) {
-                    result = i + 1;
-                    break;
-                }
-                if (s.equals(monthNames[i])) {
-                    result = i + 1;
-                    break;
-                }
-            }
-        }
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -477,16 +386,7 @@ public abstract class SerialDate implements Comparable,
      *         valid week-in-the-month.
      */
     public static boolean isValidWeekInMonthCode(final int code) {
-
-        switch(code) {
-            case FIRST_WEEK_IN_MONTH:
-            case SECOND_WEEK_IN_MONTH:
-            case THIRD_WEEK_IN_MONTH:
-            case FOURTH_WEEK_IN_MONTH:
-            case LAST_WEEK_IN_MONTH: return true;
-            default: return false;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -497,20 +397,7 @@ public abstract class SerialDate implements Comparable,
      * @return <code>true</code> if the specified year is a leap year.
      */
     public static boolean isLeapYear(final int yyyy) {
-
-        if ((yyyy % 4) != 0) {
-            return false;
-        }
-        else if ((yyyy % 400) == 0) {
-            return true;
-        }
-        else if ((yyyy % 100) == 0) {
-            return false;
-        }
-        else {
-            return true;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -524,12 +411,7 @@ public abstract class SerialDate implements Comparable,
      * @return the number of leap years from 1900 to the specified year.
      */
     public static int leapYearCount(final int yyyy) {
-
-        final int leap4 = (yyyy - 1896) / 4;
-        final int leap100 = (yyyy - 1800) / 100;
-        final int leap400 = (yyyy - 1600) / 400;
-        return leap4 - leap100 + leap400;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -542,18 +424,7 @@ public abstract class SerialDate implements Comparable,
      * @return the number of the last day of the month.
      */
     public static int lastDayOfMonth(final int month, final int yyyy) {
-
-        final int result = LAST_DAY_OF_MONTH[month];
-        if (month != MonthConstants.FEBRUARY) {
-            return result;
-        }
-        else if (isLeapYear(yyyy)) {
-            return result + 1;
-        }
-        else {
-            return result;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -566,10 +437,7 @@ public abstract class SerialDate implements Comparable,
      * @return a new date.
      */
     public static SerialDate addDays(final int days, final SerialDate base) {
-
-        final int serialDayNumber = base.toSerial() + days;
-        return SerialDate.createInstance(serialDayNumber);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -584,18 +452,8 @@ public abstract class SerialDate implements Comparable,
      *
      * @return a new date.
      */
-    public static SerialDate addMonths(final int months,
-                                       final SerialDate base) {
-
-        final int yy = (12 * base.getYYYY() + base.getMonth() + months - 1)
-                       / 12;
-        final int mm = (12 * base.getYYYY() + base.getMonth() + months - 1)
-                       % 12 + 1;
-        final int dd = Math.min(
-            base.getDayOfMonth(), SerialDate.lastDayOfMonth(mm, yy)
-        );
-        return SerialDate.createInstance(dd, mm, yy);
-
+    public static SerialDate addMonths(final int months, final SerialDate base) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -608,18 +466,7 @@ public abstract class SerialDate implements Comparable,
      * @return A new date.
      */
     public static SerialDate addYears(final int years, final SerialDate base) {
-
-        final int baseY = base.getYYYY();
-        final int baseM = base.getMonth();
-        final int baseD = base.getDayOfMonth();
-
-        final int targetY = baseY + years;
-        final int targetD = Math.min(
-            baseD, SerialDate.lastDayOfMonth(baseM, targetY)
-        );
-
-        return SerialDate.createInstance(targetD, baseM, targetY);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -632,28 +479,8 @@ public abstract class SerialDate implements Comparable,
      * @return the latest date that falls on the specified day-of-the-week and
      *         is BEFORE the base date.
      */
-    public static SerialDate getPreviousDayOfWeek(final int targetWeekday,
-                                                  final SerialDate base) {
-
-        // check arguments...
-        if (!SerialDate.isValidWeekdayCode(targetWeekday)) {
-            throw new IllegalArgumentException(
-                "Invalid day-of-the-week code."
-            );
-        }
-
-        // find the date...
-        final int adjust;
-        final int baseDOW = base.getDayOfWeek();
-        if (baseDOW > targetWeekday) {
-            adjust = Math.min(0, targetWeekday - baseDOW);
-        }
-        else {
-            adjust = -7 + Math.max(0, targetWeekday - baseDOW);
-        }
-
-        return SerialDate.addDays(adjust, base);
-
+    public static SerialDate getPreviousDayOfWeek(final int targetWeekday, final SerialDate base) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,27 +493,8 @@ public abstract class SerialDate implements Comparable,
      * @return the earliest date that falls on the specified day-of-the-week
      *         and is AFTER the base date.
      */
-    public static SerialDate getFollowingDayOfWeek(final int targetWeekday,
-                                                   final SerialDate base) {
-
-        // check arguments...
-        if (!SerialDate.isValidWeekdayCode(targetWeekday)) {
-            throw new IllegalArgumentException(
-                "Invalid day-of-the-week code."
-            );
-        }
-
-        // find the date...
-        final int adjust;
-        final int baseDOW = base.getDayOfWeek();
-        if (baseDOW > targetWeekday) {
-            adjust = 7 + Math.min(0, targetWeekday - baseDOW);
-        }
-        else {
-            adjust = Math.max(0, targetWeekday - baseDOW);
-        }
-
-        return SerialDate.addDays(adjust, base);
+    public static SerialDate getFollowingDayOfWeek(final int targetWeekday, final SerialDate base) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -699,27 +507,8 @@ public abstract class SerialDate implements Comparable,
      * @return the date that falls on the specified day-of-the-week and is
      *         CLOSEST to the base date.
      */
-    public static SerialDate getNearestDayOfWeek(final int targetDOW,
-                                                 final SerialDate base) {
-
-        // check arguments...
-        if (!SerialDate.isValidWeekdayCode(targetDOW)) {
-            throw new IllegalArgumentException(
-                "Invalid day-of-the-week code."
-            );
-        }
-
-        // find the date...
-        final int baseDOW = base.getDayOfWeek();
-        int adjust = -Math.abs(targetDOW - baseDOW);
-        if (adjust >= 4) {
-            adjust = 7 - adjust;
-        }
-        if (adjust <= -4) {
-            adjust = 7 + adjust;
-        }
-        return SerialDate.addDays(adjust, base);
-
+    public static SerialDate getNearestDayOfWeek(final int targetDOW, final SerialDate base) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -730,10 +519,7 @@ public abstract class SerialDate implements Comparable,
      * @return a new serial date.
      */
     public SerialDate getEndOfCurrentMonth(final SerialDate base) {
-        final int last = SerialDate.lastDayOfMonth(
-            base.getMonth(), base.getYYYY()
-        );
-        return SerialDate.createInstance(last, base.getMonth(), base.getYYYY());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -746,17 +532,7 @@ public abstract class SerialDate implements Comparable,
      * @return a string corresponding to the week-in-the-month code.
      */
     public static String weekInMonthToString(final int count) {
-
-        switch (count) {
-            case SerialDate.FIRST_WEEK_IN_MONTH : return "First";
-            case SerialDate.SECOND_WEEK_IN_MONTH : return "Second";
-            case SerialDate.THIRD_WEEK_IN_MONTH : return "Third";
-            case SerialDate.FOURTH_WEEK_IN_MONTH : return "Fourth";
-            case SerialDate.LAST_WEEK_IN_MONTH : return "Last";
-            default :
-                return "SerialDate.weekInMonthToString(): invalid code.";
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -769,14 +545,7 @@ public abstract class SerialDate implements Comparable,
      * @return a string representing the supplied 'relative'.
      */
     public static String relativeToString(final int relative) {
-
-        switch (relative) {
-            case SerialDate.PRECEDING : return "Preceding";
-            case SerialDate.NEAREST : return "Nearest";
-            case SerialDate.FOLLOWING : return "Following";
-            default : return "ERROR : Relative To String";
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -789,9 +558,8 @@ public abstract class SerialDate implements Comparable,
      *
      * @return An instance of {@link SerialDate}.
      */
-    public static SerialDate createInstance(final int day, final int month,
-                                            final int yyyy) {
-        return new SpreadsheetDate(day, month, yyyy);
+    public static SerialDate createInstance(final int day, final int month, final int yyyy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -803,7 +571,7 @@ public abstract class SerialDate implements Comparable,
      * @return a instance of SerialDate.
      */
     public static SerialDate createInstance(final int serial) {
-        return new SpreadsheetDate(serial);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -814,13 +582,7 @@ public abstract class SerialDate implements Comparable,
      * @return a instance of SerialDate.
      */
     public static SerialDate createInstance(final java.util.Date date) {
-
-        final GregorianCalendar calendar = new GregorianCalendar();
-        calendar.setTime(date);
-        return new SpreadsheetDate(calendar.get(Calendar.DATE),
-                                   calendar.get(Calendar.MONTH) + 1,
-                                   calendar.get(Calendar.YEAR));
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -848,7 +610,7 @@ public abstract class SerialDate implements Comparable,
      * @return The description (possibly <code>null</code>).
      */
     public String getDescription() {
-        return this.description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -858,7 +620,7 @@ public abstract class SerialDate implements Comparable,
      *                     permitted).
      */
     public void setDescription(final String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -868,8 +630,7 @@ public abstract class SerialDate implements Comparable,
      */
     @Override
     public String toString() {
-        return getDayOfMonth() + "-" + SerialDate.monthCodeToString(getMonth())
-                               + "-" + getYYYY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -992,8 +753,7 @@ public abstract class SerialDate implements Comparable,
      *
      * @return A boolean.
      */
-    public abstract boolean isInRange(SerialDate d1, SerialDate d2,
-                                      int include);
+    public abstract boolean isInRange(SerialDate d1, SerialDate d2, int include);
 
     /**
      * Returns the latest date that falls on the specified day-of-the-week and
@@ -1005,7 +765,7 @@ public abstract class SerialDate implements Comparable,
      *         is BEFORE this date.
      */
     public SerialDate getPreviousDayOfWeek(final int targetDOW) {
-        return getPreviousDayOfWeek(targetDOW, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1018,7 +778,7 @@ public abstract class SerialDate implements Comparable,
      *         and is AFTER this date.
      */
     public SerialDate getFollowingDayOfWeek(final int targetDOW) {
-        return getFollowingDayOfWeek(targetDOW, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1029,7 +789,6 @@ public abstract class SerialDate implements Comparable,
      * @return the nearest date that falls on the specified day-of-the-week.
      */
     public SerialDate getNearestDayOfWeek(final int targetDOW) {
-        return getNearestDayOfWeek(targetDOW, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

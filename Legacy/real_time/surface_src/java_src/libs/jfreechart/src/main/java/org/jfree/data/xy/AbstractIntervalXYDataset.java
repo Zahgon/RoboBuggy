@@ -40,15 +40,13 @@
  * 18-Aug-2004 : Moved from org.jfree.data --> org.jfree.data.xy (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 /**
  * An base class that you can use to create new implementations of the
  * {@link IntervalXYDataset} interface.
  */
-public abstract class AbstractIntervalXYDataset extends AbstractXYDataset
-        implements IntervalXYDataset {
+public abstract class AbstractIntervalXYDataset extends AbstractXYDataset implements IntervalXYDataset {
 
     /**
      * Returns the start x-value (as a double primitive) for an item within a
@@ -61,12 +59,7 @@ public abstract class AbstractIntervalXYDataset extends AbstractXYDataset
      */
     @Override
     public double getStartXValue(int series, int item) {
-        double result = Double.NaN;
-        Number x = getStartX(series, item);
-        if (x != null) {
-            result = x.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,12 +73,7 @@ public abstract class AbstractIntervalXYDataset extends AbstractXYDataset
      */
     @Override
     public double getEndXValue(int series, int item) {
-        double result = Double.NaN;
-        Number x = getEndX(series, item);
-        if (x != null) {
-            result = x.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,12 +87,7 @@ public abstract class AbstractIntervalXYDataset extends AbstractXYDataset
      */
     @Override
     public double getStartYValue(int series, int item) {
-        double result = Double.NaN;
-        Number y = getStartY(series, item);
-        if (y != null) {
-            result = y.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,12 +101,6 @@ public abstract class AbstractIntervalXYDataset extends AbstractXYDataset
      */
     @Override
     public double getEndYValue(int series, int item) {
-        double result = Double.NaN;
-        Number y = getEndY(series, item);
-        if (y != null) {
-            result = y.doubleValue();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

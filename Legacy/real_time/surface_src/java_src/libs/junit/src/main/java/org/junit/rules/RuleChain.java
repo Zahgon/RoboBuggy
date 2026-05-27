@@ -3,7 +3,6 @@ package org.junit.rules;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
@@ -41,8 +40,8 @@ import org.junit.runners.model.Statement;
  * @since 4.10
  */
 public class RuleChain implements TestRule {
-    private static final RuleChain EMPTY_CHAIN = new RuleChain(
-            Collections.<TestRule>emptyList());
+
+    private static final RuleChain EMPTY_CHAIN = new RuleChain(Collections.<TestRule>emptyList());
 
     private List<TestRule> rulesStartingWithInnerMost;
 
@@ -53,7 +52,7 @@ public class RuleChain implements TestRule {
      * @return a {@code RuleChain} without a {@link TestRule}.
      */
     public static RuleChain emptyRuleChain() {
-        return EMPTY_CHAIN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +63,7 @@ public class RuleChain implements TestRule {
      * @return a {@code RuleChain} with a single {@link TestRule}.
      */
     public static RuleChain outerRule(TestRule outerRule) {
-        return emptyRuleChain().around(outerRule);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RuleChain(List<TestRule> rules) {
@@ -79,19 +78,13 @@ public class RuleChain implements TestRule {
      * @return a new {@code RuleChain}.
      */
     public RuleChain around(TestRule enclosedRule) {
-        List<TestRule> rulesOfNewChain = new ArrayList<TestRule>();
-        rulesOfNewChain.add(enclosedRule);
-        rulesOfNewChain.addAll(rulesStartingWithInnerMost);
-        return new RuleChain(rulesOfNewChain);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * {@inheritDoc}
      */
     public Statement apply(Statement base, Description description) {
-        for (TestRule each : rulesStartingWithInnerMost) {
-            base = each.apply(base, description);
-        }
-        return base;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

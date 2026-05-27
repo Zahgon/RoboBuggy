@@ -37,7 +37,6 @@
  * 04-Dec-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.time.ohlc;
 
 import org.jfree.data.ComparableObjectItem;
@@ -59,8 +58,7 @@ public class OHLCItem extends ComparableObjectItem {
      * @param low  the low-value.
      * @param close  the close-value.
      */
-    public OHLCItem(RegularTimePeriod period, double open, double high,
-            double low, double close) {
+    public OHLCItem(RegularTimePeriod period, double open, double high, double low, double close) {
         super(period, new OHLC(open, high, low, close));
     }
 
@@ -70,7 +68,7 @@ public class OHLCItem extends ComparableObjectItem {
      * @return The period (never <code>null</code>).
      */
     public RegularTimePeriod getPeriod() {
-        return (RegularTimePeriod) getComparable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +77,7 @@ public class OHLCItem extends ComparableObjectItem {
      * @return The y-value.
      */
     public double getYValue() {
-        return getCloseValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,13 +86,7 @@ public class OHLCItem extends ComparableObjectItem {
      * @return The open value.
      */
     public double getOpenValue() {
-        OHLC ohlc = (OHLC) getObject();
-        if (ohlc != null) {
-            return ohlc.getOpen();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,13 +95,7 @@ public class OHLCItem extends ComparableObjectItem {
      * @return The high value.
      */
     public double getHighValue() {
-        OHLC ohlc = (OHLC) getObject();
-        if (ohlc != null) {
-            return ohlc.getHigh();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,13 +104,7 @@ public class OHLCItem extends ComparableObjectItem {
      * @return The low value.
      */
     public double getLowValue() {
-        OHLC ohlc = (OHLC) getObject();
-        if (ohlc != null) {
-            return ohlc.getLow();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,13 +113,6 @@ public class OHLCItem extends ComparableObjectItem {
      * @return The close value.
      */
     public double getCloseValue() {
-        OHLC ohlc = (OHLC) getObject();
-        if (ohlc != null) {
-            return ohlc.getClose();
-        }
-        else {
-            return Double.NaN;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

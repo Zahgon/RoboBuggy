@@ -38,7 +38,6 @@
  * 12-Nov-2007 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 /**
@@ -47,16 +46,22 @@ package org.jfree.chart.plot;
  */
 public enum DialShape {
 
-    /** Circle. */
+    /**
+     * Circle.
+     */
     CIRCLE("DialShape.CIRCLE"),
-
-    /** Chord. */
+    /**
+     * Chord.
+     */
     CHORD("DialShape.CHORD"),
-
-    /** Pie. */
+    /**
+     * Pie.
+     */
     PIE("DialShape.PIE");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -75,7 +80,6 @@ public enum DialShape {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

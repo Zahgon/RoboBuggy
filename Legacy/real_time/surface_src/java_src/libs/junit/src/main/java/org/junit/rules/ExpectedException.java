@@ -7,7 +7,6 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
 import static org.junit.internal.matchers.ThrowableCauseMatcher.hasCause;
 import static org.junit.internal.matchers.ThrowableMessageMatcher.hasMessage;
-
 import org.hamcrest.Matcher;
 import org.hamcrest.StringDescription;
 import org.junit.AssumptionViolatedException;
@@ -34,7 +33,7 @@ import org.junit.runners.model.Statement;
  *         throw new NullPointerException();
  *     }
  * }</pre>
- * 
+ *
  * <p>
  * You have to add the {@code ExpectedException} rule to your test.
  * This doesn't affect your existing tests (see {@code throwsNothing()}).
@@ -104,17 +103,18 @@ import org.junit.runners.model.Statement;
  * @since 4.7
  */
 public class ExpectedException implements TestRule {
+
     /**
      * Returns a {@linkplain TestRule rule} that expects no exception to
      * be thrown (identical to behavior without this rule).
      */
     public static ExpectedException none() {
-        return new ExpectedException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final ExpectedExceptionMatcherBuilder matcherBuilder = new ExpectedExceptionMatcherBuilder();
 
-    private String missingExceptionMessage= "Expected test to throw %s";
+    private String missingExceptionMessage = "Expected test to throw %s";
 
     private ExpectedException() {
     }
@@ -140,7 +140,7 @@ public class ExpectedException implements TestRule {
     }
 
     /**
-     * Specifies the failure message for tests that are expected to throw 
+     * Specifies the failure message for tests that are expected to throw
      * an exception but do not throw any. You can use a {@code %s} placeholder for
      * the description of the expected exception. E.g. "Test doesn't throw %s."
      * will fail with the error message
@@ -150,13 +150,11 @@ public class ExpectedException implements TestRule {
      * @return the rule itself
      */
     public ExpectedException reportMissingExceptionWithMessage(String message) {
-        missingExceptionMessage = message;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Statement apply(Statement base,
-            org.junit.runner.Description description) {
-        return new ExpectedExceptionStatement(base);
+    public Statement apply(Statement base, org.junit.runner.Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +168,7 @@ public class ExpectedException implements TestRule {
      * }</pre>
      */
     public void expect(Matcher<?> matcher) {
-        matcherBuilder.add(matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,7 +181,7 @@ public class ExpectedException implements TestRule {
      * }</pre>
      */
     public void expect(Class<? extends Throwable> type) {
-        expect(instanceOf(type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,11 +194,11 @@ public class ExpectedException implements TestRule {
      * }</pre>
      */
     public void expectMessage(String substring) {
-        expectMessage(containsString(substring));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Verify that your code throws an exception whose message is matched 
+     * Verify that your code throws an exception whose message is matched
      * by a Hamcrest matcher.
      * <pre> &#064;Test
      * public void throwsExceptionWhoseMessageCompliesWithMatcher() {
@@ -209,11 +207,11 @@ public class ExpectedException implements TestRule {
      * }</pre>
      */
     public void expectMessage(Matcher<String> matcher) {
-        expect(hasMessage(matcher));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Verify that your code throws an exception whose cause is matched by 
+     * Verify that your code throws an exception whose cause is matched by
      * a Hamcrest matcher.
      * <pre> &#064;Test
      * public void throwsExceptionWhoseCauseCompliesWithMatcher() {
@@ -223,10 +221,11 @@ public class ExpectedException implements TestRule {
      * }</pre>
      */
     public void expectCause(Matcher<? extends Throwable> expectedCause) {
-        expect(hasCause(expectedCause));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class ExpectedExceptionStatement extends Statement {
+
         private final Statement next;
 
         public ExpectedExceptionStatement(Statement base) {
@@ -235,15 +234,7 @@ public class ExpectedException implements TestRule {
 
         @Override
         public void evaluate() throws Throwable {
-            try {
-                next.evaluate();
-            } catch (Throwable e) {
-                handleException(e);
-                return;
-            }
-            if (isAnyExceptionExpected()) {
-                failDueToMissingException();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -262,9 +253,9 @@ public class ExpectedException implements TestRule {
     private void failDueToMissingException() throws AssertionError {
         fail(missingExceptionMessage());
     }
-    
+
     private String missingExceptionMessage() {
-        String expectation= StringDescription.toString(matcherBuilder.build());
+        String expectation = StringDescription.toString(matcherBuilder.build());
         return format(missingExceptionMessage, expectation);
     }
 }

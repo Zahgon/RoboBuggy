@@ -4,7 +4,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import junit.framework.TestSuite;
 import org.junit.internal.requests.SortingRequest;
 import org.junit.internal.runners.ErrorReportingRunner;
@@ -30,6 +29,7 @@ import org.junit.runners.model.InitializationError;
  * </ol>
  */
 public class MaxCore {
+
     private static final String MALFORMED_JUNIT_3_TEST_CLASS_PREFIX = "malformed JUnit 3 test class: ";
 
     /**
@@ -46,7 +46,7 @@ public class MaxCore {
      * Create a new MaxCore from a serialized file stored at storedResults
      */
     public static MaxCore storedLocally(File storedResults) {
-        return new MaxCore(storedResults);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final MaxHistory history;
@@ -61,7 +61,7 @@ public class MaxCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public Result run(Class<?> testClass) {
-        return run(Request.aClass(testClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,7 +71,7 @@ public class MaxCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public Result run(Request request) {
-        return run(request, new JUnitCore());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,21 +85,14 @@ public class MaxCore {
      * @return a {@link Result} describing the details of the test run and the failed tests.
      */
     public Result run(Request request, JUnitCore core) {
-        core.addListener(history.listener());
-        return core.run(sortRequest(request).getRunner());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return a new Request, which contains all of the same tests, but in a new order.
      */
     public Request sortRequest(Request request) {
-        if (request instanceof SortingRequest) {
-            // We'll pay big karma points for this
-            return request;
-        }
-        List<Description> leaves = findLeaves(request);
-        Collections.sort(leaves, history.testComparator());
-        return constructLeafRequest(leaves);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Request constructLeafRequest(List<Description> leaves) {
@@ -108,14 +101,10 @@ public class MaxCore {
             runners.add(buildRunner(each));
         }
         return new Request() {
+
             @Override
             public Runner getRunner() {
-                try {
-                    return new Suite((Class<?>) null, runners) {
-                    };
-                } catch (InitializationError e) {
-                    return new ErrorReportingRunner(null, e);
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -156,7 +145,7 @@ public class MaxCore {
      *         specified in the class comment.
      */
     public List<Description> sortedLeavesForTest(Request request) {
-        return findLeaves(sortRequest(request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Description> findLeaves(Request request) {

@@ -1,11 +1,9 @@
 package org.junit.rules;
 
 import static org.junit.Assert.assertThat;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
-
 import org.hamcrest.Matcher;
 import org.junit.runners.model.MultipleFailureException;
 
@@ -32,18 +30,19 @@ import org.junit.runners.model.MultipleFailureException;
  * @since 4.7
  */
 public class ErrorCollector extends Verifier {
+
     private List<Throwable> errors = new ArrayList<Throwable>();
 
     @Override
     protected void verify() throws Throwable {
-        MultipleFailureException.assertEmpty(errors);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a Throwable to the table.  Execution continues, but the test will fail at the end.
      */
     public void addError(Throwable error) {
-        errors.add(error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +50,7 @@ public class ErrorCollector extends Verifier {
      * Execution continues, but the test will fail at the end if the match fails.
      */
     public <T> void checkThat(final T value, final Matcher<T> matcher) {
-        checkThat("", value, matcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,12 +59,7 @@ public class ErrorCollector extends Verifier {
      * Execution continues, but the test will fail at the end if the match fails.
      */
     public <T> void checkThat(final String reason, final T value, final Matcher<T> matcher) {
-        checkSucceeds(new Callable<Object>() {
-            public Object call() throws Exception {
-                assertThat(reason, value, matcher);
-                return value;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,11 +68,6 @@ public class ErrorCollector extends Verifier {
      * {@code callable} threw an exception.
      */
     public Object checkSucceeds(Callable<Object> callable) {
-        try {
-            return callable.call();
-        } catch (Throwable e) {
-            addError(e);
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

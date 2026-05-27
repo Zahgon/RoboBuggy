@@ -8,7 +8,6 @@ import com.roboclub.robobuggy.ros.Message;
 import com.roboclub.robobuggy.ros.MessageListener;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 import java.awt.Color;
@@ -24,13 +23,21 @@ import java.util.ArrayList;
 public class LocPanel extends JPanel {
 
     private static final long serialVersionUID = 42L;
+
     private ArrayList<LocTuple> locs;
+
     private LocTuple imgNorthEast;
+
     private LocTuple imgSouthWest;
+
     private BufferedImage map;
+
     private boolean setup;
+
     private int frameWidth;
+
     private int frameHeight;
+
     private Subscriber gpsSub;
 
     /**
@@ -46,17 +53,13 @@ public class LocPanel extends JPanel {
             new RobobuggyLogicNotification("Unable to read map image!", RobobuggyMessageLevel.WARNING);
         }
         setup = false;
-
         gpsSub = new Subscriber("uiLoc", NodeChannel.GPS.getMsgPath(), new MessageListener() {
+
             @Override
             public void actionPerformed(String topicName, Message m) {
-                double latitude = ((GpsMeasurement) m).getLatitude();
-                double longitude = ((GpsMeasurement) m).getLongitude();
-                locs.add(new LocTuple(latitude, longitude));
-                Gui.getInstance().fixPaint();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
         locs.add(new LocTuple(-79.94596322545625, 40.440946388131266));
     }
 
@@ -81,16 +84,6 @@ public class LocPanel extends JPanel {
      */
     @Override
     public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        if (!setup) {
-            setup();
-            setup = true;
-        }
-        Graphics2D g2d = (Graphics2D) g.create();
-        g.drawImage(map, 0, 0, frameWidth, frameHeight, Color.black, null);
-        for (LocTuple mTuple : locs) {
-            drawTuple(g2d, mTuple);
-        }
-        g2d.dispose();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

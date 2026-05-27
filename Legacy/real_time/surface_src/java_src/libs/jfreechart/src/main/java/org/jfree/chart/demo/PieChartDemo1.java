@@ -38,11 +38,9 @@
  *               the JFreeChart Developer Guide (DG);
  *
  */
-
 package org.jfree.chart.demo;
 
 import javax.swing.JPanel;
-
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -63,8 +61,7 @@ public class PieChartDemo1 extends ApplicationFrame {
     {
         // set a theme using the new shadow generator feature available in
         // 1.0.14 - for backwards compatibility it is not enabled by default
-        ChartFactory.setChartTheme(new StandardChartTheme("JFree/Shadow",
-                true));
+        ChartFactory.setChartTheme(new StandardChartTheme("JFree/Shadow", true));
     }
 
     /**
@@ -101,15 +98,11 @@ public class PieChartDemo1 extends ApplicationFrame {
      * @return A chart.
      */
     private static JFreeChart createChart(PieDataset dataset) {
-
-        JFreeChart chart = ChartFactory.createPieChart("Pie Chart Demo 1",
-                dataset);
-
+        JFreeChart chart = ChartFactory.createPieChart("Pie Chart Demo 1", dataset);
         PiePlot plot = (PiePlot) chart.getPlot();
         plot.setSectionOutlinesVisible(false);
         plot.setNoDataMessage("No data available");
         return chart;
-
     }
 
     /**
@@ -118,10 +111,7 @@ public class PieChartDemo1 extends ApplicationFrame {
      * @return A panel.
      */
     public static JPanel createDemoPanel() {
-        JFreeChart chart = createChart(createDataset());
-        ChartPanel panel = new ChartPanel(chart);
-        panel.setMouseWheelEnabled(true);
-        return panel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,19 +120,6 @@ public class PieChartDemo1 extends ApplicationFrame {
      * @param args  ignored.
      */
     public static void main(String[] args) {
-
-        // ******************************************************************
-        //  More than 150 demo applications are included with the JFreeChart
-        //  Developer Guide...for more information, see:
-        //
-        //  >   http://www.object-refinery.com/jfreechart/guide.html
-        //
-        // ******************************************************************
-
-        PieChartDemo1 demo = new PieChartDemo1("Pie Chart Demo 1");
-        demo.pack();
-        WindowUtils.centerFrameOnScreen(demo);
-        demo.setVisible(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

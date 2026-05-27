@@ -37,7 +37,6 @@
  * 20-Oct-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -50,19 +49,29 @@ import java.io.Serializable;
  */
 public class XYInterval implements Serializable {
 
-    /** The lower bound of the x-interval. */
+    /**
+     * The lower bound of the x-interval.
+     */
     private double xLow;
 
-    /** The upper bound of the y-interval. */
+    /**
+     * The upper bound of the y-interval.
+     */
     private double xHigh;
 
-    /** The y-value. */
+    /**
+     * The y-value.
+     */
     private double y;
 
-    /** The lower bound of the y-interval. */
+    /**
+     * The lower bound of the y-interval.
+     */
     private double yLow;
 
-    /** The upper bound of the y-interval. */
+    /**
+     * The upper bound of the y-interval.
+     */
     private double yHigh;
 
     /**
@@ -74,8 +83,7 @@ public class XYInterval implements Serializable {
      * @param yLow  the lower bound of the y-interval.
      * @param yHigh  the upper bound of the y-interval.
      */
-    public XYInterval(double xLow, double xHigh, double y, double yLow,
-            double yHigh) {
+    public XYInterval(double xLow, double xHigh, double y, double yLow, double yHigh) {
         this.xLow = xLow;
         this.xHigh = xHigh;
         this.y = y;
@@ -89,7 +97,7 @@ public class XYInterval implements Serializable {
      * @return The lower bound of the x-interval.
      */
     public double getXLow() {
-        return this.xLow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +106,7 @@ public class XYInterval implements Serializable {
      * @return The upper bound of the x-interval.
      */
     public double getXHigh() {
-        return this.xHigh;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +115,7 @@ public class XYInterval implements Serializable {
      * @return The y-value.
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +124,7 @@ public class XYInterval implements Serializable {
      * @return The lower bound of the y-interval.
      */
     public double getYLow() {
-        return this.yLow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +133,7 @@ public class XYInterval implements Serializable {
      * @return The upper bound of the y-interval.
      */
     public double getYHigh() {
-        return this.yHigh;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,29 +145,6 @@ public class XYInterval implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYInterval)) {
-            return false;
-        }
-        XYInterval that = (XYInterval) obj;
-        if (this.xLow != that.xLow) {
-            return false;
-        }
-        if (this.xHigh != that.xHigh) {
-            return false;
-        }
-        if (this.y != that.y) {
-            return false;
-        }
-        if (this.yLow != that.yLow) {
-            return false;
-        }
-        if (this.yHigh != that.yHigh) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

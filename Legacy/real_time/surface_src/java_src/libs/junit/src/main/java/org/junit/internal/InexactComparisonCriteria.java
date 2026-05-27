@@ -3,6 +3,7 @@ package org.junit.internal;
 import org.junit.Assert;
 
 public class InexactComparisonCriteria extends ComparisonCriteria {
+
     public Object fDelta;
 
     public InexactComparisonCriteria(double delta) {
@@ -15,10 +16,6 @@ public class InexactComparisonCriteria extends ComparisonCriteria {
 
     @Override
     protected void assertElementsEqual(Object expected, Object actual) {
-        if (expected instanceof Double) {
-            Assert.assertEquals((Double) expected, (Double) actual, (Double) fDelta);
-        } else {
-            Assert.assertEquals((Float) expected, (Float) actual, (Float) fDelta);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

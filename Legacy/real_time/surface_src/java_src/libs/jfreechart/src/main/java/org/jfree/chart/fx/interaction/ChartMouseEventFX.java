@@ -37,7 +37,6 @@
  * 25-Jun-2014 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.fx.interaction;
 
 import java.io.Serializable;
@@ -48,29 +47,37 @@ import org.jfree.chart.entity.ChartEntity;
 import org.jfree.chart.fx.ChartViewer;
 
 /**
- * A mouse event for a chart that is displayed in a (JavaFX) 
+ * A mouse event for a chart that is displayed in a (JavaFX)
  * {@link ChartViewer}.
  *
  * @see ChartMouseListenerFX
- * 
+ *
  * <p>THE API FOR THIS CLASS IS SUBJECT TO CHANGE IN FUTURE RELEASES.  This is
- * so that we can incorporate feedback on the (new) JavaFX support in 
+ * so that we can incorporate feedback on the (new) JavaFX support in
  * JFreeChart.</p>
- * 
+ *
  * @since 1.0.18
  */
 public class ChartMouseEventFX extends EventObject implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -682393837314562149L;
 
-    /** The chart that the mouse event relates to. */
+    /**
+     * The chart that the mouse event relates to.
+     */
     private JFreeChart chart;
 
-    /** The Java mouse event that triggered this event. */
+    /**
+     * The Java mouse event that triggered this event.
+     */
     private MouseEvent trigger;
 
-    /** The chart entity (if any). */
+    /**
+     * The chart entity (if any).
+     */
     private ChartEntity entity;
 
     /**
@@ -82,8 +89,7 @@ public class ChartMouseEventFX extends EventObject implements Serializable {
      * @param entity  the chart entity (if any) under the mouse point
      *                ({@code null} permitted).
      */
-    public ChartMouseEventFX(JFreeChart chart, MouseEvent trigger,
-                           ChartEntity entity) {
+    public ChartMouseEventFX(JFreeChart chart, MouseEvent trigger, ChartEntity entity) {
         super(chart);
         this.chart = chart;
         this.trigger = trigger;
@@ -96,7 +102,7 @@ public class ChartMouseEventFX extends EventObject implements Serializable {
      * @return The chart (never {@code null}).
      */
     public JFreeChart getChart() {
-        return this.chart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +111,7 @@ public class ChartMouseEventFX extends EventObject implements Serializable {
      * @return The event (never {@code null}).
      */
     public MouseEvent getTrigger() {
-        return this.trigger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +120,6 @@ public class ChartMouseEventFX extends EventObject implements Serializable {
      * @return The chart entity (possibly {@code null}).
      */
     public ChartEntity getEntity() {
-        return this.entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

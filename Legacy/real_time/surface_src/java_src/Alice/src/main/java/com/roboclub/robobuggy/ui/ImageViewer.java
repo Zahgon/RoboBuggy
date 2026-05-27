@@ -4,7 +4,6 @@ import com.roboclub.robobuggy.messages.ImageMessage;
 import com.roboclub.robobuggy.ros.Message;
 import com.roboclub.robobuggy.ros.MessageListener;
 import com.roboclub.robobuggy.ros.Subscriber;
-
 import javax.imageio.ImageIO;
 import java.awt.Color;
 import java.awt.Graphics;
@@ -19,7 +18,9 @@ import java.io.IOException;
  *         A robobuggy gui element for viewing a stream from a camera
  */
 public class ImageViewer extends RobobuggyGUIContainer {
+
     private BufferedImage img = null;
+
     private Subscriber imageSub;
 
     /**
@@ -31,14 +32,12 @@ public class ImageViewer extends RobobuggyGUIContainer {
         imageSub = new Subscriber("", topicToSub, new MessageListener() {
 
             @Override
-            /**
+            public /**
              * @param topicName that the action occurred on
              * @param Message m that is received
              */
-            public void actionPerformed(String topicName, Message m) {
-                ImageMessage imgM = (ImageMessage) m;
-                img = imgM.getImage();
-                repaint();
+            void actionPerformed(String topicName, Message m) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
         String path = "images/rc_logo.png";
@@ -53,11 +52,6 @@ public class ImageViewer extends RobobuggyGUIContainer {
 
     @Override
     public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g.create();
-        g.drawImage(img, 10, 10, this.getWidth() - 20, this.getHeight() - 20, Color.black, null);
-        g2d.dispose();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

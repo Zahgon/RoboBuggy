@@ -42,12 +42,10 @@
  *               values (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.Paint;
 import java.awt.Stroke;
-
 import org.jfree.chart.event.MarkerChangeEvent;
 
 /**
@@ -56,7 +54,9 @@ import org.jfree.chart.event.MarkerChangeEvent;
  */
 public class ValueMarker extends Marker {
 
-    /** The value. */
+    /**
+     * The value.
+     */
     private double value;
 
     /**
@@ -90,8 +90,7 @@ public class ValueMarker extends Marker {
      * @param outlineStroke  the outline stroke (<code>null</code> permitted).
      * @param alpha  the alpha transparency (in the range 0.0f to 1.0f).
      */
-    public ValueMarker(double value, Paint paint, Stroke stroke,
-                       Paint outlinePaint, Stroke outlineStroke, float alpha) {
+    public ValueMarker(double value, Paint paint, Stroke stroke, Paint outlinePaint, Stroke outlineStroke, float alpha) {
         super(paint, stroke, outlinePaint, outlineStroke, alpha);
         this.value = value;
     }
@@ -104,7 +103,7 @@ public class ValueMarker extends Marker {
      * @see #setValue(double)
      */
     public double getValue() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,8 +117,7 @@ public class ValueMarker extends Marker {
      * @since 1.0.3
      */
     public void setValue(double value) {
-        this.value = value;
-        notifyListeners(new MarkerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,19 +137,6 @@ public class ValueMarker extends Marker {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof ValueMarker)) {
-            return false;
-        }
-        ValueMarker that = (ValueMarker) obj;
-        if (this.value != that.value) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

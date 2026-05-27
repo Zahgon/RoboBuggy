@@ -122,7 +122,6 @@
  * 10-Mar-2014 : Remove LegendItemCollection (DG);
  * 
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.AlphaComposite;
@@ -146,7 +145,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.annotations.Annotation;
 import org.jfree.chart.annotations.XYAnnotation;
@@ -189,29 +187,41 @@ import org.jfree.data.xy.XYDataset;
  * A base class that can be used to create new {@link XYItemRenderer}
  * implementations.
  */
-public abstract class AbstractXYItemRenderer extends AbstractRenderer
-        implements XYItemRenderer, AnnotationChangeListener,
-        Cloneable, Serializable {
+public abstract class AbstractXYItemRenderer extends AbstractRenderer implements XYItemRenderer, AnnotationChangeListener, Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8019124836026607990L;
 
-    /** The plot. */
+    /**
+     * The plot.
+     */
     private XYPlot plot;
 
-    /** A list of item label generators (one per series). */
+    /**
+     * A list of item label generators (one per series).
+     */
     private Map<Integer, XYItemLabelGenerator> itemLabelGeneratorList;
 
-    /** The base item label generator. */
+    /**
+     * The base item label generator.
+     */
     private XYItemLabelGenerator baseItemLabelGenerator;
 
-    /** A list of tool tip generators (one per series). */
+    /**
+     * A list of tool tip generators (one per series).
+     */
     private Map<Integer, XYToolTipGenerator> toolTipGeneratorList;
 
-    /** The base tool tip generator. */
+    /**
+     * The base tool tip generator.
+     */
     private XYToolTipGenerator baseToolTipGenerator;
 
-    /** The URL text generator. */
+    /**
+     * The URL text generator.
+     */
     private XYURLGenerator urlGenerator;
 
     /**
@@ -226,13 +236,19 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     private List<XYAnnotation> foregroundAnnotations;
 
-    /** The legend item label generator. */
+    /**
+     * The legend item label generator.
+     */
     private XYSeriesLabelGenerator legendItemLabelGenerator;
 
-    /** The legend item tool tip generator. */
+    /**
+     * The legend item tool tip generator.
+     */
     private XYSeriesLabelGenerator legendItemToolTipGenerator;
 
-    /** The legend item URL generator. */
+    /**
+     * The legend item URL generator.
+     */
     private XYSeriesLabelGenerator legendItemURLGenerator;
 
     /**
@@ -246,8 +262,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
         this.urlGenerator = null;
         this.backgroundAnnotations = new java.util.ArrayList<XYAnnotation>();
         this.foregroundAnnotations = new java.util.ArrayList<XYAnnotation>();
-        this.legendItemLabelGenerator = new StandardXYSeriesLabelGenerator(
-                "{0}");
+        this.legendItemLabelGenerator = new StandardXYSeriesLabelGenerator("{0}");
     }
 
     /**
@@ -259,7 +274,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public int getPassCount() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,7 +284,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYPlot getPlot() {
-        return this.plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +294,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void setPlot(XYPlot plot) {
-        this.plot = plot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,13 +315,11 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @return The renderer state (never <code>null</code>).
      */
     @Override
-    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea,
-            XYPlot plot, XYDataset data, PlotRenderingInfo info) {
-        return new XYItemRendererState(info);
+    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, XYPlot plot, XYDataset data, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ITEM LABEL GENERATOR
-
     /**
      * Returns the label generator for a data item.  This implementation simply
      * passes control to the {@link #getSeriesItemLabelGenerator(int)} method.
@@ -320,12 +333,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYItemLabelGenerator getItemLabelGenerator(int series, int item) {
-        XYItemLabelGenerator generator
-            = this.itemLabelGeneratorList.get(series);
-        if (generator == null) {
-            generator = this.baseItemLabelGenerator;
-        }
-        return generator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,7 +345,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYItemLabelGenerator getSeriesItemLabelGenerator(int series) {
-        return this.itemLabelGeneratorList.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,9 +356,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param generator  the generator (<code>null</code> permitted).
      */
     @Override
-    public void setSeriesItemLabelGenerator(int series,
-                                            XYItemLabelGenerator generator) {
-        setSeriesItemLabelGenerator(series, generator, true);
+    public void setSeriesItemLabelGenerator(int series, XYItemLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -362,12 +369,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param notify  notify listeners?
      */
     @Override
-    public void setSeriesItemLabelGenerator(int series,
-            XYItemLabelGenerator generator, boolean notify) {
-        this.itemLabelGeneratorList.put(series, generator);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesItemLabelGenerator(int series, XYItemLabelGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -377,7 +380,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYItemLabelGenerator getDefaultItemLabelGenerator() {
-        return this.baseItemLabelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -388,7 +391,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void setDefaultItemLabelGenerator(XYItemLabelGenerator generator) {
-        setDefaultItemLabelGenerator(generator, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,16 +402,11 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param notify  notify listeners?
      */
     @Override
-    public void setDefaultItemLabelGenerator(XYItemLabelGenerator generator,
-            boolean notify) {
-        this.baseItemLabelGenerator = generator;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultItemLabelGenerator(XYItemLabelGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // TOOL TIP GENERATOR
-
     /**
      * Returns the tool tip generator for a data item.  If, for some reason,
      * you want a different generator for individual items, you can override
@@ -421,12 +419,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYToolTipGenerator getToolTipGenerator(int series, int item) {
-        XYToolTipGenerator generator
-                = this.toolTipGeneratorList.get(series);
-        if (generator == null) {
-            generator = this.baseToolTipGenerator;
-        }
-        return generator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,7 +431,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYToolTipGenerator getSeriesToolTipGenerator(int series) {
-        return this.toolTipGeneratorList.get(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,9 +442,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param generator  the generator (<code>null</code> permitted).
      */
     @Override
-    public void setSeriesToolTipGenerator(int series,
-            XYToolTipGenerator generator) {
-        setSeriesToolTipGenerator(series, generator, true);
+    public void setSeriesToolTipGenerator(int series, XYToolTipGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,12 +455,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param notify  notify listeners?
      */
     @Override
-    public void setSeriesToolTipGenerator(int series,
-            XYToolTipGenerator generator, boolean notify) {
-        this.toolTipGeneratorList.put(series, generator);
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setSeriesToolTipGenerator(int series, XYToolTipGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,7 +468,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYToolTipGenerator getDefaultToolTipGenerator() {
-        return this.baseToolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -493,7 +481,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void setDefaultToolTipGenerator(XYToolTipGenerator generator) {
-        setDefaultToolTipGenerator(generator, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -506,16 +494,11 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @see #getDefaultToolTipGenerator()
      */
     @Override
-    public void setDefaultToolTipGenerator(XYToolTipGenerator generator,
-            boolean notify) {
-        this.baseToolTipGenerator = generator;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setDefaultToolTipGenerator(XYToolTipGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // URL GENERATOR
-
     /**
      * Returns the URL generator for HTML image maps.
      *
@@ -523,7 +506,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYURLGenerator getURLGenerator() {
-        return this.urlGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -534,7 +517,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void setURLGenerator(XYURLGenerator urlGenerator) {
-        setURLGenerator(urlGenerator, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -546,10 +529,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void setURLGenerator(XYURLGenerator urlGenerator, boolean notify) {
-        this.urlGenerator = urlGenerator;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -561,8 +541,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void addAnnotation(XYAnnotation annotation) {
-        // defer argument checking
-        addAnnotation(annotation, Layer.FOREGROUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -574,22 +553,9 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void addAnnotation(XYAnnotation annotation, Layer layer) {
-        ParamChecks.nullNotPermitted(annotation, "annotation");
-        if (layer.equals(Layer.FOREGROUND)) {
-            this.foregroundAnnotations.add(annotation);
-            annotation.addChangeListener(this);
-            fireChangeEvent();
-        }
-        else if (layer.equals(Layer.BACKGROUND)) {
-            this.backgroundAnnotations.add(annotation);
-            annotation.addChangeListener(this);
-            fireChangeEvent();
-        }
-        else {
-            // should never get here
-            throw new RuntimeException("Unknown layer.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     /**
      * Removes the specified annotation and sends a {@link RendererChangeEvent}
      * to all registered listeners.
@@ -602,11 +568,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public boolean removeAnnotation(XYAnnotation annotation) {
-        boolean removed = this.foregroundAnnotations.remove(annotation);
-        removed = removed & this.backgroundAnnotations.remove(annotation);
-        annotation.removeChangeListener(this);
-        fireChangeEvent();
-        return removed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -615,17 +577,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void removeAnnotations() {
-        for (XYAnnotation annotation : this.foregroundAnnotations) {
-            annotation.removeChangeListener(this);
-        }
-        for (XYAnnotation annotation : this.backgroundAnnotations) {
-            annotation.removeChangeListener(this);
-        }
-        this.foregroundAnnotations.clear();
-        this.backgroundAnnotations.clear();
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Receives notification of a change to an {@link Annotation} added to
@@ -637,7 +590,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void annotationChanged(AnnotationChangeEvent event) {
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -651,10 +604,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public Collection<XYAnnotation> getAnnotations() {
-        List<XYAnnotation> result = new java.util.ArrayList<XYAnnotation>(
-                this.foregroundAnnotations);
-        result.addAll(this.backgroundAnnotations);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,7 +616,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public XYSeriesLabelGenerator getLegendItemLabelGenerator() {
-        return this.legendItemLabelGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -679,7 +629,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public void setLegendItemLabelGenerator(XYSeriesLabelGenerator generator) {
-        setLegendItemLabelGenerator(generator, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -692,13 +642,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @see #getLegendItemLabelGenerator()
      */
     @Override
-    public void setLegendItemLabelGenerator(XYSeriesLabelGenerator generator,
-            boolean notify) {
-        ParamChecks.nullNotPermitted(generator, "generator");
-        this.legendItemLabelGenerator = generator;
-        if (notify) {
-            fireChangeEvent();
-        }
+    public void setLegendItemLabelGenerator(XYSeriesLabelGenerator generator, boolean notify) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -709,7 +654,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @see #setLegendItemToolTipGenerator(XYSeriesLabelGenerator)
      */
     public XYSeriesLabelGenerator getLegendItemToolTipGenerator() {
-        return this.legendItemToolTipGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -720,10 +665,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      *
      * @see #getLegendItemToolTipGenerator()
      */
-    public void setLegendItemToolTipGenerator(
-            XYSeriesLabelGenerator generator) {
-        this.legendItemToolTipGenerator = generator;
-        fireChangeEvent();
+    public void setLegendItemToolTipGenerator(XYSeriesLabelGenerator generator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -734,7 +677,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @see #setLegendItemURLGenerator(XYSeriesLabelGenerator)
      */
     public XYSeriesLabelGenerator getLegendItemURLGenerator() {
-        return this.legendItemURLGenerator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -746,8 +689,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @see #getLegendItemURLGenerator()
      */
     public void setLegendItemURLGenerator(XYSeriesLabelGenerator generator) {
-        this.legendItemURLGenerator = generator;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -763,16 +705,16 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public Range findDomainBounds(XYDataset dataset) {
-        return findDomainBounds(dataset, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the range of x-values in the specified dataset, either for 
+     * Returns the range of x-values in the specified dataset, either for
      * all series or just the visible series (according to the setting of the
      * 'dataBoundsIncludesVisibleSeriesOnly' flag).  This method exists to
      * support subclasses implementing the {@link #findDomainBounds(XYDataset)}
      * method.
-     * 
+     *
      * @param dataset  the dataset (<code>null</code> permitted).
      * @param includeInterval  include the interval (if any) for the dataset?
      *
@@ -781,23 +723,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      *
      * @since 1.0.13
      */
-    protected Range findDomainBounds(XYDataset dataset,
-            boolean includeInterval) {
-        if (dataset == null) {
-            return null;
-        }
-        if (getDataBoundsIncludesVisibleSeriesOnly()) {
-            List<Comparable> visibleSeriesKeys = new ArrayList<Comparable>();
-            int seriesCount = dataset.getSeriesCount();
-            for (int s = 0; s < seriesCount; s++) {
-                if (isSeriesVisible(s)) {
-                    visibleSeriesKeys.add(dataset.getSeriesKey(s));
-                }
-            }
-            return DatasetUtilities.findDomainBounds(dataset,
-                    visibleSeriesKeys, includeInterval);
-        }
-        return DatasetUtilities.findDomainBounds(dataset, includeInterval);
+    protected Range findDomainBounds(XYDataset dataset, boolean includeInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -813,7 +740,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public Range findRangeBounds(XYDataset dataset) {
-        return findRangeBounds(dataset, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -828,41 +755,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      *
      * @since 1.0.13
      */
-    protected Range findRangeBounds(XYDataset dataset,
-            boolean includeInterval) {
-        if (dataset == null) {
-            return null;
-        }
-        if (getDataBoundsIncludesVisibleSeriesOnly()) {
-            List<Comparable> visibleSeriesKeys = new ArrayList<Comparable>();
-            int seriesCount = dataset.getSeriesCount();
-            for (int s = 0; s < seriesCount; s++) {
-                if (isSeriesVisible(s)) {
-                    visibleSeriesKeys.add(dataset.getSeriesKey(s));
-                }
-            }
-            // the bounds should be calculated using just the items within
-            // the current range of the x-axis...if there is one
-            Range xRange = null;
-            XYPlot p = getPlot();
-            if (p != null) {
-                ValueAxis xAxis = null;
-                int index = p.getIndexOf(this);
-                if (index >= 0) {
-                    xAxis = this.plot.getDomainAxisForDataset(index);
-                }
-                if (xAxis != null) {
-                    xRange = xAxis.getRange();
-                }
-            }
-            if (xRange == null) {
-                xRange = new Range(Double.NEGATIVE_INFINITY,
-                        Double.POSITIVE_INFINITY);
-            }
-            return DatasetUtilities.findRangeBounds(dataset,
-                    visibleSeriesKeys, xRange, includeInterval);
-        }
-        return DatasetUtilities.findRangeBounds(dataset, includeInterval);
+    protected Range findRangeBounds(XYDataset dataset, boolean includeInterval) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -873,25 +767,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        if (this.plot == null) {
-            return new ArrayList<LegendItem>();
-        }
-        List<LegendItem> result = new ArrayList<LegendItem>();
-        int index = this.plot.getIndexOf(this);
-        XYDataset dataset = this.plot.getDataset(index);
-        if (dataset != null) {
-            int seriesCount = dataset.getSeriesCount();
-            for (int i = 0; i < seriesCount; i++) {
-                if (isSeriesVisibleInLegend(i)) {
-                    LegendItem item = getLegendItem(index, i);
-                    if (item != null) {
-                        result.add(item);
-                    }
-                }
-            }
-
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -905,54 +781,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-        XYPlot xyplot = getPlot();
-        if (xyplot == null) {
-            return null;
-        }
-        XYDataset dataset = xyplot.getDataset(datasetIndex);
-        if (dataset == null) {
-            return null;
-        }
-        String label = this.legendItemLabelGenerator.generateLabel(dataset,
-                series);
-        String toolTipText = null;
-        if (getLegendItemToolTipGenerator() != null) {
-            toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                    dataset, series);
-        }
-        String urlText = null;
-        if (getLegendItemURLGenerator() != null) {
-            urlText = getLegendItemURLGenerator().generateLabel(dataset,
-                    series);
-        }
-        Shape shape = lookupLegendShape(series);
-        Paint paint = lookupSeriesPaint(series);
-        LegendItem item = new LegendItem(label, paint);
-        item.setToolTipText(toolTipText);
-        item.setURLText(urlText);
-        item.setLabelFont(lookupLegendTextFont(series));
-        Paint labelPaint = lookupLegendTextPaint(series);
-        if (labelPaint != null) {
-            item.setLabelPaint(labelPaint);
-        }
-        item.setSeriesKey(dataset.getSeriesKey(series));
-        item.setSeriesIndex(series);
-        item.setDataset(dataset);
-        item.setDatasetIndex(datasetIndex);
-
-        if (getTreatLegendShapeAsLine()) {
-            item.setLineVisible(true);
-            item.setLine(shape);
-            item.setLinePaint(paint);
-            item.setShapeVisible(false);
-        }
-        else {
-            Paint outlinePaint = lookupSeriesOutlinePaint(series);
-            Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-            item.setOutlinePaint(outlinePaint);
-            item.setOutlineStroke(outlineStroke);
-        }
-        return item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -967,29 +796,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param end  the end value.
      */
     @Override
-    public void fillDomainGridBand(Graphics2D g2, XYPlot plot, ValueAxis axis,
-            Rectangle2D dataArea, double start, double end) {
-
-        double x1 = axis.valueToJava2D(start, dataArea,
-                plot.getDomainAxisEdge());
-        double x2 = axis.valueToJava2D(end, dataArea,
-                plot.getDomainAxisEdge());
-        Rectangle2D band;
-        if (plot.getOrientation() == PlotOrientation.VERTICAL) {
-            band = new Rectangle2D.Double(Math.min(x1, x2), dataArea.getMinY(),
-                    Math.abs(x2 - x1), dataArea.getHeight());
-        }
-        else {
-            band = new Rectangle2D.Double(dataArea.getMinX(), Math.min(x1, x2),
-                    dataArea.getWidth(), Math.abs(x2 - x1));
-        }
-        Paint paint = plot.getDomainTickBandPaint();
-
-        if (paint != null) {
-            g2.setPaint(paint);
-            g2.fill(band);
-        }
-
+    public void fillDomainGridBand(Graphics2D g2, XYPlot plot, ValueAxis axis, Rectangle2D dataArea, double start, double end) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1004,28 +812,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param end  the end value.
      */
     @Override
-    public void fillRangeGridBand(Graphics2D g2, XYPlot plot, ValueAxis axis,
-            Rectangle2D dataArea, double start, double end) {
-
-        double y1 = axis.valueToJava2D(start, dataArea,
-                plot.getRangeAxisEdge());
-        double y2 = axis.valueToJava2D(end, dataArea, plot.getRangeAxisEdge());
-        Rectangle2D band;
-        if (plot.getOrientation() == PlotOrientation.VERTICAL) {
-            band = new Rectangle2D.Double(dataArea.getMinX(), Math.min(y1, y2),
-                dataArea.getWidth(), Math.abs(y2 - y1));
-        }
-        else {
-            band = new Rectangle2D.Double(Math.min(y1, y2), dataArea.getMinY(),
-                    Math.abs(y2 - y1), dataArea.getHeight());
-        }
-        Paint paint = plot.getRangeTickBandPaint();
-
-        if (paint != null) {
-            g2.setPaint(paint);
-            g2.fill(band);
-        }
-
+    public void fillRangeGridBand(Graphics2D g2, XYPlot plot, ValueAxis axis, Rectangle2D dataArea, double start, double end) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1039,34 +827,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param value  the value at which the grid line should be drawn.
      */
     @Override
-    public void drawDomainGridline(Graphics2D g2, XYPlot plot,
-            ValueAxis axis, Rectangle2D dataArea, double value) {
-
-        Range range = axis.getRange();
-        if (!range.contains(value)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        double v = axis.valueToJava2D(value, dataArea,
-                plot.getDomainAxisEdge());
-        Line2D line = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            line = new Line2D.Double(dataArea.getMinX(), v,
-                    dataArea.getMaxX(), v);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            line = new Line2D.Double(v, dataArea.getMinY(), v,
-                    dataArea.getMaxY());
-        }
-
-        g2.setPaint(plot.getDomainGridlinePaint());
-        g2.setStroke(plot.getDomainGridlineStroke());
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        g2.draw(line);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    public void drawDomainGridline(Graphics2D g2, XYPlot plot, ValueAxis axis, Rectangle2D dataArea, double value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1083,33 +845,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      *
      * @since 1.0.5
      */
-    public void drawDomainLine(Graphics2D g2, XYPlot plot, ValueAxis axis,
-            Rectangle2D dataArea, double value, Paint paint, Stroke stroke) {
-
-        Range range = axis.getRange();
-        if (!range.contains(value)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        Line2D line = null;
-        double v = axis.valueToJava2D(value, dataArea,
-                plot.getDomainAxisEdge());
-        if (orientation.isHorizontal()) {
-            line = new Line2D.Double(dataArea.getMinX(), v, dataArea.getMaxX(),
-                    v);
-        } else if (orientation.isVertical()) {
-            line = new Line2D.Double(v, dataArea.getMinY(), v,
-                    dataArea.getMaxY());
-        }
-
-        g2.setPaint(paint);
-        g2.setStroke(stroke);
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        g2.draw(line);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    public void drawDomainLine(Graphics2D g2, XYPlot plot, ValueAxis axis, Rectangle2D dataArea, double value, Paint paint, Stroke stroke) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1125,32 +862,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param stroke  the stroke.
      */
     @Override
-    public void drawRangeGridline(Graphics2D g2, XYPlot plot, ValueAxis axis,
-            Rectangle2D dataArea, double value, Paint paint, Stroke stroke) {
-
-        Range range = axis.getRange();
-        if (!range.contains(value)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        Line2D line = null;
-        double v = axis.valueToJava2D(value, dataArea, plot.getRangeAxisEdge());
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            line = new Line2D.Double(v, dataArea.getMinY(), v,
-                    dataArea.getMaxY());
-        } else if (orientation == PlotOrientation.VERTICAL) {
-            line = new Line2D.Double(dataArea.getMinX(), v,
-                    dataArea.getMaxX(), v);
-        }
-
-        g2.setPaint(paint);
-        g2.setStroke(stroke);
-        Object saved = g2.getRenderingHint(RenderingHints.KEY_STROKE_CONTROL);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, 
-                RenderingHints.VALUE_STROKE_NORMALIZE);
-        g2.draw(line);
-        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, saved);
+    public void drawRangeGridline(Graphics2D g2, XYPlot plot, ValueAxis axis, Rectangle2D dataArea, double value, Paint paint, Stroke stroke) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1163,160 +876,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param dataArea  the axis data area.
      */
     @Override
-    public void drawDomainMarker(Graphics2D g2, XYPlot plot,
-            ValueAxis domainAxis, Marker marker, Rectangle2D dataArea) {
-
-        if (marker instanceof ValueMarker) {
-            ValueMarker vm = (ValueMarker) marker;
-            double value = vm.getValue();
-            Range range = domainAxis.getRange();
-            if (!range.contains(value)) {
-                return;
-            }
-
-            double v = domainAxis.valueToJava2D(value, dataArea,
-                    plot.getDomainAxisEdge());
-
-            PlotOrientation orientation = plot.getOrientation();
-            Line2D line = null;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                line = new Line2D.Double(dataArea.getMinX(), v,
-                        dataArea.getMaxX(), v);
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                line = new Line2D.Double(v, dataArea.getMinY(), v,
-                        dataArea.getMaxY());
-            } else {
-                throw new IllegalStateException();
-            }
-
-            final Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, marker.getAlpha()));
-            g2.setPaint(marker.getPaint());
-            g2.setStroke(marker.getStroke());
-            g2.draw(line);
-
-            String label = marker.getLabel();
-            RectangleAnchor anchor = marker.getLabelAnchor();
-            if (label != null) {
-                Font labelFont = marker.getLabelFont();
-                g2.setFont(labelFont);
-                g2.setPaint(marker.getLabelPaint());
-                Point2D coordinates = calculateDomainMarkerTextAnchorPoint(
-                        g2, orientation, dataArea, line.getBounds2D(),
-                        marker.getLabelOffset(),
-                        LengthAdjustmentType.EXPAND, anchor);
-                TextUtilities.drawAlignedString(label, g2,
-                        (float) coordinates.getX(), (float) coordinates.getY(),
-                        marker.getLabelTextAnchor());
-            }
-            g2.setComposite(originalComposite);
-        }
-        else if (marker instanceof IntervalMarker) {
-            IntervalMarker im = (IntervalMarker) marker;
-            double start = im.getStartValue();
-            double end = im.getEndValue();
-            Range range = domainAxis.getRange();
-            if (!(range.intersects(start, end))) {
-                return;
-            }
-
-            double start2d = domainAxis.valueToJava2D(start, dataArea,
-                    plot.getDomainAxisEdge());
-            double end2d = domainAxis.valueToJava2D(end, dataArea,
-                    plot.getDomainAxisEdge());
-            double low = Math.min(start2d, end2d);
-            double high = Math.max(start2d, end2d);
-
-            PlotOrientation orientation = plot.getOrientation();
-            Rectangle2D rect = null;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                // clip top and bottom bounds to data area
-                low = Math.max(low, dataArea.getMinY());
-                high = Math.min(high, dataArea.getMaxY());
-                rect = new Rectangle2D.Double(dataArea.getMinX(),
-                        low, dataArea.getWidth(),
-                        high - low);
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                // clip left and right bounds to data area
-                low = Math.max(low, dataArea.getMinX());
-                high = Math.min(high, dataArea.getMaxX());
-                rect = new Rectangle2D.Double(low,
-                        dataArea.getMinY(), high - low,
-                        dataArea.getHeight());
-            }
-
-            final Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, marker.getAlpha()));
-            Paint p = marker.getPaint();
-            if (p instanceof GradientPaint) {
-                GradientPaint gp = (GradientPaint) p;
-                GradientPaintTransformer t = im.getGradientPaintTransformer();
-                if (t != null) {
-                    gp = t.transform(gp, rect);
-                }
-                g2.setPaint(gp);
-            }
-            else {
-                g2.setPaint(p);
-            }
-            g2.fill(rect);
-
-            // now draw the outlines, if visible...
-            if (im.getOutlinePaint() != null && im.getOutlineStroke() != null) {
-                if (orientation == PlotOrientation.VERTICAL) {
-                    Line2D line = new Line2D.Double();
-                    double y0 = dataArea.getMinY();
-                    double y1 = dataArea.getMaxY();
-                    g2.setPaint(im.getOutlinePaint());
-                    g2.setStroke(im.getOutlineStroke());
-                    if (range.contains(start)) {
-                        line.setLine(start2d, y0, start2d, y1);
-                        g2.draw(line);
-                    }
-                    if (range.contains(end)) {
-                        line.setLine(end2d, y0, end2d, y1);
-                        g2.draw(line);
-                    }
-                }
-                else { // PlotOrientation.HORIZONTAL
-                    Line2D line = new Line2D.Double();
-                    double x0 = dataArea.getMinX();
-                    double x1 = dataArea.getMaxX();
-                    g2.setPaint(im.getOutlinePaint());
-                    g2.setStroke(im.getOutlineStroke());
-                    if (range.contains(start)) {
-                        line.setLine(x0, start2d, x1, start2d);
-                        g2.draw(line);
-                    }
-                    if (range.contains(end)) {
-                        line.setLine(x0, end2d, x1, end2d);
-                        g2.draw(line);
-                    }
-                }
-            }
-
-            String label = marker.getLabel();
-            RectangleAnchor anchor = marker.getLabelAnchor();
-            if (label != null) {
-                Font labelFont = marker.getLabelFont();
-                g2.setFont(labelFont);
-                g2.setPaint(marker.getLabelPaint());
-                Point2D coordinates = calculateDomainMarkerTextAnchorPoint(
-                        g2, orientation, dataArea, rect,
-                        marker.getLabelOffset(), marker.getLabelOffsetType(),
-                        anchor);
-                TextUtilities.drawAlignedString(label, g2,
-                        (float) coordinates.getX(), (float) coordinates.getY(),
-                        marker.getLabelTextAnchor());
-            }
-            g2.setComposite(originalComposite);
-
-        }
-
+    public void drawDomainMarker(Graphics2D g2, XYPlot plot, ValueAxis domainAxis, Marker marker, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1332,22 +893,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      *
      * @return The coordinates for drawing the marker label.
      */
-    protected Point2D calculateDomainMarkerTextAnchorPoint(Graphics2D g2,
-            PlotOrientation orientation, Rectangle2D dataArea,
-            Rectangle2D markerArea, RectangleInsets markerOffset,
-            LengthAdjustmentType labelOffsetType, RectangleAnchor anchor) {
-
-        Rectangle2D anchorRect = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    LengthAdjustmentType.CONTRACT, labelOffsetType);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    labelOffsetType, LengthAdjustmentType.CONTRACT);
-        }
-        return RectangleAnchor.coordinates(anchorRect, anchor);
-
+    protected Point2D calculateDomainMarkerTextAnchorPoint(Graphics2D g2, PlotOrientation orientation, Rectangle2D dataArea, Rectangle2D markerArea, RectangleInsets markerOffset, LengthAdjustmentType labelOffsetType, RectangleAnchor anchor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1360,158 +907,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param dataArea  the axis data area.
      */
     @Override
-    public void drawRangeMarker(Graphics2D g2, XYPlot plot, ValueAxis rangeAxis,
-            Marker marker, Rectangle2D dataArea) {
-
-        if (marker instanceof ValueMarker) {
-            ValueMarker vm = (ValueMarker) marker;
-            double value = vm.getValue();
-            Range range = rangeAxis.getRange();
-            if (!range.contains(value)) {
-                return;
-            }
-
-            double v = rangeAxis.valueToJava2D(value, dataArea,
-                    plot.getRangeAxisEdge());
-            PlotOrientation orientation = plot.getOrientation();
-            Line2D line;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                line = new Line2D.Double(v, dataArea.getMinY(), v,
-                        dataArea.getMaxY());
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                line = new Line2D.Double(dataArea.getMinX(), v,
-                        dataArea.getMaxX(), v);
-            }
-            else {
-                throw new IllegalStateException("Unknown orientation.");
-            }
-
-            final Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, marker.getAlpha()));
-            g2.setPaint(marker.getPaint());
-            g2.setStroke(marker.getStroke());
-            g2.draw(line);
-
-            String label = marker.getLabel();
-            RectangleAnchor anchor = marker.getLabelAnchor();
-            if (label != null) {
-                Font labelFont = marker.getLabelFont();
-                g2.setFont(labelFont);
-                g2.setPaint(marker.getLabelPaint());
-                Point2D coordinates = calculateRangeMarkerTextAnchorPoint(
-                        g2, orientation, dataArea, line.getBounds2D(),
-                        marker.getLabelOffset(),
-                        LengthAdjustmentType.EXPAND, anchor);
-                TextUtilities.drawAlignedString(label, g2,
-                        (float) coordinates.getX(), (float) coordinates.getY(),
-                        marker.getLabelTextAnchor());
-            }
-            g2.setComposite(originalComposite);
-        }
-        else if (marker instanceof IntervalMarker) {
-            IntervalMarker im = (IntervalMarker) marker;
-            double start = im.getStartValue();
-            double end = im.getEndValue();
-            Range range = rangeAxis.getRange();
-            if (!(range.intersects(start, end))) {
-                return;
-            }
-
-            double start2d = rangeAxis.valueToJava2D(start, dataArea,
-                    plot.getRangeAxisEdge());
-            double end2d = rangeAxis.valueToJava2D(end, dataArea,
-                    plot.getRangeAxisEdge());
-            double low = Math.min(start2d, end2d);
-            double high = Math.max(start2d, end2d);
-
-            PlotOrientation orientation = plot.getOrientation();
-            Rectangle2D rect = null;
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                // clip left and right bounds to data area
-                low = Math.max(low, dataArea.getMinX());
-                high = Math.min(high, dataArea.getMaxX());
-                rect = new Rectangle2D.Double(low,
-                        dataArea.getMinY(), high - low,
-                        dataArea.getHeight());
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                // clip top and bottom bounds to data area
-                low = Math.max(low, dataArea.getMinY());
-                high = Math.min(high, dataArea.getMaxY());
-                rect = new Rectangle2D.Double(dataArea.getMinX(),
-                        low, dataArea.getWidth(),
-                        high - low);
-            }
-
-            final Composite originalComposite = g2.getComposite();
-            g2.setComposite(AlphaComposite.getInstance(
-                    AlphaComposite.SRC_OVER, marker.getAlpha()));
-            Paint p = marker.getPaint();
-            if (p instanceof GradientPaint) {
-                GradientPaint gp = (GradientPaint) p;
-                GradientPaintTransformer t = im.getGradientPaintTransformer();
-                if (t != null) {
-                    gp = t.transform(gp, rect);
-                }
-                g2.setPaint(gp);
-            }
-            else {
-                g2.setPaint(p);
-            }
-            g2.fill(rect);
-
-            // now draw the outlines, if visible...
-            if (im.getOutlinePaint() != null && im.getOutlineStroke() != null) {
-                if (orientation == PlotOrientation.VERTICAL) {
-                    Line2D line = new Line2D.Double();
-                    double x0 = dataArea.getMinX();
-                    double x1 = dataArea.getMaxX();
-                    g2.setPaint(im.getOutlinePaint());
-                    g2.setStroke(im.getOutlineStroke());
-                    if (range.contains(start)) {
-                        line.setLine(x0, start2d, x1, start2d);
-                        g2.draw(line);
-                    }
-                    if (range.contains(end)) {
-                        line.setLine(x0, end2d, x1, end2d);
-                        g2.draw(line);
-                    }
-                }
-                else { // PlotOrientation.HORIZONTAL
-                    Line2D line = new Line2D.Double();
-                    double y0 = dataArea.getMinY();
-                    double y1 = dataArea.getMaxY();
-                    g2.setPaint(im.getOutlinePaint());
-                    g2.setStroke(im.getOutlineStroke());
-                    if (range.contains(start)) {
-                        line.setLine(start2d, y0, start2d, y1);
-                        g2.draw(line);
-                    }
-                    if (range.contains(end)) {
-                        line.setLine(end2d, y0, end2d, y1);
-                        g2.draw(line);
-                    }
-                }
-            }
-
-            String label = marker.getLabel();
-            RectangleAnchor anchor = marker.getLabelAnchor();
-            if (label != null) {
-                Font labelFont = marker.getLabelFont();
-                g2.setFont(labelFont);
-                g2.setPaint(marker.getLabelPaint());
-                Point2D coordinates = calculateRangeMarkerTextAnchorPoint(
-                        g2, orientation, dataArea, rect,
-                        marker.getLabelOffset(), marker.getLabelOffsetType(),
-                        anchor);
-                TextUtilities.drawAlignedString(label, g2,
-                        (float) coordinates.getX(), (float) coordinates.getY(),
-                        marker.getLabelTextAnchor());
-            }
-            g2.setComposite(originalComposite);
-        }
+    public void drawRangeMarker(Graphics2D g2, XYPlot plot, ValueAxis rangeAxis, Marker marker, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1527,24 +924,16 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      *
      * @return The coordinates for drawing the marker label.
      */
-    private Point2D calculateRangeMarkerTextAnchorPoint(Graphics2D g2,
-            PlotOrientation orientation, Rectangle2D dataArea,
-            Rectangle2D markerArea, RectangleInsets markerOffset,
-            LengthAdjustmentType labelOffsetForRange, RectangleAnchor anchor) {
-
+    private Point2D calculateRangeMarkerTextAnchorPoint(Graphics2D g2, PlotOrientation orientation, Rectangle2D dataArea, Rectangle2D markerArea, RectangleInsets markerOffset, LengthAdjustmentType labelOffsetForRange, RectangleAnchor anchor) {
         Rectangle2D anchorRect = null;
         if (orientation == PlotOrientation.HORIZONTAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    labelOffsetForRange, LengthAdjustmentType.CONTRACT);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            anchorRect = markerOffset.createAdjustedRectangle(markerArea,
-                    LengthAdjustmentType.CONTRACT, labelOffsetForRange);
+            anchorRect = markerOffset.createAdjustedRectangle(markerArea, labelOffsetForRange, LengthAdjustmentType.CONTRACT);
+        } else if (orientation == PlotOrientation.VERTICAL) {
+            anchorRect = markerOffset.createAdjustedRectangle(markerArea, LengthAdjustmentType.CONTRACT, labelOffsetForRange);
         }
         return RectangleAnchor.coordinates(anchorRect, anchor);
-
     }
-    
+
     /**
      * Returns a clone of the renderer.
      *
@@ -1555,41 +944,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     protected Object clone() throws CloneNotSupportedException {
-        AbstractXYItemRenderer clone = (AbstractXYItemRenderer) super.clone();
-        // 'plot' : just retain reference, not a deep copy
-
-        clone.itemLabelGeneratorList = CloneUtils.cloneMapValues(
-                this.itemLabelGeneratorList);
-        if (this.baseItemLabelGenerator != null
-                && this.baseItemLabelGenerator instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.baseItemLabelGenerator;
-            clone.baseItemLabelGenerator = (XYItemLabelGenerator) pc.clone();
-        }
-
-        clone.toolTipGeneratorList = CloneUtils.cloneMapValues(
-                this.toolTipGeneratorList);
-        if (this.baseToolTipGenerator != null
-                && this.baseToolTipGenerator instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.baseToolTipGenerator;
-            clone.baseToolTipGenerator = (XYToolTipGenerator) pc.clone();
-        }
-
-        if (this.legendItemLabelGenerator instanceof PublicCloneable) {
-            clone.legendItemLabelGenerator = ObjectUtils.clone(this.legendItemLabelGenerator);
-        }
-        if (this.legendItemToolTipGenerator instanceof PublicCloneable) {
-            clone.legendItemToolTipGenerator = ObjectUtils.clone(this.legendItemToolTipGenerator);
-        }
-        if (this.legendItemURLGenerator instanceof PublicCloneable) {
-            clone.legendItemURLGenerator = ObjectUtils.clone(this.legendItemURLGenerator);
-        }
-
-        clone.foregroundAnnotations = ObjectUtils.deepClone(
-                this.foregroundAnnotations);
-        clone.backgroundAnnotations = ObjectUtils.deepClone(
-                this.backgroundAnnotations);
-
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1601,49 +956,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractXYItemRenderer)) {
-            return false;
-        }
-        AbstractXYItemRenderer that = (AbstractXYItemRenderer) obj;
-        if (!this.itemLabelGeneratorList.equals(that.itemLabelGeneratorList)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.baseItemLabelGenerator,
-                that.baseItemLabelGenerator)) {
-            return false;
-        }
-        if (!this.toolTipGeneratorList.equals(that.toolTipGeneratorList)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.baseToolTipGenerator,
-                that.baseToolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlGenerator, that.urlGenerator)) {
-            return false;
-        }
-        if (!this.foregroundAnnotations.equals(that.foregroundAnnotations)) {
-            return false;
-        }
-        if (!this.backgroundAnnotations.equals(that.backgroundAnnotations)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemLabelGenerator,
-                that.legendItemLabelGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemToolTipGenerator,
-                that.legendItemToolTipGenerator)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.legendItemURLGenerator,
-                that.legendItemURLGenerator)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1653,12 +966,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      */
     @Override
     public DrawingSupplier getDrawingSupplier() {
-        DrawingSupplier result = null;
-        XYPlot p = getPlot();
-        if (p != null) {
-            result = p.getDrawingSupplier();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1679,32 +987,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      *
      * @since 1.0.4
      */
-    protected void updateCrosshairValues(CrosshairState crosshairState,
-            double x, double y, int domainAxisIndex, int rangeAxisIndex,
-            double transX, double transY, PlotOrientation orientation) {
-
-        ParamChecks.nullNotPermitted(orientation, "orientation");
-        if (crosshairState != null) {
-            // do we need to update the crosshair values?
-            if (this.plot.isDomainCrosshairLockedOnData()) {
-                if (this.plot.isRangeCrosshairLockedOnData()) {
-                    // both axes
-                    crosshairState.updateCrosshairPoint(x, y, domainAxisIndex,
-                            rangeAxisIndex, transX, transY, orientation);
-                }
-                else {
-                    // just the domain axis...
-                    crosshairState.updateCrosshairX(x, domainAxisIndex);
-                }
-            }
-            else {
-                if (this.plot.isRangeCrosshairLockedOnData()) {
-                    // just the range axis...
-                    crosshairState.updateCrosshairY(y, rangeAxisIndex);
-                }
-            }
-        }
-
+    protected void updateCrosshairValues(CrosshairState crosshairState, double x, double y, int domainAxisIndex, int rangeAxisIndex, double transX, double transY, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1720,36 +1004,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param negative  indicates a negative value (which affects the item
      *                  label position).
      */
-    protected void drawItemLabel(Graphics2D g2, PlotOrientation orientation,
-            XYDataset dataset, int series, int item, double x, double y,
-            boolean negative) {
-
-        XYItemLabelGenerator generator = getItemLabelGenerator(series, item);
-        if (generator != null) {
-            Font labelFont = getItemLabelFont(series, item);
-            Paint paint = getItemLabelPaint(series, item);
-            g2.setFont(labelFont);
-            g2.setPaint(paint);
-            String label = generator.generateLabel(dataset, series, item);
-
-            // get the label position..
-            ItemLabelPosition position;
-            if (!negative) {
-                position = getPositiveItemLabelPosition(series, item);
-            }
-            else {
-                position = getNegativeItemLabelPosition(series, item);
-            }
-
-            // work out the label anchor point...
-            Point2D anchorPoint = calculateLabelAnchorPoint(
-                    position.getItemLabelAnchor(), x, y, orientation);
-            TextUtilities.drawRotatedString(label, g2,
-                    (float) anchorPoint.getX(), (float) anchorPoint.getY(),
-                    position.getTextAnchor(), position.getAngle(),
-                    position.getRotationAnchor());
-        }
-
+    protected void drawItemLabel(Graphics2D g2, PlotOrientation orientation, XYDataset dataset, int series, int item, double x, double y, boolean negative) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1763,28 +1019,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param info  the plot rendering info.
      */
     @Override
-    public void drawAnnotations(Graphics2D g2, Rectangle2D dataArea,
-            ValueAxis domainAxis, ValueAxis rangeAxis, Layer layer,
-                                PlotRenderingInfo info) {
-
-        Iterator<XYAnnotation> iterator;
-        if (layer.equals(Layer.FOREGROUND)) {
-            iterator = this.foregroundAnnotations.iterator();
-        }
-        else if (layer.equals(Layer.BACKGROUND)) {
-            iterator = this.backgroundAnnotations.iterator();
-        }
-        else {
-            // should not get here
-            throw new RuntimeException("Unknown layer.");
-        }
-        while (iterator.hasNext()) {
-            XYAnnotation annotation = iterator.next();
-            int index = this.plot.getIndexOf(this);
-            annotation.draw(g2, this.plot, dataArea, domainAxis, rangeAxis,
-                    index, info);
-        }
-
+    public void drawAnnotations(Graphics2D g2, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, Layer layer, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1801,35 +1037,8 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @param entityY  the entity's center y-coordinate in user space (only
      *                 used if <code>area</code> is <code>null</code>).
      */
-    protected void addEntity(EntityCollection entities, Shape area,
-                             XYDataset dataset, int series, int item,
-                             double entityX, double entityY) {
-        if (!getItemCreateEntity(series, item)) {
-            return;
-        }
-        Shape hotspot = area;
-        if (hotspot == null) {
-            double r = getDefaultEntityRadius();
-            double w = r * 2;
-            if (getPlot().getOrientation() == PlotOrientation.VERTICAL) {
-                hotspot = new Ellipse2D.Double(entityX - r, entityY - r, w, w);
-            }
-            else {
-                hotspot = new Ellipse2D.Double(entityY - r, entityX - r, w, w);
-            }
-        }
-        String tip = null;
-        XYToolTipGenerator generator = getToolTipGenerator(series, item);
-        if (generator != null) {
-            tip = generator.generateToolTip(dataset, series, item);
-        }
-        String url = null;
-        if (getURLGenerator() != null) {
-            url = getURLGenerator().generateURL(dataset, series, item);
-        }
-        XYItemEntity entity = new XYItemEntity(hotspot, dataset, series, item,
-                tip, url);
-        entities.add(entity);
+    protected void addEntity(EntityCollection entities, Shape area, XYDataset dataset, int series, int item, double entityX, double entityY) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1845,10 +1054,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @since 1.0.10
      */
     public static boolean isPointInRect(Rectangle2D rect, double x, double y) {
-        // TODO: For JFreeChart 1.2.0, this method should go in the
-        //       ShapeUtilities class
-        return (x >= rect.getMinX() && x <= rect.getMaxX()
-                && y >= rect.getMinY() && y <= rect.getMaxY());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1863,7 +1069,7 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     protected static void moveTo(GeneralPath hotspot, double x, double y) {
-        hotspot.moveTo((float) x, (float) y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1878,7 +1084,6 @@ public abstract class AbstractXYItemRenderer extends AbstractRenderer
      * @since 1.0.14
      */
     protected static void lineTo(GeneralPath hotspot, double x, double y) {
-        hotspot.lineTo((float) x, (float) y);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

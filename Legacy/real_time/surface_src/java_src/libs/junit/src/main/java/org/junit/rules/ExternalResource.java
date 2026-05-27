@@ -35,20 +35,17 @@ import org.junit.runners.model.Statement;
  * @since 4.7
  */
 public abstract class ExternalResource implements TestRule {
+
     public Statement apply(Statement base, Description description) {
-        return statement(base);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Statement statement(final Statement base) {
         return new Statement() {
+
             @Override
             public void evaluate() throws Throwable {
-                before();
-                try {
-                    base.evaluate();
-                } finally {
-                    after();
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -59,13 +56,13 @@ public abstract class ExternalResource implements TestRule {
      * @throws Throwable if setup fails (which will disable {@code after}
      */
     protected void before() throws Throwable {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Override to tear down your specific external resource.
      */
     protected void after() {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

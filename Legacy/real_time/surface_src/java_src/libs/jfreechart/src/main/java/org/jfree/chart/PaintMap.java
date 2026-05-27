@@ -40,7 +40,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart;
 
 import java.awt.Paint;
@@ -52,7 +51,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
-
 import org.jfree.chart.util.PaintUtils;
 import org.jfree.chart.util.ParamChecks;
 import org.jfree.chart.util.SerialUtils;
@@ -69,10 +67,14 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class PaintMap implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -4639833772123069274L;
 
-    /** Storage for the keys and values. */
+    /**
+     * Storage for the keys and values.
+     */
     private transient Map<Comparable<?>, Paint> store;
 
     /**
@@ -94,8 +96,7 @@ public class PaintMap implements Cloneable, Serializable {
      *     <code>null</code>.
      */
     public Paint getPaint(Comparable key) {
-        ParamChecks.nullNotPermitted(key, "key");
-        return this.store.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +109,7 @@ public class PaintMap implements Cloneable, Serializable {
      * <code>false</code> otherwise.
      */
     public boolean containsKey(Comparable key) {
-        return this.store.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,15 +123,14 @@ public class PaintMap implements Cloneable, Serializable {
      *     <code>null</code>.
      */
     public void put(Comparable key, Paint paint) {
-        ParamChecks.nullNotPermitted(key, "key");
-        this.store.put(key, paint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Resets the map to empty.
      */
     public void clear() {
-        this.store.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,25 +142,7 @@ public class PaintMap implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof PaintMap)) {
-            return false;
-        }
-        PaintMap that = (PaintMap) obj;
-        if (this.store.size() != that.store.size()) {
-            return false;
-        }
-        Set<Comparable<?>> keys = this.store.keySet();
-        for (Comparable key : keys) {
-            Paint p1 = getPaint(key);
-            Paint p2 = that.getPaint(key);
-            if (!PaintUtils.equal(p1, p2)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,12 +154,7 @@ public class PaintMap implements Cloneable, Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        PaintMap clone = (PaintMap) super.clone();
-        clone.store = new TreeMap<Comparable<?>, Paint>();
-        clone.store.putAll(this.store);
-        // TODO: I think we need to make sure the keys are actually cloned,
-        // whereas the paint instances are always immutable so they're OK
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,8 +183,7 @@ public class PaintMap implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.store = new HashMap<Comparable<?>, Paint>();
         int keyCount = stream.readInt();
@@ -217,5 +193,4 @@ public class PaintMap implements Cloneable, Serializable {
             this.store.put(key, paint);
         }
     }
-
 }

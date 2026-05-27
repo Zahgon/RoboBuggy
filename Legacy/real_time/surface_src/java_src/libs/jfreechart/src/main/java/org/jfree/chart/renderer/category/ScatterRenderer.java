@@ -43,7 +43,6 @@
  * 15-Jun-2012 : Removed JCommon dependency (DG);
  *
  */
-
 package org.jfree.chart.renderer.category;
 
 import java.awt.Graphics2D;
@@ -57,7 +56,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.List;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.CategoryAxis;
 import org.jfree.chart.axis.ValueAxis;
@@ -85,8 +83,7 @@ import org.jfree.data.statistics.MultiValueCategoryDataset;
  *
  * @since 1.0.7
  */
-public class ScatterRenderer extends AbstractCategoryItemRenderer
-        implements Cloneable, PublicCloneable, Serializable {
+public class ScatterRenderer extends AbstractCategoryItemRenderer implements Cloneable, PublicCloneable, Serializable {
 
     /**
      * A table of flags that control (per series) whether or not shapes are
@@ -150,7 +147,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #setUseSeriesOffset(boolean)
      */
     public boolean getUseSeriesOffset() {
-        return this.useSeriesOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,8 +160,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #getUseSeriesOffset()
      */
     public void setUseSeriesOffset(boolean offset) {
-        this.useSeriesOffset = offset;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +175,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #getUseSeriesOffset()
      */
     public double getItemMargin() {
-        return this.itemMargin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,11 +189,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #getUseSeriesOffset()
      */
     public void setItemMargin(double margin) {
-        if (margin < 0.0 || margin >= 1.0) {
-            throw new IllegalArgumentException("Requires 0.0 <= margin < 1.0.");
-        }
-        this.itemMargin = margin;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,7 +201,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #setDrawOutlines(boolean)
      */
     public boolean getDrawOutlines() {
-        return this.drawOutlines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,8 +217,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #getDrawOutlines()
      */
     public void setDrawOutlines(boolean flag) {
-        this.drawOutlines = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,7 +229,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #setUseOutlinePaint(boolean)
      */
     public boolean getUseOutlinePaint() {
-        return this.useOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,12 +242,10 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @see #getUseOutlinePaint()
      */
     public void setUseOutlinePaint(boolean use) {
-        this.useOutlinePaint = use;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SHAPES FILLED
-
     /**
      * Returns the flag used to control whether or not the shape for an item
      * is filled. The default implementation passes control to the
@@ -268,7 +257,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     public boolean getItemShapeFilled(int series, int item) {
-        return getSeriesShapesFilled(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,14 +268,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     public boolean getSeriesShapesFilled(int series) {
-        Boolean flag = this.seriesShapesFilled.getBoolean(series);
-        if (flag != null) {
-            return flag;
-        }
-        else {
-            return this.baseShapesFilled;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,8 +279,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @param filled the flag.
      */
     public void setSeriesShapesFilled(int series, Boolean filled) {
-        this.seriesShapesFilled.setBoolean(series, filled);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,8 +290,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @param filled the flag.
      */
     public void setSeriesShapesFilled(int series, boolean filled) {
-        this.seriesShapesFilled.setBoolean(series, filled);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,7 +299,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @return The base flag.
      */
     public boolean getBaseShapesFilled() {
-        return this.baseShapesFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,8 +309,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @param flag the flag.
      */
     public void setBaseShapesFilled(boolean flag) {
-        this.baseShapesFilled = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,7 +320,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @return A boolean.
      */
     public boolean getUseFillPaint() {
-        return this.useFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,8 +331,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @param flag the flag.
      */
     public void setUseFillPaint(boolean flag) {
-        this.useFillPaint = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,12 +341,12 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      *
      * @param dataset  the dataset ({@code null} permitted).
      *
-     * @return The range (or {@code null} if the dataset is {@code null} or 
+     * @return The range (or {@code null} if the dataset is {@code null} or
      *     empty).
      */
     @Override
     public Range findRangeBounds(CategoryDataset dataset) {
-         return findRangeBounds(dataset, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -386,78 +364,8 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2, CategoryItemRendererState state,
-            Rectangle2D dataArea, CategoryPlot plot, CategoryAxis domainAxis,
-            ValueAxis rangeAxis, CategoryDataset dataset, int row, int column,
-            int pass) {
-
-        // do nothing if item is not visible
-        if (!getItemVisible(row, column)) {
-            return;
-        }
-        int visibleRow = state.getVisibleSeriesIndex(row);
-        if (visibleRow < 0) {
-            return;
-        }
-        int visibleRowCount = state.getVisibleSeriesCount();
-
-        PlotOrientation orientation = plot.getOrientation();
-
-        MultiValueCategoryDataset d = (MultiValueCategoryDataset) dataset;
-        List<Number> values = d.getValues(row, column);
-        if (values == null) {
-            return;
-        }
-        for (Number n : values) {
-            // current data point...
-            double x1;
-            if (this.useSeriesOffset) {
-                x1 = domainAxis.getCategorySeriesMiddle(column,
-                        dataset.getColumnCount(), visibleRow, visibleRowCount,
-                        this.itemMargin, dataArea, plot.getDomainAxisEdge());
-            } else {
-                x1 = domainAxis.getCategoryMiddle(column, getColumnCount(),
-                        dataArea, plot.getDomainAxisEdge());
-            }
-            double value = n.doubleValue();
-            double y1 = rangeAxis.valueToJava2D(value, dataArea,
-                    plot.getRangeAxisEdge());
-
-            Shape shape = getItemShape(row, column);
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, y1, x1);
-            } else if (orientation == PlotOrientation.VERTICAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, x1, y1);
-            }
-            if (getItemShapeFilled(row, column)) {
-                if (this.useFillPaint) {
-                    g2.setPaint(getItemFillPaint(row, column));
-                } else {
-                    g2.setPaint(getItemPaint(row, column));
-                }
-                g2.fill(shape);
-            }
-            if (this.drawOutlines) {
-                if (this.useOutlinePaint) {
-                    g2.setPaint(getItemOutlinePaint(row, column));
-                } else {
-                    g2.setPaint(getItemPaint(row, column));
-                }
-                g2.setStroke(getItemOutlineStroke(row, column));
-                g2.draw(shape);
-            }
-            
-            // collecting the entity info
-            if (state != null) {
-                EntityCollection entities = state.getEntityCollection();
-                if (orientation == PlotOrientation.HORIZONTAL) {
-                    addEntity(entities, shape, dataset, row, column, y1, x1);
-                } else {
-                    addEntity(entities, shape, dataset, row, column, x1, y1);
-                }
-            }
-        }
-
+    public void drawItem(Graphics2D g2, CategoryItemRendererState state, Rectangle2D dataArea, CategoryPlot plot, CategoryAxis domainAxis, ValueAxis rangeAxis, CategoryDataset dataset, int row, int column, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -470,53 +378,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-
-        CategoryPlot cp = getPlot();
-        if (cp == null) {
-            return null;
-        }
-
-        if (isSeriesVisible(series) && isSeriesVisibleInLegend(series)) {
-            CategoryDataset dataset = cp.getDataset(datasetIndex);
-            String label = getLegendItemLabelGenerator().generateLabel(
-                    dataset, series);
-            String description = label;
-            String toolTipText = null;
-            if (getLegendItemToolTipGenerator() != null) {
-                toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                        dataset, series);
-            }
-            String urlText = null;
-            if (getLegendItemURLGenerator() != null) {
-                urlText = getLegendItemURLGenerator().generateLabel(
-                        dataset, series);
-            }
-            Shape shape = lookupLegendShape(series);
-            Paint paint = lookupSeriesPaint(series);
-            Paint fillPaint = (this.useFillPaint
-                    ? getItemFillPaint(series, 0) : paint);
-            boolean shapeOutlineVisible = this.drawOutlines;
-            Paint outlinePaint = (this.useOutlinePaint
-                    ? getItemOutlinePaint(series, 0) : paint);
-            Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-            LegendItem result = new LegendItem(label, description, toolTipText,
-                    urlText, true, shape, getItemShapeFilled(series, 0),
-                    fillPaint, shapeOutlineVisible, outlinePaint, outlineStroke,
-                    false, new Line2D.Double(-7.0, 0.0, 7.0, 0.0),
-                    getItemStroke(series, 0), getItemPaint(series, 0));
-            result.setLabelFont(lookupLegendTextFont(series));
-            Paint labelPaint = lookupLegendTextPaint(series);
-            if (labelPaint != null) {
-                result.setLabelPaint(labelPaint);
-            }
-            result.setDataset(dataset);
-            result.setDatasetIndex(datasetIndex);
-            result.setSeriesKey(dataset.getRowKey(series));
-            result.setSeriesIndex(series);
-            return result;
-        }
-        return null;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -527,36 +389,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ScatterRenderer)) {
-            return false;
-        }
-        ScatterRenderer that = (ScatterRenderer) obj;
-        if (!ObjectUtils.equal(this.seriesShapesFilled,
-                that.seriesShapesFilled)) {
-            return false;
-        }
-        if (this.baseShapesFilled != that.baseShapesFilled) {
-            return false;
-        }
-        if (this.useFillPaint != that.useFillPaint) {
-            return false;
-        }
-        if (this.drawOutlines != that.drawOutlines) {
-            return false;
-        }
-        if (this.useOutlinePaint != that.useOutlinePaint) {
-            return false;
-        }
-        if (this.useSeriesOffset != that.useSeriesOffset) {
-            return false;
-        }
-        if (this.itemMargin != that.itemMargin) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -568,10 +401,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        ScatterRenderer clone = (ScatterRenderer) super.clone();
-        clone.seriesShapesFilled
-                = (BooleanList) this.seriesShapesFilled.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -582,7 +412,6 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      */
     private void writeObject(ObjectOutputStream stream) throws IOException {
         stream.defaultWriteObject();
-
     }
 
     /**
@@ -592,10 +421,7 @@ public class ScatterRenderer extends AbstractCategoryItemRenderer
      * @throws java.io.IOException    if there is an I/O error.
      * @throws ClassNotFoundException if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
-
     }
-
 }

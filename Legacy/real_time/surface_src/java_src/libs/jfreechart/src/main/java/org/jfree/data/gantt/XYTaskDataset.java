@@ -37,11 +37,9 @@
  * 17-Sep-2008 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.gantt;
 
 import java.util.Date;
-
 import org.jfree.chart.axis.SymbolAxis;
 import org.jfree.chart.renderer.xy.XYBarRenderer;
 import org.jfree.chart.util.ParamChecks;
@@ -61,16 +59,21 @@ import org.jfree.data.xy.IntervalXYDataset;
  *
  * @since 1.0.11
  */
-public class XYTaskDataset extends AbstractXYDataset
-        implements IntervalXYDataset, DatasetChangeListener {
+public class XYTaskDataset extends AbstractXYDataset implements IntervalXYDataset, DatasetChangeListener {
 
-    /** The underlying tasks. */
+    /**
+     * The underlying tasks.
+     */
     private TaskSeriesCollection underlying;
 
-    /** The series interval width (typically 0.0 &lt; w &lt;= 1.0). */
+    /**
+     * The series interval width (typically 0.0 &lt; w &lt;= 1.0).
+     */
     private double seriesWidth;
 
-    /** A flag that controls whether or not the data values are transposed. */
+    /**
+     * A flag that controls whether or not the data values are transposed.
+     */
     private boolean transposed;
 
     /**
@@ -92,7 +95,7 @@ public class XYTaskDataset extends AbstractXYDataset
      * @return The underlying collection (never {@code null}).
      */
     public TaskSeriesCollection getTasks() {
-        return this.underlying;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +106,7 @@ public class XYTaskDataset extends AbstractXYDataset
      * @see #setSeriesWidth(double)
      */
     public double getSeriesWidth() {
-        return this.seriesWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,11 +118,7 @@ public class XYTaskDataset extends AbstractXYDataset
      * @see #getSeriesWidth()
      */
     public void setSeriesWidth(double w) {
-        if (w <= 0.0) {
-            throw new IllegalArgumentException("Requires 'w' > 0.0.");
-        }
-        this.seriesWidth = w;
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +133,7 @@ public class XYTaskDataset extends AbstractXYDataset
      * @see #setTransposed(boolean)
      */
     public boolean isTransposed() {
-        return this.transposed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,8 +145,7 @@ public class XYTaskDataset extends AbstractXYDataset
      * @see #isTransposed()
      */
     public void setTransposed(boolean transposed) {
-        this.transposed = transposed;
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,7 +155,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.underlying.getSeriesCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +167,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        return this.underlying.getSeriesKey(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +179,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return this.underlying.getSeries(series).getItemCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,11 +192,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public double getXValue(int series, int item) {
-        if (!this.transposed) {
-            return getSeriesValue(series);
-        } else {
-            return getItemValue(series, item);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,11 +207,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public double getStartXValue(int series, int item) {
-        if (!this.transposed) {
-            return getSeriesStartValue(series);
-        } else {
-            return getItemStartValue(series, item);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,11 +222,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public double getEndXValue(int series, int item) {
-        if (!this.transposed) {
-            return getSeriesEndValue(series);
-        } else {
-            return getItemEndValue(series, item);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,7 +235,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return getXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,7 +250,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Number getStartX(int series, int item) {
-        return getStartXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +265,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Number getEndX(int series, int item) {
-        return getEndXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,11 +278,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public double getYValue(int series, int item) {
-        if (!this.transposed) {
-            return getItemValue(series, item);
-        } else {
-            return getSeriesValue(series);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,11 +292,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public double getStartYValue(int series, int item) {
-        if (!this.transposed) {
-            return getItemStartValue(series, item);
-        } else {
-            return getSeriesStartValue(series);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,11 +306,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public double getEndYValue(int series, int item) {
-        if (!this.transposed) {
-            return getItemEndValue(series, item);
-        } else {
-            return getSeriesEndValue(series);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -347,7 +321,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,7 +335,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Number getStartY(int series, int item) {
-        return getStartYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -375,7 +349,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Number getEndY(int series, int item) {
-        return getEndYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private double getSeriesValue(int series) {
@@ -423,7 +397,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        fireDatasetChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -435,23 +409,7 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYTaskDataset)) {
-            return false;
-        }
-        XYTaskDataset that = (XYTaskDataset) obj;
-        if (this.seriesWidth != that.seriesWidth) {
-            return false;
-        }
-        if (this.transposed != that.transposed) {
-            return false;
-        }
-        if (!this.underlying.equals(that.underlying)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,9 +421,6 @@ public class XYTaskDataset extends AbstractXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYTaskDataset clone = (XYTaskDataset) super.clone();
-        clone.underlying = (TaskSeriesCollection) this.underlying.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -69,7 +69,6 @@
  * 01-Jul-2012 : Remove deprecated code (DG);
  * 
  */
-
 package org.jfree.chart.renderer.xy;
 
 import java.awt.Graphics2D;
@@ -83,7 +82,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -110,12 +108,12 @@ import org.jfree.data.xy.XYDataset;
  * <br><br>
  * <img src="../../../../../images/XYLineAndShapeRendererSample.png"
  * alt="XYLineAndShapeRendererSample.png">
- *
  */
-public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
-        implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
+public class XYLineAndShapeRenderer extends AbstractXYItemRenderer implements XYItemRenderer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -7435246895986425885L;
 
     /**
@@ -124,10 +122,14 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     private BooleanList seriesLinesVisible;
 
-    /** The default value returned by the getLinesVisible() method. */
+    /**
+     * The default value returned by the getLinesVisible() method.
+     */
     private boolean baseLinesVisible;
 
-    /** The shape that is used to represent a line in the legend. */
+    /**
+     * The shape that is used to represent a line in the legend.
+     */
     private transient Shape legendLine;
 
     /**
@@ -136,7 +138,9 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     private BooleanList seriesShapesVisible;
 
-    /** The default value returned by the getShapeVisible() method. */
+    /**
+     * The default value returned by the getShapeVisible() method.
+     */
     private boolean baseShapesVisible;
 
     /**
@@ -145,10 +149,14 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     private BooleanList seriesShapesFilled;
 
-    /** The default value returned by the getShapeFilled() method. */
+    /**
+     * The default value returned by the getShapeFilled() method.
+     */
     private boolean baseShapesFilled;
 
-    /** A flag that controls whether outlines are drawn for shapes. */
+    /**
+     * A flag that controls whether outlines are drawn for shapes.
+     */
     private boolean drawOutlines;
 
     /**
@@ -183,22 +191,19 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @param shapes  shapes visible?
      */
     public XYLineAndShapeRenderer(boolean lines, boolean shapes) {
-
         this.seriesLinesVisible = new BooleanList();
         this.baseLinesVisible = lines;
         this.legendLine = new Line2D.Double(-7.0, 0.0, 7.0, 0.0);
-
         this.seriesShapesVisible = new BooleanList();
         this.baseShapesVisible = shapes;
-
-        this.useFillPaint = false;     // use item paint for fills by default
+        // use item paint for fills by default
+        this.useFillPaint = false;
         this.seriesShapesFilled = new BooleanList();
         this.baseShapesFilled = true;
-
         this.drawOutlines = true;
-        this.useOutlinePaint = false;  // use item paint for outlines by
-                                       // default, not outline paint
-
+        // use item paint for outlines by
+        this.useOutlinePaint = false;
+        // default, not outline paint
         this.drawSeriesLineAsPath = false;
     }
 
@@ -211,7 +216,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setDrawSeriesLineAsPath(boolean)
      */
     public boolean getDrawSeriesLineAsPath() {
-        return this.drawSeriesLineAsPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,10 +229,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getDrawSeriesLineAsPath()
      */
     public void setDrawSeriesLineAsPath(boolean flag) {
-        if (this.drawSeriesLineAsPath != flag) {
-            this.drawSeriesLineAsPath = flag;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,11 +241,10 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public int getPassCount() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // LINES VISIBLE
-
     /**
      * Returns the flag used to control whether or not the shape for an item is
      * visible.
@@ -254,11 +255,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @return A boolean.
      */
     public boolean getItemLineVisible(int series, int item) {
-        Boolean flag = getSeriesLinesVisible(series);
-        if (flag != null) {
-            return flag;
-        }
-        return this.baseLinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,7 +269,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setSeriesLinesVisible(int, Boolean)
      */
     public Boolean getSeriesLinesVisible(int series) {
-        return this.seriesLinesVisible.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,8 +282,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getSeriesLinesVisible(int)
      */
     public void setSeriesLinesVisible(int series, Boolean flag) {
-        this.seriesLinesVisible.setBoolean(series, flag);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,7 +295,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getSeriesLinesVisible(int)
      */
     public void setSeriesLinesVisible(int series, boolean visible) {
-        setSeriesLinesVisible(series, Boolean.valueOf(visible));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,7 +306,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setBaseLinesVisible(boolean)
      */
     public boolean getBaseLinesVisible() {
-        return this.baseLinesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,8 +318,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getBaseLinesVisible()
      */
     public void setBaseLinesVisible(boolean flag) {
-        this.baseLinesVisible = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -334,7 +329,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setLegendLine(Shape)
      */
     public Shape getLegendLine() {
-        return this.legendLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -346,15 +341,10 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getLegendLine()
      */
     public void setLegendLine(Shape line) {
-        if (line == null) {
-            throw new IllegalArgumentException("Null 'line' argument.");
-        }
-        this.legendLine = line;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SHAPES VISIBLE
-
     /**
      * Returns the flag used to control whether or not the shape for an item is
      * visible.
@@ -369,11 +359,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @return A boolean.
      */
     public boolean getItemShapeVisible(int series, int item) {
-        Boolean flag = getSeriesShapesVisible(series);
-        if (flag != null) {
-            return flag;
-        }
-        return this.baseShapesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,7 +373,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setSeriesShapesVisible(int, Boolean)
      */
     public Boolean getSeriesShapesVisible(int series) {
-        return this.seriesShapesVisible.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -400,7 +386,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getSeriesShapesVisible(int)
      */
     public void setSeriesShapesVisible(int series, boolean visible) {
-        setSeriesShapesVisible(series, Boolean.valueOf(visible));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,8 +399,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getSeriesShapesVisible(int)
      */
     public void setSeriesShapesVisible(int series, Boolean flag) {
-        this.seriesShapesVisible.setBoolean(series, flag);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,7 +410,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setBaseShapesVisible(boolean)
      */
     public boolean getBaseShapesVisible() {
-        return this.baseShapesVisible;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -437,12 +422,10 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getBaseShapesVisible()
      */
     public void setBaseShapesVisible(boolean flag) {
-        this.baseShapesVisible = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // SHAPES FILLED
-
     /**
      * Returns the flag used to control whether or not the shape for an item
      * is filled.
@@ -457,11 +440,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @return A boolean.
      */
     public boolean getItemShapeFilled(int series, int item) {
-        Boolean flag = getSeriesShapesFilled(series);
-        if (flag != null) {
-            return flag;
-        }
-        return this.baseShapesFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -475,7 +454,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setSeriesShapesFilled(int, Boolean)
      */
     public Boolean getSeriesShapesFilled(int series) {
-        return this.seriesShapesFilled.getBoolean(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -488,7 +467,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getSeriesShapesFilled(int)
      */
     public void setSeriesShapesFilled(int series, boolean flag) {
-        setSeriesShapesFilled(series, Boolean.valueOf(flag));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,8 +480,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getSeriesShapesFilled(int)
      */
     public void setSeriesShapesFilled(int series, Boolean flag) {
-        this.seriesShapesFilled.setBoolean(series, flag);
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -513,7 +491,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setBaseShapesFilled(boolean)
      */
     public boolean getBaseShapesFilled() {
-        return this.baseShapesFilled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -525,8 +503,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getBaseShapesFilled()
      */
     public void setBaseShapesFilled(boolean flag) {
-        this.baseShapesFilled = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -538,7 +515,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #setDrawOutlines(boolean)
      */
     public boolean getDrawOutlines() {
-        return this.drawOutlines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -554,8 +531,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getDrawOutlines()
      */
     public void setDrawOutlines(boolean flag) {
-        this.drawOutlines = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -572,7 +548,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getUseOutlinePaint()
      */
     public boolean getUseFillPaint() {
-        return this.useFillPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -585,8 +561,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getUseFillPaint()
      */
     public void setUseFillPaint(boolean flag) {
-        this.useFillPaint = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -600,7 +575,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getUseFillPaint()
      */
     public boolean getUseOutlinePaint() {
-        return this.useOutlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -616,8 +591,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @see #getUseOutlinePaint()
      */
     public void setUseOutlinePaint(boolean flag) {
-        this.useOutlinePaint = flag;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -627,7 +601,9 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     public static class State extends XYItemRendererState {
 
-        /** The path for the current series. */
+        /**
+         * The path for the current series.
+         */
         public GeneralPath seriesPath;
 
         /**
@@ -652,7 +628,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
          * @return A boolean.
          */
         public boolean isLastPointGood() {
-            return this.lastPointGood;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -662,7 +638,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
          * @param good  the flag.
          */
         public void setLastPointGood(boolean good) {
-            this.lastPointGood = good;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -677,14 +653,9 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
          * @param passCount  the number of passes.
          */
         @Override
-        public void startSeriesPass(XYDataset dataset, int series,
-                int firstItem, int lastItem, int pass, int passCount) {
-            this.seriesPath.reset();
-            this.lastPointGood = false;
-            super.startSeriesPass(dataset, series, firstItem, lastItem, pass,
-                    passCount);
-       }
-
+        public void startSeriesPass(XYDataset dataset, int series, int firstItem, int lastItem, int pass, int passCount) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
     /**
@@ -704,16 +675,8 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @return The renderer state.
      */
     @Override
-    public XYItemRendererState initialise(Graphics2D g2,
-                                          Rectangle2D dataArea,
-                                          XYPlot plot,
-                                          XYDataset data,
-                                          PlotRenderingInfo info) {
-
-        State state = new State(info);
-        state.seriesPath = new GeneralPath();
-        return state;
-
+    public XYItemRendererState initialise(Graphics2D g2, Rectangle2D dataArea, XYPlot plot, XYDataset data, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -735,49 +698,8 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @param pass  the pass index.
      */
     @Override
-    public void drawItem(Graphics2D g2,
-                         XYItemRendererState state,
-                         Rectangle2D dataArea,
-                         PlotRenderingInfo info,
-                         XYPlot plot,
-                         ValueAxis domainAxis,
-                         ValueAxis rangeAxis,
-                         XYDataset dataset,
-                         int series,
-                         int item,
-                         CrosshairState crosshairState,
-                         int pass) {
-
-        // do nothing if item is not visible
-        if (!getItemVisible(series, item)) {
-            return;
-        }
-
-        // first pass draws the background (lines, for instance)
-        if (isLinePass(pass)) {
-            if (getItemLineVisible(series, item)) {
-                if (this.drawSeriesLineAsPath) {
-                    drawPrimaryLineAsPath(state, g2, plot, dataset, pass,
-                            series, item, domainAxis, rangeAxis, dataArea);
-                }
-                else {
-                    drawPrimaryLine(state, g2, plot, dataset, pass, series,
-                            item, domainAxis, rangeAxis, dataArea);
-                }
-            }
-        }
-        // second pass adds shapes where the items are ..
-        else if (isItemPass(pass)) {
-
-            // setup for collecting optional entity info...
-            EntityCollection entities = null;
-            if (info != null) {
-                entities = info.getOwner().getEntityCollection();
-            }
-
-            drawSecondaryPass(g2, plot, dataset, pass, series, item,
-                    domainAxis, dataArea, rangeAxis, crosshairState, entities);
-        }
+    public void drawItem(Graphics2D g2, XYItemRendererState state, Rectangle2D dataArea, PlotRenderingInfo info, XYPlot plot, ValueAxis domainAxis, ValueAxis rangeAxis, XYDataset dataset, int series, int item, CrosshairState crosshairState, int pass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -789,7 +711,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @return A boolean.
      */
     protected boolean isLinePass(int pass) {
-        return pass == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -801,7 +723,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @return A boolean.
      */
     protected boolean isItemPass(int pass) {
-        return pass == 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -820,60 +742,8 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @param series  the series index (zero-based).
      * @param item  the item index (zero-based).
      */
-    protected void drawPrimaryLine(XYItemRendererState state,
-                                   Graphics2D g2,
-                                   XYPlot plot,
-                                   XYDataset dataset,
-                                   int pass,
-                                   int series,
-                                   int item,
-                                   ValueAxis domainAxis,
-                                   ValueAxis rangeAxis,
-                                   Rectangle2D dataArea) {
-        if (item == 0) {
-            return;
-        }
-
-        // get the data point...
-        double x1 = dataset.getXValue(series, item);
-        double y1 = dataset.getYValue(series, item);
-        if (Double.isNaN(y1) || Double.isNaN(x1)) {
-            return;
-        }
-
-        double x0 = dataset.getXValue(series, item - 1);
-        double y0 = dataset.getYValue(series, item - 1);
-        if (Double.isNaN(y0) || Double.isNaN(x0)) {
-            return;
-        }
-
-        RectangleEdge xAxisLocation = plot.getDomainAxisEdge();
-        RectangleEdge yAxisLocation = plot.getRangeAxisEdge();
-
-        double transX0 = domainAxis.valueToJava2D(x0, dataArea, xAxisLocation);
-        double transY0 = rangeAxis.valueToJava2D(y0, dataArea, yAxisLocation);
-
-        double transX1 = domainAxis.valueToJava2D(x1, dataArea, xAxisLocation);
-        double transY1 = rangeAxis.valueToJava2D(y1, dataArea, yAxisLocation);
-
-        // only draw if we have good values
-        if (Double.isNaN(transX0) || Double.isNaN(transY0)
-            || Double.isNaN(transX1) || Double.isNaN(transY1)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        boolean visible;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            state.workingLine.setLine(transY0, transX0, transY1, transX1);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            state.workingLine.setLine(transX0, transY0, transX1, transY1);
-        }
-        visible = LineUtils.clipLine(state.workingLine, dataArea);
-        if (visible) {
-            drawFirstPassShape(g2, pass, series, item, state.workingLine);
-        }
+    protected void drawPrimaryLine(XYItemRendererState state, Graphics2D g2, XYPlot plot, XYDataset dataset, int pass, int series, int item, ValueAxis domainAxis, ValueAxis rangeAxis, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -885,13 +755,9 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @param item  the item index.
      * @param shape  the shape.
      */
-    protected void drawFirstPassShape(Graphics2D g2, int pass, int series,
-                                      int item, Shape shape) {
-        g2.setStroke(getItemStroke(series, item));
-        g2.setPaint(getItemPaint(series, item));
-        g2.draw(shape);
+    protected void drawFirstPassShape(Graphics2D g2, int pass, int series, int item, Shape shape) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Draws the item (first pass). This method draws the lines
@@ -911,52 +777,8 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @param rangeAxis  the range axis.
      * @param dataArea  the area within which the data is being drawn.
      */
-    protected void drawPrimaryLineAsPath(XYItemRendererState state,
-                                         Graphics2D g2, XYPlot plot,
-                                         XYDataset dataset,
-                                         int pass,
-                                         int series,
-                                         int item,
-                                         ValueAxis domainAxis,
-                                         ValueAxis rangeAxis,
-                                         Rectangle2D dataArea) {
-
-
-        RectangleEdge xAxisLocation = plot.getDomainAxisEdge();
-        RectangleEdge yAxisLocation = plot.getRangeAxisEdge();
-
-        // get the data point...
-        double x1 = dataset.getXValue(series, item);
-        double y1 = dataset.getYValue(series, item);
-        double transX1 = domainAxis.valueToJava2D(x1, dataArea, xAxisLocation);
-        double transY1 = rangeAxis.valueToJava2D(y1, dataArea, yAxisLocation);
-
-        State s = (State) state;
-        // update path to reflect latest point
-        if (!Double.isNaN(transX1) && !Double.isNaN(transY1)) {
-            float x = (float) transX1;
-            float y = (float) transY1;
-            PlotOrientation orientation = plot.getOrientation();
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                x = (float) transY1;
-                y = (float) transX1;
-            }
-            if (s.isLastPointGood()) {
-                s.seriesPath.lineTo(x, y);
-            }
-            else {
-                s.seriesPath.moveTo(x, y);
-            }
-            s.setLastPointGood(true);
-        }
-        else {
-            s.setLastPointGood(false);
-        }
-        // if this is the last item, draw the path ...
-        if (item == s.getLastItemIndex()) {
-            // draw path
-            drawFirstPassShape(g2, pass, series, item, s.seriesPath);
-        }
+    protected void drawPrimaryLineAsPath(XYItemRendererState state, Graphics2D g2, XYPlot plot, XYDataset dataset, int pass, int series, int item, ValueAxis domainAxis, ValueAxis rangeAxis, Rectangle2D dataArea) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -978,88 +800,9 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @param crosshairState  the crosshair state.
      * @param entities the entity collection.
      */
-    protected void drawSecondaryPass(Graphics2D g2, XYPlot plot,
-                                     XYDataset dataset,
-                                     int pass, int series, int item,
-                                     ValueAxis domainAxis,
-                                     Rectangle2D dataArea,
-                                     ValueAxis rangeAxis,
-                                     CrosshairState crosshairState,
-                                     EntityCollection entities) {
-
-        Shape entityArea = null;
-
-        // get the data point...
-        double x1 = dataset.getXValue(series, item);
-        double y1 = dataset.getYValue(series, item);
-        if (Double.isNaN(y1) || Double.isNaN(x1)) {
-            return;
-        }
-
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge xAxisLocation = plot.getDomainAxisEdge();
-        RectangleEdge yAxisLocation = plot.getRangeAxisEdge();
-        double transX1 = domainAxis.valueToJava2D(x1, dataArea, xAxisLocation);
-        double transY1 = rangeAxis.valueToJava2D(y1, dataArea, yAxisLocation);
-
-        if (getItemShapeVisible(series, item)) {
-            Shape shape = getItemShape(series, item);
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, transY1, 
-                        transX1);
-            } else if (orientation == PlotOrientation.VERTICAL) {
-                shape = ShapeUtils.createTranslatedShape(shape, transX1,
-                        transY1);
-            }
-            entityArea = shape;
-            if (shape.intersects(dataArea)) {
-                if (getItemShapeFilled(series, item)) {
-                    if (this.useFillPaint) {
-                        g2.setPaint(getItemFillPaint(series, item));
-                    }
-                    else {
-                        g2.setPaint(getItemPaint(series, item));
-                    }
-                    g2.fill(shape);
-                }
-                if (this.drawOutlines) {
-                    if (getUseOutlinePaint()) {
-                        g2.setPaint(getItemOutlinePaint(series, item));
-                    }
-                    else {
-                        g2.setPaint(getItemPaint(series, item));
-                    }
-                    g2.setStroke(getItemOutlineStroke(series, item));
-                    g2.draw(shape);
-                }
-            }
-        }
-
-        double xx = transX1;
-        double yy = transY1;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            xx = transY1;
-            yy = transX1;
-        }
-
-        // draw the item label if there is one...
-        if (isItemLabelVisible(series, item)) {
-            drawItemLabel(g2, orientation, dataset, series, item, xx, yy,
-                    (y1 < 0.0));
-        }
-
-        int domainAxisIndex = plot.getDomainAxisIndex(domainAxis);
-        int rangeAxisIndex = plot.getRangeAxisIndex(rangeAxis);
-        updateCrosshairValues(crosshairState, x1, y1, domainAxisIndex,
-                rangeAxisIndex, transX1, transY1, orientation);
-
-        // add an entity for the item, but only if it falls within the data
-        // area...
-        if (entities != null && isPointInRect(dataArea, xx, yy)) {
-            addEntity(entities, entityArea, dataset, series, item, xx, yy);
-        }
+    protected void drawSecondaryPass(Graphics2D g2, XYPlot plot, XYDataset dataset, int pass, int series, int item, ValueAxis domainAxis, Rectangle2D dataArea, ValueAxis rangeAxis, CrosshairState crosshairState, EntityCollection entities) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns a legend item for the specified series.
@@ -1071,59 +814,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public LegendItem getLegendItem(int datasetIndex, int series) {
-        XYPlot plot = getPlot();
-        if (plot == null) {
-            return null;
-        }
-
-        XYDataset dataset = plot.getDataset(datasetIndex);
-        if (dataset == null) {
-            return null;
-        }
-        
-        if (!getItemVisible(series, 0)) {
-            return null;
-        }
-        String label = getLegendItemLabelGenerator().generateLabel(dataset,
-                series);
-        String description = label;
-        String toolTipText = null;
-        if (getLegendItemToolTipGenerator() != null) {
-            toolTipText = getLegendItemToolTipGenerator().generateLabel(
-                    dataset, series);
-        }
-        String urlText = null;
-        if (getLegendItemURLGenerator() != null) {
-            urlText = getLegendItemURLGenerator().generateLabel(dataset,
-                    series);
-        }
-        boolean shapeIsVisible = getItemShapeVisible(series, 0);
-        Shape shape = lookupLegendShape(series);
-        boolean shapeIsFilled = getItemShapeFilled(series, 0);
-        Paint fillPaint = (this.useFillPaint ? lookupSeriesFillPaint(series)
-                : lookupSeriesPaint(series));
-        boolean shapeOutlineVisible = this.drawOutlines;
-        Paint outlinePaint = (this.useOutlinePaint ? lookupSeriesOutlinePaint(
-                series) : lookupSeriesPaint(series));
-        Stroke outlineStroke = lookupSeriesOutlineStroke(series);
-        boolean lineVisible = getItemLineVisible(series, 0);
-        Stroke lineStroke = lookupSeriesStroke(series);
-        Paint linePaint = lookupSeriesPaint(series);
-        LegendItem result = new LegendItem(label, description, toolTipText,
-                urlText, shapeIsVisible, shape, shapeIsFilled, fillPaint,
-                shapeOutlineVisible, outlinePaint, outlineStroke, lineVisible,
-                this.legendLine, lineStroke, linePaint);
-        result.setLabelFont(lookupLegendTextFont(series));
-        Paint labelPaint = lookupLegendTextPaint(series);
-        if (labelPaint != null) {
-            result.setLabelPaint(labelPaint);
-        }
-        result.setSeriesKey(dataset.getSeriesKey(series));
-        result.setSeriesIndex(series);
-        result.setDataset(dataset);
-        result.setDatasetIndex(datasetIndex);
-        
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1135,17 +826,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYLineAndShapeRenderer clone = (XYLineAndShapeRenderer) super.clone();
-        clone.seriesLinesVisible
-                = (BooleanList) this.seriesLinesVisible.clone();
-        if (this.legendLine != null) {
-            clone.legendLine = ShapeUtils.clone(this.legendLine);
-        }
-        clone.seriesShapesVisible
-                = (BooleanList) this.seriesShapesVisible.clone();
-        clone.seriesShapesFilled
-                = (BooleanList) this.seriesShapesFilled.clone();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1157,53 +838,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYLineAndShapeRenderer)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        XYLineAndShapeRenderer that = (XYLineAndShapeRenderer) obj;
-        if (!ObjectUtils.equal(this.seriesLinesVisible, 
-                that.seriesLinesVisible)) {
-            return false;
-        }
-        if (this.baseLinesVisible != that.baseLinesVisible) {
-            return false;
-        }
-        if (!ShapeUtils.equal(this.legendLine, that.legendLine)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.seriesShapesVisible, 
-                that.seriesShapesVisible)) {
-            return false;
-        }
-        if (this.baseShapesVisible != that.baseShapesVisible) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.seriesShapesFilled, 
-                that.seriesShapesFilled)) {
-            return false;
-        }
-        if (this.baseShapesFilled != that.baseShapesFilled) {
-            return false;
-        }
-        if (this.drawOutlines != that.drawOutlines) {
-            return false;
-        }
-        if (this.useOutlinePaint != that.useOutlinePaint) {
-            return false;
-        }
-        if (this.useFillPaint != that.useFillPaint) {
-            return false;
-        }
-        if (this.drawSeriesLineAsPath != that.drawSeriesLineAsPath) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1214,8 +849,7 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.legendLine = SerialUtils.readShape(stream);
     }
@@ -1231,5 +865,4 @@ public class XYLineAndShapeRenderer extends AbstractXYItemRenderer
         stream.defaultWriteObject();
         SerialUtils.writeShape(this.legendLine, stream);
     }
-
 }

@@ -9,7 +9,6 @@ import com.roboclub.robobuggy.nodes.localizers.LocTuple;
 import com.roboclub.robobuggy.nodes.localizers.LocalizerUtil;
 import com.roboclub.robobuggy.ros.NodeChannel;
 import com.roboclub.robobuggy.ros.Publisher;
-
 import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -20,18 +19,27 @@ import java.util.TimerTask;
 public class LocalizerTester extends BuggyDecoratorNode {
 
     private static final int GPS_UPDATE_PERIOD = 500;
+
     private static final int ODOM_UPDATE_PERIOD = 10;
-    private static final double POSITION_UPDATE_M = 1; // move this many meters every tick
+
+    // move this many meters every tick
+    private static final double POSITION_UPDATE_M = 1;
 
     private int targetWaypointIndex = 0;
-    private ArrayList<GpsMeasurement> waypoints;
-    private Timer gpsTimer;
-    private Timer odomTimer;
-    private LocTuple currentPosition = new LocTuple(40.441670, -79.9416362);
-    private double heading = Math.toRadians(90);
-    // TODO simulate noise using Gaussians and actual covariances
 
+    private ArrayList<GpsMeasurement> waypoints;
+
+    private Timer gpsTimer;
+
+    private Timer odomTimer;
+
+    private LocTuple currentPosition = new LocTuple(40.441670, -79.9416362);
+
+    private double heading = Math.toRadians(90);
+
+    // TODO simulate noise using Gaussians and actual covariances
     private Publisher gpsPub = new Publisher(NodeChannel.GPS.getMsgPath());
+
     private Publisher odomPub = new Publisher(NodeChannel.ENCODER.getMsgPath());
 
     /**
@@ -42,7 +50,6 @@ public class LocalizerTester extends BuggyDecoratorNode {
      */
     public LocalizerTester(String name, ArrayList<GpsMeasurement> waypoints) {
         super(new BuggyBaseNode(NodeChannel.POSE), name);
-
         gpsTimer = new Timer("GPS");
         odomTimer = new Timer("odom");
         this.waypoints = waypoints;
@@ -53,17 +60,7 @@ public class LocalizerTester extends BuggyDecoratorNode {
      * @return a GpsMeasurement representing the waypoint
      */
     public GpsMeasurement getTargetWaypoint() {
-        GpsMeasurement currentTarget = waypoints.get(targetWaypointIndex);
-        GpsMeasurement currentPositionMeas = new GpsMeasurement(currentPosition.getLatitude(), currentPosition
-                        .getLongitude());
-        GPSPoseMessage currentTargetPM = currentTarget.toGpsPoseMessage(0);
-        GPSPoseMessage currentPositionPM = currentPositionMeas.toGpsPoseMessage(0);
-
-        double distInM = (GPSPoseMessage.getDistance(currentTargetPM, currentPositionPM ));
-        if (distInM < 5) {
-            targetWaypointIndex++;
-        }
-        return waypoints.get(targetWaypointIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GpsMeasurement updateSimulatedPosition() {
@@ -71,7 +68,6 @@ public class LocalizerTester extends BuggyDecoratorNode {
         double dlat = currentPosition.getLatitude() - targetWaypoint.getLatitude();
         double dlon = currentPosition.getLongitude() - targetWaypoint.getLongitude();
         heading = Math.atan2(dlat, -dlon) + Math.toRadians(90);
-
         double updateLat = LocalizerUtil.convertMetersToLat(POSITION_UPDATE_M) * Math.cos(heading + Math.random());
         double updateLon = LocalizerUtil.convertMetersToLat(POSITION_UPDATE_M) * Math.sin(heading + Math.random());
         double newLat = currentPosition.getLatitude() + updateLat;
@@ -82,25 +78,11 @@ public class LocalizerTester extends BuggyDecoratorNode {
 
     @Override
     protected boolean startDecoratorNode() {
-        gpsTimer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                gpsPub.publish(updateSimulatedPosition());
-            }
-        }, 0, GPS_UPDATE_PERIOD);
-
-        odomTimer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                odomPub.publish(new EncoderMeasurement(0.01, 8));
-            }
-        }, 0, ODOM_UPDATE_PERIOD);
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean shutdownDecoratorNode() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

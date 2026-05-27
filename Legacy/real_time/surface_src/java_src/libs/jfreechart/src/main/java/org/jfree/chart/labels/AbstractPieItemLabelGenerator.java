@@ -41,13 +41,11 @@
  * 23-Nov-2007 : Implemented hashCode() (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.MessageFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.data.general.DatasetUtilities;
 import org.jfree.data.general.PieDataset;
@@ -57,16 +55,24 @@ import org.jfree.data.general.PieDataset;
  */
 public class AbstractPieItemLabelGenerator implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7347703325267846275L;
 
-    /** The label format string. */
+    /**
+     * The label format string.
+     */
     private String labelFormat;
 
-    /** A number formatter for the value. */
+    /**
+     * A number formatter for the value.
+     */
     private NumberFormat numberFormat;
 
-    /** A number formatter for the percentage. */
+    /**
+     * A number formatter for the percentage.
+     */
     private NumberFormat percentFormat;
 
     /**
@@ -79,10 +85,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      * @param percentFormat  the format object for the percentages
      *                       (<code>null</code> not permitted).
      */
-    protected AbstractPieItemLabelGenerator(String labelFormat,
-                                            NumberFormat numberFormat,
-                                            NumberFormat percentFormat) {
-
+    protected AbstractPieItemLabelGenerator(String labelFormat, NumberFormat numberFormat, NumberFormat percentFormat) {
         if (labelFormat == null) {
             throw new IllegalArgumentException("Null 'labelFormat' argument.");
         }
@@ -90,13 +93,11 @@ public class AbstractPieItemLabelGenerator implements Serializable {
             throw new IllegalArgumentException("Null 'numberFormat' argument.");
         }
         if (percentFormat == null) {
-            throw new IllegalArgumentException(
-                    "Null 'percentFormat' argument.");
+            throw new IllegalArgumentException("Null 'percentFormat' argument.");
         }
         this.labelFormat = labelFormat;
         this.numberFormat = numberFormat;
         this.percentFormat = percentFormat;
-
     }
 
     /**
@@ -105,7 +106,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      * @return The label format string (never <code>null</code>).
      */
     public String getLabelFormat() {
-        return this.labelFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +115,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      * @return The formatter (never <code>null</code>).
      */
     public NumberFormat getNumberFormat() {
-        return this.numberFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +124,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      * @return The formatter (never <code>null</code>).
      */
     public NumberFormat getPercentFormat() {
-        return this.percentFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,26 +144,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      * @return The items (never <code>null</code>).
      */
     protected Object[] createItemArray(PieDataset dataset, Comparable key) {
-        Object[] result = new Object[4];
-        double total = DatasetUtilities.calculatePieDatasetTotal(dataset);
-        result[0] = key.toString();
-        Number value = dataset.getValue(key);
-        if (value != null) {
-            result[1] = this.numberFormat.format(value);
-        }
-        else {
-            result[1] = "null";
-        }
-        double percent = 0.0;
-        if (value != null) {
-            double v = value.doubleValue();
-            if (v > 0.0) {
-                percent = v / total;
-            }
-        }
-        result[2] = this.percentFormat.format(percent);
-        result[3] = this.numberFormat.format(total);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,12 +156,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      * @return The label (possibly <code>null</code>).
      */
     protected String generateSectionLabel(PieDataset dataset, Comparable key) {
-        String result = null;
-        if (dataset != null) {
-            Object[] items = createItemArray(dataset, key);
-            result = MessageFormat.format(this.labelFormat, items);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,26 +168,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractPieItemLabelGenerator)) {
-            return false;
-        }
-
-        AbstractPieItemLabelGenerator that
-                = (AbstractPieItemLabelGenerator) obj;
-        if (!this.labelFormat.equals(that.labelFormat)) {
-            return false;
-        }
-        if (!this.numberFormat.equals(that.numberFormat)) {
-            return false;
-        }
-        if (!this.percentFormat.equals(that.percentFormat)) {
-            return false;
-        }
-        return true;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,11 +178,7 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 127;
-        result = HashUtils.hashCode(result, this.labelFormat);
-        result = HashUtils.hashCode(result, this.numberFormat);
-        result = HashUtils.hashCode(result, this.percentFormat);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,15 +190,6 @@ public class AbstractPieItemLabelGenerator implements Serializable {
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        AbstractPieItemLabelGenerator clone
-                = (AbstractPieItemLabelGenerator) super.clone();
-        if (this.numberFormat != null) {
-            clone.numberFormat = (NumberFormat) this.numberFormat.clone();
-        }
-        if (this.percentFormat != null) {
-            clone.percentFormat = (NumberFormat) this.percentFormat.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

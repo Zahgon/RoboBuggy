@@ -11,9 +11,10 @@ package com.roboclub.robobuggy.ui;
  *          <p>
  *          DESCRIPTION: TODO
  */
-
 public class ControlPanel extends RobobuggyGUIContainer {
+
     private static final long serialVersionUID = -924045896215455343L;
+
     private LoggingPanel loggingPane;
 
     /**
@@ -34,6 +35,6 @@ public class ControlPanel extends RobobuggyGUIContainer {
      * @return the logging panel
      */
     public LoggingPanel getLoggingPanel() {
-        return loggingPane;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

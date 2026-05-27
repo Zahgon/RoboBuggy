@@ -41,7 +41,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.plot.dial;
 
 import java.awt.BasicStroke;
@@ -61,7 +60,6 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.ui.RectangleAnchor;
 import org.jfree.chart.ui.RectangleInsets;
@@ -78,25 +76,36 @@ import org.jfree.chart.util.SerialUtils;
  *
  * @since 1.0.7
  */
-public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
-        Cloneable, PublicCloneable, Serializable {
+public class DialValueIndicator extends AbstractDialLayer implements DialLayer, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 803094354130942585L;
 
-    /** The dataset index. */
+    /**
+     * The dataset index.
+     */
     private int datasetIndex;
 
-    /** The angle that defines the anchor point. */
+    /**
+     * The angle that defines the anchor point.
+     */
     private double angle;
 
-    /** The radius that defines the anchor point. */
+    /**
+     * The radius that defines the anchor point.
+     */
     private double radius;
 
-    /** The frame anchor. */
+    /**
+     * The frame anchor.
+     */
     private RectangleAnchor frameAnchor;
 
-    /** The template value. */
+    /**
+     * The template value.
+     */
     private Number templateValue;
 
     /**
@@ -108,31 +117,49 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      */
     private Number maxTemplateValue;
 
-    /** The formatter. */
+    /**
+     * The formatter.
+     */
     private NumberFormat formatter;
 
-    /** The font. */
+    /**
+     * The font.
+     */
     private Font font;
 
-    /** The paint. */
+    /**
+     * The paint.
+     */
     private transient Paint paint;
 
-    /** The background paint. */
+    /**
+     * The background paint.
+     */
     private transient Paint backgroundPaint;
 
-    /** The outline stroke. */
+    /**
+     * The outline stroke.
+     */
     private transient Stroke outlineStroke;
 
-    /** The outline paint. */
+    /**
+     * The outline paint.
+     */
     private transient Paint outlinePaint;
 
-    /** The insets. */
+    /**
+     * The insets.
+     */
     private RectangleInsets insets;
 
-    /** The value anchor. */
+    /**
+     * The value anchor.
+     */
     private RectangleAnchor valueAnchor;
 
-    /** The text anchor for displaying the value. */
+    /**
+     * The text anchor for displaying the value.
+     */
     private TextAnchor textAnchor;
 
     /**
@@ -174,7 +201,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setDatasetIndex(int)
      */
     public int getDatasetIndex() {
-        return this.datasetIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,8 +213,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getDatasetIndex()
      */
     public void setDatasetIndex(int index) {
-        this.datasetIndex = index;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,7 +225,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setAngle(double)
      */
     public double getAngle() {
-        return this.angle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,8 +237,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getAngle()
      */
     public void setAngle(double angle) {
-        this.angle = angle;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,7 +248,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setRadius(double)
      */
     public double getRadius() {
-        return this.radius;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,8 +260,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getRadius()
      */
     public void setRadius(double radius) {
-        this.radius = radius;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,7 +271,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setFrameAnchor(RectangleAnchor)
      */
     public RectangleAnchor getFrameAnchor() {
-        return this.frameAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,11 +283,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getFrameAnchor()
      */
     public void setFrameAnchor(RectangleAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.frameAnchor = anchor;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,7 +294,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setTemplateValue(Number)
      */
     public Number getTemplateValue() {
-        return this.templateValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,11 +306,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setTemplateValue(Number)
      */
     public void setTemplateValue(Number value) {
-        if (value == null) {
-            throw new IllegalArgumentException("Null 'value' argument.");
-        }
-        this.templateValue = value;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,7 +320,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setMaxTemplateValue(java.lang.Number)
      */
     public Number getMaxTemplateValue() {
-        return this.maxTemplateValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,8 +334,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getMaxTemplateValue()
      */
     public void setMaxTemplateValue(Number value) {
-        this.maxTemplateValue = value;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,7 +345,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setNumberFormat(NumberFormat)
      */
     public NumberFormat getNumberFormat() {
-        return this.formatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,11 +357,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getNumberFormat()
      */
     public void setNumberFormat(NumberFormat formatter) {
-        if (formatter == null) {
-            throw new IllegalArgumentException("Null 'formatter' argument.");
-        }
-        this.formatter = formatter;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -357,7 +368,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getFont()
      */
     public Font getFont() {
-        return this.font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,11 +378,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @param font  the font (<code>null</code> not permitted).
      */
     public void setFont(Font font) {
-        if (font == null) {
-            throw new IllegalArgumentException("Null 'font' argument.");
-        }
-        this.font = font;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,7 +389,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,11 +401,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.paint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -409,7 +412,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setBackgroundPaint(Paint)
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -421,11 +424,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getBackgroundPaint()
      */
     public void setBackgroundPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.backgroundPaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -436,7 +435,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setOutlineStroke(Stroke)
      */
     public Stroke getOutlineStroke() {
-        return this.outlineStroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -448,11 +447,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getOutlineStroke()
      */
     public void setOutlineStroke(Stroke stroke) {
-        if (stroke == null) {
-            throw new IllegalArgumentException("Null 'stroke' argument.");
-        }
-        this.outlineStroke = stroke;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -463,7 +458,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setOutlinePaint(Paint)
      */
     public Paint getOutlinePaint() {
-        return this.outlinePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -475,11 +470,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getOutlinePaint()
      */
     public void setOutlinePaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.outlinePaint = paint;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,7 +481,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setInsets(RectangleInsets)
      */
     public RectangleInsets getInsets() {
-        return this.insets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -502,11 +493,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getInsets()
      */
     public void setInsets(RectangleInsets insets) {
-        if (insets == null) {
-            throw new IllegalArgumentException("Null 'insets' argument.");
-        }
-        this.insets = insets;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -517,7 +504,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setValueAnchor(RectangleAnchor)
      */
     public RectangleAnchor getValueAnchor() {
-        return this.valueAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -529,11 +516,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getValueAnchor()
      */
     public void setValueAnchor(RectangleAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.valueAnchor = anchor;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -544,7 +527,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #setTextAnchor(TextAnchor)
      */
     public TextAnchor getTextAnchor() {
-        return this.textAnchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -556,11 +539,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @see #getTextAnchor()
      */
     public void setTextAnchor(TextAnchor anchor) {
-        if (anchor == null) {
-            throw new IllegalArgumentException("Null 'anchor' argument.");
-        }
-        this.textAnchor = anchor;
-        notifyListeners(new DialLayerChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -571,7 +550,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean isClippedToWindow() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -585,67 +564,8 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @param view  the view rectangle (<code>null</code> not permitted).
      */
     @Override
-    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame,
-            Rectangle2D view) {
-
-        // work out the anchor point
-        Rectangle2D f = DialPlot.rectangleByRadius(frame, this.radius,
-                this.radius);
-        Arc2D arc = new Arc2D.Double(f, this.angle, 0.0, Arc2D.OPEN);
-        Point2D pt = arc.getStartPoint();
-
-        // the indicator bounds is calculated from the templateValue (which
-        // determines the minimum size), the maxTemplateValue (which, if
-        // specified, provides a maximum size) and the actual value
-        FontMetrics fm = g2.getFontMetrics(this.font);
-        double value = plot.getValue(this.datasetIndex);
-        String valueStr = this.formatter.format(value);
-        Rectangle2D valueBounds = TextUtilities.getTextBounds(valueStr, g2, fm);
-
-        // calculate the bounds of the template value
-        String s = this.formatter.format(this.templateValue);
-        Rectangle2D tb = TextUtilities.getTextBounds(s, g2, fm);
-        double minW = tb.getWidth();
-        double minH = tb.getHeight();
-
-        double maxW = Double.MAX_VALUE;
-        double maxH = Double.MAX_VALUE;
-        if (this.maxTemplateValue != null) {
-            s = this.formatter.format(this.maxTemplateValue);
-            tb = TextUtilities.getTextBounds(s, g2, fm);
-            maxW = Math.max(tb.getWidth(), minW);
-            maxH = Math.max(tb.getHeight(), minH);
-        }
-        double w = fixToRange(valueBounds.getWidth(), minW, maxW);
-        double h = fixToRange(valueBounds.getHeight(), minH, maxH);
-
-        // align this rectangle to the frameAnchor
-        Rectangle2D bounds = RectangleAnchor.createRectangle(new Size2D(w, h),
-                pt.getX(), pt.getY(), this.frameAnchor);
-
-        // add the insets
-        Rectangle2D fb = this.insets.createOutsetRectangle(bounds);
-
-        // draw the background
-        g2.setPaint(this.backgroundPaint);
-        g2.fill(fb);
-
-        // draw the border
-        g2.setStroke(this.outlineStroke);
-        g2.setPaint(this.outlinePaint);
-        g2.draw(fb);
-
-        // now find the text anchor point
-        Shape savedClip = g2.getClip();
-        g2.clip(fb);
-
-        Point2D pt2 = RectangleAnchor.coordinates(bounds, this.valueAnchor);
-        g2.setPaint(this.paint);
-        g2.setFont(this.font);
-        TextUtilities.drawAlignedString(valueStr, g2, (float) pt2.getX(),
-                (float) pt2.getY(), this.textAnchor);
-        g2.setClip(savedClip);
-
+    public void draw(Graphics2D g2, DialPlot plot, Rectangle2D frame, Rectangle2D view) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -664,11 +584,9 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
         }
         if (x < minX) {
             return minX;
-        }
-        else if (x > maxX) {
+        } else if (x > maxX) {
             return maxX;
-        }
-        else {
+        } else {
             return x;
         }
     }
@@ -682,57 +600,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof DialValueIndicator)) {
-            return false;
-        }
-        DialValueIndicator that = (DialValueIndicator) obj;
-        if (this.datasetIndex != that.datasetIndex) {
-            return false;
-        }
-        if (this.angle != that.angle) {
-            return false;
-        }
-        if (this.radius != that.radius) {
-            return false;
-        }
-        if (!this.frameAnchor.equals(that.frameAnchor)) {
-            return false;
-        }
-        if (!this.templateValue.equals(that.templateValue)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.maxTemplateValue,
-                that.maxTemplateValue)) {
-            return false;
-        }
-        if (!this.font.equals(that.font)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        if (!this.outlineStroke.equals(that.outlineStroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!this.insets.equals(that.insets)) {
-            return false;
-        }
-        if (!this.valueAnchor.equals(that.valueAnchor)) {
-            return false;
-        }
-        if (!this.textAnchor.equals(that.textAnchor)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -742,14 +610,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + HashUtils.hashCodeForPaint(this.paint);
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.backgroundPaint);
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.outlinePaint);
-        result = 37 * result + this.outlineStroke.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -762,7 +623,7 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -788,13 +649,11 @@ public class DialValueIndicator extends AbstractDialLayer implements DialLayer,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
         this.backgroundPaint = SerialUtils.readPaint(stream);
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.outlineStroke = SerialUtils.readStroke(stream);
     }
-
 }

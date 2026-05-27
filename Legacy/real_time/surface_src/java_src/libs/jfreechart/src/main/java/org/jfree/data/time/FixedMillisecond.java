@@ -47,7 +47,6 @@
  * 20-Aug-2014 : Remove unnecessary Date object creation in constructors (UV);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -59,13 +58,16 @@ import java.util.Date;
  * as a {@link RegularTimePeriod}.  This class is immutable, which is a
  * requirement for all {@link RegularTimePeriod} subclasses.
  */
-public class FixedMillisecond extends RegularTimePeriod
-        implements Serializable {
+public class FixedMillisecond extends RegularTimePeriod implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7867521484545646931L;
 
-    /** The millisecond. */
+    /**
+     * The millisecond.
+     */
     private final long time;
 
     /**
@@ -94,13 +96,13 @@ public class FixedMillisecond extends RegularTimePeriod
     }
 
     /**
-     * Returns the date/time (creates a new {@code Date} instance each time 
+     * Returns the date/time (creates a new {@code Date} instance each time
      * this method is called).
      *
      * @return The date/time.
      */
     public Date getTime() {
-        return new Date(this.time);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +114,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public void peg(Calendar calendar) {
-        // nothing to do
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,12 +124,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public RegularTimePeriod previous() {
-        RegularTimePeriod result = null;
-        long t = this.time;
-        if (t != Long.MIN_VALUE) {
-            result = new FixedMillisecond(t - 1);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,12 +134,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public RegularTimePeriod next() {
-        RegularTimePeriod result = null;
-        long t = this.time;
-        if (t != Long.MAX_VALUE) {
-            result = new FixedMillisecond(t + 1);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,14 +146,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public boolean equals(Object object) {
-        if (object instanceof FixedMillisecond) {
-            FixedMillisecond m = (FixedMillisecond) object;
-            return this.time == m.getFirstMillisecond();
-        }
-        else {
-            return false;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,7 +156,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public int hashCode() {
-        return (int) this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,38 +170,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public int compareTo(TimePeriod o1) {
-
-        int result;
-        long difference;
-
-        // CASE 1 : Comparing to another Second object
-        // -------------------------------------------
-        if (o1 instanceof FixedMillisecond) {
-            FixedMillisecond t1 = (FixedMillisecond) o1;
-            difference = this.time - t1.time;
-            if (difference > 0) {
-                result = 1;
-            }
-            else {
-                if (difference < 0) {
-                   result = -1;
-                }
-                else {
-                    result = 0;
-                }
-            }
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,9 +180,8 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public long getFirstMillisecond() {
-        return this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns the first millisecond of the time period.
@@ -239,7 +192,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        return this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,7 +202,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public long getLastMillisecond() {
-        return this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,7 +214,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        return this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -271,7 +224,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public long getMiddleMillisecond() {
-        return this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -283,7 +236,7 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public long getMiddleMillisecond(Calendar calendar) {
-        return this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -293,7 +246,6 @@ public class FixedMillisecond extends RegularTimePeriod
      */
     @Override
     public long getSerialIndex() {
-        return this.time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -8,42 +8,33 @@ import com.roboclub.robobuggy.ros.Subscriber;
 
 public class Integrator implements Node {
 
-	Publisher p;
-	Subscriber s;
-	
-	public Integrator() {
-		// Create a subscriber that listens on the channel of NumberSource.java
-		//  Every time a message comes in, get this integer, and add it to the sum.
-		// Publish this sum on to the channel IntegralSink is listening to.
-	}
+    Publisher p;
 
-	
-	@Override
-	public boolean shutdown() {
-		// No resources-needing-closing required; shutdown.
-		//   (but if you opened a file or something, close it cleanly)
-		return true;
-	}
+    Subscriber s;
 
+    public Integrator() {
+        // Create a subscriber that listens on the channel of NumberSource.java
+        //  Every time a message comes in, get this integer, and add it to the sum.
+        // Publish this sum on to the channel IntegralSink is listening to.
+    }
 
-	@Override
-	public boolean startNode() {
-		// TODO Auto-generated method stub
-		return false;
-	}
+    @Override
+    public boolean shutdown() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public boolean startNode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void setName(String newName) {
-		System.out.println("tried to set name");
-	}
+    @Override
+    public void setName(String newName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String getName() {
-		return null;
-	}
-
-	
-	
+    @Override
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
-

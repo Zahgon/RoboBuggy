@@ -5,20 +5,13 @@ import org.junit.runner.Runner;
 import org.junit.runners.model.RunnerBuilder;
 
 public class SuiteMethodBuilder extends RunnerBuilder {
+
     @Override
     public Runner runnerForClass(Class<?> each) throws Throwable {
-        if (hasSuiteMethod(each)) {
-            return new SuiteMethod(each);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasSuiteMethod(Class<?> testClass) {
-        try {
-            testClass.getMethod("suite");
-        } catch (NoSuchMethodException e) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

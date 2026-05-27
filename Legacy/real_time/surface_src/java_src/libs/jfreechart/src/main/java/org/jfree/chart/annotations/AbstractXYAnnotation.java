@@ -41,13 +41,11 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.geom.Rectangle2D;
-
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.entity.EntityCollection;
@@ -59,13 +57,16 @@ import org.jfree.chart.plot.XYPlot;
  * The interface that must be supported by annotations that are to be added to
  * an {@link XYPlot}.
  */
-public abstract class AbstractXYAnnotation extends AbstractAnnotation
-        implements XYAnnotation {
+public abstract class AbstractXYAnnotation extends AbstractAnnotation implements XYAnnotation {
 
-    /** The tool tip text. */
+    /**
+     * The tool tip text.
+     */
     private String toolTipText;
 
-    /** The URL. */
+    /**
+     * The URL.
+     */
     private String url;
 
     /**
@@ -87,7 +88,7 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      * @see #setToolTipText(String)
      */
     public String getToolTipText() {
-        return this.toolTipText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,8 +99,7 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      * @see #getToolTipText()
      */
     public void setToolTipText(String text) {
-        this.toolTipText = text;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +111,7 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      * @see #setURL(String)
      */
     public String getURL() {
-        return this.url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,8 +122,7 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      * @see #getURL()
      */
     public void setURL(String url) {
-        this.url = url;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,9 +138,7 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      *              entity information.
      */
     @Override
-    public abstract void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-            ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex,
-            PlotRenderingInfo info);
+    public abstract void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info);
 
     /**
      * A utility method for adding an {@link XYAnnotationEntity} to
@@ -153,18 +150,8 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      * @param toolTipText  the tool tip text.
      * @param urlText  the URL text.
      */
-    protected void addEntity(PlotRenderingInfo info, Shape hotspot, 
-            int rendererIndex, String toolTipText, String urlText) {
-        if (info == null) {
-            return;
-        }
-        EntityCollection entities = info.getOwner().getEntityCollection();
-        if (entities == null) {
-            return;
-        }
-        XYAnnotationEntity entity = new XYAnnotationEntity(hotspot,
-                rendererIndex, toolTipText, urlText);
-        entities.add(entity);
+    protected void addEntity(PlotRenderingInfo info, Shape hotspot, int rendererIndex, String toolTipText, String urlText) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,20 +163,7 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof AbstractXYAnnotation)) {
-            return false;
-        }
-        AbstractXYAnnotation that = (AbstractXYAnnotation) obj;
-        if (!ObjectUtils.equal(this.toolTipText, that.toolTipText)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.url, that.url)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,14 +173,6 @@ public abstract class AbstractXYAnnotation extends AbstractAnnotation
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        if (this.toolTipText != null) {
-            result = 37 * result + this.toolTipText.hashCode();
-        }
-        if (this.url != null) {
-            result = 37 * result + this.url.hashCode();
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

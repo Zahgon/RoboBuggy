@@ -3,7 +3,6 @@ package org.junit.internal.runners;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
-
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Ignore;
@@ -18,7 +17,9 @@ import org.junit.runners.BlockJUnit4ClassRunner;
  */
 @Deprecated
 public class TestMethod {
+
     private final Method method;
+
     private TestClass testClass;
 
     public TestMethod(Method method, TestClass testClass) {
@@ -27,45 +28,34 @@ public class TestMethod {
     }
 
     public boolean isIgnored() {
-        return method.getAnnotation(Ignore.class) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getTimeout() {
-        Test annotation = method.getAnnotation(Test.class);
-        if (annotation == null) {
-            return 0;
-        }
-        long timeout = annotation.timeout();
-        return timeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Class<? extends Throwable> getExpectedException() {
-        Test annotation = method.getAnnotation(Test.class);
-        if (annotation == null || annotation.expected() == None.class) {
-            return null;
-        } else {
-            return annotation.expected();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isUnexpected(Throwable exception) {
-        return !getExpectedException().isAssignableFrom(exception.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean expectsException() {
-        return getExpectedException() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<Method> getBefores() {
-        return testClass.getAnnotatedMethods(Before.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<Method> getAfters() {
-        return testClass.getAnnotatedMethods(After.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void invoke(Object test) throws IllegalArgumentException, IllegalAccessException, InvocationTargetException {
-        method.invoke(test);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

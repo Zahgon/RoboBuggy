@@ -39,7 +39,6 @@
  * 24-May-2002 : Renamed JFreeChartFrame --> ChartFrame (DG);
  *
  */
-
 package org.jfree.chart;
 
 import javax.swing.JFrame;
@@ -51,7 +50,9 @@ import javax.swing.WindowConstants;
  */
 public class ChartFrame extends JFrame {
 
-    /** The chart panel. */
+    /**
+     * The chart panel.
+     */
     private ChartPanel chartPanel;
 
     /**
@@ -78,8 +79,7 @@ public class ChartFrame extends JFrame {
         this.chartPanel = new ChartPanel(chart);
         if (scrollPane) {
             setContentPane(new JScrollPane(this.chartPanel));
-        }
-        else {
+        } else {
             setContentPane(this.chartPanel);
         }
     }
@@ -90,7 +90,6 @@ public class ChartFrame extends JFrame {
      * @return The chart panel.
      */
     public ChartPanel getChartPanel() {
-        return this.chartPanel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

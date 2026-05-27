@@ -37,7 +37,6 @@
  * 20-Oct-2006 : Version 1 (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -54,13 +53,19 @@ import java.io.Serializable;
  */
 public class YWithXInterval implements Serializable {
 
-    /** The y-value. */
+    /**
+     * The y-value.
+     */
     private double y;
 
-    /** The lower bound of the x-interval. */
+    /**
+     * The lower bound of the x-interval.
+     */
     private double xLow;
 
-    /** The upper bound of the x-interval. */
+    /**
+     * The upper bound of the x-interval.
+     */
     private double xHigh;
 
     /**
@@ -82,7 +87,7 @@ public class YWithXInterval implements Serializable {
      * @return The y-value.
      */
     public double getY() {
-        return this.y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +96,7 @@ public class YWithXInterval implements Serializable {
      * @return The lower bound of the x-interval.
      */
     public double getXLow() {
-        return this.xLow;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +105,7 @@ public class YWithXInterval implements Serializable {
      * @return The upper bound of the x-interval.
      */
     public double getXHigh() {
-        return this.xHigh;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,23 +117,6 @@ public class YWithXInterval implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof YWithXInterval)) {
-            return false;
-        }
-        YWithXInterval that = (YWithXInterval) obj;
-        if (this.y != that.y) {
-            return false;
-        }
-        if (this.xLow != that.xLow) {
-            return false;
-        }
-        if (this.xHigh != that.xHigh) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

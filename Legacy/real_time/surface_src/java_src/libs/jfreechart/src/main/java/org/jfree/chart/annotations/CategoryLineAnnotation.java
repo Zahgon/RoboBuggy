@@ -42,7 +42,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.BasicStroke;
@@ -55,7 +54,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.CategoryAnchor;
 import org.jfree.chart.axis.CategoryAxis;
@@ -75,29 +73,41 @@ import org.jfree.data.category.CategoryDataset;
 /**
  * A line annotation that can be placed on a {@link CategoryPlot}.
  */
-public class CategoryLineAnnotation extends AbstractAnnotation
-        implements CategoryAnnotation, Cloneable, PublicCloneable,
-        Serializable {
+public class CategoryLineAnnotation extends AbstractAnnotation implements CategoryAnnotation, Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = 3477740483341587984L;
 
-    /** The category for the start of the line. */
+    /**
+     * The category for the start of the line.
+     */
     private Comparable category1;
 
-    /** The value for the start of the line. */
+    /**
+     * The value for the start of the line.
+     */
     private double value1;
 
-    /** The category for the end of the line. */
+    /**
+     * The category for the end of the line.
+     */
     private Comparable category2;
 
-    /** The value for the end of the line. */
+    /**
+     * The value for the end of the line.
+     */
     private double value2;
 
-    /** The line color. */
+    /**
+     * The line color.
+     */
     private transient Paint paint = Color.BLACK;
 
-    /** The line stroke. */
+    /**
+     * The line stroke.
+     */
     private transient Stroke stroke = new BasicStroke(1.0f);
 
     /**
@@ -111,9 +121,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @param paint  the line color (<code>null</code> not permitted).
      * @param stroke  the line stroke (<code>null</code> not permitted).
      */
-    public CategoryLineAnnotation(Comparable category1, double value1,
-                                  Comparable category2, double value2,
-                                  Paint paint, Stroke stroke) {
+    public CategoryLineAnnotation(Comparable category1, double value1, Comparable category2, double value2, Paint paint, Stroke stroke) {
         super();
         ParamChecks.nullNotPermitted(category1, "category1");
         ParamChecks.nullNotPermitted(category2, "category2");
@@ -135,7 +143,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #setCategory1(Comparable)
      */
     public Comparable getCategory1() {
-        return this.category1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,11 +155,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #getCategory1()
      */
     public void setCategory1(Comparable category) {
-        if (category == null) {
-            throw new IllegalArgumentException("Null 'category' argument.");
-        }
-        this.category1 = category;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +166,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #setValue1(double)
      */
     public double getValue1() {
-        return this.value1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,8 +178,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #getValue1()
      */
     public void setValue1(double value) {
-        this.value1 = value;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +189,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #setCategory2(Comparable)
      */
     public Comparable getCategory2() {
-        return this.category2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,9 +201,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #getCategory2()
      */
     public void setCategory2(Comparable category) {
-        ParamChecks.nullNotPermitted(category, "category");
-        this.category2 = category;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,7 +212,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #setValue2(double)
      */
     public double getValue2() {
-        return this.value2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,8 +224,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #getValue2()
      */
     public void setValue2(double value) {
-        this.value2 = value;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,7 +235,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -247,11 +247,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        if (paint == null) {
-            throw new IllegalArgumentException("Null 'paint' argument.");
-        }
-        this.paint = paint;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,7 +258,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #setStroke(Stroke)
      */
     public Stroke getStroke() {
-        return this.stroke;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,9 +270,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @see #getStroke()
      */
     public void setStroke(Stroke stroke) {
-        ParamChecks.nullNotPermitted(stroke, "stroke");
-        this.stroke = stroke;
-        fireAnnotationChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -289,47 +283,8 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @param rangeAxis  the range axis.
      */
     @Override
-    public void draw(Graphics2D g2, CategoryPlot plot, Rectangle2D dataArea,
-                     CategoryAxis domainAxis, ValueAxis rangeAxis) {
-
-        CategoryDataset dataset = plot.getDataset();
-        int catIndex1 = dataset.getColumnIndex(this.category1);
-        int catIndex2 = dataset.getColumnIndex(this.category2);
-        int catCount = dataset.getColumnCount();
-
-        double lineX1 = 0.0f;
-        double lineY1 = 0.0f;
-        double lineX2 = 0.0f;
-        double lineY2 = 0.0f;
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-            plot.getDomainAxisLocation(), orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-            plot.getRangeAxisLocation(), orientation);
-
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            lineY1 = domainAxis.getCategoryJava2DCoordinate(
-                CategoryAnchor.MIDDLE, catIndex1, catCount, dataArea,
-                domainEdge);
-            lineX1 = rangeAxis.valueToJava2D(this.value1, dataArea, rangeEdge);
-            lineY2 = domainAxis.getCategoryJava2DCoordinate(
-                CategoryAnchor.MIDDLE, catIndex2, catCount, dataArea,
-                domainEdge);
-            lineX2 = rangeAxis.valueToJava2D(this.value2, dataArea, rangeEdge);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            lineX1 = domainAxis.getCategoryJava2DCoordinate(
-                CategoryAnchor.MIDDLE, catIndex1, catCount, dataArea,
-                domainEdge);
-            lineY1 = rangeAxis.valueToJava2D(this.value1, dataArea, rangeEdge);
-            lineX2 = domainAxis.getCategoryJava2DCoordinate(
-                CategoryAnchor.MIDDLE, catIndex2, catCount, dataArea,
-                domainEdge);
-            lineY2 = rangeAxis.valueToJava2D(this.value2, dataArea, rangeEdge);
-        }
-        g2.setPaint(this.paint);
-        g2.setStroke(this.stroke);
-        g2.drawLine((int) lineX1, (int) lineY1, (int) lineX2, (int) lineY2);
+    public void draw(Graphics2D g2, CategoryPlot plot, Rectangle2D dataArea, CategoryAxis domainAxis, ValueAxis rangeAxis) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,32 +296,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CategoryLineAnnotation)) {
-            return false;
-        }
-        CategoryLineAnnotation that = (CategoryLineAnnotation) obj;
-        if (!this.category1.equals(that.getCategory1())) {
-            return false;
-        }
-        if (this.value1 != that.getValue1()) {
-            return false;
-        }
-        if (!this.category2.equals(that.getCategory2())) {
-            return false;
-        }
-        if (this.value2 != that.getValue2()) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.stroke, that.stroke)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,16 +306,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + this.category1.hashCode();
-        long temp = Double.doubleToLongBits(this.value1);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = 37 * result + this.category2.hashCode();
-        temp = Double.doubleToLongBits(this.value2);
-        result = 37 * result + (int) (temp ^ (temp >>> 32));
-        result = 37 * result + HashUtils.hashCodeForPaint(this.paint);
-        result = 37 * result + this.stroke.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -398,7 +319,7 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,11 +343,9 @@ public class CategoryLineAnnotation extends AbstractAnnotation
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
         this.stroke = SerialUtils.readStroke(stream);
     }
-
 }

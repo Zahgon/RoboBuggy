@@ -40,13 +40,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data;
 
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
-
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.general.Series;
 import org.jfree.data.general.SeriesChangeEvent;
@@ -57,19 +55,26 @@ import org.jfree.data.general.SeriesException;
  *
  * @since 1.0.3
  */
-public class ComparableObjectSeries extends Series
-        implements Cloneable, Serializable {
+public class ComparableObjectSeries extends Series implements Cloneable, Serializable {
 
-    /** Storage for the data items in the series. */
+    /**
+     * Storage for the data items in the series.
+     */
     protected List<ComparableObjectItem> data;
 
-    /** The maximum number of items for the series. */
+    /**
+     * The maximum number of items for the series.
+     */
     private int maximumItemCount = Integer.MAX_VALUE;
 
-    /** A flag that controls whether the items are automatically sorted. */
+    /**
+     * A flag that controls whether the items are automatically sorted.
+     */
     private boolean autoSort;
 
-    /** A flag that controls whether or not duplicate x-values are allowed. */
+    /**
+     * A flag that controls whether or not duplicate x-values are allowed.
+     */
     private boolean allowDuplicateXValues;
 
     /**
@@ -93,8 +98,7 @@ public class ComparableObjectSeries extends Series
      * @param allowDuplicateXValues  a flag that controls whether duplicate
      *                               x-values are allowed.
      */
-    public ComparableObjectSeries(Comparable key, boolean autoSort,
-            boolean allowDuplicateXValues) {
+    public ComparableObjectSeries(Comparable key, boolean autoSort, boolean allowDuplicateXValues) {
         super(key);
         this.data = new java.util.ArrayList<ComparableObjectItem>();
         this.autoSort = autoSort;
@@ -109,7 +113,7 @@ public class ComparableObjectSeries extends Series
      * @return A boolean.
      */
     public boolean getAutoSort() {
-        return this.autoSort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +123,7 @@ public class ComparableObjectSeries extends Series
      * @return A boolean.
      */
     public boolean getAllowDuplicateXValues() {
-        return this.allowDuplicateXValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +133,7 @@ public class ComparableObjectSeries extends Series
      */
     @Override
     public int getItemCount() {
-        return this.data.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +144,7 @@ public class ComparableObjectSeries extends Series
      * @see #setMaximumItemCount(int)
      */
     public int getMaximumItemCount() {
-        return this.maximumItemCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,15 +162,7 @@ public class ComparableObjectSeries extends Series
      * @param maximum  the maximum number of items for the series.
      */
     public void setMaximumItemCount(int maximum) {
-        this.maximumItemCount = maximum;
-        boolean dataRemoved = false;
-        while (this.data.size() > maximum) {
-            this.data.remove(0);
-            dataRemoved = true;
-        }
-        if (dataRemoved) {
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,8 +176,7 @@ public class ComparableObjectSeries extends Series
      * @param y  the y-value (<code>null</code> permitted).
      */
     protected void add(Comparable x, Object y) {
-        // argument checking delegated...
-        add(x, y, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,9 +193,7 @@ public class ComparableObjectSeries extends Series
      *                listeners.
      */
     protected void add(Comparable x, Object y, boolean notify) {
-        // delegate argument checking to XYDataItem...
-        ComparableObjectItem item = new ComparableObjectItem(x, y);
-        add(item, notify);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,53 +206,7 @@ public class ComparableObjectSeries extends Series
      *                listeners.
      */
     protected void add(ComparableObjectItem item, boolean notify) {
-
-        if (item == null) {
-            throw new IllegalArgumentException("Null 'item' argument.");
-        }
-
-        if (this.autoSort) {
-            int index = Collections.binarySearch(this.data, item);
-            if (index < 0) {
-                this.data.add(-index - 1, item);
-            }
-            else {
-                if (this.allowDuplicateXValues) {
-                    // need to make sure we are adding *after* any duplicates
-                    int size = this.data.size();
-                    while (index < size
-                           && item.compareTo(this.data.get(index)) == 0) {
-                        index++;
-                    }
-                    if (index < this.data.size()) {
-                        this.data.add(index, item);
-                    }
-                    else {
-                        this.data.add(item);
-                    }
-                }
-                else {
-                    throw new SeriesException("X-value already exists.");
-                }
-            }
-        }
-        else {
-            if (!this.allowDuplicateXValues) {
-                // can't allow duplicate values, so we need to check whether
-                // there is an item with the given x-value already
-                int index = indexOf(item.getComparable());
-                if (index >= 0) {
-                    throw new SeriesException("X-value already exists.");
-                }
-            }
-            this.data.add(item);
-        }
-        if (getItemCount() > this.maximumItemCount) {
-            this.data.remove(0);
-        }
-        if (notify) {
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -273,19 +220,7 @@ public class ComparableObjectSeries extends Series
      * @return The index.
      */
     public int indexOf(Comparable x) {
-        if (this.autoSort) {
-            return Collections.binarySearch(this.data, new ComparableObjectItem(
-                    x, null));
-        }
-        else {
-            for (int i = 0; i < this.data.size(); i++) {
-                ComparableObjectItem item = this.data.get(i);
-                if (item.getComparable().equals(x)) {
-                    return i;
-                }
-            }
-            return -1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -298,15 +233,7 @@ public class ComparableObjectSeries extends Series
      *         x-value.
      */
     protected void update(Comparable x, Object y) {
-        int index = indexOf(x);
-        if (index < 0) {
-            throw new SeriesException("No observation for x = " + x);
-        }
-        else {
-            ComparableObjectItem item = getDataItem(index);
-            item.setObject(y);
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,9 +244,7 @@ public class ComparableObjectSeries extends Series
      * @param y  the new value (<code>null</code> permitted).
      */
     protected void updateByIndex(int index, Object y) {
-        ComparableObjectItem item = getDataItem(index);
-        item.setObject(y);
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,7 +255,7 @@ public class ComparableObjectSeries extends Series
      * @return The data item with the specified index.
      */
     protected ComparableObjectItem getDataItem(int index) {
-        return this.data.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,10 +266,7 @@ public class ComparableObjectSeries extends Series
      * @param end  the end index (zero-based).
      */
     protected void delete(int start, int end) {
-        for (int i = start; i <= end; i++) {
-            this.data.remove(start);
-        }
-        fireSeriesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,10 +275,7 @@ public class ComparableObjectSeries extends Series
      * listeners.
      */
     public void clear() {
-        if (this.data.size() > 0) {
-            this.data.clear();
-            fireSeriesChanged();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,10 +287,7 @@ public class ComparableObjectSeries extends Series
      * @return The item removed.
      */
     protected ComparableObjectItem remove(int index) {
-        ComparableObjectItem result = this.data.remove(
-                index);
-        fireSeriesChanged();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -379,11 +295,11 @@ public class ComparableObjectSeries extends Series
      * {@link SeriesChangeEvent} to all registered listeners.
      *
      * @param x  the x-value.
-
+     *
      * @return The item removed.
      */
     public ComparableObjectItem remove(Comparable x) {
-        return remove(indexOf(x));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,29 +312,7 @@ public class ComparableObjectSeries extends Series
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ComparableObjectSeries)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        ComparableObjectSeries that = (ComparableObjectSeries) obj;
-        if (this.maximumItemCount != that.maximumItemCount) {
-            return false;
-        }
-        if (this.autoSort != that.autoSort) {
-            return false;
-        }
-        if (this.allowDuplicateXValues != that.allowDuplicateXValues) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.data, that.data)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -428,26 +322,6 @@ public class ComparableObjectSeries extends Series
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        // it is too slow to look at every data item, so let's just look at
-        // the first, middle and last items...
-        int count = getItemCount();
-        if (count > 0) {
-            ComparableObjectItem item = getDataItem(0);
-            result = 29 * result + item.hashCode();
-        }
-        if (count > 1) {
-            ComparableObjectItem item = getDataItem(count - 1);
-            result = 29 * result + item.hashCode();
-        }
-        if (count > 2) {
-            ComparableObjectItem item = getDataItem(count / 2);
-            result = 29 * result + item.hashCode();
-        }
-        result = 29 * result + this.maximumItemCount;
-        result = 29 * result + (this.autoSort ? 1 : 0);
-        result = 29 * result + (this.allowDuplicateXValues ? 1 : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -1,7 +1,6 @@
 package org.junit.runner;
 
 import java.util.Comparator;
-
 import org.junit.internal.builders.AllDefaultPossibilitiesBuilder;
 import org.junit.internal.requests.ClassRequest;
 import org.junit.internal.requests.FilterRequest;
@@ -25,6 +24,7 @@ import org.junit.runners.model.InitializationError;
  * @since 4.0
  */
 public abstract class Request {
+
     /**
      * Create a <code>Request</code> that, when processed, will run a single test.
      * This is done by filtering out all other tests. This method is used to support rerunning
@@ -35,8 +35,7 @@ public abstract class Request {
      * @return a <code>Request</code> that will cause a single test be run
      */
     public static Request method(Class<?> clazz, String methodName) {
-        Description method = Description.createTestDescription(clazz, methodName);
-        return Request.aClass(clazz).filterWith(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -47,7 +46,7 @@ public abstract class Request {
      * @return a <code>Request</code> that will cause all tests in the class to be run
      */
     public static Request aClass(Class<?> clazz) {
-        return new ClassRequest(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +57,7 @@ public abstract class Request {
      * @return a <code>Request</code> that will cause all tests in the class to be run
      */
     public static Request classWithoutSuiteMethod(Class<?> clazz) {
-        return new ClassRequest(clazz, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,14 +69,7 @@ public abstract class Request {
      * @return a <code>Request</code> that will cause all tests in the classes to be run
      */
     public static Request classes(Computer computer, Class<?>... classes) {
-        try {
-            AllDefaultPossibilitiesBuilder builder = new AllDefaultPossibilitiesBuilder(true);
-            Runner suite = computer.getSuite(builder, classes);
-            return runner(suite);
-        } catch (InitializationError e) {
-            throw new RuntimeException(
-                    "Bug in saff's brain: Suite constructor, called as above, should always complete");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,16 +80,15 @@ public abstract class Request {
      * @return a <code>Request</code> that will cause all tests in the classes to be run
      */
     public static Request classes(Class<?>... classes) {
-        return classes(JUnitCore.defaultComputer(), classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Creates a {@link Request} that, when processed, will report an error for the given
      * test class with the given cause.
      */
     public static Request errorReport(Class<?> klass, Throwable cause) {
-        return runner(new ErrorReportingRunner(klass, cause));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,12 +96,7 @@ public abstract class Request {
      * @return a <code>Request</code> that will run the given runner when invoked
      */
     public static Request runner(final Runner runner) {
-        return new Request() {
-            @Override
-            public Runner getRunner() {
-                return runner;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +114,7 @@ public abstract class Request {
      * @return the filtered Request
      */
     public Request filterWith(Filter filter) {
-        return new FilterRequest(this, filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +125,7 @@ public abstract class Request {
      * @return the filtered Request
      */
     public Request filterWith(final Description desiredDescription) {
-        return filterWith(Filter.matchMethodDescription(desiredDescription));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,6 +151,6 @@ public abstract class Request {
      * @return a Request with ordered Tests
      */
     public Request sortWith(Comparator<Description> comparator) {
-        return new SortingRequest(this, comparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

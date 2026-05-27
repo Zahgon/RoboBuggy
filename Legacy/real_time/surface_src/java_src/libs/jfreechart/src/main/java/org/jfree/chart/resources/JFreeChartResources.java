@@ -33,7 +33,6 @@
  * Contributor(s):   -;
  *
  */
-
 package org.jfree.chart.resources;
 
 import java.util.ListResourceBundle;
@@ -49,16 +48,11 @@ public class JFreeChartResources extends ListResourceBundle {
      * @return The resources.
      */
     public Object[][] getContents() {
-        return CONTENTS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The resources to be localised. */
-    private static final Object[][] CONTENTS = {
-        {"project.name",      "JFreeChart"},
-        {"project.version",   "2.0-pre1"},
-        {"project.info",      "http://www.jfree.org/jfreechart/index.html"},
-        {"project.copyright",
-         "(C)opyright 2000-2014, by Object Refinery Limited and Contributors"}
-    };
-
+    /**
+     * The resources to be localised.
+     */
+    private static final Object[][] CONTENTS = { { "project.name", "JFreeChart" }, { "project.version", "2.0-pre1" }, { "project.info", "http://www.jfree.org/jfreechart/index.html" }, { "project.copyright", "(C)opyright 2000-2014, by Object Refinery Limited and Contributors" } };
 }

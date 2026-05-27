@@ -18,19 +18,20 @@ import com.roboclub.robobuggy.ui.MainGuiWindow;
 import com.roboclub.robobuggy.ui.PathPanel;
 import com.roboclub.robobuggy.ui.RobobuggyGUITabs;
 import com.roboclub.robobuggy.ui.RobobuggyJFrame;
-
 import java.io.IOException;
 import java.util.ArrayList;
-
 import static com.roboclub.robobuggy.main.RobobuggyConfigFile.INITIAL_POS_LAT;
 import static com.roboclub.robobuggy.main.RobobuggyConfigFile.INITIAL_POS_LON;
+
 /**
  * A robot class for having transistor drive itself
  *
  * @author Trevor Decker
  */
 public final class TransistorAuton extends AbstractRobot {
+
     private static TransistorAuton instance;
+
     private static final int ARDUINO_BOOTLOADER_TIMEOUT = 2000;
 
     /**
@@ -40,10 +41,7 @@ public final class TransistorAuton extends AbstractRobot {
      * @return a reference to the one instance of the {@link } object
      */
     public static AbstractRobot getInstance() {
-        if (instance == null) {
-            instance = new TransistorAuton();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,14 +56,11 @@ public final class TransistorAuton extends AbstractRobot {
             shutDown();
         }
         new RobobuggyLogicNotification("Logic Exception Setup properly", RobobuggyMessageLevel.NOTE);
-
         // Initialize Nodes
         nodeList.add(new RobobuggyKFLocalizer(10, "Robobuggy KF Localizer", new LocTuple(INITIAL_POS_LAT, INITIAL_POS_LON)));
         nodeList.add(new GpsNode(NodeChannel.GPS, RobobuggyConfigFile.getComPortGPS()));
-        nodeList.add(new LoggingNode(NodeChannel.GUI_LOGGING_BUTTON, RobobuggyConfigFile.LOG_FILE_LOCATION,
-                NodeChannel.getLoggingChannels()));
-        nodeList.add(new RBSMNode(NodeChannel.ENCODER, NodeChannel.STEERING, RobobuggyConfigFile.getComPortRBSM(),
-                RobobuggyConfigFile.RBSM_COMMAND_PERIOD));
+        nodeList.add(new LoggingNode(NodeChannel.GUI_LOGGING_BUTTON, RobobuggyConfigFile.LOG_FILE_LOCATION, NodeChannel.getLoggingChannels()));
+        nodeList.add(new RBSMNode(NodeChannel.ENCODER, NodeChannel.STEERING, RobobuggyConfigFile.getComPortRBSM(), RobobuggyConfigFile.RBSM_COMMAND_PERIOD));
         try {
             ArrayList<GpsMeasurement> wayPoints = WayPointUtil.createWayPointsFromWaypointList(RobobuggyConfigFile.getWaypointSourceLogFile());
             nodeList.add(new WayPointFollowerPlanner(wayPoints));
@@ -73,7 +68,6 @@ public final class TransistorAuton extends AbstractRobot {
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
-
         //setup the gui
         RobobuggyJFrame mainWindow = new RobobuggyJFrame("MainWindow", 1.0, 1.0);
         Gui.getInstance().addWindow(mainWindow);
@@ -82,7 +76,5 @@ public final class TransistorAuton extends AbstractRobot {
         tabs.addTab(new MainGuiWindow(), "Home");
         tabs.add(new PathPanel(), "Path Visualizer");
         tabs.addTab(new ConfigurationPanel(), "Configuration");
-
-
     }
 }

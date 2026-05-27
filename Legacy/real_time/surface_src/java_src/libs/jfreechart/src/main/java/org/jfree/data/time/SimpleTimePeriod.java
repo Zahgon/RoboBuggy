@@ -43,7 +43,6 @@
  * 02-Jun-2008 : Fixed problem with fields being mutable (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -58,13 +57,19 @@ import java.util.Date;
  */
 public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8684672361131829554L;
 
-    /** The start date/time. */
+    /**
+     * The start date/time.
+     */
     private long start;
 
-    /** The end date/time. */
+    /**
+     * The end date/time.
+     */
     private long end;
 
     /**
@@ -98,7 +103,7 @@ public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Ser
      */
     @Override
     public Date getStart() {
-        return new Date(this.start);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,7 +114,7 @@ public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Ser
      * @since 1.0.10.
      */
     public long getStartMillis() {
-        return this.start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +124,7 @@ public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Ser
      */
     @Override
     public Date getEnd() {
-        return new Date(this.end);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +135,7 @@ public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Ser
      * @since 1.0.10.
      */
     public long getEndMillis() {
-        return this.end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,20 +149,7 @@ public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Ser
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TimePeriod)) {
-            return false;
-        }
-        TimePeriod that = (TimePeriod) obj;
-        if (!this.getStart().equals(that.getStart())) {
-            return false;
-        }
-        if (!this.getEnd().equals(that.getEnd())) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,37 +165,7 @@ public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Ser
      */
     @Override
     public int compareTo(TimePeriod that) {
-        long t0 = getStart().getTime();
-        long t1 = getEnd().getTime();
-        long m0 = t0 + (t1 - t0) / 2L;
-        long t2 = that.getStart().getTime();
-        long t3 = that.getEnd().getTime();
-        long m1 = t2 + (t3 - t2) / 2L;
-        if (m0 < m1) {
-            return -1;
-        }
-        else if (m0 > m1) {
-            return 1;
-        }
-        else {
-            if (t0 < t2) {
-                return -1;
-            }
-            else if (t0 > t2) {
-                return 1;
-            }
-            else {
-                if (t1 < t3) {
-                    return -1;
-                }
-                else if (t1 > t3) {
-                    return 1;
-                }
-                else {
-                    return 0;
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,10 +179,6 @@ public class SimpleTimePeriod implements TimePeriod, Comparable<TimePeriod>, Ser
      */
     @Override
     public int hashCode() {
-        int result = 17;
-        result = 37 * result + (int) this.start;
-        result = 37 * result + (int) this.end;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

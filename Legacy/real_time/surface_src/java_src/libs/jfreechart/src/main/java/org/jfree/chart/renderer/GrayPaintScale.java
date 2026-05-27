@@ -41,13 +41,11 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.renderer;
 
 import java.awt.Color;
 import java.awt.Paint;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.PublicCloneable;
 
@@ -56,13 +54,16 @@ import org.jfree.chart.util.PublicCloneable;
  *
  * @since 1.0.4
  */
-public class GrayPaintScale implements PaintScale, PublicCloneable,
-        Serializable {
+public class GrayPaintScale implements PaintScale, PublicCloneable, Serializable {
 
-    /** The lower bound. */
+    /**
+     * The lower bound.
+     */
     private double lowerBound;
 
-    /** The upper bound. */
+    /**
+     * The upper bound.
+     */
     private double upperBound;
 
     /**
@@ -72,7 +73,9 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     private int alpha;
 
-    /** Cache of shades. */
+    /**
+     * Cache of shades.
+     */
     private Color[] shades = new Color[256];
 
     /**
@@ -110,13 +113,10 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     public GrayPaintScale(double lowerBound, double upperBound, int alpha) {
         if (lowerBound >= upperBound) {
-            throw new IllegalArgumentException(
-                    "Requires lowerBound < upperBound.");
+            throw new IllegalArgumentException("Requires lowerBound < upperBound.");
         }
         if (alpha < 0 || alpha > 255) {
-            throw new IllegalArgumentException(
-                    "Requires alpha in the range 0 to 255.");
-
+            throw new IllegalArgumentException("Requires alpha in the range 0 to 255.");
         }
         this.lowerBound = lowerBound;
         this.upperBound = upperBound;
@@ -132,7 +132,7 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public double getLowerBound() {
-        return this.lowerBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +144,7 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public double getUpperBound() {
-        return this.upperBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +155,7 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      * @since 1.0.13
      */
     public int getAlpha() {
-        return this.alpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,14 +168,7 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public Paint getPaint(double value) {
-        double v = Math.max(value, this.lowerBound);
-        v = Math.min(v, this.upperBound);
-        int g = (int) ((v - this.lowerBound) / (this.upperBound
-                - this.lowerBound) * 255.0);
-        if (this.shades[g] == null) {
-            this.shades[g] = new Color(g, g, g, this.alpha);
-        }
-        return this.shades[g];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,23 +186,7 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof GrayPaintScale)) {
-            return false;
-        }
-        GrayPaintScale that = (GrayPaintScale) obj;
-        if (this.lowerBound != that.lowerBound) {
-            return false;
-        }
-        if (this.upperBound != that.upperBound) {
-            return false;
-        }
-        if (this.alpha != that.alpha) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,11 +196,7 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = HashUtils.hashCode(hash, this.lowerBound);
-        hash = HashUtils.hashCode(hash, this.upperBound);
-        hash = 43 * hash + this.alpha;
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +209,6 @@ public class GrayPaintScale implements PaintScale, PublicCloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

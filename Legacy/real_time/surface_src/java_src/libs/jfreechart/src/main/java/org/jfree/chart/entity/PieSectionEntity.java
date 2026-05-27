@@ -52,12 +52,10 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.entity;
 
 import java.awt.Shape;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.data.extension.DatasetCursor;
@@ -68,22 +66,31 @@ import org.jfree.data.general.PieDataset;
 /**
  * A chart entity that represents one section within a pie plot.
  */
-public class PieSectionEntity extends DataItemEntity
-                              implements Serializable {
+public class PieSectionEntity extends DataItemEntity implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 9199892576531984162L;
 
-    /** The dataset. */
+    /**
+     * The dataset.
+     */
     private PieDataset dataset;
 
-    /** The pie index. */
+    /**
+     * The pie index.
+     */
     private int pieIndex;
 
-    /** The section index. */
+    /**
+     * The section index.
+     */
     private int sectionIndex;
 
-    /** The section key. */
+    /**
+     * The section key.
+     */
     private Comparable sectionKey;
 
     /**
@@ -97,16 +104,12 @@ public class PieSectionEntity extends DataItemEntity
      * @param toolTipText  the tool tip text.
      * @param urlText  the URL text for HTML image maps.
      */
-    public PieSectionEntity(Shape area, PieDataset dataset,
-            int pieIndex, int sectionIndex, Comparable sectionKey,
-            String toolTipText, String urlText) {
-
+    public PieSectionEntity(Shape area, PieDataset dataset, int pieIndex, int sectionIndex, Comparable sectionKey, String toolTipText, String urlText) {
         super(area, toolTipText, urlText);
         this.dataset = dataset;
         this.pieIndex = pieIndex;
         this.sectionIndex = sectionIndex;
         this.sectionKey = sectionKey;
-
     }
 
     /**
@@ -117,14 +120,14 @@ public class PieSectionEntity extends DataItemEntity
      * @see #setDataset(PieDataset)
      */
     public PieDataset getDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * @see DataItemEntity#getGeneralDataset() 
+     * @see DataItemEntity#getGeneralDataset()
      */
     public Dataset getGeneralDataset() {
-        return this.dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +138,7 @@ public class PieSectionEntity extends DataItemEntity
      * @see #getDataset()
      */
     public void setDataset(PieDataset dataset) {
-        this.dataset = dataset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +151,7 @@ public class PieSectionEntity extends DataItemEntity
      * @see #setPieIndex(int)
      */
     public int getPieIndex() {
-        return this.pieIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +162,7 @@ public class PieSectionEntity extends DataItemEntity
      * @see #getPieIndex()
      */
     public void setPieIndex(int index) {
-        this.pieIndex = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +173,7 @@ public class PieSectionEntity extends DataItemEntity
      * @see #setSectionIndex(int)
      */
     public int getSectionIndex() {
-        return this.sectionIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +184,7 @@ public class PieSectionEntity extends DataItemEntity
      * @see #getSectionIndex()
      */
     public void setSectionIndex(int index) {
-        this.sectionIndex = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +195,7 @@ public class PieSectionEntity extends DataItemEntity
      * @see #setSectionKey(Comparable)
      */
     public Comparable getSectionKey() {
-        return this.sectionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +206,7 @@ public class PieSectionEntity extends DataItemEntity
      * @see #getSectionKey()
      */
     public void setSectionKey(Comparable key) {
-        this.sectionKey = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,26 +218,7 @@ public class PieSectionEntity extends DataItemEntity
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof PieSectionEntity)) {
-            return false;
-        }
-        PieSectionEntity that = (PieSectionEntity) obj;
-        if (!ObjectUtils.equal(this.dataset, that.dataset)) {
-            return false;
-        }
-        if (this.pieIndex != that.pieIndex) {
-            return false;
-        }
-        if (this.sectionIndex != that.sectionIndex) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.sectionKey, that.sectionKey)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,10 +228,7 @@ public class PieSectionEntity extends DataItemEntity
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = HashUtils.hashCode(result, this.pieIndex);
-        result = HashUtils.hashCode(result, this.sectionIndex);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,14 +238,11 @@ public class PieSectionEntity extends DataItemEntity
      */
     @Override
     public String toString() {
-        return "PieSection: " + this.pieIndex + ", " + this.sectionIndex + "("
-                              + this.sectionKey.toString() + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DatasetCursor getItemCursor() {
-        //pie item entities are not yet typed
-        return new PieCursor(sectionKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

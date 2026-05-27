@@ -39,7 +39,6 @@
  * 12-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.ui;
 
 /**
@@ -48,16 +47,22 @@ package org.jfree.chart.ui;
  */
 public enum HorizontalAlignment {
 
-    /** Left alignment. */
+    /**
+     * Left alignment.
+     */
     LEFT("HorizontalAlignment.LEFT"),
-
-    /** Right alignment. */
+    /**
+     * Right alignment.
+     */
     RIGHT("HorizontalAlignment.RIGHT"),
-
-    /** Center alignment. */
+    /**
+     * Center alignment.
+     */
     CENTER("HorizontalAlignment.CENTER");
 
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -76,7 +81,6 @@ public enum HorizontalAlignment {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

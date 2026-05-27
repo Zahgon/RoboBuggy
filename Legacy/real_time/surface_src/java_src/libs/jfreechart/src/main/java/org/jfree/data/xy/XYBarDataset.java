@@ -47,7 +47,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import org.jfree.chart.util.PublicCloneable;
@@ -58,13 +57,16 @@ import org.jfree.data.general.DatasetChangeListener;
  * A dataset wrapper class that converts a standard {@link XYDataset} into an
  * {@link IntervalXYDataset} suitable for use in creating XY bar charts.
  */
-public class XYBarDataset extends AbstractIntervalXYDataset
-        implements IntervalXYDataset, DatasetChangeListener, PublicCloneable {
+public class XYBarDataset extends AbstractIntervalXYDataset implements IntervalXYDataset, DatasetChangeListener, PublicCloneable {
 
-    /** The underlying dataset. */
+    /**
+     * The underlying dataset.
+     */
     private XYDataset underlying;
 
-    /** The bar width. */
+    /**
+     * The bar width.
+     */
     private double barWidth;
 
     /**
@@ -88,7 +90,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      * @since 1.0.4
      */
     public XYDataset getUnderlyingDataset() {
-        return this.underlying;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +102,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      * @since 1.0.4
      */
     public double getBarWidth() {
-        return this.barWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,8 +115,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      * @since 1.0.4
      */
     public void setBarWidth(double barWidth) {
-        this.barWidth = barWidth;
-        notifyListeners(new DatasetChangeEvent(this, this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +125,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public int getSeriesCount() {
-        return this.underlying.getSeriesCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +138,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Comparable getSeriesKey(int series) {
-        return this.underlying.getSeriesKey(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +150,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public int getItemCount(int series) {
-        return this.underlying.getItemCount(series);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +165,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getX(int series, int item) {
-        return this.underlying.getX(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +180,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getXValue(int series, int item) {
-        return this.underlying.getXValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +195,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getY(int series, int item) {
-        return this.underlying.getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -209,7 +210,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getYValue(int series, int item) {
-        return this.underlying.getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,12 +223,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartX(int series, int item) {
-        Number result = null;
-        Number xnum = this.underlying.getX(series, item);
-        if (xnum != null) {
-             result = xnum.doubleValue() - this.barWidth / 2.0;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,7 +239,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getStartXValue(int series, int item) {
-        return getXValue(series, item) - this.barWidth / 2.0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,12 +252,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndX(int series, int item) {
-        Number result = null;
-        Number xnum = this.underlying.getX(series, item);
-        if (xnum != null) {
-             result = xnum.doubleValue() + this.barWidth / 2.0;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,7 +268,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getEndXValue(int series, int item) {
-        return getXValue(series, item) + this.barWidth / 2.0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +281,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getStartY(int series, int item) {
-        return this.underlying.getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +297,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getStartYValue(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,7 +310,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Number getEndY(int series, int item) {
-        return this.underlying.getY(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,7 +326,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public double getEndYValue(int series, int item) {
-        return getYValue(series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,7 +336,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        notifyListeners(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -357,20 +348,7 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof XYBarDataset)) {
-            return false;
-        }
-        XYBarDataset that = (XYBarDataset) obj;
-        if (!this.underlying.equals(that.underlying)) {
-            return false;
-        }
-        if (this.barWidth != that.barWidth) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,12 +367,6 @@ public class XYBarDataset extends AbstractIntervalXYDataset
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        XYBarDataset clone = (XYBarDataset) super.clone();
-        if (this.underlying instanceof PublicCloneable) {
-            PublicCloneable pc = (PublicCloneable) this.underlying;
-            clone.underlying = (XYDataset) pc.clone();
-        }
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

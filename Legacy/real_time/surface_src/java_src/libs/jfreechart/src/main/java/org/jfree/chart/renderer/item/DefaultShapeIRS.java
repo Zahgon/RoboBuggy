@@ -37,29 +37,28 @@
  * 17-Sep-2013 : Version 1 (MZ);
  *
  */
-
 package org.jfree.chart.renderer.item;
 
 import java.awt.Shape;
-
 import org.jfree.chart.renderer.AbstractRenderer;
 
 /**
- * Implements a per series default item rendering strategy for the item shape. 
+ * Implements a per series default item rendering strategy for the item shape.
  * {@link DefaultItemRenderingStrategy}
- * 
+ *
  * @author zinsmaie
  */
-public class DefaultShapeIRS extends DefaultItemRenderingStrategy 
-        implements ShapeIRS {
+public class DefaultShapeIRS extends DefaultItemRenderingStrategy implements ShapeIRS {
 
-    /** a generated serial id */
+    /**
+     * a generated serial id
+     */
     private static final long serialVersionUID = 7582378597877240617L;
 
     /**
-     * Creates a new rendering strategy for the submitted renderer using its 
+     * Creates a new rendering strategy for the submitted renderer using its
      * per series properties.
-     * 
+     *
      * @param renderer  the renderer.
      */
     public DefaultShapeIRS(AbstractRenderer renderer) {
@@ -71,7 +70,6 @@ public class DefaultShapeIRS extends DefaultItemRenderingStrategy
      */
     @Override
     public Shape getItemShape(int row, int column) {
-        return renderer.lookupSeriesShape(row);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -45,7 +45,6 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.title;
 
 import java.awt.Graphics2D;
@@ -55,7 +54,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.block.BlockContainer;
 import org.jfree.chart.block.BorderArrangement;
 import org.jfree.chart.block.RectangleConstraint;
@@ -69,7 +67,9 @@ import org.jfree.chart.util.SerialUtils;
  */
 public class CompositeTitle extends Title implements Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -6770854036232562290L;
 
     /**
@@ -79,7 +79,9 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      */
     private transient Paint backgroundPaint;
 
-    /** A container for the individual titles. */
+    /**
+     * A container for the individual titles.
+     */
     private BlockContainer container;
 
     /**
@@ -110,7 +112,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,8 +125,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      * @since 1.0.11
      */
     public void setBackgroundPaint(Paint paint) {
-        this.backgroundPaint = paint;
-        notifyListeners(new TitleChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +134,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      * @return The title container (never <code>null</code>).
      */
     public BlockContainer getContainer() {
-        return this.container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,10 +143,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      * @param container  the container (<code>null</code> not permitted).
      */
     public void setTitleContainer(BlockContainer container) {
-        if (container == null) {
-            throw new IllegalArgumentException("Null 'container' argument.");
-        }
-        this.container = container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,10 +157,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      */
     @Override
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        RectangleConstraint contentConstraint = toContentConstraint(constraint);
-        Size2D contentSize = this.container.arrange(g2, contentConstraint);
-        return new Size2D(calculateTotalWidth(contentSize.getWidth()),
-                calculateTotalHeight(contentSize.getHeight()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +169,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        draw(g2, area, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,15 +183,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        area = trimMargin(area);
-        drawBorder(g2, area);
-        area = trimBorder(area);
-        if (this.backgroundPaint != null) {
-            g2.setPaint(this.backgroundPaint);
-            g2.fill(area);
-        }
-        area = trimPadding(area);
-        return this.container.draw(g2, area, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,20 +195,7 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof CompositeTitle)) {
-            return false;
-        }
-        CompositeTitle that = (CompositeTitle) obj;
-        if (!this.container.equals(that.container)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,10 +218,8 @@ public class CompositeTitle extends Title implements Cloneable, Serializable {
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.backgroundPaint = SerialUtils.readPaint(stream);
     }
-
 }

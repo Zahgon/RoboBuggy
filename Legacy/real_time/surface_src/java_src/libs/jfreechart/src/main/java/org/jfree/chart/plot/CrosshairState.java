@@ -48,7 +48,6 @@
  * 26-Jun-2008 : Now tracks dataset index (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.geom.Point2D;
@@ -66,19 +65,29 @@ public class CrosshairState {
      */
     private boolean calculateDistanceInDataSpace = false;
 
-    /** The x-value (in data space) for the anchor point. */
+    /**
+     * The x-value (in data space) for the anchor point.
+     */
     private double anchorX;
 
-    /** The y-value (in data space) for the anchor point. */
+    /**
+     * The y-value (in data space) for the anchor point.
+     */
     private double anchorY;
 
-    /** The anchor point in Java2D space - if null, don't update crosshair. */
+    /**
+     * The anchor point in Java2D space - if null, don't update crosshair.
+     */
     private Point2D anchor;
 
-    /** The x-value for the current crosshair point. */
+    /**
+     * The x-value for the current crosshair point.
+     */
     private double crosshairX;
 
-    /** The y-value for the current crosshair point. */
+    /**
+     * The y-value for the current crosshair point.
+     */
     private double crosshairY;
 
     /**
@@ -140,7 +149,7 @@ public class CrosshairState {
      * @since 1.0.3
      */
     public double getCrosshairDistance() {
-        return this.distance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +163,7 @@ public class CrosshairState {
      * @see #getCrosshairDistance()
      */
     public void setCrosshairDistance(double distance) {
-        this.distance = distance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,37 +186,8 @@ public class CrosshairState {
      *
      * @since 1.0.4
      */
-    public void updateCrosshairPoint(double x, double y, int domainAxisIndex,
-            int rangeAxisIndex, double transX, double transY,
-            PlotOrientation orientation) {
-
-        if (this.anchor != null) {
-            double d = 0.0;
-            if (this.calculateDistanceInDataSpace) {
-                d = (x - this.anchorX) * (x - this.anchorX)
-                  + (y - this.anchorY) * (y - this.anchorY);
-            }
-            else {
-                double xx = this.anchor.getX();
-                double yy = this.anchor.getY();
-                if (orientation == PlotOrientation.HORIZONTAL) {
-                    double temp = yy;
-                    yy = xx;
-                    xx = temp;
-                }
-                d = (transX - xx) * (transX - xx)
-                    + (transY - yy) * (transY - yy);
-            }
-
-            if (d < this.distance) {
-                this.crosshairX = x;
-                this.crosshairY = y;
-                this.domainAxisIndex = domainAxisIndex;
-                this.rangeAxisIndex = rangeAxisIndex;
-                this.distance = d;
-            }
-        }
-
+    public void updateCrosshairPoint(double x, double y, int domainAxisIndex, int rangeAxisIndex, double transX, double transY, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,14 +203,7 @@ public class CrosshairState {
      * @since 1.0.4
      */
     public void updateCrosshairX(double candidateX, int domainAxisIndex) {
-
-        double d = Math.abs(candidateX - this.anchorX);
-        if (d < this.distance) {
-            this.crosshairX = candidateX;
-            this.domainAxisIndex = domainAxisIndex;
-            this.distance = d;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,13 +219,7 @@ public class CrosshairState {
      * @since 1.0.4
      */
     public void updateCrosshairY(double candidateY, int rangeAxisIndex) {
-        double d = Math.abs(candidateY - this.anchorY);
-        if (d < this.distance) {
-            this.crosshairY = candidateY;
-            this.rangeAxisIndex = rangeAxisIndex;
-            this.distance = d;
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,7 +232,7 @@ public class CrosshairState {
      * @since 1.0.3
      */
     public Point2D getAnchor() {
-        return this.anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,7 +249,7 @@ public class CrosshairState {
      * @see #getAnchor()
      */
     public void setAnchor(Point2D anchor) {
-        this.anchor = anchor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -293,7 +260,7 @@ public class CrosshairState {
      * @since 1.0.3
      */
     public double getAnchorX() {
-        return this.anchorX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +273,7 @@ public class CrosshairState {
      * @since 1.0.3
      */
     public void setAnchorX(double x) {
-        this.anchorX = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -317,7 +284,7 @@ public class CrosshairState {
      * @since 1.0.3
      */
     public double getAnchorY() {
-        return this.anchorY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,7 +297,7 @@ public class CrosshairState {
      * @since 1.0.3
      */
     public void setAnchorY(double y) {
-        this.anchorY = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,7 +308,7 @@ public class CrosshairState {
      * @see #setCrosshairX(double)
      */
     public double getCrosshairX() {
-        return this.crosshairX;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -356,7 +323,7 @@ public class CrosshairState {
      * PlotOrientation)
      */
     public void setCrosshairX(double x) {
-        this.crosshairX = x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,7 +335,7 @@ public class CrosshairState {
      * @see #setCrosshairY(double)
      */
     public double getCrosshairY() {
-        return this.crosshairY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,7 +349,7 @@ public class CrosshairState {
      * PlotOrientation)
      */
     public void setCrosshairY(double y) {
-        this.crosshairY = y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,7 +364,7 @@ public class CrosshairState {
      * @since 1.0.11
      */
     public int getDatasetIndex() {
-        return this.datasetIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -410,7 +377,6 @@ public class CrosshairState {
      * @since 1.0.11
      */
     public void setDatasetIndex(int index) {
-        this.datasetIndex = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

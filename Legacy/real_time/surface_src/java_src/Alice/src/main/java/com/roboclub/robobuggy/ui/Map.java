@@ -21,7 +21,6 @@ import org.openstreetmap.gui.jmapviewer.interfaces.MapMarker;
 import org.openstreetmap.gui.jmapviewer.interfaces.MapPolygon;
 import org.openstreetmap.gui.jmapviewer.interfaces.TileCache;
 import org.openstreetmap.gui.jmapviewer.tilesources.BingAerialTileSource;
-
 import javax.imageio.ImageIO;
 import javax.swing.JPanel;
 import java.awt.Color;
@@ -43,16 +42,23 @@ public class Map extends JPanel {
     private JMapViewerTree mapTree;
 
     private double mapViewerLat = 40.440138;
+
     private double mapViewerLon = -79.945306;
+
     private int zoomLevel = 20;
 
     private double mapDragX = -1;
+
     private double mapDragY = -1;
+
     private static final int MAX_POINT_BUF_SIZE = 3000;
 
     private MapMarkerDot currentWaypoint = new MapMarkerDot(0, 0);
+
     private MapPolygonImpl currentSteeringCommandMapObj = new MapPolygonImpl();
+
     private MapPolygonImpl currentHeadingMapObj = new MapPolygonImpl();
+
     private double currentCommandedAngle;
 
     /**
@@ -62,49 +68,19 @@ public class Map extends JPanel {
         initMapTree();
         addCacheToTree();
         this.add(getMapTree());
-
         currentWaypoint.setColor(Color.BLUE);
         getMapTree().getViewer().addMapMarker(currentWaypoint);
         getMapTree().getViewer().addMapPolygon(currentSteeringCommandMapObj);
         getMapTree().getViewer().addMapPolygon(currentHeadingMapObj);
-
-        //adds track buggy  
+        //adds track buggy
         new Subscriber("Map", NodeChannel.POSE.getMsgPath(), new MessageListener() {
+
             //TODO make this optional
             @Override
             public void actionPerformed(String topicName, Message m) {
-                GPSPoseMessage gpsM = (GPSPoseMessage) m;
-                zoomLevel = getMapTree().getViewer().getZoom();
-                getMapTree().getViewer().setDisplayPosition(new Coordinate(gpsM.getLatitude(),
-                        gpsM.getLongitude()), zoomLevel);
-                addPointsToMapTree(Color.RED, new LocTuple(gpsM.getLatitude(), gpsM.getLongitude()));
-
-                getMapTree().getViewer().removeMapMarker(currentWaypoint);
-                getMapTree().getViewer().addMapMarker(currentWaypoint);
-
-                double currentHeading = gpsM.getHeading();
-                getMapTree().getViewer().removeMapPolygon(currentHeadingMapObj);
-                currentHeadingMapObj = new MapPolygonImpl(
-                        new Coordinate(gpsM.getLatitude(), gpsM.getLongitude()),
-                        new Coordinate(gpsM.getLatitude() + 0.0001 * Math.sin(currentHeading), gpsM.getLongitude() + 0.0001 * Math.cos(currentHeading)),
-                        new Coordinate(gpsM.getLatitude(), gpsM.getLongitude())
-                );
-                currentHeadingMapObj.setColor(Color.RED);
-                getMapTree().getViewer().addMapPolygon(currentHeadingMapObj);
-
-                getMapTree().getViewer().removeMapPolygon(currentSteeringCommandMapObj);
-                currentSteeringCommandMapObj = new MapPolygonImpl(
-                        new Coordinate(gpsM.getLatitude(), gpsM.getLongitude()),
-                        new Coordinate(gpsM.getLatitude() + 0.0001 * Math.sin(currentCommandedAngle + currentHeading),
-                                gpsM.getLongitude() + 0.0001 * Math.cos(currentCommandedAngle + currentHeading)),
-                        new Coordinate(gpsM.getLatitude(), gpsM.getLongitude())
-                );
-                currentSteeringCommandMapObj.setColor(Color.BLUE);
-                getMapTree().getViewer().addMapPolygon(currentSteeringCommandMapObj);
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
-
         new Subscriber("map", NodeChannel.GPS.getMsgPath(), ((topicName, m) -> {
             GpsMeasurement gps = ((GpsMeasurement) m);
             addPointsToMapTree(Color.BLACK, new LocTuple(gps.getLatitude(), gps.getLongitude()));
@@ -115,9 +91,7 @@ public class Map extends JPanel {
             currentWaypoint.setLon(dcm.getWaypoint().getLongitude());
             currentCommandedAngle = dcm.getAngleDouble();
         });
-
     }
-
 
     private void initMapTree() {
         setMapTree(new JMapViewerTree("Buggy"));
@@ -130,51 +104,39 @@ public class Map extends JPanel {
 
             @Override
             public void mouseReleased(MouseEvent e) {
-                // TODO Auto-generated method stub
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void mousePressed(MouseEvent e) {
-                // TODO Auto-generated method stub
-                mapDragX = e.getX();
-                mapDragY = e.getY();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void mouseExited(MouseEvent e) {
-                // TODO Auto-generated method stub
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void mouseEntered(MouseEvent e) {
-                // TODO Auto-generated method stub
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void mouseClicked(MouseEvent e) {
-                // TODO Auto-generated method stub
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
         getMapTree().getViewer().addMouseMotionListener(new MouseMotionListener() {
+
             @Override
             public void mouseMoved(MouseEvent e) {
-                // TODO Auto-generated method stub
-
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void mouseDragged(MouseEvent e) {
-                // TODO Auto-generated method stub
-
-                zoomLevel = getMapTree().getViewer().getZoom();
-
-                mapViewerLat -= ((mapDragY - e.getY()) * 0.001) / (zoomLevel * 1000);
-                mapViewerLon -= ((e.getX() - mapDragX) * 0.001) / (zoomLevel * 1000);
-                getMapTree().getViewer().setDisplayPosition(new Coordinate(mapViewerLat, mapViewerLon), zoomLevel);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
@@ -187,7 +149,6 @@ public class Map extends JPanel {
             if (!mapCacheDir.isDirectory() || !mapCacheDir.exists()) {
                 throw new IOException("cache dir isn't properly structured or doesn't exist");
             }
-
             FilenameFilter filter = (dir, name) -> {
                 // TODO Auto-generated method stub
                 if (name.contains("png")) {
@@ -205,13 +166,10 @@ public class Map extends JPanel {
                 int xCoord = Integer.parseInt(tileCoords[0]);
                 int yCoord = Integer.parseInt(tileCoords[1]);
                 zoomLevel = Integer.parseInt(tileCoords[2]);
-
-                Tile cacheInsert = new Tile(getMapTree().getViewer().getTileController().getTileSource(),
-                        xCoord, yCoord, zoomLevel, tileImageSource);
+                Tile cacheInsert = new Tile(getMapTree().getViewer().getTileController().getTileSource(), xCoord, yCoord, zoomLevel, tileImageSource);
                 cacheInsert.setLoaded(true);
                 courseCache.addTile(cacheInsert);
             }
-
             getMapTree().getViewer().getTileController().setTileCache(courseCache);
         } catch (IOException e) {
             new RobobuggyLogicNotification("Something is wrong with the map cache: " + e.getMessage(), RobobuggyMessageLevel.EXCEPTION);
@@ -222,18 +180,7 @@ public class Map extends JPanel {
      * updates the current arrow displaying on the GUI - shows orientation based on GPS
      */
     public void updateArrow() {
-        List<MapPolygon> polygons = getMapTree().getViewer().getMapPolygonList();
-        List<MapMarker> markers = getMapTree().getViewer().getMapMarkerList();
-        if (markers.size() >= 2) {
-            MapMarker backMarker = markers.get(markers.size() - 2);
-            MapMarker frontMarker = markers.get(markers.size() - 1);
-
-            double endpointLat = 50 * (frontMarker.getLat() - backMarker.getLat()) + frontMarker.getLat();
-            double endpointLon = 50 * (frontMarker.getLon() - backMarker.getLon()) + frontMarker.getLon();
-
-            polygons.clear();
-            addLineToMap(new LocTuple(frontMarker.getLat(), frontMarker.getLon()), new LocTuple(endpointLat, endpointLon), Color.RED);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,13 +188,7 @@ public class Map extends JPanel {
      * @param thisColor color of the point
      */
     public void addPointsToMapTree(Color thisColor, LocTuple... points) {
-        List<MapMarker> markers = getMapTree().getViewer().getMapMarkerList();
-        while (markers.size() > MAX_POINT_BUF_SIZE - points.length) {
-            markers.remove(0);
-        }
-        for (LocTuple point : points) {
-            getMapTree().getViewer().addMapMarker(new MapMarkerDot(thisColor, point.getLatitude(), point.getLongitude()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,13 +197,7 @@ public class Map extends JPanel {
      * @param lineColor color of the line
      */
     public void addLineToMap(LocTuple point1, LocTuple point2, Color lineColor) {
-        MapPolygonImpl polygon = new MapPolygonImpl(
-                new Coordinate(point1.getLatitude(), point1.getLongitude()),
-                new Coordinate(point1.getLatitude(), point1.getLongitude()),
-                new Coordinate(point2.getLatitude(), point2.getLongitude())
-        );
-        polygon.setColor(lineColor);
-        getMapTree().getViewer().addMapPolygon(polygon);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,40 +207,25 @@ public class Map extends JPanel {
      * @param clearPrevLine update the line or add a new one
      */
     public void addLineToMap(LocTuple originPoint, double angle, Color lineColor, boolean clearPrevLine) {
-        if (clearPrevLine) {
-            getMapTree().getViewer().getMapPolygonList().clear();
-        }
-
-        double scalingFactor = 0.0005;
-        double dx = Math.cos(angle) * scalingFactor;
-        double dy = Math.sin(angle) * scalingFactor;
-
-        LocTuple endpoint = new LocTuple(originPoint.getLatitude() + dy, originPoint.getLongitude() + dx);
-        addLineToMap(originPoint, endpoint, lineColor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void paintComponent(Graphics g) {
-
-        getMapTree().setBounds(0, 0, getWidth(), getHeight());
-        getMapTree().getViewer().setSize(getWidth(), getHeight());
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * @return the mapTree
      */
     public JMapViewerTree getMapTree() {
-        return mapTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * @param mapTree the mapTree to set
      */
     public void setMapTree(JMapViewerTree mapTree) {
-        this.mapTree = mapTree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

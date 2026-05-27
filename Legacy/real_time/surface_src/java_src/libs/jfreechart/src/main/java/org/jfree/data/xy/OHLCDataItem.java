@@ -38,7 +38,6 @@
  * 29-Apr-2005 : Added equals() method (DG);
  *
  */
-
 package org.jfree.data.xy;
 
 import java.io.Serializable;
@@ -52,25 +51,39 @@ import java.util.Date;
  */
 public class OHLCDataItem implements Comparable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 7753817154401169901L;
 
-    /** The date. */
+    /**
+     * The date.
+     */
     private Date date;
 
-    /** The open value. */
+    /**
+     * The open value.
+     */
     private Number open;
 
-    /** The high value. */
+    /**
+     * The high value.
+     */
     private Number high;
 
-    /** The low value. */
+    /**
+     * The low value.
+     */
     private Number low;
 
-    /** The close value. */
+    /**
+     * The close value.
+     */
     private Number close;
 
-    /** The trading volume (number of shares, contracts or whatever). */
+    /**
+     * The trading volume (number of shares, contracts or whatever).
+     */
     private Number volume;
 
     /**
@@ -83,12 +96,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      * @param close  the close value.
      * @param volume  the volume.
      */
-    public OHLCDataItem(Date date,
-                        double open,
-                        double high,
-                        double low,
-                        double close,
-                        double volume) {
+    public OHLCDataItem(Date date, double open, double high, double low, double close, double volume) {
         if (date == null) {
             throw new IllegalArgumentException("Null 'date' argument.");
         }
@@ -106,7 +114,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      * @return The date (never <code>null</code>).
      */
     public Date getDate() {
-        return this.date;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +123,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      * @return The open value.
      */
     public Number getOpen() {
-        return this.open;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +132,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      * @return The high value.
      */
     public Number getHigh() {
-        return this.high;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,7 +141,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      * @return The low value.
      */
     public Number getLow() {
-        return this.low;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,7 +150,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      * @return The close value.
      */
     public Number getClose() {
-        return this.close;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +159,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      * @return The volume.
      */
     public Number getVolume() {
-        return this.volume;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,29 +171,7 @@ public class OHLCDataItem implements Comparable, Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof OHLCDataItem)) {
-            return false;
-        }
-        OHLCDataItem that = (OHLCDataItem) obj;
-        if (!this.date.equals(that.date)) {
-            return false;
-        }
-        if (!this.high.equals(that.high)) {
-            return false;
-        }
-        if (!this.low.equals(that.low)) {
-            return false;
-        }
-        if (!this.open.equals(that.open)) {
-            return false;
-        }
-        if (!this.close.equals(that.close)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,13 +186,6 @@ public class OHLCDataItem implements Comparable, Serializable {
      */
     @Override
     public int compareTo(Object object) {
-        if (object instanceof OHLCDataItem) {
-            OHLCDataItem item = (OHLCDataItem) object;
-            return this.date.compareTo(item.date);
-        }
-        else {
-            throw new ClassCastException("OHLCDataItem.compareTo().");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

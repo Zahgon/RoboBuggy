@@ -6,10 +6,15 @@ import java.awt.Component;
  * Class for storing and passing around the gui component data
  */
 public class ComponentData {
+
     private Component component;
+
     private double percentageLeft;
+
     private double percentageTop;
+
     private double percentageWidth;
+
     private double percentageHeight;
 
     /**
@@ -21,11 +26,7 @@ public class ComponentData {
      * @param percentageWidth  width of the component in percent of the parent
      * @param percentageHeight height of the component in percent of the parent
      */
-    public ComponentData(Component component,
-                         double percentageLeft,
-                         double percentageTop,
-                         double percentageWidth,
-                         double percentageHeight) {
+    public ComponentData(Component component, double percentageLeft, double percentageTop, double percentageWidth, double percentageHeight) {
         this.component = component;
         this.percentageLeft = percentageLeft;
         this.percentageTop = percentageTop;
@@ -39,7 +40,7 @@ public class ComponentData {
      * @return the {@link Component} of the {@link ComponentData}
      */
     public Component getComponent() {
-        return component;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +49,7 @@ public class ComponentData {
      * @return the percentage from the left of the {@link ComponentData}
      */
     public double getPercentageLeft() {
-        return percentageLeft;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +58,7 @@ public class ComponentData {
      * @return the percentage from the top of the {@link ComponentData}
      */
     public double getPercentageTop() {
-        return percentageTop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +67,7 @@ public class ComponentData {
      * @return the percentage width of the {@link ComponentData}
      */
     public double getPercentageWidth() {
-        return percentageWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,6 +76,6 @@ public class ComponentData {
      * @return the percentage height of the {@link ComponentData}
      */
     public double getPercentageHeight() {
-        return percentageHeight;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

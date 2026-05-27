@@ -8,7 +8,9 @@ public class IMUAccelerationMessage extends BaseMessage {
     public static final String VERSION_ID = "imu_accelV0.1";
 
     private double xAccel;
+
     private double yAccel;
+
     private double zAccel;
 
     /**
@@ -28,20 +30,20 @@ public class IMUAccelerationMessage extends BaseMessage {
      * @return the x acceleration
      */
     public double getXAccel() {
-        return xAccel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the y acceleration
      */
     public double getYAccel() {
-        return yAccel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the z acceleration
      */
     public double getZAccel() {
-        return zAccel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -52,7 +52,6 @@
  * 16-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.annotations;
 
 import java.awt.BasicStroke;
@@ -67,7 +66,6 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.axis.ValueAxis;
 import org.jfree.chart.ui.RectangleEdge;
@@ -84,22 +82,31 @@ import org.jfree.chart.util.SerialUtils;
  * A simple <code>Shape</code> annotation that can be placed on an
  * {@link XYPlot}.  The shape coordinates are specified in data space.
  */
-public class XYShapeAnnotation extends AbstractXYAnnotation
-        implements Cloneable, PublicCloneable, Serializable {
+public class XYShapeAnnotation extends AbstractXYAnnotation implements Cloneable, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -8553218317600684041L;
 
-    /** The shape. */
+    /**
+     * The shape.
+     */
     private transient Shape shape;
 
-    /** The stroke used to draw the shape's outline. */
+    /**
+     * The stroke used to draw the shape's outline.
+     */
     private transient Stroke stroke;
 
-    /** The paint used to draw the shape's outline. */
+    /**
+     * The paint used to draw the shape's outline.
+     */
     private transient Paint outlinePaint;
 
-    /** The paint used to fill the shape. */
+    /**
+     * The paint used to fill the shape.
+     */
     private transient Paint fillPaint;
 
     /**
@@ -134,8 +141,7 @@ public class XYShapeAnnotation extends AbstractXYAnnotation
      * @param fillPaint  the paint used to fill the shape (<code>null</code>
      *                   permitted.
      */
-    public XYShapeAnnotation(Shape shape, Stroke stroke, Paint outlinePaint,
-                             Paint fillPaint) {
+    public XYShapeAnnotation(Shape shape, Stroke stroke, Paint outlinePaint, Paint fillPaint) {
         super();
         if (shape == null) {
             throw new IllegalArgumentException("Null 'shape' argument.");
@@ -159,61 +165,8 @@ public class XYShapeAnnotation extends AbstractXYAnnotation
      * @param info  the plot rendering info.
      */
     @Override
-    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea,
-                     ValueAxis domainAxis, ValueAxis rangeAxis,
-                     int rendererIndex,
-                     PlotRenderingInfo info) {
-
-        PlotOrientation orientation = plot.getOrientation();
-        RectangleEdge domainEdge = Plot.resolveDomainAxisLocation(
-                plot.getDomainAxisLocation(), orientation);
-        RectangleEdge rangeEdge = Plot.resolveRangeAxisLocation(
-                plot.getRangeAxisLocation(), orientation);
-
-        // compute transform matrix elements via sample points. Assume no
-        // rotation or shear.
-        Rectangle2D bounds = this.shape.getBounds2D();
-        double x0 = bounds.getMinX();
-        double x1 = bounds.getMaxX();
-        double xx0 = domainAxis.valueToJava2D(x0, dataArea, domainEdge);
-        double xx1 = domainAxis.valueToJava2D(x1, dataArea, domainEdge);
-        double m00 = (xx1 - xx0) / (x1 - x0);
-        double m02 = xx0 - x0 * m00;
-
-        double y0 = bounds.getMaxY();
-        double y1 = bounds.getMinY();
-        double yy0 = rangeAxis.valueToJava2D(y0, dataArea, rangeEdge);
-        double yy1 = rangeAxis.valueToJava2D(y1, dataArea, rangeEdge);
-        double m11 = (yy1 - yy0) / (y1 - y0);
-        double m12 = yy0 - m11 * y0;
-
-        //  create transform & transform shape
-        Shape s = null;
-        if (orientation == PlotOrientation.HORIZONTAL) {
-            AffineTransform t1 = new AffineTransform(0.0f, 1.0f, 1.0f, 0.0f,
-                    0.0f, 0.0f);
-            AffineTransform t2 = new AffineTransform(m11, 0.0f, 0.0f, m00,
-                    m12, m02);
-            s = t1.createTransformedShape(this.shape);
-            s = t2.createTransformedShape(s);
-        }
-        else if (orientation == PlotOrientation.VERTICAL) {
-            AffineTransform t = new AffineTransform(m00, 0, 0, m11, m02, m12);
-            s = t.createTransformedShape(this.shape);
-        }
-
-        if (this.fillPaint != null) {
-            g2.setPaint(this.fillPaint);
-            g2.fill(s);
-        }
-
-        if (this.stroke != null && this.outlinePaint != null) {
-            g2.setPaint(this.outlinePaint);
-            g2.setStroke(this.stroke);
-            g2.draw(s);
-        }
-        addEntity(info, s, rendererIndex, getToolTipText(), getURL());
-
+    public void draw(Graphics2D g2, XYPlot plot, Rectangle2D dataArea, ValueAxis domainAxis, ValueAxis rangeAxis, int rendererIndex, PlotRenderingInfo info) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,31 +178,7 @@ public class XYShapeAnnotation extends AbstractXYAnnotation
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        // now try to reject equality
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof XYShapeAnnotation)) {
-            return false;
-        }
-        XYShapeAnnotation that = (XYShapeAnnotation) obj;
-        if (!this.shape.equals(that.shape)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.stroke, that.stroke)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.outlinePaint, that.outlinePaint)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.fillPaint, that.fillPaint)) {
-            return false;
-        }
-        // seem to be the same
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,15 +188,7 @@ public class XYShapeAnnotation extends AbstractXYAnnotation
      */
     @Override
     public int hashCode() {
-        int result = 193;
-        result = 37 * result + this.shape.hashCode();
-        if (this.stroke != null) {
-            result = 37 * result + this.stroke.hashCode();
-        }
-        result = 37 * result + HashUtils.hashCodeForPaint(
-                this.outlinePaint);
-        result = 37 * result + HashUtils.hashCodeForPaint(this.fillPaint);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,7 +200,7 @@ public class XYShapeAnnotation extends AbstractXYAnnotation
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,13 +226,11 @@ public class XYShapeAnnotation extends AbstractXYAnnotation
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.shape = SerialUtils.readShape(stream);
         this.stroke = SerialUtils.readStroke(stream);
         this.outlinePaint = SerialUtils.readPaint(stream);
         this.fillPaint = SerialUtils.readPaint(stream);
     }
-
 }

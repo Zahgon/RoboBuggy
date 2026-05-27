@@ -42,14 +42,12 @@
  * 17-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.labels;
 
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.text.MessageFormat;
 import java.text.NumberFormat;
-
 import org.jfree.chart.util.HashUtils;
 import org.jfree.chart.util.ObjectUtils;
 import org.jfree.chart.util.PublicCloneable;
@@ -63,13 +61,16 @@ import org.jfree.data.xy.XYZDataset;
  *
  * @since 1.0.1
  */
-public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
-        implements XYItemLabelGenerator, PublicCloneable, Serializable {
+public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator implements XYItemLabelGenerator, PublicCloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     static final long serialVersionUID = -8458568928021240922L;
 
-    /** The default item label format. */
+    /**
+     * The default item label format.
+     */
     public static final String DEFAULT_FORMAT_STRING = "{3}";
 
     /**
@@ -89,9 +90,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      * x, y and z-values.
      */
     public BubbleXYItemLabelGenerator() {
-        this(DEFAULT_FORMAT_STRING, NumberFormat.getNumberInstance(),
-                NumberFormat.getNumberInstance(),
-                NumberFormat.getNumberInstance());
+        this(DEFAULT_FORMAT_STRING, NumberFormat.getNumberInstance(), NumberFormat.getNumberInstance(), NumberFormat.getNumberInstance());
     }
 
     /**
@@ -106,8 +105,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      * @param zFormat  the format object for the z values (<code>null</code>
      *                 not permitted).
      */
-    public BubbleXYItemLabelGenerator(String formatString,
-            NumberFormat xFormat, NumberFormat yFormat, NumberFormat zFormat) {
+    public BubbleXYItemLabelGenerator(String formatString, NumberFormat xFormat, NumberFormat yFormat, NumberFormat zFormat) {
         super(formatString, xFormat, yFormat);
         if (zFormat == null) {
             throw new IllegalArgumentException("Null 'zFormat' argument.");
@@ -127,8 +125,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      * @param zFormat  the format object for the z values (<code>null</code>
      *                 not permitted).
      */
-    public BubbleXYItemLabelGenerator(String formatString,
-            DateFormat xFormat, DateFormat yFormat, DateFormat zFormat) {
+    public BubbleXYItemLabelGenerator(String formatString, DateFormat xFormat, DateFormat yFormat, DateFormat zFormat) {
         super(formatString, xFormat, yFormat);
         if (zFormat == null) {
             throw new IllegalArgumentException("Null 'zFormat' argument.");
@@ -142,7 +139,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      * @return The number formatter (possibly <code>null</code>).
      */
     public NumberFormat getZFormat() {
-        return this.zFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +148,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      * @return The date formatter (possibly <code>null</code>).
      */
     public DateFormat getZDateFormat() {
-        return this.zDateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,7 +162,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      */
     @Override
     public String generateLabel(XYDataset dataset, int series, int item) {
-        return generateLabelString(dataset, series, item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,16 +176,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      */
     @Override
     public String generateLabelString(XYDataset dataset, int series, int item) {
-        String result = null;
-        Object[] items = null;
-        if (dataset instanceof XYZDataset) {
-            items = createItemArray((XYZDataset) dataset, series, item);
-        }
-        else {
-            items = createItemArray(dataset, series, item);
-        }
-        result = MessageFormat.format(getFormatString(), items);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,40 +189,8 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      *
      * @return The items (never <code>null</code>).
      */
-    protected Object[] createItemArray(XYZDataset dataset,
-                                       int series, int item) {
-
-        Object[] result = new Object[4];
-        result[0] = dataset.getSeriesKey(series).toString();
-
-        Number x = dataset.getX(series, item);
-        DateFormat xf = getXDateFormat();
-        if (xf != null) {
-            result[1] = xf.format(x);
-        }
-        else {
-            result[1] = getXFormat().format(x);
-        }
-
-        Number y = dataset.getY(series, item);
-        DateFormat yf = getYDateFormat();
-        if (yf != null) {
-            result[2] = yf.format(y);
-        }
-        else {
-            result[2] = getYFormat().format(y);
-        }
-
-        Number z = dataset.getZ(series, item);
-        if (this.zDateFormat != null) {
-            result[3] = this.zDateFormat.format(z);
-        }
-        else {
-            result[3] = this.zFormat.format(z);
-        }
-
-        return result;
-
+    protected Object[] createItemArray(XYZDataset dataset, int series, int item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,23 +202,7 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof BubbleXYItemLabelGenerator)) {
-            return false;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        BubbleXYItemLabelGenerator that = (BubbleXYItemLabelGenerator) obj;
-        if (!ObjectUtils.equal(this.zFormat, that.zFormat)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.zDateFormat, that.zDateFormat)) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,10 +212,6 @@ public class BubbleXYItemLabelGenerator extends AbstractXYItemLabelGenerator
      */
     @Override
     public int hashCode() {
-        int h = super.hashCode();
-        h = HashUtils.hashCode(h, this.zFormat);
-        h = HashUtils.hashCode(h, this.zDateFormat);
-        return h;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -4,7 +4,6 @@ import com.roboclub.robobuggy.main.RobobuggyLogicNotification;
 import com.roboclub.robobuggy.main.RobobuggyMessageLevel;
 import com.roboclub.robobuggy.main.RosMaster;
 import com.roboclub.robobuggy.ros.Node;
-
 import java.util.LinkedList;
 import java.util.List;
 
@@ -14,17 +13,18 @@ import java.util.List;
  * @author Trevor Decker
  */
 public abstract class AbstractRobot implements RosMaster {
+
     protected List<Node> nodeList;
 
-
-    /************************************* Set of all public functions ********************************/
+    /**
+     * ********************************** Set of all public functions *******************************
+     */
     /**
      * {@inheritDoc}
      */
     @Override
     public boolean shutDown() {
-        new RobobuggyLogicNotification("Shutting down Robot", RobobuggyMessageLevel.WARNING);
-        return nodeList.stream().map(n -> n.shutdown()).reduce(true, (a, b) -> a && b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,7 +34,7 @@ public abstract class AbstractRobot implements RosMaster {
      */
     @Override
     public boolean startNodes() {
-        return nodeList.stream().map(n -> n.startNode()).reduce(true, (a, b) -> a && b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -42,14 +42,13 @@ public abstract class AbstractRobot implements RosMaster {
      */
     @Override
     public List<Node> getNodes() {
-        return nodeList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AbstractRobot() {
         nodeList = new LinkedList<>();
     }
-
-    /** note all subclasses need to implement a static method that will get the robot */
-
-
+    /**
+     * note all subclasses need to implement a static method that will get the robot
+     */
 }

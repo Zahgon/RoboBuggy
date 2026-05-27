@@ -131,7 +131,6 @@
  * 10-Mar-2014 : Remove LegendItemCollection (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.AlphaComposite;
@@ -153,9 +152,7 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.event.EventListenerList;
-
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.LegendItem;
 import org.jfree.chart.LegendItemSource;
@@ -199,90 +196,132 @@ import org.jfree.data.general.SelectionChangeListener;
  * delegates the drawing of axes and data to the plot.  This base class
  * provides facilities common to most plot types.
  */
-public abstract class Plot implements AxisChangeListener,
-        DatasetChangeListener, SelectionChangeListener, LabelChangeListener, 
-        AnnotationChangeListener, MarkerChangeListener, LegendItemSource, 
-        PublicCloneable, Cloneable, Serializable {
+public abstract class Plot implements AxisChangeListener, DatasetChangeListener, SelectionChangeListener, LabelChangeListener, AnnotationChangeListener, MarkerChangeListener, LegendItemSource, PublicCloneable, Cloneable, Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = -8831571430103671324L;
 
-    /** Useful constant representing zero. */
+    /**
+     * Useful constant representing zero.
+     */
     public static final Number ZERO = 0;
 
-    /** The default insets. */
-    public static final RectangleInsets DEFAULT_INSETS
-            = new RectangleInsets(4.0, 8.0, 4.0, 8.0);
+    /**
+     * The default insets.
+     */
+    public static final RectangleInsets DEFAULT_INSETS = new RectangleInsets(4.0, 8.0, 4.0, 8.0);
 
-    /** The default outline stroke. */
-    public static final Stroke DEFAULT_OUTLINE_STROKE = new BasicStroke(0.5f,
-            BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+    /**
+     * The default outline stroke.
+     */
+    public static final Stroke DEFAULT_OUTLINE_STROKE = new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 
-    /** The default outline color. */
+    /**
+     * The default outline color.
+     */
     public static final Color DEFAULT_OUTLINE_COLOR = Color.GRAY;
 
-    /** The default foreground alpha transparency. */
+    /**
+     * The default foreground alpha transparency.
+     */
     public static final float DEFAULT_FOREGROUND_ALPHA = 1.0f;
 
-    /** The default background alpha transparency. */
+    /**
+     * The default background alpha transparency.
+     */
     public static final float DEFAULT_BACKGROUND_ALPHA = 1.0f;
 
-    /** The minimum width at which the plot should be drawn. */
+    /**
+     * The minimum width at which the plot should be drawn.
+     */
     public static final int MINIMUM_WIDTH_TO_DRAW = 10;
 
-    /** The minimum height at which the plot should be drawn. */
+    /**
+     * The minimum height at which the plot should be drawn.
+     */
     public static final int MINIMUM_HEIGHT_TO_DRAW = 10;
 
-    /** A default box shape for legend items. */
-    public static final Shape DEFAULT_LEGEND_ITEM_BOX
-            = new Rectangle2D.Double(-4.0, -4.0, 8.0, 8.0);
+    /**
+     * A default box shape for legend items.
+     */
+    public static final Shape DEFAULT_LEGEND_ITEM_BOX = new Rectangle2D.Double(-4.0, -4.0, 8.0, 8.0);
 
-    /** A default circle shape for legend items. */
-    public static final Shape DEFAULT_LEGEND_ITEM_CIRCLE
-            = new Ellipse2D.Double(-4.0, -4.0, 8.0, 8.0);
+    /**
+     * A default circle shape for legend items.
+     */
+    public static final Shape DEFAULT_LEGEND_ITEM_CIRCLE = new Ellipse2D.Double(-4.0, -4.0, 8.0, 8.0);
 
-    /** The parent plot (<code>null</code> if this is the root plot). */
+    /**
+     * The parent plot (<code>null</code> if this is the root plot).
+     */
     private Plot parent;
 
-    /** The message to display if no data is available. */
+    /**
+     * The message to display if no data is available.
+     */
     private String noDataMessage;
 
-    /** The font used to display the 'no data' message. */
+    /**
+     * The font used to display the 'no data' message.
+     */
     private Font noDataMessageFont;
 
-    /** The paint used to draw the 'no data' message. */
+    /**
+     * The paint used to draw the 'no data' message.
+     */
     private transient Paint noDataMessagePaint;
 
-    /** Amount of blank space around the plot area. */
+    /**
+     * Amount of blank space around the plot area.
+     */
     private RectangleInsets insets;
-  
-    /** 
+
+    /**
      * An object that draws the plot's border (can be {@code null}).
      */
     private Drawable borderPainter;
-    
-    /** An optional painter used to fill the plot background. */
-    private Drawable backgroundPainter;
-    
-    /** An optional image for the plot background. */
-    private transient Image backgroundImage;  // not currently serialized
 
-    /** The alignment for the background image. */
+    /**
+     * An optional painter used to fill the plot background.
+     */
+    private Drawable backgroundPainter;
+
+    /**
+     * An optional image for the plot background.
+     */
+    // not currently serialized
+    private transient Image backgroundImage;
+
+    /**
+     * The alignment for the background image.
+     */
     private int backgroundImageAlignment = Align.FIT;
 
-    /** The alpha value used to draw the background image. */
+    /**
+     * The alpha value used to draw the background image.
+     */
     private float backgroundImageAlpha = 0.5f;
 
-    /** The alpha-transparency for the plot. */
+    /**
+     * The alpha-transparency for the plot.
+     */
     private float foregroundAlpha;
 
-    /** The alpha transparency for the background paint. */
+    /**
+     * The alpha transparency for the background paint.
+     */
     private float backgroundAlpha;
 
-    /** The drawing supplier. */
+    /**
+     * The drawing supplier.
+     */
     private DrawingSupplier drawingSupplier;
 
-    /** Storage for registered change listeners. */
+    /**
+     * Storage for registered change listeners.
+     */
     private transient EventListenerList listenerList;
 
     /**
@@ -303,16 +342,12 @@ public abstract class Plot implements AxisChangeListener,
         this.backgroundPainter = new ColorPainter(Color.WHITE);
         this.backgroundAlpha = DEFAULT_BACKGROUND_ALPHA;
         this.backgroundImage = null;
-        this.borderPainter = new BorderPainter(Color.GRAY, 
-                DEFAULT_OUTLINE_STROKE);
+        this.borderPainter = new BorderPainter(Color.GRAY, DEFAULT_OUTLINE_STROKE);
         this.foregroundAlpha = DEFAULT_FOREGROUND_ALPHA;
-
         this.noDataMessage = null;
         this.noDataMessageFont = new Font("SansSerif", Font.PLAIN, 12);
         this.noDataMessagePaint = Color.BLACK;
-
         this.drawingSupplier = new DefaultDrawingSupplier();
-
         this.notify = true;
         this.listenerList = new EventListenerList();
     }
@@ -328,7 +363,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getNoDataMessagePaint()
      */
     public String getNoDataMessage() {
-        return this.noDataMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,8 +376,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getNoDataMessage()
      */
     public void setNoDataMessage(String message) {
-        this.noDataMessage = message;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,7 +388,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getNoDataMessage()
      */
     public Font getNoDataMessageFont() {
-        return this.noDataMessageFont;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,9 +400,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getNoDataMessageFont()
      */
     public void setNoDataMessageFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.noDataMessageFont = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,7 +412,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getNoDataMessage()
      */
     public Paint getNoDataMessagePaint() {
-        return this.noDataMessagePaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -392,9 +424,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getNoDataMessagePaint()
      */
     public void setNoDataMessagePaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.noDataMessagePaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,7 +448,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getRootPlot()
      */
     public Plot getParent() {
-        return this.parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -430,7 +460,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getParent()
      */
     public void setParent(Plot parent) {
-        this.parent = parent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -441,13 +471,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getParent()
      */
     public Plot getRootPlot() {
-
-        Plot p = getParent();
-        if (p == null) {
-            return this;
-        }
-        return p.getRootPlot();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -461,7 +485,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getParent()
      */
     public boolean isSubplot() {
-        return (getParent() != null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -472,7 +496,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setInsets(RectangleInsets)
      */
     public RectangleInsets getInsets() {
-        return this.insets;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -485,36 +509,31 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setInsets(RectangleInsets, boolean)
      */
     public void setInsets(RectangleInsets insets) {
-        setInsets(insets, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
-     * Returns the background painter.  The default value is 
+     * Returns the background painter.  The default value is
      * <code>new ColorPainter(Color.WHITE)</code>.
-     * 
-     * @return The background painter (possibly <code>null</code>). 
+     *
+     * @return The background painter (possibly <code>null</code>).
      */
     public Drawable getBackgroundPainter() {
-        return this.backgroundPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Sets the background painter and sends a change event to all registered
      * listeners.
-     * 
-     * @param painter  the new painter (<code>null</code> permitted). 
+     *
+     * @param painter  the new painter (<code>null</code> permitted).
      */
     public void setBackgroundPainter(Drawable painter) {
-        this.backgroundPainter = painter;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setBackgroundColor(Color color) {
-        if (color != null) {
-            setBackgroundPainter(new ColorPainter(color));
-        } else {
-            setBackgroundPainter(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -529,14 +548,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setInsets(RectangleInsets)
      */
     public void setInsets(RectangleInsets insets, boolean notify) {
-        ParamChecks.nullNotPermitted(insets, "insets");
-        if (!this.insets.equals(insets)) {
-            this.insets = insets;
-            if (notify) {
-                fireChangeEvent();
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -547,7 +559,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setBackgroundAlpha(float)
      */
     public float getBackgroundAlpha() {
-        return this.backgroundAlpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -559,10 +571,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getBackgroundAlpha()
      */
     public void setBackgroundAlpha(float alpha) {
-        if (this.backgroundAlpha != alpha) {
-            this.backgroundAlpha = alpha;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -573,15 +582,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setDrawingSupplier(DrawingSupplier)
      */
     public DrawingSupplier getDrawingSupplier() {
-        DrawingSupplier result = null;
-        Plot p = getParent();
-        if (p != null) {
-            result = p.getDrawingSupplier();
-        }
-        else {
-            result = this.drawingSupplier;
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -597,8 +598,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getDrawingSupplier()
      */
     public void setDrawingSupplier(DrawingSupplier supplier) {
-        this.drawingSupplier = supplier;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -617,10 +617,7 @@ public abstract class Plot implements AxisChangeListener,
      * @since 1.0.11
      */
     public void setDrawingSupplier(DrawingSupplier supplier, boolean notify) {
-        this.drawingSupplier = supplier;
-        if (notify) {
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -632,7 +629,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setBackgroundImage(Image)
      */
     public Image getBackgroundImage() {
-        return this.backgroundImage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -644,8 +641,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getBackgroundImage()
      */
     public void setBackgroundImage(Image image) {
-        this.backgroundImage = image;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -658,7 +654,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setBackgroundImageAlignment(int)
      */
     public int getBackgroundImageAlignment() {
-        return this.backgroundImageAlignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -670,10 +666,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getBackgroundImageAlignment()
      */
     public void setBackgroundImageAlignment(int alignment) {
-        if (this.backgroundImageAlignment != alignment) {
-            this.backgroundImageAlignment = alignment;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -686,7 +679,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setBackgroundImageAlpha(float)
      */
     public float getBackgroundImageAlpha() {
-        return this.backgroundImageAlpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -701,23 +694,15 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getBackgroundImageAlpha()
      */
     public void setBackgroundImageAlpha(float alpha) {
-        if (alpha < 0.0f || alpha > 1.0f) {
-            throw new IllegalArgumentException(
-                    "The 'alpha' value must be in the range 0.0f to 1.0f.");
-        }
-        if (this.backgroundImageAlpha != alpha) {
-            this.backgroundImageAlpha = alpha;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Drawable getBorderPainter() {
-        return this.borderPainter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setBorderPainter(Drawable painter) {
-        this.borderPainter = painter;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -728,7 +713,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #setForegroundAlpha(float)
      */
     public float getForegroundAlpha() {
-        return this.foregroundAlpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -740,23 +725,20 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getForegroundAlpha()
      */
     public void setForegroundAlpha(float alpha) {
-        if (this.foregroundAlpha != alpha) {
-            this.foregroundAlpha = alpha;
-            fireChangeEvent();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the legend items for the plot.  By default, this method returns
-     * <code>null</code>.  Subclasses should override to return a list of 
+     * <code>null</code>.  Subclasses should override to return a list of
      * legend items for the plot.
      *
-     * @return The legend items for the plot (possibly empty, but never 
+     * @return The legend items for the plot (possibly empty, but never
      *     <code>null</code>).
      */
     @Override
     public List<LegendItem> getLegendItems() {
-        return new ArrayList<LegendItem>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -770,7 +752,7 @@ public abstract class Plot implements AxisChangeListener,
      * @since 1.0.13
      */
     public boolean isNotify() {
-        return this.notify;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,11 +766,7 @@ public abstract class Plot implements AxisChangeListener,
      * @since 1.0.13
      */
     public void setNotify(boolean notify) {
-        this.notify = notify;
-        // if the flag is being set to true, there may be queued up changes...
-        if (notify) {
-            notifyListeners(new PlotChangeEvent(this));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -799,7 +777,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #removeChangeListener(PlotChangeListener)
      */
     public void addChangeListener(PlotChangeListener listener) {
-        this.listenerList.add(PlotChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -810,7 +788,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #addChangeListener(PlotChangeListener)
      */
     public void removeChangeListener(PlotChangeListener listener) {
-        this.listenerList.remove(PlotChangeListener.class, listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -819,17 +797,7 @@ public abstract class Plot implements AxisChangeListener,
      * @param event  information about the change event.
      */
     public void notifyListeners(PlotChangeEvent event) {
-        // if the 'notify' flag has been switched to false, we don't notify
-        // the listeners
-        if (!this.notify) {
-            return;
-        }
-        Object[] listeners = this.listenerList.getListenerList();
-        for (int i = listeners.length - 2; i >= 0; i -= 2) {
-            if (listeners[i] == PlotChangeListener.class) {
-                ((PlotChangeListener) listeners[i + 1]).plotChanged(event);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -838,7 +806,7 @@ public abstract class Plot implements AxisChangeListener,
      * @since 1.0.10
      */
     protected void fireChangeEvent() {
-        notifyListeners(new PlotChangeEvent(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -855,11 +823,7 @@ public abstract class Plot implements AxisChangeListener,
      * @param parentState  the parent state (if any).
      * @param info  carries back plot rendering info.
      */
-    public abstract void draw(Graphics2D g2,
-                              Rectangle2D area,
-                              Point2D anchor,
-                              PlotState parentState,
-                              PlotRenderingInfo info);
+    public abstract void draw(Graphics2D g2, Rectangle2D area, Point2D anchor, PlotState parentState, PlotRenderingInfo info);
 
     /**
      * Draws the plot background (the background color and/or image).
@@ -872,12 +836,7 @@ public abstract class Plot implements AxisChangeListener,
      * @param area  the area within which the plot should be drawn.
      */
     public void drawBackground(Graphics2D g2, Rectangle2D area) {
-        // some subclasses override this method completely, so don't put
-        // anything here that *must* be done
-        if (this.backgroundPainter != null) {
-            this.backgroundPainter.draw(g2, area);
-        }
-        drawBackgroundImage(g2, area);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -892,23 +851,7 @@ public abstract class Plot implements AxisChangeListener,
      * @see #getBackgroundImageAlpha()
      */
     public void drawBackgroundImage(Graphics2D g2, Rectangle2D area) {
-        if (this.backgroundImage == null) {
-            return;  // nothing to do
-        }
-        Composite savedComposite = g2.getComposite();
-        g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-                this.backgroundImageAlpha));
-        Rectangle2D dest = new Rectangle2D.Double(0.0, 0.0,
-                this.backgroundImage.getWidth(null),
-                this.backgroundImage.getHeight(null));
-        Align.align(dest, area, this.backgroundImageAlignment);
-        Shape savedClip = g2.getClip();
-        g2.clip(area);
-        g2.drawImage(this.backgroundImage, (int) dest.getX(),
-                (int) dest.getY(), (int) dest.getWidth() + 1,
-                (int) dest.getHeight() + 1, null);
-        g2.setClip(savedClip);
-        g2.setComposite(savedComposite);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -920,10 +863,8 @@ public abstract class Plot implements AxisChangeListener,
      * @param g2  the graphics device.
      * @param area  the area within which the plot should be drawn.
      */
-    public void drawOutline(Graphics2D g2, Rectangle2D area) { // FIXME : rename this drawBorder
-        if (this.borderPainter != null) {
-            this.borderPainter.draw(g2, area);
-        }
+    public void drawOutline(Graphics2D g2, Rectangle2D area) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -933,20 +874,7 @@ public abstract class Plot implements AxisChangeListener,
      * @param area  the area within which the plot should be drawn.
      */
     protected void drawNoDataMessage(Graphics2D g2, Rectangle2D area) {
-        Shape savedClip = g2.getClip();
-        g2.clip(area);
-        String message = this.noDataMessage;
-        if (message != null) {
-            g2.setFont(this.noDataMessageFont);
-            g2.setPaint(this.noDataMessagePaint);
-            TextBlock block = TextUtilities.createTextBlock(
-                    this.noDataMessage, this.noDataMessageFont,
-                    this.noDataMessagePaint, 0.9f * (float) area.getWidth(),
-                    new G2TextMeasurer(g2));
-            block.draw(g2, (float) area.getCenterX(),
-                    (float) area.getCenterY(), TextBlockAnchor.CENTER);
-        }
-        g2.setClip(savedClip);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -963,14 +891,8 @@ public abstract class Plot implements AxisChangeListener,
      *
      *  @since 1.0.13
      */
-    protected void createAndAddEntity(Rectangle2D dataArea,
-            PlotRenderingInfo plotState, String toolTip, String urlText) {
-        if (plotState != null && plotState.getOwner() != null) {
-            EntityCollection e = plotState.getOwner().getEntityCollection();
-            if (e != null) {
-                e.add(new PlotEntity(dataArea, this, toolTip, urlText));
-            }
-        }
+    protected void createAndAddEntity(Rectangle2D dataArea, PlotRenderingInfo plotState, String toolTip, String urlText) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -984,7 +906,7 @@ public abstract class Plot implements AxisChangeListener,
      *              the plot.
      */
     public void handleClick(int x, int y, PlotRenderingInfo info) {
-        // provides a 'no action' default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -994,7 +916,7 @@ public abstract class Plot implements AxisChangeListener,
      * @param percent  the zoom percentage.
      */
     public void zoom(double percent) {
-        // do nothing by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1007,7 +929,7 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public void annotationChanged(AnnotationChangeEvent event) {
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1017,7 +939,7 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public void axisChanged(AxisChangeEvent event) {
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1030,9 +952,7 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public void datasetChanged(DatasetChangeEvent event) {
-        PlotChangeEvent newEvent = new PlotChangeEvent(this);
-        newEvent.setType(ChartChangeEventType.DATASET_UPDATED);
-        notifyListeners(newEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1045,12 +965,9 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public void selectionChanged(SelectionChangeEvent event) {
-        //could be typed but would require typing Plot and its decendents with a DatasetCursor
-        PlotChangeEvent newEvent = new PlotChangeEvent(this);
-        newEvent.setType(ChartChangeEventType.GENERAL);
-        notifyListeners(newEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Receives notification of a change to the label information of the plot's data
      * <P>
@@ -1061,10 +978,7 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public void labelChanged(LabelChangeEvent event) {
-        //could be typed but would require typing Plot and its decendents with a DatasetCursor
-        PlotChangeEvent newEvent = new PlotChangeEvent(this);
-        newEvent.setType(ChartChangeEventType.GENERAL);
-        notifyListeners(newEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1077,7 +991,7 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public void markerChanged(MarkerChangeEvent event) {
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1090,16 +1004,8 @@ public abstract class Plot implements AxisChangeListener,
      *
      * @return The adjusted x-value.
      */
-    protected double getRectX(double x, double w1, double w2,
-                              RectangleEdge edge) {
-        double result = x;
-        if (edge == RectangleEdge.LEFT) {
-            result = result + w1;
-        }
-        else if (edge == RectangleEdge.RIGHT) {
-            result = result + w2;
-        }
-        return result;
+    protected double getRectX(double x, double w1, double w2, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1112,16 +1018,8 @@ public abstract class Plot implements AxisChangeListener,
      *
      * @return The adjusted y-value.
      */
-    protected double getRectY(double y, double h1, double h2,
-                              RectangleEdge edge) {
-        double result = y;
-        if (edge == RectangleEdge.TOP) {
-            result = result + h1;
-        }
-        else if (edge == RectangleEdge.BOTTOM) {
-            result = result + h2;
-        }
-        return result;
+    protected double getRectY(double y, double h1, double h2, RectangleEdge edge) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1133,58 +1031,7 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Plot)) {
-            return false;
-        }
-        Plot that = (Plot) obj;
-        if (!ObjectUtils.equal(this.noDataMessage, that.noDataMessage)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(
-            this.noDataMessageFont, that.noDataMessageFont
-        )) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.noDataMessagePaint,
-                that.noDataMessagePaint)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.insets, that.insets)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.borderPainter, that.borderPainter)) {
-            return false;   
-        }
-        if (!ObjectUtils.equal(this.backgroundPainter, 
-                that.backgroundPainter)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.backgroundImage,
-                that.backgroundImage)) {
-            return false;
-        }
-        if (this.backgroundImageAlignment != that.backgroundImageAlignment) {
-            return false;
-        }
-        if (this.backgroundImageAlpha != that.backgroundImageAlpha) {
-            return false;
-        }
-        if (this.foregroundAlpha != that.foregroundAlpha) {
-            return false;
-        }
-        if (this.backgroundAlpha != that.backgroundAlpha) {
-            return false;
-        }
-        if (!this.drawingSupplier.equals(that.drawingSupplier)) {
-            return false;
-        }
-        if (this.notify != that.notify) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1197,12 +1044,7 @@ public abstract class Plot implements AxisChangeListener,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        Plot clone = (Plot) super.clone();
-        // private Plot parent <-- don't clone the parent plot, but take care
-        // childs in combined plots instead
-        clone.drawingSupplier = ObjectUtils.clone(this.drawingSupplier);
-        clone.listenerList = new EventListenerList();
-        return clone;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1228,8 +1070,7 @@ public abstract class Plot implements AxisChangeListener,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-        throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.noDataMessagePaint = SerialUtils.readPaint(stream);
         //this.outlineStroke = SerialUtils.readStroke(stream);
@@ -1246,52 +1087,8 @@ public abstract class Plot implements AxisChangeListener,
      *
      * @return The edge (never <code>null</code>).
      */
-    public static RectangleEdge resolveDomainAxisLocation(
-            AxisLocation location, PlotOrientation orientation) {
-
-        ParamChecks.nullNotPermitted(location, "location");
-        ParamChecks.nullNotPermitted(orientation, "orientation");
-
-        RectangleEdge result = null;
-
-        if (location == AxisLocation.TOP_OR_RIGHT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.RIGHT;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.TOP;
-            }
-        }
-        else if (location == AxisLocation.TOP_OR_LEFT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.LEFT;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.TOP;
-            }
-        }
-        else if (location == AxisLocation.BOTTOM_OR_RIGHT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.RIGHT;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.BOTTOM;
-            }
-        }
-        else if (location == AxisLocation.BOTTOM_OR_LEFT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.LEFT;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.BOTTOM;
-            }
-        }
-        // the above should cover all the options...
-        if (result == null) {
-            throw new IllegalStateException("resolveDomainAxisLocation()");
-        }
-        return result;
-
+    public static RectangleEdge resolveDomainAxisLocation(AxisLocation location, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1302,52 +1099,7 @@ public abstract class Plot implements AxisChangeListener,
      *
      * @return The edge (never <code>null</code>).
      */
-    public static RectangleEdge resolveRangeAxisLocation(
-            AxisLocation location, PlotOrientation orientation) {
-
-        ParamChecks.nullNotPermitted(location, "location");
-        ParamChecks.nullNotPermitted(orientation, "orientation");
-
-        RectangleEdge result = null;
-        if (location == AxisLocation.TOP_OR_RIGHT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.TOP;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.RIGHT;
-            }
-        }
-        else if (location == AxisLocation.TOP_OR_LEFT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.TOP;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.LEFT;
-            }
-        }
-        else if (location == AxisLocation.BOTTOM_OR_RIGHT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.BOTTOM;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.RIGHT;
-            }
-        }
-        else if (location == AxisLocation.BOTTOM_OR_LEFT) {
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                result = RectangleEdge.BOTTOM;
-            }
-            else if (orientation == PlotOrientation.VERTICAL) {
-                result = RectangleEdge.LEFT;
-            }
-        }
-
-        // the above should cover all the options...
-        if (result == null) {
-            throw new IllegalStateException("resolveRangeAxisLocation()");
-        }
-        return result;
-
+    public static RectangleEdge resolveRangeAxisLocation(AxisLocation location, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

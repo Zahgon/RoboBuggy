@@ -5,7 +5,9 @@ package com.roboclub.robobuggy.serial;
  * {@link RBSerialMessage}
  */
 public class RBPair {
+
     private int numBytesRead;
+
     private RBSerialMessage rbMessage;
 
     /**
@@ -25,7 +27,7 @@ public class RBPair {
      * @return the number of bytes read
      */
     public int getNumberOfBytesRead() {
-        return numBytesRead;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -34,7 +36,6 @@ public class RBPair {
      * @return the {@link RBSerialMessage} read
      */
     public RBSerialMessage getMessage() {
-        return rbMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

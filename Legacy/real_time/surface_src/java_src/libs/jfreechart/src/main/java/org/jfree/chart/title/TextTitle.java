@@ -82,7 +82,6 @@
  * 15-Jun-2012 : Removed JCommon dependencies (DG);
  *
  */
-
 package org.jfree.chart.title;
 
 import java.awt.Color;
@@ -123,41 +122,61 @@ import org.jfree.data.Range;
  * A chart title that displays a text string with automatic wrapping as
  * required.
  */
-public class TextTitle extends Title implements Serializable, Cloneable, 
-        PublicCloneable {
+public class TextTitle extends Title implements Serializable, Cloneable, PublicCloneable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 8372008692127477443L;
 
-    /** The default font. */
-    public static final Font DEFAULT_FONT = new Font("SansSerif", Font.BOLD,
-            12);
+    /**
+     * The default font.
+     */
+    public static final Font DEFAULT_FONT = new Font("SansSerif", Font.BOLD, 12);
 
-    /** The default text color. */
+    /**
+     * The default text color.
+     */
     public static final Paint DEFAULT_TEXT_PAINT = Color.BLACK;
 
-    /** The title text. */
+    /**
+     * The title text.
+     */
     private String text;
 
-    /** The font used to display the title. */
+    /**
+     * The font used to display the title.
+     */
     private Font font;
 
-    /** The text alignment. */
+    /**
+     * The text alignment.
+     */
     private HorizontalAlignment textAlignment;
 
-    /** The paint used to display the title text. */
+    /**
+     * The paint used to display the title text.
+     */
     private transient Paint paint;
 
-    /** The background paint. */
+    /**
+     * The background paint.
+     */
     private transient Paint backgroundPaint;
 
-    /** The tool tip text (can be <code>null</code>). */
+    /**
+     * The tool tip text (can be <code>null</code>).
+     */
     private String toolTipText;
 
-    /** The URL text (can be <code>null</code>). */
+    /**
+     * The URL text (can be <code>null</code>).
+     */
     private String urlText;
 
-    /** The content. */
+    /**
+     * The content.
+     */
     private TextBlock content;
 
     /**
@@ -186,9 +205,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param text  the title text (<code>null</code> not permitted).
      */
     public TextTitle(String text) {
-        this(text, TextTitle.DEFAULT_FONT, TextTitle.DEFAULT_TEXT_PAINT,
-                Title.DEFAULT_POSITION, Title.DEFAULT_HORIZONTAL_ALIGNMENT,
-                Title.DEFAULT_VERTICAL_ALIGNMENT, Title.DEFAULT_PADDING);
+        this(text, TextTitle.DEFAULT_FONT, TextTitle.DEFAULT_TEXT_PAINT, Title.DEFAULT_POSITION, Title.DEFAULT_HORIZONTAL_ALIGNMENT, Title.DEFAULT_VERTICAL_ALIGNMENT, Title.DEFAULT_PADDING);
     }
 
     /**
@@ -198,9 +215,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param font  the title font (<code>null</code> not permitted).
      */
     public TextTitle(String text, Font font) {
-        this(text, font, TextTitle.DEFAULT_TEXT_PAINT, Title.DEFAULT_POSITION,
-                Title.DEFAULT_HORIZONTAL_ALIGNMENT,
-                Title.DEFAULT_VERTICAL_ALIGNMENT, Title.DEFAULT_PADDING);
+        this(text, font, TextTitle.DEFAULT_TEXT_PAINT, Title.DEFAULT_POSITION, Title.DEFAULT_HORIZONTAL_ALIGNMENT, Title.DEFAULT_VERTICAL_ALIGNMENT, Title.DEFAULT_PADDING);
     }
 
     /**
@@ -216,9 +231,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      *                           permitted).
      * @param padding  the space to leave around the outside of the title.
      */
-    public TextTitle(String text, Font font, Paint paint, 
-            RectangleEdge position, HorizontalAlignment horizontalAlignment,
-            VerticalAlignment verticalAlignment, RectangleInsets padding) {
+    public TextTitle(String text, Font font, Paint paint, RectangleEdge position, HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment, RectangleInsets padding) {
         super(position, horizontalAlignment, verticalAlignment, padding);
         ParamChecks.nullNotPermitted(text, "text");
         ParamChecks.nullNotPermitted(font, "font");
@@ -244,7 +257,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @see #setText(String)
      */
     public String getText() {
-        return this.text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -254,9 +267,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param text  the text (<code>null</code> not permitted).
      */
     public void setText(String text) {
-        ParamChecks.nullNotPermitted(text, "text");
-        this.text = text;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,7 +279,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @return The text alignment.
      */
     public HorizontalAlignment getTextAlignment() {
-        return this.textAlignment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,9 +289,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param alignment  the alignment (<code>null</code> not permitted).
      */
     public void setTextAlignment(HorizontalAlignment alignment) {
-        ParamChecks.nullNotPermitted(alignment, "alignment");
-        this.textAlignment = alignment;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,7 +300,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @see #setFont(Font)
      */
     public Font getFont() {
-        return this.font;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,9 +312,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @see #getFont()
      */
     public void setFont(Font font) {
-        ParamChecks.nullNotPermitted(font, "font");
-        this.font = font;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,7 +323,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @see #setPaint(Paint)
      */
     public Paint getPaint() {
-        return this.paint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,9 +335,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @see #getPaint()
      */
     public void setPaint(Paint paint) {
-        ParamChecks.nullNotPermitted(paint, "paint");
-        this.paint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +344,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @return The paint (possibly <code>null</code>).
      */
     public Paint getBackgroundPaint() {
-        return this.backgroundPaint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,8 +355,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param paint  the background paint (<code>null</code> permitted).
      */
     public void setBackgroundPaint(Paint paint) {
-        this.backgroundPaint = paint;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -360,7 +364,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @return The tool tip text (possibly <code>null</code>).
      */
     public String getToolTipText() {
-        return this.toolTipText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,8 +374,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param text  the text (<code>null</code> permitted).
      */
     public void setToolTipText(String text) {
-        this.toolTipText = text;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,7 +383,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @return The URL text (possibly <code>null</code>).
      */
     public String getURLText() {
-        return this.urlText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -390,8 +393,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param text  the text (<code>null</code> permitted).
      */
     public void setURLText(String text) {
-        this.urlText = text;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,7 +403,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @return The flag.
      */
     public boolean getExpandToFitSpace() {
-        return this.expandToFitSpace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -412,8 +414,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param expand  the flag.
      */
     public void setExpandToFitSpace(boolean expand) {
-        this.expandToFitSpace = expand;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -426,7 +427,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @see #setMaximumLinesToDisplay(int)
      */
     public int getMaximumLinesToDisplay() {
-        return this.maximumLinesToDisplay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -440,8 +441,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @see #getMaximumLinesToDisplay()
      */
     public void setMaximumLinesToDisplay(int max) {
-        this.maximumLinesToDisplay = max;
-        fireChangeEvent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -455,46 +455,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      */
     @Override
     public Size2D arrange(Graphics2D g2, RectangleConstraint constraint) {
-        RectangleConstraint cc = toContentConstraint(constraint);
-        LengthConstraintType w = cc.getWidthConstraintType();
-        LengthConstraintType h = cc.getHeightConstraintType();
-        Size2D contentSize = null;
-        if (w == LengthConstraintType.NONE) {
-            if (h == LengthConstraintType.NONE) {
-                contentSize = arrangeNN(g2);
-            }
-            else if (h == LengthConstraintType.RANGE) {
-                throw new RuntimeException("Not yet implemented.");
-            }
-            else if (h == LengthConstraintType.FIXED) {
-                throw new RuntimeException("Not yet implemented.");
-            }
-        }
-        else if (w == LengthConstraintType.RANGE) {
-            if (h == LengthConstraintType.NONE) {
-                contentSize = arrangeRN(g2, cc.getWidthRange());
-            }
-            else if (h == LengthConstraintType.RANGE) {
-                contentSize = arrangeRR(g2, cc.getWidthRange(),
-                        cc.getHeightRange());
-            }
-            else if (h == LengthConstraintType.FIXED) {
-                throw new RuntimeException("Not yet implemented.");
-            }
-        }
-        else if (w == LengthConstraintType.FIXED) {
-            if (h == LengthConstraintType.NONE) {
-                contentSize = arrangeFN(g2, cc.getWidth());
-            }
-            else if (h == LengthConstraintType.RANGE) {
-                throw new RuntimeException("Not yet implemented.");
-            }
-            else if (h == LengthConstraintType.FIXED) {
-                throw new RuntimeException("Not yet implemented.");
-            }
-        }
-        return new Size2D(calculateTotalWidth(contentSize.getWidth()),
-                calculateTotalHeight(contentSize.getHeight()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -510,8 +471,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @since 1.0.9
      */
     protected Size2D arrangeNN(Graphics2D g2) {
-        Range max = new Range(0.0, Float.MAX_VALUE);
-        return arrangeRR(g2, max, max);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -528,43 +488,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @since 1.0.9
      */
     protected Size2D arrangeFN(Graphics2D g2, double w) {
-        RectangleEdge position = getPosition();
-        if (position == RectangleEdge.TOP || position == RectangleEdge.BOTTOM) {
-            float maxWidth = (float) w;
-            g2.setFont(this.font);
-            this.content = TextUtilities.createTextBlock(this.text, this.font,
-                    this.paint, maxWidth, this.maximumLinesToDisplay,
-                    new G2TextMeasurer(g2));
-            this.content.setLineAlignment(this.textAlignment);
-            Size2D contentSize = this.content.calculateDimensions(g2);
-            if (this.expandToFitSpace) {
-                return new Size2D(maxWidth, contentSize.getHeight());
-            }
-            else {
-                return contentSize;
-            }
-        }
-        else if (position == RectangleEdge.LEFT || position
-                == RectangleEdge.RIGHT) {
-            float maxWidth = Float.MAX_VALUE;
-            g2.setFont(this.font);
-            this.content = TextUtilities.createTextBlock(this.text, this.font,
-                    this.paint, maxWidth, this.maximumLinesToDisplay,
-                    new G2TextMeasurer(g2));
-            this.content.setLineAlignment(this.textAlignment);
-            Size2D contentSize = this.content.calculateDimensions(g2);
-
-            // transpose the dimensions, because the title is rotated
-            if (this.expandToFitSpace) {
-                return new Size2D(contentSize.getHeight(), maxWidth);
-            }
-            else {
-                return new Size2D(contentSize.height, contentSize.width);
-            }
-        }
-        else {
-            throw new RuntimeException("Unrecognised exception.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -581,12 +505,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @since 1.0.9
      */
     protected Size2D arrangeRN(Graphics2D g2, Range widthRange) {
-        Size2D s = arrangeNN(g2);
-        if (widthRange.contains(s.getWidth())) {
-            return s;
-        }
-        double ww = widthRange.constrain(s.getWidth());
-        return arrangeFN(g2, ww);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -600,45 +519,8 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      *
      * @return The content size.
      */
-    protected Size2D arrangeRR(Graphics2D g2, Range widthRange,
-            Range heightRange) {
-        RectangleEdge position = getPosition();
-        if (position == RectangleEdge.TOP || position == RectangleEdge.BOTTOM) {
-            float maxWidth = (float) widthRange.getUpperBound();
-            g2.setFont(this.font);
-            this.content = TextUtilities.createTextBlock(this.text, this.font,
-                    this.paint, maxWidth, this.maximumLinesToDisplay,
-                    new G2TextMeasurer(g2));
-            this.content.setLineAlignment(this.textAlignment);
-            Size2D contentSize = this.content.calculateDimensions(g2);
-            if (this.expandToFitSpace) {
-                return new Size2D(maxWidth, contentSize.getHeight());
-            }
-            else {
-                return contentSize;
-            }
-        }
-        else if (position == RectangleEdge.LEFT || position
-                == RectangleEdge.RIGHT) {
-            float maxWidth = (float) heightRange.getUpperBound();
-            g2.setFont(this.font);
-            this.content = TextUtilities.createTextBlock(this.text, this.font,
-                    this.paint, maxWidth, this.maximumLinesToDisplay,
-                    new G2TextMeasurer(g2));
-            this.content.setLineAlignment(this.textAlignment);
-            Size2D contentSize = this.content.calculateDimensions(g2);
-
-            // transpose the dimensions, because the title is rotated
-            if (this.expandToFitSpace) {
-                return new Size2D(contentSize.getHeight(), maxWidth);
-            }
-            else {
-                return new Size2D(contentSize.height, contentSize.width);
-            }
-        }
-        else {
-            throw new RuntimeException("Unrecognised exception.");
-        }
+    protected Size2D arrangeRR(Graphics2D g2, Range widthRange, Range heightRange) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -650,7 +532,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      */
     @Override
     public void draw(Graphics2D g2, Rectangle2D area) {
-        draw(g2, area, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -667,43 +549,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      */
     @Override
     public Object draw(Graphics2D g2, Rectangle2D area, Object params) {
-        if (this.content == null) {
-            return null;
-        }
-        area = trimMargin(area);
-        drawBorder(g2, area);
-        if (this.text.equals("")) {
-            return null;
-        }
-        ChartEntity entity = null;
-        if (params instanceof EntityBlockParams) {
-            EntityBlockParams p = (EntityBlockParams) params;
-            if (p.getGenerateEntities()) {
-                entity = new TitleEntity(area, this, this.toolTipText,
-                        this.urlText);
-            }
-        }
-        area = trimBorder(area);
-        if (this.backgroundPaint != null) {
-            g2.setPaint(this.backgroundPaint);
-            g2.fill(area);
-        }
-        area = trimPadding(area);
-        RectangleEdge position = getPosition();
-        if (position == RectangleEdge.TOP || position == RectangleEdge.BOTTOM) {
-            drawHorizontal(g2, area);
-        }
-        else if (position == RectangleEdge.LEFT
-                 || position == RectangleEdge.RIGHT) {
-            drawVertical(g2, area);
-        }
-        BlockResult result = new BlockResult();
-        if (entity != null) {
-            StandardEntityCollection sec = new StandardEntityCollection();
-            sec.add(entity);
-            result.setEntityCollection(sec);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -715,42 +561,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param area  the area for the title.
      */
     protected void drawHorizontal(Graphics2D g2, Rectangle2D area) {
-        Rectangle2D titleArea = (Rectangle2D) area.clone();
-        g2.setFont(this.font);
-        g2.setPaint(this.paint);
-        TextBlockAnchor anchor = null;
-        float x = 0.0f;
-        HorizontalAlignment horizontalAlignment = getHorizontalAlignment();
-        if (horizontalAlignment == HorizontalAlignment.LEFT) {
-            x = (float) titleArea.getX();
-            anchor = TextBlockAnchor.TOP_LEFT;
-        }
-        else if (horizontalAlignment == HorizontalAlignment.RIGHT) {
-            x = (float) titleArea.getMaxX();
-            anchor = TextBlockAnchor.TOP_RIGHT;
-        }
-        else if (horizontalAlignment == HorizontalAlignment.CENTER) {
-            x = (float) titleArea.getCenterX();
-            anchor = TextBlockAnchor.TOP_CENTER;
-        }
-        float y = 0.0f;
-        RectangleEdge position = getPosition();
-        if (position == RectangleEdge.TOP) {
-            y = (float) titleArea.getY();
-        }
-        else if (position == RectangleEdge.BOTTOM) {
-            y = (float) titleArea.getMaxY();
-            if (horizontalAlignment == HorizontalAlignment.LEFT) {
-                anchor = TextBlockAnchor.BOTTOM_LEFT;
-            }
-            else if (horizontalAlignment == HorizontalAlignment.CENTER) {
-                anchor = TextBlockAnchor.BOTTOM_CENTER;
-            }
-            else if (horizontalAlignment == HorizontalAlignment.RIGHT) {
-                anchor = TextBlockAnchor.BOTTOM_RIGHT;
-            }
-        }
-        this.content.draw(g2, x, y, anchor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -762,42 +573,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @param area  the area for the title.
      */
     protected void drawVertical(Graphics2D g2, Rectangle2D area) {
-        Rectangle2D titleArea = (Rectangle2D) area.clone();
-        g2.setFont(this.font);
-        g2.setPaint(this.paint);
-        TextBlockAnchor anchor = null;
-        float y = 0.0f;
-        VerticalAlignment verticalAlignment = getVerticalAlignment();
-        if (verticalAlignment == VerticalAlignment.TOP) {
-            y = (float) titleArea.getY();
-            anchor = TextBlockAnchor.TOP_RIGHT;
-        }
-        else if (verticalAlignment == VerticalAlignment.BOTTOM) {
-            y = (float) titleArea.getMaxY();
-            anchor = TextBlockAnchor.TOP_LEFT;
-        }
-        else if (verticalAlignment == VerticalAlignment.CENTER) {
-            y = (float) titleArea.getCenterY();
-            anchor = TextBlockAnchor.TOP_CENTER;
-        }
-        float x = 0.0f;
-        RectangleEdge position = getPosition();
-        if (position == RectangleEdge.LEFT) {
-            x = (float) titleArea.getX();
-        }
-        else if (position == RectangleEdge.RIGHT) {
-            x = (float) titleArea.getMaxX();
-            if (verticalAlignment == VerticalAlignment.TOP) {
-                anchor = TextBlockAnchor.BOTTOM_RIGHT;
-            }
-            else if (verticalAlignment == VerticalAlignment.CENTER) {
-                anchor = TextBlockAnchor.BOTTOM_CENTER;
-            }
-            else if (verticalAlignment == VerticalAlignment.BOTTOM) {
-                anchor = TextBlockAnchor.BOTTOM_LEFT;
-            }
-        }
-        this.content.draw(g2, x, y, anchor, x, y, -Math.PI / 2.0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -809,41 +585,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof TextTitle)) {
-            return false;
-        }
-        TextTitle that = (TextTitle) obj;
-        if (!ObjectUtils.equal(this.text, that.text)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.font, that.font)) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.paint, that.paint)) {
-            return false;
-        }
-        if (this.textAlignment != that.textAlignment) {
-            return false;
-        }
-        if (!PaintUtils.equal(this.backgroundPaint, that.backgroundPaint)) {
-            return false;
-        }
-        if (this.maximumLinesToDisplay != that.maximumLinesToDisplay) {
-            return false;
-        }
-        if (this.expandToFitSpace != that.expandToFitSpace) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.toolTipText, that.toolTipText)) {
-            return false;
-        }
-        if (!ObjectUtils.equal(this.urlText, that.urlText)) {
-            return false;
-        }
-        return super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -853,13 +595,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      */
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = 29 * result + (this.text != null ? this.text.hashCode() : 0);
-        result = 29 * result + (this.font != null ? this.font.hashCode() : 0);
-        result = 29 * result + (this.paint != null ? this.paint.hashCode() : 0);
-        result = 29 * result + (this.backgroundPaint != null
-                ? this.backgroundPaint.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -871,7 +607,7 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      */
     @Override
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -895,12 +631,9 @@ public class TextTitle extends Title implements Serializable, Cloneable,
      * @throws IOException  if there is an I/O error.
      * @throws ClassNotFoundException  if there is a classpath problem.
      */
-    private void readObject(ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.paint = SerialUtils.readPaint(stream);
         this.backgroundPaint = SerialUtils.readPaint(stream);
     }
-
 }
-

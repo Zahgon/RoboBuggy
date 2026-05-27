@@ -37,11 +37,9 @@
  * 26-Jun-2008 : Version 1 (DG);
  *
  */
-
 package org.jfree.chart.plot;
 
 import java.awt.geom.Point2D;
-
 import org.jfree.chart.renderer.category.CategoryItemRenderer;
 
 /**
@@ -79,7 +77,7 @@ public class CategoryCrosshairState extends CrosshairState {
      * @return The row key.
      */
     public Comparable getRowKey() {
-        return this.rowKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +86,7 @@ public class CategoryCrosshairState extends CrosshairState {
      * @param key  the row key.
      */
     public void setRowKey(Comparable key) {
-        this.rowKey = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +95,7 @@ public class CategoryCrosshairState extends CrosshairState {
      * @return The column key.
      */
     public Comparable getColumnKey() {
-        return this.columnKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +104,7 @@ public class CategoryCrosshairState extends CrosshairState {
      * @param key  the key.
      */
     public void setColumnKey(Comparable key) {
-        this.columnKey = key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,31 +119,8 @@ public class CategoryCrosshairState extends CrosshairState {
      * @param transY  y translated into Java2D space.
      * @param orientation  the plot orientation.
      */
-    public void updateCrosshairPoint(Comparable rowKey, Comparable columnKey,
-            double value, int datasetIndex, double transX, double transY,
-            PlotOrientation orientation) {
-
-        Point2D anchor = getAnchor();
-        if (anchor != null) {
-            double xx = anchor.getX();
-            double yy = anchor.getY();
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                double temp = yy;
-                yy = xx;
-                xx = temp;
-            }
-            double d = (transX - xx) * (transX - xx)
-                    + (transY - yy) * (transY - yy);
-
-            if (d < getCrosshairDistance()) {
-                this.rowKey = rowKey;
-                this.columnKey = columnKey;
-                setCrosshairY(value);
-                setDatasetIndex(datasetIndex);
-                setCrosshairDistance(d);
-            }
-        }
-
+    public void updateCrosshairPoint(Comparable rowKey, Comparable columnKey, double value, int datasetIndex, double transX, double transY, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,24 +133,7 @@ public class CategoryCrosshairState extends CrosshairState {
      * @param transX  the translated x-value.
      * @param orientation  the plot orientation.
      */
-    public void updateCrosshairX(Comparable rowKey, Comparable columnKey,
-            int datasetIndex, double transX, PlotOrientation orientation) {
-
-        Point2D anchor = getAnchor();
-        if (anchor != null) {
-            double anchorX = anchor.getX();
-            if (orientation == PlotOrientation.HORIZONTAL) {
-                anchorX = anchor.getY();
-            }
-            double d = Math.abs(transX - anchorX);
-            if (d < getCrosshairDistance()) {
-                this.rowKey = rowKey;
-                this.columnKey = columnKey;
-                setDatasetIndex(datasetIndex);
-                setCrosshairDistance(d);
-            }
-        }
-
+    public void updateCrosshairX(Comparable rowKey, Comparable columnKey, int datasetIndex, double transX, PlotOrientation orientation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

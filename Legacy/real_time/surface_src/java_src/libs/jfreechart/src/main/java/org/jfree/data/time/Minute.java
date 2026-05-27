@@ -62,7 +62,6 @@
  * 02-Mar-2009 : Added new constructor that specifies Locale (DG);
  *
  */
-
 package org.jfree.data.time;
 
 import java.io.Serializable;
@@ -78,28 +77,44 @@ import org.jfree.chart.util.ParamChecks;
  */
 public class Minute extends RegularTimePeriod implements Serializable {
 
-    /** For serialization. */
+    /**
+     * For serialization.
+     */
     private static final long serialVersionUID = 2144572840034842871L;
 
-    /** Useful constant for the first minute in a day. */
+    /**
+     * Useful constant for the first minute in a day.
+     */
     public static final int FIRST_MINUTE_IN_HOUR = 0;
 
-    /** Useful constant for the last minute in a day. */
+    /**
+     * Useful constant for the last minute in a day.
+     */
     public static final int LAST_MINUTE_IN_HOUR = 59;
 
-    /** The day. */
+    /**
+     * The day.
+     */
     private Day day;
 
-    /** The hour in which the minute falls. */
+    /**
+     * The hour in which the minute falls.
+     */
     private byte hour;
 
-    /** The minute. */
+    /**
+     * The minute.
+     */
     private byte minute;
 
-    /** The first millisecond. */
+    /**
+     * The first millisecond.
+     */
     private long firstMillisecond;
 
-    /** The last millisecond. */
+    /**
+     * The last millisecond.
+     */
     private long lastMillisecond;
 
     /**
@@ -181,7 +196,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      * @since 1.0.3
      */
     public Day getDay() {
-        return this.day;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,7 +205,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      * @return The hour (never {@code null}).
      */
     public Hour getHour() {
-        return new Hour(this.hour, this.day);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +216,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      * @since 1.0.3
      */
     public int getHourValue() {
-        return this.hour;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,7 +225,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      * @return The minute.
      */
     public int getMinute() {
-        return this.minute;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +240,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getFirstMillisecond() {
-        return this.firstMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,7 +255,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getLastMillisecond() {
-        return this.lastMillisecond;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,8 +268,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public void peg(Calendar calendar) {
-        this.firstMillisecond = getFirstMillisecond(calendar);
-        this.lastMillisecond = getLastMillisecond(calendar);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,20 +278,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod previous() {
-        Minute result;
-        if (this.minute != FIRST_MINUTE_IN_HOUR) {
-            result = new Minute(this.minute - 1, getHour());
-        }
-        else {
-            Hour h = (Hour) getHour().previous();
-            if (h != null) {
-                result = new Minute(LAST_MINUTE_IN_HOUR, h);
-            }
-            else {
-                result = null;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -287,20 +288,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public RegularTimePeriod next() {
-        Minute result;
-        if (this.minute != LAST_MINUTE_IN_HOUR) {
-            result = new Minute(this.minute + 1, getHour());
-        }
-        else { // we are at the last minute in the hour...
-            Hour nextHour = (Hour) getHour().next();
-            if (nextHour != null) {
-                result = new Minute(FIRST_MINUTE_IN_HOUR, nextHour);
-            }
-            else {
-                result = null;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,8 +298,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public long getSerialIndex() {
-        long hourIndex = this.day.getSerialIndex() * 24L + this.hour;
-        return hourIndex * 60L + this.minute;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,20 +308,12 @@ public class Minute extends RegularTimePeriod implements Serializable {
      *     ({@code null} not permitted).
      *
      * @return The first millisecond.
-     * 
+     *
      * @throws NullPointerException if {@code calendar} is {@code null}.
      */
     @Override
     public long getFirstMillisecond(Calendar calendar) {
-        int year = this.day.getYear();
-        int month = this.day.getMonth() - 1;
-        int day = this.day.getDayOfMonth();
-
-        calendar.clear();
-        calendar.set(year, month, day, this.hour, this.minute, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
-
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -343,20 +322,12 @@ public class Minute extends RegularTimePeriod implements Serializable {
      * @param calendar  the calendar / timezone ({@code null} not permitted).
      *
      * @return The last millisecond.
-     * 
+     *
      * @throws NullPointerException if {@code calendar} is {@code null}.
      */
     @Override
     public long getLastMillisecond(Calendar calendar) {
-        int year = this.day.getYear();
-        int month = this.day.getMonth() - 1;
-        int d = this.day.getDayOfMonth();
-
-        calendar.clear();
-        calendar.set(year, month, d, this.hour, this.minute, 59);
-        calendar.set(Calendar.MILLISECOND, 999);
-
-        return calendar.getTimeInMillis();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,20 +343,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Minute)) {
-            return false;
-        }
-        Minute that = (Minute) obj;
-        if (this.minute != that.minute) {
-            return false;
-        }
-        if (this.hour != that.hour) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,11 +357,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int hashCode() {
-        int result = 17;
-        result = 37 * result + this.minute;
-        result = 37 * result + this.hour;
-        result = 37 * result + this.day.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,26 +372,7 @@ public class Minute extends RegularTimePeriod implements Serializable {
      */
     @Override
     public int compareTo(TimePeriod o1) {
-        int result;
-
-        // CASE 1 : Comparing to another Minute object
-        // -------------------------------------------
-        if (o1 instanceof Minute) {
-            Minute m = (Minute) o1;
-            result = getHour().compareTo(m.getHour());
-            if (result == 0) {
-                result = this.minute - m.getMinute();
-            }
-        }
-
-        // CASE 2 : Comparing to another TimePeriod object
-        // -----------------------------------------------
-        else {
-            // more difficult case - evaluate later...
-            result = 0;
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -451,32 +386,6 @@ public class Minute extends RegularTimePeriod implements Serializable {
      *      otherwise.
      */
     public static Minute parseMinute(String s) {
-        Minute result = null;
-        s = s.trim();
-
-        String daystr = s.substring(0, Math.min(10, s.length()));
-        Day day = Day.parseDay(daystr);
-        if (day != null) {
-            String hmstr = s.substring(
-                Math.min(daystr.length() + 1, s.length()), s.length()
-            );
-            hmstr = hmstr.trim();
-
-            String hourstr = hmstr.substring(0, Math.min(2, hmstr.length()));
-            int hour = Integer.parseInt(hourstr);
-
-            if ((hour >= 0) && (hour <= 23)) {
-                String minstr = hmstr.substring(
-                    Math.min(hourstr.length() + 1, hmstr.length()),
-                    hmstr.length()
-                );
-                int minute = Integer.parseInt(minstr);
-                if ((minute >= 0) && (minute <= 59)) {
-                    result = new Minute(minute, new Hour(hour, day));
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -3,7 +3,6 @@ package com.roboclub.robobuggy.messages;
 import com.roboclub.robobuggy.main.RobobuggyLogicNotification;
 import com.roboclub.robobuggy.main.RobobuggyMessageLevel;
 import com.roboclub.robobuggy.ros.Message;
-
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -13,9 +12,13 @@ import java.util.Date;
  * Abstract class used to represent the base message sent over BuggyROS
  */
 public abstract class BaseMessage implements Message {
+
     private static final String DATE_FORMAT = "yyyy-MM-dd HH:mm:ss.SSS";
+
     protected long timestamp;
+
     private String topicName;
+
     private long sequenceNumber = -1;
 
     /**
@@ -33,7 +36,7 @@ public abstract class BaseMessage implements Message {
      * @return sequence number of the current message
      */
     public long getSequenceNumber() {
-        return sequenceNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +47,7 @@ public abstract class BaseMessage implements Message {
      * @param sequenceNumber sequence number of the current message. Ignored if not called from publisher.java
      */
     public void setSequenceNumber(long sequenceNumber) {
-        this.sequenceNumber = sequenceNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,9 +57,7 @@ public abstract class BaseMessage implements Message {
      * @return a {@link String} representing the {@link Date} dt
      */
     public static String formatDate(long dt) {
-        Date date = new Date(dt);
-        DateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
-        return formatter.format(date);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,13 +68,7 @@ public abstract class BaseMessage implements Message {
      * maybeDate is an invalid format
      */
     public static Date tryToParseDate(String maybeDate) {
-        try {
-            DateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
-            return formatter.parse(maybeDate);
-        } catch (ParseException e) {
-            new RobobuggyLogicNotification("could not parse date stack trace: " + e.getMessage(), RobobuggyMessageLevel.WARNING);
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +77,7 @@ public abstract class BaseMessage implements Message {
      * @return time that this message was instantiated
      */
     public Date getTimestamp() {
-        return new Date(timestamp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +87,7 @@ public abstract class BaseMessage implements Message {
      * @param topicName Topic to set the name to
      */
     public void setTopicName(String topicName) {
-        this.topicName = topicName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,6 +96,6 @@ public abstract class BaseMessage implements Message {
      * @return name of the current topic
      */
     public String getTopicName() {
-        return this.topicName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

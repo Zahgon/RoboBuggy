@@ -12,7 +12,6 @@ import com.roboclub.robobuggy.ui.MainGuiWindow;
 import com.roboclub.robobuggy.ui.PathPanel;
 import com.roboclub.robobuggy.ui.RobobuggyGUITabs;
 import com.roboclub.robobuggy.ui.RobobuggyJFrame;
-
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
@@ -30,17 +29,14 @@ public class LocalizerTesterRobot extends AbstractRobot {
      */
     protected LocalizerTesterRobot() {
         super();
-
         ArrayList<GpsMeasurement> waypoints = null;
         try {
             waypoints = WayPointUtil.createWayPointsFromWaypointList(RobobuggyConfigFile.getWaypointSourceLogFile());
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         }
-
         nodeList.add(new LocalizerTester("localizer tester", waypoints));
         nodeList.add(new RobobuggyKFLocalizer(10, "localizer", new LocTuple(40.441670, -79.9416362)));
-
         //setup the gui
         RobobuggyJFrame mainWindow = new RobobuggyJFrame("MainWindow", 1.0, 1.0);
         Gui.getInstance().addWindow(mainWindow);
@@ -57,9 +53,6 @@ public class LocalizerTesterRobot extends AbstractRobot {
      * @return a reference to the one instance of the {@link Robot} object
      */
     public static LocalizerTesterRobot getInstance() {
-        if (instance == null) {
-            instance = new LocalizerTesterRobot();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

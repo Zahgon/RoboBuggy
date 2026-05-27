@@ -38,7 +38,6 @@
  * 16-Jun-2012 : Moved from JCommon to JFreeChart (DG);
  *
  */
-
 package org.jfree.chart.util;
 
 /**
@@ -46,13 +45,18 @@ package org.jfree.chart.util;
  */
 public enum TableOrder {
 
-    /** By row. */
+    /**
+     * By row.
+     */
     BY_ROW("TableOrder.BY_ROW"),
+    /**
+     * By column.
+     */
+    BY_COLUMN("TableOrder.BY_COLUMN");
 
-    /** By column. */
-   BY_COLUMN("TableOrder.BY_COLUMN");
-
-    /** The name. */
+    /**
+     * The name.
+     */
     private String name;
 
     /**
@@ -71,7 +75,6 @@ public enum TableOrder {
      */
     @Override
     public String toString() {
-        return this.name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
